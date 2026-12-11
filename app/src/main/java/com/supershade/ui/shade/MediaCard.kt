@@ -327,11 +327,12 @@ fun OneUi9PillScrubber(
     modifier: Modifier = Modifier,
 ) {
     val duration = media.duration.coerceAtLeast(1L)
-    val progressFraction = (media.position.toFloat() / duration).coerceIn(0f, 1f)
+    val livePosition = rememberLivePosition(media)
+    val progressFraction = (livePosition.toFloat() / duration).coerceIn(0f, 1f)
     var isSeeking by remember { mutableStateOf(false) }
     var seekFraction by remember { mutableFloatStateOf(0f) }
     val effectiveFraction = if (isSeeking) seekFraction else progressFraction
-    val displayPosition = if (isSeeking) (seekFraction * duration).toLong() else media.position
+    val displayPosition = if (isSeeking) (seekFraction * duration).toLong() else livePosition
 
     Column(modifier = modifier.fillMaxWidth()) {
         Box(
@@ -1188,11 +1189,12 @@ fun NothingMediaCard(
     var isLiked by remember(media.title + media.artist) { mutableStateOf(false) }
 
     val duration = media.duration.coerceAtLeast(1L)
-    val progressFraction = (media.position.toFloat() / duration).coerceIn(0f, 1f)
+    val livePosition = rememberLivePosition(media)
+    val progressFraction = (livePosition.toFloat() / duration).coerceIn(0f, 1f)
     var isSeeking by remember { mutableStateOf(false) }
     var seekFraction by remember { mutableFloatStateOf(0f) }
     val effectiveFraction = if (isSeeking) seekFraction else progressFraction
-    val displayPosition = if (isSeeking) (seekFraction * duration).toLong() else media.position
+    val displayPosition = if (isSeeking) (seekFraction * duration).toLong() else livePosition
 
     val cardShape = RoundedCornerShape(16.dp)
 
@@ -1561,11 +1563,12 @@ fun CyberpunkMediaCard(
     var isLiked by remember(media.title + media.artist) { mutableStateOf(false) }
 
     val duration = media.duration.coerceAtLeast(1L)
-    val progressFraction = (media.position.toFloat() / duration).coerceIn(0f, 1f)
+    val livePosition = rememberLivePosition(media)
+    val progressFraction = (livePosition.toFloat() / duration).coerceIn(0f, 1f)
     var isSeeking by remember { mutableStateOf(false) }
     var seekFraction by remember { mutableFloatStateOf(0f) }
     val effectiveFraction = if (isSeeking) seekFraction else progressFraction
-    val displayPosition = if (isSeeking) (seekFraction * duration).toLong() else media.position
+    val displayPosition = if (isSeeking) (seekFraction * duration).toLong() else livePosition
 
     val cardShape = ChamferedCornerShape(12.dp)
 
@@ -2005,13 +2008,14 @@ fun PureMaterialMediaCard(
 
             if (media.duration > 0) {
                 var isSeeking by remember { mutableStateOf(false) }
-                var seekPreview by remember { mutableFloatStateOf(media.position.toFloat()) }
-                LaunchedEffect(media.position) {
-                    if (!isSeeking) seekPreview = media.position.toFloat()
+                val sliderLivePosition = rememberLivePosition(media)
+                var seekPreview by remember { mutableFloatStateOf(sliderLivePosition.toFloat()) }
+                LaunchedEffect(sliderLivePosition) {
+                    if (!isSeeking) seekPreview = sliderLivePosition.toFloat()
                 }
 
                 Slider(
-                    value = if (isSeeking) seekPreview else media.position.toFloat().coerceIn(0f, media.duration.toFloat()),
+                    value = if (isSeeking) seekPreview else sliderLivePosition.toFloat().coerceIn(0f, media.duration.toFloat()),
                     onValueChange = {
                         seekPreview = it
                         isSeeking = true

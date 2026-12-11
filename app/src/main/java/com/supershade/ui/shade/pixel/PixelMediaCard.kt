@@ -1,5 +1,6 @@
 package com.supershade.ui.shade.pixel
 
+import com.supershade.ui.shade.rememberLivePosition
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -92,7 +93,8 @@ fun PixelMediaCard(
     val haptics = LocalSuperHaptics.current ?: remember(context) { SuperHaptics(context) }
 
     val duration = media.duration.coerceAtLeast(1L)
-    val progressFraction = (media.position.toFloat() / duration).coerceIn(0f, 1f)
+    val livePosition = rememberLivePosition(media)
+    val progressFraction = (livePosition.toFloat() / duration).coerceIn(0f, 1f)
     var isSeeking by remember { mutableStateOf(false) }
     var seekFraction by remember { mutableFloatStateOf(0f) }
     val effectiveFraction = if (isSeeking) seekFraction else progressFraction
@@ -468,7 +470,7 @@ fun PixelMediaCard(
                 }
 
                 // Time indicators
-                val currentMs = if (isSeeking) (seekFraction * duration).toLong() else media.position
+                val currentMs = if (isSeeking) (seekFraction * duration).toLong() else livePosition
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,

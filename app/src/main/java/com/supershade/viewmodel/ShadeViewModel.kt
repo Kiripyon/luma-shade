@@ -27,6 +27,7 @@ import com.supershade.domain.tile.canonicalTileId
 import com.supershade.domain.tile.humanizeTileLabel
 import com.supershade.settings.ShadeSettings
 import com.supershade.shizuku.StatusBarGovernor
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -259,7 +260,19 @@ class ShadeViewModel(
             .launchIn(viewModelScope)
     }
 
+    /**
+     * Media cards now advance the playback position locally (see rememberLivePosition), so
+     * the shade-wide state no longer changes every second while music plays. Kept as a
+     * stopper for any ticker still running.
+     */
+    @Suppress("UNUSED_PARAMETER")
     private fun updatePositionTicker(media: MediaState?) {
+        positionTickerJob?.cancel()
+        positionTickerJob = null
+    }
+
+    @Suppress("unused")
+    private fun legacyPositionTicker(media: MediaState?) {
         if (media == null || !media.isPlaying || media.duration <= 0 || !_state.value.isOpen) {
             positionTickerJob?.cancel()
             positionTickerJob = null
@@ -281,19 +294,34 @@ class ShadeViewModel(
         }
     }
 
+    private var lastOpenRefreshMs = 0L
+
     fun open(expandQs: Boolean = false) {
         _state.update {
             it.copy(
                 isOpen = true,
                 isQsExpanded = expandQs,
                 activePanel = if (expandQs) ShadePanel.QUICK_SETTINGS else ShadePanel.NOTIFICATIONS,
-                brightness = brightnessRepo.getCurrent(),
             )
         }
-        mediaRepo.refresh()
-        tileRepo.reload()
-        notificationRepo.refresh()
-        updatePositionTicker(_state.value.media)
+        // Nothing below may block the frame that starts the opening motion: state already
+        // arrives through listeners, so these are consistency refreshes. They run after
+        // the current main-thread message (or off the main thread) instead of inline.
+        viewModelScope.launch(Dispatchers.IO) {
+            val b = brightnessRepo.getCurrent()
+            _state.update { it.copy(brightness = b) }
+        }
+        viewModelScope.launch {
+            mediaRepo.refresh()
+            tileRepo.reload()
+            // A full notification re-scan is only a safety net for missed listener
+            // callbacks; do it at most every 30 s instead of on every swipe.
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (now - lastOpenRefreshMs > 30_000L) {
+                lastOpenRefreshMs = now
+                notificationRepo.refresh()
+            }
+        }
     }
 
     fun setQsExpanded(expanded: Boolean) {

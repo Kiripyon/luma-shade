@@ -136,24 +136,9 @@ fun NotificationCard(
     var showSettingsMenu by remember { mutableStateOf(false) }
 
     // Resolve readable app name from the package
-    val appName = remember(notification.packageName) {
-        try {
-            val info = context.packageManager.getApplicationInfo(notification.packageName, 0)
-            context.packageManager.getApplicationLabel(info).toString()
-        } catch (_: Exception) {
-            notification.packageName.substringAfterLast('.').replaceFirstChar { it.uppercase() }
-        }
-    }
+    val appName = rememberAppLabel(notification.packageName)
 
-    val appIconBitmap by produceState<ImageBitmap?>(null, notification.packageName) {
-        value = withContext(Dispatchers.IO) {
-            try {
-                context.packageManager.getApplicationIcon(notification.packageName)
-                    .toBitmap(48, 48, android.graphics.Bitmap.Config.ARGB_8888)
-                    .asImageBitmap()
-            } catch (_: Exception) { null }
-        }
-    }
+    val appIconBitmap = rememberAppIcon(notification.packageName)
 
     val largeIconBitmap by produceState<ImageBitmap?>(null, notification.largeIcon) {
         value = withContext(Dispatchers.IO) {

@@ -1,0 +1,138 @@
+package com.supershade.overlay
+
+import android.content.Context
+import android.os.Build
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
+import android.view.VelocityTracker
+import android.view.View
+import android.view.ViewConfiguration
+import com.supershade.settings.SplitGestureMode
+import kotlin.math.abs
+
+/**
+ * Touch handler for the invisible capture strips (service overlay and accessibility
+ * overlay). As soon as a downward drag passes the platform touch slop the shade is shown
+ * and follows the finger 1:1; on release the motion controller completes or cancels the
+ * gesture from the finger's velocity. Horizontal scrubs keep the existing brightness
+ * gesture.
+ */
+class ShadeDragTracker(
+    private val context: Context,
+    private val motion: ShadeMotionController,
+    private val splitGestureMode: () -> SplitGestureMode,
+    private val onBrightnessSwipe: ((Int) -> Unit)? = null,
+) : View.OnTouchListener {
+
+    private enum class Mode { NONE, DRAG, BRIGHTNESS, IGNORED }
+
+    private val density = context.resources.displayMetrics.density
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+    private var mode = Mode.NONE
+    private var startX = 0f
+    private var startY = 0f
+    private var lastY = 0f
+    private var lastBrightnessStep = -1
+    private var velocityTracker: VelocityTracker? = null
+
+    override fun onTouch(v: View, event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                if (motion.phase == ShadePhase.OPEN || motion.phase == ShadePhase.OPENING) return false
+                startX = event.rawX
+                startY = event.rawY
+                lastY = event.rawY
+                lastBrightnessStep = -1
+                velocityTracker?.recycle()
+                velocityTracker = VelocityTracker.obtain().also { it.addMovement(event) }
+                val edge = 10f * density
+                val width = v.rootView.width.takeIf { it > 0 } ?: context.resources.displayMetrics.widthPixels
+                mode = if (startX < edge || startX > width - edge) Mode.IGNORED else Mode.NONE
+                return mode != Mode.IGNORED
+            }
+            MotionEvent.ACTION_MOVE -> {
+                velocityTracker?.addMovement(event)
+                when (mode) {
+                    Mode.NONE -> {
+                        val dx = abs(event.rawX - startX)
+                        val dy = event.rawY - startY
+                        val isHorizontalScrub = onBrightnessSwipe != null &&
+                            dx > 22f * density && dx > abs(dy) * 1.75f
+                        if (isHorizontalScrub) {
+                            mode = Mode.BRIGHTNESS
+                            scrubBrightness(v, event)
+                        } else if (dy > touchSlop && dy > dx) {
+                            mode = Mode.DRAG
+                            v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                            motion.beginOpenDrag(resolveExpandQs(v))
+                            // Catch up with the finger immediately: no slop-sized lag.
+                            motion.dragBy(dy)
+                            lastY = event.rawY
+                        }
+                    }
+                    Mode.DRAG -> {
+                        motion.dragBy(event.rawY - lastY)
+                        lastY = event.rawY
+                    }
+                    Mode.BRIGHTNESS -> scrubBrightness(v, event)
+                    Mode.IGNORED -> return false
+                }
+                return true
+            }
+            MotionEvent.ACTION_UP -> {
+                if (mode == Mode.DRAG) {
+                    velocityTracker?.addMovement(event)
+                    velocityTracker?.computeCurrentVelocity(1000)
+                    motion.endDrag(velocityTracker?.yVelocity ?: 0f)
+                }
+                reset()
+                return true
+            }
+            MotionEvent.ACTION_CANCEL -> {
+                if (mode == Mode.DRAG) motion.cancelDrag()
+                reset()
+                return true
+            }
+        }
+        return false
+    }
+
+    private fun reset() {
+        mode = Mode.NONE
+        lastBrightnessStep = -1
+        velocityTracker?.recycle()
+        velocityTracker = null
+    }
+
+    private fun scrubBrightness(v: View, event: MotionEvent) {
+        val callback = onBrightnessSwipe ?: return
+        val width = (v.rootView.width.takeIf { it > 0 } ?: context.resources.displayMetrics.widthPixels).coerceAtLeast(1)
+        val level = ((event.rawX / width.toFloat()).coerceIn(0.04f, 1f) * 255).toInt()
+        val step = level / 20
+        if (step != lastBrightnessStep) {
+            lastBrightnessStep = step
+            v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        }
+        callback(level)
+    }
+
+    private fun resolveExpandQs(v: View): Boolean {
+        val width = (v.rootView.width.takeIf { it > 0 } ?: context.resources.displayMetrics.widthPixels).coerceAtLeast(1)
+        val ratio = startX / width.toFloat()
+        val mode = splitGestureMode()
+        val inCutoutDeadband = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val top = v.rootWindowInsets?.displayCutout?.boundingRectTop
+            top != null && !top.isEmpty && startX >= top.left - 12 * density && startX <= top.right + 12 * density
+        } else false
+        return when {
+            mode == SplitGestureMode.ALWAYS_NOTIFICATIONS -> false
+            mode == SplitGestureMode.ALWAYS_QUICK_SETTINGS -> true
+            mode.isTogether -> false
+            inCutoutDeadband -> false
+            mode == SplitGestureMode.SEPARATE_30_70 -> ratio < 0.30f
+            mode == SplitGestureMode.SEPARATE_50_50 -> ratio > 0.50f
+            mode == SplitGestureMode.SEPARATE_70_30 -> ratio > 0.70f
+            else -> false
+        }
+    }
+}

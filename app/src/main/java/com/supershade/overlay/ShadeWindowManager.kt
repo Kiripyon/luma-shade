@@ -2,17 +2,24 @@ package com.supershade.overlay
 
 import android.content.Context
 import android.graphics.PixelFormat
+import android.hardware.display.DisplayManager
 import android.os.Build
+import android.os.SystemClock
+import android.os.Trace
+import android.view.Display
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
-import android.view.WindowManager
+import android.view.ViewTreeObserver
 import android.view.WindowInsets
-import android.view.KeyEvent
+import android.view.WindowManager
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.OnBackPressedDispatcherOwner
 import androidx.activity.setViewTreeOnBackPressedDispatcherOwner
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.content.getSystemService
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -25,118 +32,111 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import com.supershade.ui.theme.BackdropTheme
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
+import com.supershade.settings.MotionProfile
+import com.supershade.settings.ShadeSettings
 import com.supershade.ui.shade.ShadeRoot
+import com.supershade.ui.theme.BackdropTheme
 import com.supershade.viewmodel.ShadeViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /**
- * Creates and manages the full-screen [TYPE_APPLICATION_OVERLAY] Compose window
- * that renders [ShadeRoot].
+ * Owns the full-screen [WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY] window that
+ * renders [ShadeRoot].
  *
- * Because this object lives inside a [android.app.Service] — not an Activity —
- * it provides its own [LifecycleOwner], [ViewModelStoreOwner], [SavedStateRegistryOwner],
- * and [OnBackPressedDispatcherOwner] to the hosted [ComposeView] so that all Compose
- * APIs (including [BackHandler]) and hardware/gesture back keys work seamlessly.
+ * The window and its composition are created once and then kept: closing the shade hides
+ * the root view (a hidden window gets no input, no surface and no refresh-rate vote) and
+ * moves the lifecycle to CREATED so flows stop collecting and nothing recomposes while
+ * hidden. Opening only flips visibility and resumes the lifecycle, so there is no cold
+ * start on swipe. The lifecycle is never DESTROYED except in [destroy] (or when the user
+ * turns preloading off), which is the only state a LifecycleRegistry cannot leave.
  *
- * API:
- *   [show]  — present the shade (no-op if already visible)
- *   [hide]  — dismiss the shade (no-op if not visible)
- *   [isShowing] — query current visibility
+ * All motion goes through [ShadeMotionController]; [show] and [hide] are thin wrappers
+ * kept for existing callers.
  */
 class ShadeWindowManager(
     private val context: Context,
     private val viewModel: ShadeViewModel,
     private val governor: com.supershade.shizuku.StatusBarGovernor? = null,
     private val haptics: com.supershade.haptics.SuperHaptics? = null,
-) {
+    private val motion: ShadeMotionController,
+    private val settings: ShadeSettings? = null,
+) : ShadeMotionController.Host {
 
     private val windowManager: WindowManager = context.getSystemService()!!
     private var overlayView: ComposeView? = null
     private var statusBarBlockerView: View? = null
-
-    // A fresh ShadeLifecycleOwner is created on each show() call because
-    // LifecycleRegistry cannot transition out of DESTROYED back to RESUMED.
+    private var blockerParams: WindowManager.LayoutParams? = null
     private var lifecycleOwner: ShadeLifecycleOwner? = null
+    private var visible = false
+    private var hadFocusSinceShow = false
+    private var showUptimeMs = 0L
+    private var profile = MotionProfile()
+    private var backdrop: BackdropTheme = BackdropTheme.FROSTED_GLASS
+    private var backdropOpacity = 0.78f
+    private var appliedBlurRadius = -1
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    private var hideJob: Job? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private val params = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,
         WindowManager.LayoutParams.MATCH_PARENT,
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
         WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+            WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
         PixelFormat.TRANSLUCENT,
     ).apply {
         gravity = Gravity.TOP or Gravity.START
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-        }
-        // Lock overlay display compositor to maximum supported refresh rate (e.g. 120Hz) for ultra-fluid rendering
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            try {
-                val display = context.display
-                val maxRate = display?.supportedModes?.maxOfOrNull { it.refreshRate } ?: 120f
-                preferredRefreshRate = maxRate.coerceAtLeast(60f)
-            } catch (_: Throwable) {
-                preferredRefreshRate = 120f
-            }
-        }
-        // Android 12+ window compositor blur — rich frosted glass blur behind the overlay.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            @Suppress("DEPRECATION")
-            flags = flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
-            val density = context.resources.displayMetrics.density
-            blurBehindRadius = (28 * density).toInt().coerceIn(75, 115)
+        layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+        title = "LumaShade"
+    }
+
+    private val focusListener = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
+        if (hasFocus) {
+            hadFocusSinceShow = true
+        } else if (hadFocusSinceShow && motion.phase == ShadePhase.OPEN) {
+            // Another window (system shade, keyguard, a system dialog) took input focus.
+            motion.dismiss(DismissReason.FOCUS_LOST)
         }
     }
 
     init {
+        motion.host = this
         scope.launch {
             viewModel.state
                 .map { it.backdropTheme to it.backdropOpacity }
                 .distinctUntilChanged()
-                .collect { (backdrop, opacity) ->
-                    applyBackdropTheme(backdrop, opacity)
+                .collect { (b, o) ->
+                    backdrop = b
+                    backdropOpacity = o
+                    updateBlur()
                 }
         }
-    }
-
-    private fun applyBackdropTheme(backdrop: BackdropTheme, opacity: Float = 0.78f) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val density = context.resources.displayMetrics.density
-            if (opacity >= 0.99f || backdrop == BackdropTheme.OPAQUE) {
-                @Suppress("DEPRECATION")
-                params.flags = params.flags and WindowManager.LayoutParams.FLAG_BLUR_BEHIND.inv()
-                params.blurBehindRadius = 0
-            } else {
-                @Suppress("DEPRECATION")
-                params.flags = params.flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
-                val targetRadius = when (backdrop) {
-                    BackdropTheme.TRANSPARENT -> (16 * density).toInt().coerceIn(35, 60)
-                    BackdropTheme.LIQUID_GLASS -> (24 * density).toInt().coerceIn(60, 95)
-                    BackdropTheme.FROSTED_GLASS -> (28 * density).toInt().coerceIn(75, 115)
-                    BackdropTheme.BLURRY -> (45 * density).toInt().coerceIn(120, 160)
-                    else -> ((15f + (opacity * 34f)) * density).toInt().coerceIn(35, 160)
-                }
-                params.blurBehindRadius = targetRadius
-            }
-            overlayView?.let { view ->
-                if (view.isAttachedToWindow) {
-                    try {
-                        windowManager.updateViewLayout(view, params)
-                    } catch (_: Exception) {}
+        settings?.let { s ->
+            scope.launch {
+                s.motionProfile.distinctUntilChanged().collect { p ->
+                    val preloadChanged = p.preloadOverlay != profile.preloadOverlay
+                    profile = p
+                    motion.profile = p
+                    updateBlur()
+                    if (preloadChanged && !visible) {
+                        if (p.preloadOverlay) preload() else destroyWindow()
+                    }
                 }
             }
+        }
+        // Blur follows the panel in a few coarse steps; each step is one window update,
+        // so the number of window-manager round trips per gesture stays small.
+        scope.launch {
+            snapshotFlow { blurFractionFor(motion.progress, motion.phase) }
+                .distinctUntilChanged()
+                .collect { updateBlur() }
         }
     }
 
@@ -144,50 +144,101 @@ class ShadeWindowManager(
     // Public API
     // ---------------------------------------------------------------------------
 
-    private var showTimestampMs = 0L
-
-    /** Adds the shade overlay to the window stack and notifies the ViewModel. */
+    /** Present the shade with an animation (no-op while a drag owns the motion). */
     fun show(expandQs: Boolean = false) {
-        showTimestampMs = System.currentTimeMillis()
-        hideJob?.cancel()
-        hideJob = null
+        if (!viewModel.state.value.isOpen) viewModel.open(expandQs)
+        motion.animateOpen()
+    }
 
-        if (overlayView != null) {
-            if (!viewModel.state.value.isOpen) {
-                viewModel.open(expandQs = expandQs)
-            }
-            scope.launch { governor?.collapse() }
-            return
+    /** Request a dismissal through the single coordinator. */
+    fun hide() {
+        motion.dismiss(DismissReason.PROGRAMMATIC)
+    }
+
+    fun isShowing(): Boolean = visible
+
+    /** Build the window and composition ahead of the first swipe. Safe to call repeatedly. */
+    fun preload() {
+        if (!profile.preloadOverlay) return
+        ensureAttached()
+    }
+
+    /** Tear everything down (service destroyed). */
+    fun destroy() {
+        motion.dismiss(DismissReason.PROGRAMMATIC, animate = false)
+        destroyWindow()
+    }
+
+    /** Display size/fold state changed: refresh sizes that are not driven by layout. */
+    fun onConfigurationChanged() {
+        if (visible) {
+            applyRefreshRate()
+            updateBlockerHeight()
         }
+    }
 
+    // ---------------------------------------------------------------------------
+    // ShadeMotionController.Host
+    // ---------------------------------------------------------------------------
+
+    override fun ensureVisible() {
+        if (visible) return
+        Trace.beginSection("LumaShade:ensureVisible")
+        val view = ensureAttached() ?: run { Trace.endSection(); return }
+        visible = true
+        hadFocusSinceShow = false
+        showUptimeMs = SystemClock.uptimeMillis()
+        lifecycleOwner?.resume()
+        applyRefreshRate()
+        updateBlur()
+        view.visibility = View.VISIBLE
+        view.requestFocus()
+        showBlocker()
+        scope.launch { governor?.collapse() }
+        Trace.endSection()
+    }
+
+    override fun onFullyHidden() {
+        if (!visible) return
+        visible = false
+        hideBlocker()
+        overlayView?.visibility = View.INVISIBLE
+        lifecycleOwner?.suspend()
+        appliedBlurRadius = -1
+        if (!profile.preloadOverlay) destroyWindow()
+    }
+
+    // ---------------------------------------------------------------------------
+    // Window construction
+    // ---------------------------------------------------------------------------
+
+    private fun ensureAttached(): ComposeView? {
+        overlayView?.let { return it }
+        Trace.beginSection("LumaShade:createOverlay")
         val owner = ShadeLifecycleOwner().also { lifecycleOwner = it }
-        owner.start()
-        val s = viewModel.state.value
-        applyBackdropTheme(s.backdropTheme, s.backdropOpacity)
-
+        owner.create()
         val view = ComposeView(context).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
             setViewTreeLifecycleOwner(owner)
             setViewTreeViewModelStoreOwner(owner)
             setViewTreeSavedStateRegistryOwner(owner)
             setViewTreeOnBackPressedDispatcherOwner(owner)
+            visibility = View.INVISIBLE
             isFocusable = true
             isFocusableInTouchMode = true
-            requestFocus()
             setOnKeyListener { _, keyCode, event ->
-                if (keyCode == KeyEvent.KEYCODE_BACK && event.action == KeyEvent.ACTION_UP) {
-                    // Swallow spurious or residual back key events dispatched during window opening
-                    if (System.currentTimeMillis() - showTimestampMs < 120L) {
-                        return@setOnKeyListener true
-                    }
+                if (keyCode != KeyEvent.KEYCODE_BACK) return@setOnKeyListener false
+                // A Back press that began before the shade appeared belongs to whatever was
+                // underneath (e.g. the system dismissing its own shade), not to us.
+                if (event.downTime < showUptimeMs) return@setOnKeyListener true
+                if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
                     if (owner.onBackPressedDispatcher.hasEnabledCallbacks()) {
                         owner.onBackPressedDispatcher.onBackPressed()
                     } else {
-                        hide()
+                        motion.dismiss(DismissReason.BACK)
                     }
-                    true
-                } else {
-                    false
                 }
+                true
             }
             setContent {
                 androidx.compose.runtime.CompositionLocalProvider(
@@ -195,77 +246,131 @@ class ShadeWindowManager(
                 ) {
                     ShadeRoot(
                         viewModel = viewModel,
-                        onDismiss = { hide() },
+                        motion = motion,
+                        onDismiss = { motion.dismiss(DismissReason.PROGRAMMATIC) },
                     )
                 }
             }
         }
-        overlayView = view
+        view.viewTreeObserver.addOnWindowFocusChangeListener(focusListener)
         try {
             windowManager.addView(view, params)
         } catch (e: Exception) {
             android.util.Log.e("ShadeWindowManager", "Failed to add overlay window", e)
+            lifecycleOwner = null
+            owner.destroy()
+            Trace.endSection()
+            return null
         }
-        attachStatusBarBlocker()
-        // Dispatch window insets to the ComposeView so statusBarsPadding() and
-        // similar modifiers resolve to the correct values in an overlay window.
+        overlayView = view
+        attachBlocker()
         view.requestApplyInsets()
-        if (!viewModel.state.value.isOpen) {
-            viewModel.open(expandQs = expandQs)
-        }
-        scope.launch { governor?.collapse() }
+        Trace.endSection()
+        return view
     }
 
-    /** Removes the shade overlay and cleans up Compose / Lifecycle resources after exit animation. */
-    fun hide() {
-        if (overlayView == null) return
-        if (hideJob?.isActive == true) return
-        detachStatusBarBlocker()
-        viewModel.close()
-        val viewToRemove = overlayView
-        val ownerToStop = lifecycleOwner
-        hideJob = scope.launch {
-            delay(145L)
-            if (viewToRemove != null) {
-                try {
-                    windowManager.removeView(viewToRemove)
-                } catch (_: Exception) {}
-            }
-            if (overlayView === viewToRemove) {
-                overlayView = null
-                lifecycleOwner = null
-            }
-            ownerToStop?.stop()
-            hideJob = null
+    private fun destroyWindow() {
+        val view = overlayView ?: return
+        overlayView = null
+        visible = false
+        try { view.viewTreeObserver.removeOnWindowFocusChangeListener(focusListener) } catch (_: Exception) {}
+        try { windowManager.removeView(view) } catch (_: Exception) {}
+        lifecycleOwner?.destroy()
+        lifecycleOwner = null
+        detachBlocker()
+        appliedBlurRadius = -1
+    }
+
+    // ---------------------------------------------------------------------------
+    // Refresh rate & blur
+    // ---------------------------------------------------------------------------
+
+    private fun applyRefreshRate() {
+        val target = if (profile.preferHighRefresh) maxRefreshRateForCurrentMode() else 0f
+        if (params.preferredRefreshRate != target) {
+            params.preferredRefreshRate = target
+            relayout()
         }
     }
 
-    /** Returns true when the shade overlay is currently attached to the window. */
-    fun isShowing(): Boolean = overlayView != null
+    /** Highest refresh rate available at the current resolution (inner and outer panels differ). */
+    private fun maxRefreshRateForCurrentMode(): Float = try {
+        val display = context.getSystemService<DisplayManager>()?.getDisplay(Display.DEFAULT_DISPLAY)
+        val mode = display?.mode
+        display?.supportedModes
+            ?.filter { mode == null || (it.physicalWidth == mode.physicalWidth && it.physicalHeight == mode.physicalHeight) }
+            ?.maxOfOrNull { it.refreshRate } ?: 0f
+    } catch (_: Throwable) { 0f }
 
-    // Adds an invisible full-width view at the top of the screen that consumes all touch events
-    // in the status bar height zone, preventing the native status bar from intercepting swipes
-    // while our shade is open. Removed on hide().
-    private fun attachStatusBarBlocker() {
-        if (statusBarBlockerView != null) return
-        val calculatedHeight: Int? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val insets = windowManager.currentWindowMetrics.windowInsets
-                .getInsetsIgnoringVisibility(WindowInsets.Type.statusBars())
-            if (insets.top > 0) insets.top else null
-        } else null
+    private fun fullBlurRadius(): Int {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return 0
+        if (backdropOpacity >= 0.99f || backdrop == BackdropTheme.OPAQUE) return 0
+        if (profile.blurIntensity <= 0.01f) return 0
+        if (!windowManager.isCrossWindowBlurEnabled) return 0
+        val density = context.resources.displayMetrics.density
+        val radius = when (backdrop) {
+            BackdropTheme.TRANSPARENT -> (16 * density).toInt().coerceIn(35, 60)
+            BackdropTheme.LIQUID_GLASS -> (24 * density).toInt().coerceIn(60, 95)
+            BackdropTheme.FROSTED_GLASS -> (28 * density).toInt().coerceIn(75, 115)
+            BackdropTheme.BLURRY -> (45 * density).toInt().coerceIn(120, 160)
+            else -> ((15f + (backdropOpacity * 34f)) * density).toInt().coerceIn(35, 160)
+        }
+        return (radius * profile.blurIntensity).roundToInt()
+    }
 
-        val statusBarHeight = (calculatedHeight ?: run {
+    /** 0..1 share of the full blur radius for the current motion state. */
+    private fun blurFractionFor(progress: Float, phase: ShadePhase): Float {
+        if (phase == ShadePhase.HIDDEN) return 0f
+        if (phase == ShadePhase.OPEN) return 1f
+        val steps = profile.blurStepsDuringGesture
+        if (steps <= 0) return 0f
+        return ((progress.coerceIn(0f, 1f) * steps).roundToInt() / steps.toFloat())
+    }
+
+    private fun updateBlur() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        val radius = if (!visible) 0 else (fullBlurRadius() * blurFractionFor(motion.progress, motion.phase)).roundToInt()
+        if (radius == appliedBlurRadius) return
+        appliedBlurRadius = radius
+        @Suppress("DEPRECATION")
+        params.flags = if (radius > 0) {
+            params.flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
+        } else {
+            params.flags and WindowManager.LayoutParams.FLAG_BLUR_BEHIND.inv()
+        }
+        params.blurBehindRadius = radius
+        relayout()
+    }
+
+    private fun relayout() {
+        val view = overlayView ?: return
+        if (!view.isAttachedToWindow) return
+        try { windowManager.updateViewLayout(view, params) } catch (_: Exception) {}
+    }
+
+    // ---------------------------------------------------------------------------
+    // Status bar touch blocker (kept attached; toggled with the shade)
+    // ---------------------------------------------------------------------------
+
+    private fun statusBarHeight(): Int {
+        val fromInsets = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            try {
+                windowManager.currentWindowMetrics.windowInsets
+                    .getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top
+            } catch (_: Throwable) { 0 }
+        } else 0
+        val height = if (fromInsets > 0) fromInsets else {
             val resId = context.resources.getIdentifier("status_bar_height", "dimen", "android")
-            if (resId > 0) {
-                try {
-                    context.resources.getDimensionPixelSize(resId)
-                } catch (_: Exception) { 48 }
-            } else 48
-        }).coerceAtLeast(48)
+            if (resId > 0) runCatching { context.resources.getDimensionPixelSize(resId) }.getOrDefault(48) else 48
+        }
+        return height.coerceAtLeast(48)
+    }
 
-        val blockerParams = WindowManager.LayoutParams(
+    private fun attachBlocker() {
+        if (statusBarBlockerView != null) return
+        val p = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
-            statusBarHeight,
+            statusBarHeight(),
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
@@ -273,33 +378,54 @@ class ShadeWindowManager(
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-            }
+            layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+            title = "LumaShadeStatusBarBlocker"
         }
         val blocker = View(context).apply {
+            visibility = View.INVISIBLE
             setOnTouchListener { _, event ->
-                // Consume down/move/up — do not pass to the system status bar window.
-                event.action in listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE,
-                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL)
+                event.actionMasked == MotionEvent.ACTION_DOWN || event.actionMasked == MotionEvent.ACTION_MOVE ||
+                    event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL
             }
         }
         try {
-            windowManager.addView(blocker, blockerParams)
+            windowManager.addView(blocker, p)
             statusBarBlockerView = blocker
+            blockerParams = p
         } catch (_: Exception) {}
     }
 
-    private fun detachStatusBarBlocker() {
+    private fun updateBlockerHeight() {
+        val v = statusBarBlockerView ?: return
+        val p = blockerParams ?: return
+        val h = statusBarHeight()
+        if (p.height != h) {
+            p.height = h
+            try { windowManager.updateViewLayout(v, p) } catch (_: Exception) {}
+        }
+    }
+
+    private fun showBlocker() {
+        updateBlockerHeight()
+        statusBarBlockerView?.visibility = View.VISIBLE
+    }
+
+    private fun hideBlocker() {
+        statusBarBlockerView?.visibility = View.INVISIBLE
+    }
+
+    private fun detachBlocker() {
         val v = statusBarBlockerView ?: return
         statusBarBlockerView = null
+        blockerParams = null
         try { windowManager.removeView(v) } catch (_: Exception) {}
     }
 }
 
 /**
- * A LifecycleOwner / ViewModelStoreOwner / SavedStateRegistryOwner / OnBackPressedDispatcherOwner
- * for use with ComposeView displayed in a WindowManager overlay.
+ * Lifecycle/ViewModel/SavedState/OnBackPressed owner for a ComposeView hosted in a
+ * WindowManager overlay. It moves between CREATED (hidden) and RESUMED (visible) and is
+ * DESTROYED only when the window itself is torn down.
  */
 private class ShadeLifecycleOwner :
     LifecycleOwner,
@@ -319,12 +445,28 @@ private class ShadeLifecycleOwner :
     override val onBackPressedDispatcher: OnBackPressedDispatcher
         get() = onBackPressedDispatcherInstance
 
-    fun start() {
+    fun create() {
         savedStateRegistryController.performRestore(null)
-        lifecycleRegistry.currentState = Lifecycle.State.RESUMED
+        lifecycleRegistry.currentState = Lifecycle.State.CREATED
     }
 
-    fun stop() {
+    fun resume() {
+        if (lifecycleRegistry.currentState != Lifecycle.State.DESTROYED) {
+            lifecycleRegistry.currentState = Lifecycle.State.RESUMED
+        }
+    }
+
+    fun suspend() {
+        if (lifecycleRegistry.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+            lifecycleRegistry.currentState = Lifecycle.State.CREATED
+        }
+    }
+
+    fun destroy() {
+        if (lifecycleRegistry.currentState == Lifecycle.State.DESTROYED) return
+        if (lifecycleRegistry.currentState == Lifecycle.State.INITIALIZED) {
+            lifecycleRegistry.currentState = Lifecycle.State.CREATED
+        }
         lifecycleRegistry.currentState = Lifecycle.State.DESTROYED
         viewModelStoreInstance.clear()
     }

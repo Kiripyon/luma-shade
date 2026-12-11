@@ -59,14 +59,28 @@ class ShadeService : Service() {
     private val headsUpOverlay: HeadsUpOverlay by inject()
     private var gestureOverlay: GestureOverlay? = null
 
-    // Android may deliver Home/Recents as a system-dialog broadcast rather than a key event.
+    private val motion: com.supershade.overlay.ShadeMotionController by inject()
+
+    // Home / Recents / assistant: the system asks transient system UI to close.
     private val navigationReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent?.action != Intent.ACTION_CLOSE_SYSTEM_DIALOGS) return
-            val reason = intent.getStringExtra("reason")
-            if ((reason == "homekey" || reason == "recentapps" || reason == "recents") &&
-                shadeViewModel.state.value.isOpen) {
-                windowManager.hide()
+            val reason = intent.getStringExtra("reason") ?: return
+            val dismissReason = when (reason) {
+                "homekey", "gestureNav", "assist", "voiceinteraction", "dream", "lock" ->
+                    com.supershade.overlay.DismissReason.HOME
+                "recentapps", "recents" -> com.supershade.overlay.DismissReason.RECENTS
+                else -> return
+            }
+            motion.dismiss(dismissReason)
+        }
+    }
+
+    // Screen off / lock: hide immediately, without an animation nobody can see.
+    private val screenOffReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == Intent.ACTION_SCREEN_OFF) {
+                motion.dismiss(com.supershade.overlay.DismissReason.SCREEN_OFF, animate = false)
             }
         }
     }
@@ -88,6 +102,10 @@ class ShadeService : Service() {
             this, navigationReceiver, IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS),
             ContextCompat.RECEIVER_EXPORTED,
         )
+        ContextCompat.registerReceiver(
+            this, screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF),
+            ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
         createNotificationChannel()
         startForeground(NOTIFICATION_ID, buildNotification())
 
@@ -100,9 +118,8 @@ class ShadeService : Service() {
         // the overlay tells the ShadeWindowManager to show the full shade UI.
         gestureOverlay = GestureOverlay(
             context = this,
-            isShadeOpen = { shadeViewModel.state.value.isOpen },
+            motion = motion,
             splitGestureMode = { currentSplitMode },
-            onSwipeDown = { expandQs -> shadeViewModel.open(expandQs) },
             onBrightnessSwipe = { brightness ->
                 scope.launch(Dispatchers.IO) {
                     brightnessRepo.set(brightness)
@@ -110,6 +127,8 @@ class ShadeService : Service() {
             },
         )
         gestureOverlay?.attach()
+        // Build the shade window and composition now so the first swipe is warm.
+        windowManager.preload()
 
         // Show peek cards for new notifications when the shade panel is closed.
         notificationRepo.newNotifications
@@ -185,13 +204,21 @@ class ShadeService : Service() {
         return START_STICKY
     }
 
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // Fold/unfold and rotation: window sizes are recomputed without recreating anything.
+        gestureOverlay?.onConfigurationChanged()
+        windowManager.onConfigurationChanged()
+    }
+
     override fun onDestroy() {
         unregisterReceiver(navigationReceiver)
+        try { unregisterReceiver(screenOffReceiver) } catch (_: Exception) {}
         super.onDestroy()
         gestureOverlay?.detach()
         gestureOverlay = null
         headsUpOverlay.destroy()
-        windowManager.hide()
+        windowManager.destroy()
 
         // Re-enable the native system status bar synchronously before unbinding service.
         governor.enableExpansionBlocking()

@@ -255,6 +255,69 @@ class ShadeSettings(private val context: Context) {
         private val CLASSIFICATION_MODE_KEY = stringPreferencesKey("classification_mode")
         private val SHOW_CATEGORY_BAR_KEY = booleanPreferencesKey("show_category_bar")
         private val APP_CATEGORY_OVERRIDES_KEY = stringPreferencesKey("app_category_overrides")
+
+        // Performance & Motion
+        private val MOTION_PRESET_KEY = stringPreferencesKey("motion_preset")
+        private val MOTION_DURATION_SCALE_KEY = floatPreferencesKey("motion_duration_scale")
+        private val MOTION_BLUR_INTENSITY_KEY = floatPreferencesKey("motion_blur_intensity")
+        private val MOTION_PRELOAD_KEY = booleanPreferencesKey("motion_preload_overlay")
+        private val MOTION_HIGH_REFRESH_KEY = booleanPreferencesKey("motion_prefer_high_refresh")
+        private val MOTION_REDUCED_KEY = booleanPreferencesKey("motion_reduced_motion")
+    }
+
+    /** Effective Performance & Motion profile: preset defaults plus any user overrides. */
+    val motionProfile: Flow<MotionProfile> = context.dataStore.data.map { prefs ->
+        val preset = MotionPreset.fromId(prefs[MOTION_PRESET_KEY])
+        val d = MotionProfile.defaultsFor(preset)
+        val duration = prefs[MOTION_DURATION_SCALE_KEY]
+        val blur = prefs[MOTION_BLUR_INTENSITY_KEY]
+        val preload = prefs[MOTION_PRELOAD_KEY]
+        val refresh = prefs[MOTION_HIGH_REFRESH_KEY]
+        val reduced = prefs[MOTION_REDUCED_KEY]
+        MotionProfile(
+            preset = preset,
+            durationScale = (duration ?: d.durationScale)
+                .coerceIn(MotionProfile.MIN_DURATION_SCALE, MotionProfile.MAX_DURATION_SCALE),
+            blurIntensity = (blur ?: d.blurIntensity).coerceIn(0f, 1f),
+            preloadOverlay = preload ?: d.preloadOverlay,
+            preferHighRefresh = refresh ?: d.preferHighRefresh,
+            reducedMotion = reduced ?: d.reducedMotion,
+            isCustomised = listOf(duration, blur, preload, refresh, reduced).any { it != null },
+        )
+    }
+
+    /** Selecting a preset clears individual overrides so the preset applies in full. */
+    suspend fun setMotionPreset(preset: MotionPreset) {
+        context.dataStore.edit { prefs ->
+            prefs[MOTION_PRESET_KEY] = preset.id
+            prefs.remove(MOTION_DURATION_SCALE_KEY)
+            prefs.remove(MOTION_BLUR_INTENSITY_KEY)
+            prefs.remove(MOTION_PRELOAD_KEY)
+            prefs.remove(MOTION_HIGH_REFRESH_KEY)
+            prefs.remove(MOTION_REDUCED_KEY)
+        }
+    }
+
+    suspend fun setMotionDurationScale(scale: Float) {
+        context.dataStore.edit {
+            it[MOTION_DURATION_SCALE_KEY] = scale.coerceIn(MotionProfile.MIN_DURATION_SCALE, MotionProfile.MAX_DURATION_SCALE)
+        }
+    }
+
+    suspend fun setMotionBlurIntensity(intensity: Float) {
+        context.dataStore.edit { it[MOTION_BLUR_INTENSITY_KEY] = intensity.coerceIn(0f, 1f) }
+    }
+
+    suspend fun setMotionPreloadOverlay(enabled: Boolean) {
+        context.dataStore.edit { it[MOTION_PRELOAD_KEY] = enabled }
+    }
+
+    suspend fun setMotionPreferHighRefresh(enabled: Boolean) {
+        context.dataStore.edit { it[MOTION_HIGH_REFRESH_KEY] = enabled }
+    }
+
+    suspend fun setMotionReducedMotion(enabled: Boolean) {
+        context.dataStore.edit { it[MOTION_REDUCED_KEY] = enabled }
     }
 
     val backdropTheme: Flow<BackdropTheme> = context.dataStore.data.map { prefs ->

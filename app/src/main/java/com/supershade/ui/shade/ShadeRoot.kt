@@ -124,10 +124,17 @@ import com.supershade.viewmodel.ShadeViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.layout.onSizeChanged
+import com.supershade.overlay.DismissReason
+import com.supershade.overlay.ShadeMotionController
+import com.supershade.overlay.ShadePhase
 
 @Composable
 fun ShadeRoot(
     viewModel: ShadeViewModel,
+    motion: ShadeMotionController,
     onDismiss: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -198,17 +205,10 @@ fun ShadeRoot(
     }
 
     val coroutineScope = rememberCoroutineScope()
-    val dragOffset = remember { Animatable(0f) }
-    val horizontalPanOffset = remember { Animatable(0f) }
-    val density = LocalDensity.current
-    val screenHeightDp = LocalConfiguration.current.screenHeightDp.dp
-    val screenHeightPx = with(density) { screenHeightDp.toPx() }.coerceAtLeast(1f)
-    val dismissThresholdPx = with(density) { 56.dp.toPx() }
-    val velocityThresholdPxPerSec = with(density) { 600.dp.toPx() }
-    val maxHorizontalPanPx = with(density) { 60.dp.toPx() }
-
-    var openTimeMs by remember { mutableStateOf(System.currentTimeMillis()) }
-    var isSettled by remember { mutableStateOf(false) }
+    // Reading the phase here recomposes only on phase changes (a few per open/close);
+    // per-frame progress is read in draw/layer lambdas below.
+    val isSettled = motion.phase == ShadePhase.OPEN
+    val isWideScreen = LocalConfiguration.current.screenWidthDp >= 720
 
     val pagerState = rememberPagerState(
         initialPage = if (state.activePanel == ShadePanel.QUICK_SETTINGS) 1 else 0,
@@ -252,19 +252,9 @@ fun ShadeRoot(
         }
     }
 
-    // Reset drag position and editing state whenever the shade re-opens or closes.
+    // Leave edit mode whenever the shade closes.
     LaunchedEffect(state.isOpen) {
-        if (state.isOpen) {
-            isSettled = false
-            openTimeMs = System.currentTimeMillis()
-            dragOffset.snapTo(0f)
-            horizontalPanOffset.snapTo(0f)
-            delay(120L)
-            isSettled = true
-        } else {
-            isSettled = false
-            isEditingTiles = false
-        }
+        if (!state.isOpen) isEditingTiles = false
     }
 
     val isTogether = state.splitGestureMode.isTogether
@@ -275,6 +265,12 @@ fun ShadeRoot(
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 if (isEditingTiles) return Offset.Zero
                 val dy = available.y
+                // The panel is already following the finger: keep feeding it (both
+                // directions) so reversing the gesture never makes the list jump.
+                if (motion.isDragging && source == NestedScrollSource.UserInput) {
+                    motion.dragBy(dy)
+                    return Offset(0f, dy)
+                }
                 // Swiping UP in Together mode while Quick Settings is expanded:
                 if (dy < -12f && isTogether && isQsExpanded) {
                     haptics.sheetDetent()
@@ -293,16 +289,20 @@ fun ShadeRoot(
                     viewModel.setQsExpanded(true)
                     return Offset(0f, dy)
                 }
+                // Upward scroll the list could not use (it is at its end, or too short to
+                // scroll): hand the rest of the gesture to the panel.
+                if (dy < 0f && source == NestedScrollSource.UserInput) {
+                    if (!motion.isDragging) motion.beginCloseDrag()
+                    motion.dragBy(dy)
+                    return Offset(0f, dy)
+                }
                 return Offset.Zero
             }
 
             override suspend fun onPreFling(available: Velocity): Velocity {
-                return Velocity.Zero
-            }
-
-            override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
-                if (dragOffset.value < 0f) {
-                    dragOffset.animateTo(0f, spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow))
+                if (motion.isDragging) {
+                    motion.endDrag(available.y)
+                    return available
                 }
                 return Velocity.Zero
             }
@@ -328,13 +328,8 @@ fun ShadeRoot(
             haptics.sheetDetent()
             viewModel.setQsExpanded(false)
         } else {
-            // Swallow back presses during the initial 120ms settle window to avoid
-            // closing when system shade dismissal injects a back event.
-            if (System.currentTimeMillis() - openTimeMs < 120L) return@BackHandler
             haptics.sheetDetent()
-            coroutineScope.launch {
-                onDismiss()
-            }
+            motion.dismiss(DismissReason.BACK)
         }
     }
 
@@ -346,46 +341,37 @@ fun ShadeRoot(
     ) {
         themeWrapper {
             Box(modifier = Modifier.fillMaxSize()) {
-                // Dimmer scrim — tapping it dismisses the shade.
-                // In AOSP/OneUI, scrim smoothly fades out in real time as the shade is pulled up.
+                // Dimmer scrim — fades with the panel's position; tapping it dismisses.
                 val opacity = state.backdropOpacity.coerceIn(0.20f, 1.00f)
                 val baseScrimAlpha = when {
                     opacity >= 0.99f -> 0.70f
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> (opacity * 0.36f).coerceIn(0.12f, 0.45f)
                     else -> (opacity * 0.65f).coerceIn(0.25f, 0.75f)
                 }
-                val dragFraction = (kotlin.math.abs(dragOffset.value) / screenHeightPx).coerceIn(0f, 1f)
-                // One UI 9 cosine scrim attenuation curve: preserves visual focus before wallpaper reveal
-                val cosineFactor = kotlin.math.cos((Math.PI / 2.0) * Math.pow(dragFraction.toDouble(), 1.35)).toFloat()
-                val liveScrimAlpha by animateFloatAsState(
-                    targetValue = if (state.isOpen) (baseScrimAlpha * cosineFactor * cosineFactor).coerceIn(0f, 1f) else 0f,
-                    animationSpec = if (state.isOpen) androidx.compose.animation.core.snap() else tween(120),
-                    label = "dismissScrim",
-                )
-                val panelScale = (1f - 0.075f * Math.pow(dragFraction.toDouble(), 1.25).toFloat()).coerceIn(0.92f, 1f)
-
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color.Black.copy(alpha = liveScrimAlpha))
+                        .drawBehind {
+                            val p = motion.progress.coerceIn(0f, 1f)
+                            drawRect(Color.Black, alpha = baseScrimAlpha * p)
+                        }
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                             enabled = isSettled,
                             onClick = {
-                                if (isSettled && dragOffset.value == 0f) {
-                                    haptics.lightTap()
-                                    onDismiss()
-                                }
+                                haptics.lightTap()
+                                motion.dismiss(DismissReason.SCRIM_TAP)
                             }
                         ),
                 )
 
-                // Shade panel: expands down from the top, rounded bottom corners, frosted glass backdrop
-                AnimatedVisibility(
-                    visible = state.isOpen,
-                    enter = slideInVertically(spring(dampingRatio = 0.78f, stiffness = 420f)) { -it } + fadeIn(tween(180)),
-                    exit  = slideOutVertically(tween(120)) { -it } + fadeOut(tween(120)),
+                // Shade panel. It stays composed between openings; its position is a pure
+                // graphics-layer transform of the motion controller's progress, so the
+                // panel follows the finger without recomposition or relayout.
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.TopCenter,
                 ) {
                     val glassBackdrop = when {
                         opacity >= 0.99f -> {
@@ -398,153 +384,45 @@ fun ShadeRoot(
                     val isCombined = isTogether ||
                                      state.splitGestureMode == SplitGestureMode.ALWAYS_NOTIFICATIONS ||
                                      state.splitGestureMode == SplitGestureMode.ALWAYS_QUICK_SETTINGS
+                    val wideShape = remember { RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp) }
                     Box(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .offset { IntOffset(0, dragOffset.value.roundToInt()) }
+                            .fillMaxHeight()
+                            .then(if (isWideScreen) Modifier.widthIn(max = 720.dp) else Modifier)
+                            .fillMaxWidth()
+                            .onSizeChanged { motion.travelPx = it.height.toFloat() }
                             .graphicsLayer {
-                                scaleX = panelScale
-                                scaleY = panelScale
-                                transformOrigin = TransformOrigin(0.5f, 0f)
-                            }
-                            .background(glassBackdrop)
-                            .pointerInput(isQsExpanded, isEditingTiles, isTogether, state.activePanel, state.visibleNotifications.size) {
-                                if (isEditingTiles) return@pointerInput
-                                val px = this.density
-                                val edgeZonePx = (28f * px).toInt()
-                                val headerZonePx = (72f * px).toInt()
-                                val bottomHomeZonePx = (80f * px).toInt()
-                                val minSwipeUp = (64f * px).toInt()
-                                val slopeMin = 0.55f
-
-                                awaitEachGesture {
-                                    val down = awaitFirstDown(requireUnconsumed = false)
-                                    // Ignore touches that began during the initial 120ms settle window to avoid catching the opening swipe
-                                    if (System.currentTimeMillis() - openTimeMs < 120L) {
-                                        return@awaitEachGesture
-                                    }
-                                    var consumed = false
-                                    var lastY = down.position.y
-                                    var totalDy = 0f
-                                    var hasFiredDismissThresholdHaptic = false
-                                    val tracker = VelocityTracker()
-                                    tracker.addPosition(down.uptimeMillis, down.position)
-
-                                    val isTouchInHomeBarZone = down.position.y >= (size.height - bottomHomeZonePx)
-                                    val hasNotifications = state.visibleNotifications.isNotEmpty()
-                                    // Touch is over scrollable feed only if outside top header and bottom home bar zone
-                                    val isTouchOverScrollableFeed = !isTouchInHomeBarZone &&
-                                                                    down.position.y >= headerZonePx &&
-                                                                    down.position.y <= (size.height - bottomHomeZonePx) &&
-                                                                    (hasNotifications || (isTogether && !isQsExpanded))
-
-                                    while (true) {
-                                        val event = awaitPointerEvent()
-                                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                        tracker.addPosition(change.uptimeMillis, change.position)
-
-                                        val dx = change.position.x - down.position.x
-                                        val dy = change.position.y - down.position.y
-                                        val deltaY = change.position.y - lastY
-                                        lastY = change.position.y
-
-                                        // Side edge inward swipe (AOSP / One UI predictive back navigation)
-                                        // Strictly requires dominant horizontal swipe to prevent accidental trigger while scrolling
-                                        val isHorizontalDominant = kotlin.math.abs(dx) > kotlin.math.abs(dy) * 1.6f
-                                        val isEdgeInwardDist = (down.position.x < edgeZonePx && dx > (42f * px)) ||
-                                                               (down.position.x > (size.width - edgeZonePx) && dx < -(42f * px))
-                                        val isInwardSwipe = isHorizontalDominant && isEdgeInwardDist && kotlin.math.abs(dy) < (40f * px)
-
-                                        if (!consumed && isInwardSwipe) {
-                                            change.consume()
-                                            consumed = true
-                                            haptics.sheetDetent()
-                                            if (isTogether && isQsExpanded) {
-                                                coroutineScope.launch { viewModel.setQsExpanded(false) }
-                                            } else {
-                                                coroutineScope.launch {
-                                                    onDismiss()
-                                                }
-                                            }
-                                            break
-                                        }
-
-                                        // Vertical dismiss drag tracking:
-                                        // Active when touch started in bottom home zone, header zone, or empty state
-                                        if (!isTouchOverScrollableFeed) {
-                                            val isDominantVertical = isTouchInHomeBarZone || kotlin.math.abs(dy) > kotlin.math.abs(dx) * slopeMin
-                                            if (isDominantVertical && (dy < -4f || dy > 4f || dragOffset.value != 0f)) {
-                                                totalDy = dy
-                                                val currentVal = dragOffset.value
-                                                val nextVal = if (deltaY > 0f && currentVal >= 0f) {
-                                                    // Downward rubber-banding when pulled past resting position
-                                                    (currentVal + deltaY * 0.32f).coerceIn(0f, 64f * px)
-                                                } else {
-                                                    // Live 1:1 tracking upward towards dismiss or returning down
-                                                    (currentVal + deltaY).coerceAtMost(64f * px)
-                                                }
-                                                val threshold = if (isTouchInHomeBarZone) 36f * px else dismissThresholdPx
-                                                if (nextVal < -threshold && !hasFiredDismissThresholdHaptic) {
-                                                    haptics.sheetDetent()
-                                                    hasFiredDismissThresholdHaptic = true
-                                                } else if (nextVal >= -threshold * 0.8f) {
-                                                    hasFiredDismissThresholdHaptic = false
-                                                }
-                                                coroutineScope.launch {
-                                                    dragOffset.snapTo(nextVal)
-                                                }
-                                            }
-
-                                            if (!change.pressed) {
-                                                val velocity = tracker.calculateVelocity().y
-                                                val isFlingUp = if (isTouchInHomeBarZone) {
-                                                    velocity < -360f * px && (totalDy < -(10f * px) || dragOffset.value < -(10f * px))
-                                                } else {
-                                                    velocity < -velocityThresholdPxPerSec && (totalDy < -(18f * px) || dragOffset.value < -(18f * px))
-                                                }
-                                                val isPulledPastThreshold = if (isTouchInHomeBarZone) {
-                                                    dragOffset.value < -(32f * px) || -totalDy >= (32f * px)
-                                                } else {
-                                                    dragOffset.value < -dismissThresholdPx || -totalDy >= minSwipeUp
-                                                }
-
-                                                if (isFlingUp || isPulledPastThreshold) {
-                                                    consumed = true
-                                                    change.consume()
-                                                    if (!isTouchInHomeBarZone && isTogether && isQsExpanded && velocity > -1600f * px && dragOffset.value > -screenHeightPx * 0.35f) {
-                                                        haptics.sheetDetent()
-                                                        coroutineScope.launch {
-                                                            viewModel.setQsExpanded(false)
-                                                            dragOffset.animateTo(0f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow))
-                                                        }
-                                                    } else {
-                                                        haptics.sheetDetent()
-                                                        coroutineScope.launch {
-                                                            onDismiss()
-                                                        }
-                                                    }
-                                                } else if (dragOffset.value > 0f) {
-                                                    coroutineScope.launch {
-                                                        dragOffset.animateTo(0f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow))
-                                                    }
-                                                } else if (dragOffset.value < 0f) {
-                                                    coroutineScope.launch {
-                                                        dragOffset.animateTo(0f, spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow))
-                                                    }
-                                                }
-                                                break
-                                            }
-                                        } else {
-                                            // When touching inside scrollable feed, allow child views to handle scroll entirely
-                                            if (!change.pressed) {
-                                                break
-                                            }
-                                        }
+                                val p = motion.progress
+                                val profile = motion.profile
+                                val shown = p.coerceIn(0f, 1f)
+                                if (profile.reducedMotion) {
+                                    translationY = -(1f - shown) * size.height * 0.06f
+                                    alpha = shown
+                                } else {
+                                    // Bottom edge of the panel sits under the finger (1:1).
+                                    translationY = -(1f - shown) * size.height
+                                    alpha = (shown / 0.08f).coerceIn(0f, 1f)
+                                    if (profile.expressive) {
+                                        val s = 1f - 0.035f * (1f - shown)
+                                        scaleX = s
+                                        scaleY = s
+                                        transformOrigin = TransformOrigin(0.5f, 0f)
                                     }
                                 }
-                            },
-                    )
- {
+                                if (isWideScreen) {
+                                    shape = wideShape
+                                    clip = true
+                                }
+                            }
+                            .background(glassBackdrop)
+                            .draggable(
+                                orientation = Orientation.Vertical,
+                                enabled = !isEditingTiles,
+                                state = rememberDraggableState { delta -> motion.dragBy(delta) },
+                                onDragStarted = { motion.beginCloseDrag() },
+                                onDragStopped = { velocity -> motion.endDrag(velocity) },
+                            ),
+                    ) {
                         if (backdropTheme == BackdropTheme.LIQUID_GLASS) {
                             Box(
                                 modifier = Modifier
@@ -1202,77 +1080,31 @@ fun ShadeRoot(
                             }
                         }
 
-                        // Bottom drag-handle — swipe up to dismiss with spring physics, or tap for fast quick-close
-                        var hasHandleFiredHaptic by remember { mutableStateOf(false) }
-                        val handlePullProgress = (-dragOffset.value / dismissThresholdPx).coerceIn(0f, 1.5f)
-                        val animatedHandleWidth by animateDpAsState(
-                            targetValue = (44 + 24 * handlePullProgress).dp,
-                            animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioMediumBouncy,
-                                stiffness = Spring.StiffnessMediumLow,
-                            ),
-                            label = "handleWidth",
-                        )
-                        val animatedHandleAlpha by animateFloatAsState(
-                            targetValue = (0.40f + 0.35f * handlePullProgress).coerceIn(0.40f, 0.85f),
-                            animationSpec = tween(120),
-                            label = "handleAlpha",
-                        )
-
+                        // Bottom drag-handle: dragging anywhere on the panel moves it; the
+                        // handle stretches with the pull and a tap closes the shade.
+                        val handleColor = MaterialTheme.colorScheme.onSurfaceVariant
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .defaultMinSize(minHeight = 52.dp)
                                 .clickable {
                                     haptics.sheetDetent()
-                                    coroutineScope.launch {
-                                        onDismiss()
-                                    }
+                                    motion.dismiss(DismissReason.SWIPE)
                                 }
-                                .padding(vertical = 10.dp)
-                                .draggable(
-                                    orientation = Orientation.Vertical,
-                                    enabled = isSettled && !isEditingTiles,
-                                    state = rememberDraggableState { delta ->
-                                        coroutineScope.launch {
-                                            val next = (dragOffset.value + delta).coerceAtMost(0f)
-                                            if (next < -dismissThresholdPx && !hasHandleFiredHaptic) {
-                                                haptics.sheetDetent()
-                                                hasHandleFiredHaptic = true
-                                            } else if (next >= -dismissThresholdPx * 0.8f) {
-                                                hasHandleFiredHaptic = false
-                                            }
-                                            dragOffset.snapTo(next)
-                                        }
-                                    },
-                                    onDragStopped = { velocity ->
-                                        hasHandleFiredHaptic = false
-                                        coroutineScope.launch {
-                                            if (dragOffset.value < -dismissThresholdPx ||
-                                                (velocity < -velocityThresholdPxPerSec && dragOffset.value < -(16f * density.density))
-                                            ) {
-                                                haptics.sheetDetent()
-                                                onDismiss()
-                                            } else {
-                                                dragOffset.animateTo(
-                                                    targetValue = 0f,
-                                                    animationSpec = spring(
-                                                        dampingRatio = 0.82f,
-                                                        stiffness = 460f,
-                                                    ),
-                                                )
-                                            }
-                                        }
-                                    },
-                                ),
+                                .padding(vertical = 10.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .width(animatedHandleWidth)
+                                    .width(44.dp)
                                     .height(5.dp)
+                                    .graphicsLayer {
+                                        val pull = (1f - motion.progress).coerceIn(0f, 1f)
+                                        scaleX = 1f + 2.2f * pull
+                                        alpha = (0.40f + 1.4f * pull).coerceIn(0.40f, 0.85f)
+                                    }
                                     .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = animatedHandleAlpha)),
+                                    .background(handleColor),
                             )
                         }
                     }

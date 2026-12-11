@@ -57,6 +57,10 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     private val notificationRepo: com.supershade.domain.notification.NotificationRepository by inject()
     private val brightnessRepo: com.supershade.domain.brightness.BrightnessRepository by inject()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val motion: com.supershade.overlay.ShadeMotionController by inject()
+
+    /** Packages that host the home screen / Recents (resolved at connect time, not hard-coded only). */
+    private var homePackages: Set<String> = setOf("com.google.android.apps.nexuslauncher", "com.android.launcher3")
 
     private var windowManager: WindowManager? = null
     private var touchCaptureView: View? = null
@@ -115,7 +119,30 @@ class SuperShadeAccessibilityService : AccessibilityService() {
                 currentSplitGestureMode = mode
             }
             .launchIn(scope)
+
+        homePackages = homePackages + resolveHomePackages()
+
+        // This capture window sits above the shade. Hide it while the shade is settled open
+        // so it never eats touches on the shade's header; it comes back as soon as the
+        // shade starts closing (and is never hidden mid-drag, which would cancel the touch).
+        androidx.compose.runtime.snapshotFlow {
+            motion.phase == com.supershade.overlay.ShadePhase.OPEN ||
+                motion.phase == com.supershade.overlay.ShadePhase.OPENING
+        }
+            .distinctUntilChanged()
+            .onEach { shadeOpen ->
+                touchCaptureView?.visibility = if (shadeOpen) View.INVISIBLE else View.VISIBLE
+            }
+            .launchIn(scope)
     }
+
+    private fun resolveHomePackages(): Set<String> = try {
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        packageManager.queryIntentActivities(intent, 0)
+            .mapNotNull { it.activityInfo?.packageName }
+            .filter { it != packageName }
+            .toSet()
+    } catch (_: Exception) { emptySet() }
 
 
     private fun attachAccessibilityTouchCapture() {
@@ -153,117 +180,19 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                try {
-                    val display = display
-                    val maxRate = display?.supportedModes?.maxOfOrNull { it.refreshRate } ?: 120f
-                    preferredRefreshRate = maxRate.coerceAtLeast(60f)
-                } catch (_: Throwable) {
-                    preferredRefreshRate = 120f
-                }
-            }
+            title = "LumaShadeA11yGestureStrip"
         }
 
-        var startX = 0f
-        var startY = 0f
-        var triggered = false
-        var isBrightnessScrubbing = false
-        var lastBrightnessStep = -1
-        var velocityTracker: VelocityTracker? = null
-        val density = resources.displayMetrics.density
-        // Responsive pull threshold: 14dp downward motion
-        val dragThreshold = (14f * density).coerceAtLeast(20f)
-
+        val tracker = com.supershade.overlay.ShadeDragTracker(
+            context = this,
+            motion = motion,
+            splitGestureMode = { currentSplitGestureMode },
+            onBrightnessSwipe = { level -> scope.launch(Dispatchers.IO) { brightnessRepo.set(level) } },
+        )
         val view = View(this).apply {
-            setOnTouchListener { v, event ->
-                if (shadeViewModel.state.value.isOpen) return@setOnTouchListener false
-                when (event.actionMasked) {
-                    MotionEvent.ACTION_DOWN -> {
-                        startX = event.rawX
-                        startY = event.rawY
-                        triggered = false
-                        isBrightnessScrubbing = false
-                        lastBrightnessStep = -1
-                        velocityTracker?.recycle()
-                        velocityTracker = VelocityTracker.obtain().apply {
-                            addMovement(event)
-                        }
-                        val edgeExclusionPx = 10f * density
-                        val screenWidth = resources.displayMetrics.widthPixels
-                        if (startX < edgeExclusionPx || startX > (screenWidth - edgeExclusionPx)) {
-                            return@setOnTouchListener false
-                        }
-                        true
-                    }
-                    MotionEvent.ACTION_MOVE -> {
-                        velocityTracker?.addMovement(event)
-                        val deltaX = kotlin.math.abs(event.rawX - startX)
-                        val deltaY = event.rawY - startY
-                        velocityTracker?.computeCurrentVelocity(1000)
-                        val yVelocity = velocityTracker?.yVelocity ?: 0f
-
-                        // LineageOS & Good Lock QuickStar horizontal status bar scrub for brightness
-                        val isHorizontalScrub = deltaX > (22f * density) && deltaX > (kotlin.math.abs(deltaY) * 1.75f)
-                        if (!triggered && (isBrightnessScrubbing || isHorizontalScrub)) {
-                            isBrightnessScrubbing = true
-                            val screenWidth = resources.displayMetrics.widthPixels.coerceAtLeast(1)
-                            val brightnessRatio = (event.rawX / screenWidth.toFloat()).coerceIn(0.04f, 1.0f)
-                            val brightnessLevel = (brightnessRatio * 255).toInt()
-                            val step = brightnessLevel / 20
-                            if (step != lastBrightnessStep) {
-                                lastBrightnessStep = step
-                                v.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
-                            }
-                            scope.launch(Dispatchers.IO) {
-                                brightnessRepo.set(brightnessLevel)
-                            }
-                            return@setOnTouchListener true
-                        }
-
-                        val isFlingDown = !isBrightnessScrubbing && yVelocity > (750f * density) && deltaY > (8f * density) && deltaY > deltaX
-                        val isStandardPull = !isBrightnessScrubbing && deltaY > dragThreshold && deltaY > deltaX * 1.05f
-
-                        // Fluid pull trigger: downward fling or standard downward gesture (> 46 degrees)
-                        if (!triggered && (isFlingDown || isStandardPull)) {
-                            triggered = true
-                            v.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
-                            val screenWidth = resources.displayMetrics.widthPixels.coerceAtLeast(1)
-                            val ratio = startX / screenWidth.toFloat()
-                            val mode = currentSplitGestureMode
-
-                            val isCutoutDeadband = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                                val cutout = v.rootWindowInsets?.displayCutout
-                                val topRect = cutout?.boundingRectTop
-                                if (topRect != null && !topRect.isEmpty) {
-                                    startX >= (topRect.left - 12 * density) && startX <= (topRect.right + 12 * density)
-                                } else false
-                            } else false
-
-                            val expandQs = when {
-                                mode == com.supershade.settings.SplitGestureMode.ALWAYS_NOTIFICATIONS -> false
-                                mode == com.supershade.settings.SplitGestureMode.ALWAYS_QUICK_SETTINGS -> true
-                                mode.isTogether -> false
-                                isCutoutDeadband -> false
-                                mode == com.supershade.settings.SplitGestureMode.SEPARATE_30_70 -> ratio < 0.30f
-                                mode == com.supershade.settings.SplitGestureMode.SEPARATE_50_50 -> ratio > 0.50f
-                                mode == com.supershade.settings.SplitGestureMode.SEPARATE_70_30 -> ratio > 0.70f
-                                else -> false
-                            }
-                            openSuperShade(expandQs)
-                        }
-                        true
-                    }
-                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                        triggered = false
-                        isBrightnessScrubbing = false
-                        lastBrightnessStep = -1
-                        velocityTracker?.recycle()
-                        velocityTracker = null
-                        true
-                    }
-                    else -> false
-                }
-            }
+            setOnTouchListener(tracker)
+            val m = motion.phase
+            visibility = if (m == com.supershade.overlay.ShadePhase.OPEN) View.INVISIBLE else View.VISIBLE
         }
 
         touchCaptureView = view
@@ -324,11 +253,12 @@ class SuperShadeAccessibilityService : AccessibilityService() {
                 val cls = event.className?.toString().orEmpty()
 
                 // Pixel Launcher/Recents may announce navigation without a hardware key event.
-                if (shadeViewModel.state.value.isOpen &&
-                    (pkg == "com.google.android.apps.nexuslauncher" || pkg == "com.android.launcher3") &&
-                    (cls.contains("Launcher", ignoreCase = true) || cls.contains("Recents", ignoreCase = true) ||
-                        cls.contains("Overview", ignoreCase = true))) {
-                    shadeViewModel.close()
+                if (motion.isVisible && !motion.isDragging && pkg in homePackages) {
+                    val recents = cls.contains("Recents", ignoreCase = true) || cls.contains("Overview", ignoreCase = true)
+                    motion.dismiss(
+                        if (recents) com.supershade.overlay.DismissReason.RECENTS
+                        else com.supershade.overlay.DismissReason.HOME
+                    )
                     return
                 }
                 if (pkg != "com.android.systemui") return
@@ -375,11 +305,14 @@ class SuperShadeAccessibilityService : AccessibilityService() {
         val keyCode = event.keyCode
 
         // Close Luma Shade when Home or App Switch is pressed while shade is open
-        if (shadeViewModel.state.value.isOpen) {
+        if (motion.isVisible) {
             if (keyCode == KeyEvent.KEYCODE_HOME || keyCode == KeyEvent.KEYCODE_APP_SWITCH) {
-                if (event.action == KeyEvent.ACTION_UP) {
-                    android.util.Log.d("SuperShadeA11y", "Home/Recents button tapped while shade open -> closing Luma Shade")
-                    shadeViewModel.close()
+                // React on key-down so the panel starts leaving as the system navigates.
+                if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                    motion.dismiss(
+                        if (keyCode == KeyEvent.KEYCODE_HOME) com.supershade.overlay.DismissReason.HOME
+                        else com.supershade.overlay.DismissReason.RECENTS
+                    )
                 }
                 // Let Android complete the actual navigation as well.
                 return false
@@ -417,8 +350,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
                 GESTURE_SWIPE_UP,
                 GESTURE_SWIPE_UP_AND_LEFT,
                 GESTURE_SWIPE_UP_AND_RIGHT -> {
-                    android.util.Log.d("SuperShadeA11y", "Accessibility swipe-up detected while shade open -> closing Luma Shade")
-                    shadeViewModel.close()
+                    motion.dismiss(com.supershade.overlay.DismissReason.SWIPE)
                     return true
                 }
             }

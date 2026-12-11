@@ -48,6 +48,17 @@ val appModule = module {
             systemStatusRepo = get(),
         )
     }
-    single { ShadeWindowManager(androidContext(), get(), get(), get()) }
+    // Single motion/dismissal coordinator shared by the overlay, capture strips and services.
+    single { com.supershade.overlay.ShadeMotionController(androidContext(), get(), get()) }
+    single {
+        ShadeWindowManager(
+            context = androidContext(),
+            viewModel = get(),
+            governor = get(),
+            haptics = get(),
+            motion = get(),
+            settings = get(),
+        )
+    }
     single { HeadsUpOverlay(androidContext(), get(), get()) }
 }

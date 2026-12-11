@@ -62,7 +62,7 @@ for group in ("open-back", "drag", "rapid"):
 
 # Trigger -> first frame latency (receiver log line vs first FrameCompleted)
 lat_first, lat_settle = [], []
-for i in range(1, 11):
+for i in range(1, 21):
     logp, fp = f"{out}/frames/open-{i}.log", f"{out}/frames/open-back-{i}.txt"
     if not (os.path.exists(logp) and os.path.exists(fp)):
         continue

@@ -69,26 +69,26 @@ open_shade; sleep 1.5; sh input keyevent KEYCODE_BACK; sleep 1.5
 adb exec-out screencap -p > "$OUT/shots/warmup-closed.png"
 
 # 1) Programmatic open (broadcast) + Back to close
-for i in $(seq 1 10); do
+for i in $(seq 1 8); do
   reset_frames
   sh logcat -c
   open_shade
-  sleep 1.2
+  sleep 3
   [ "$i" = 1 ] && adb exec-out screencap -p > "$OUT/shots/open.png"
   sh logcat -d -v monotonic -s ShadeOpenReceiver:* > "$OUT/frames/open-$i.log"
   sh input keyevent KEYCODE_BACK
-  sleep 1.0
+  sleep 2.5
   dump_frames "open-back-$i"
 done
 
 # 2) Finger drag from just below the status bar, then swipe up inside the panel
-for i in $(seq 1 8); do
+for i in $(seq 1 6); do
   reset_frames
   sh input swipe $CX $((SB + 24)) $CX $((H * 6 / 10)) 260
-  sleep 1.0
+  sleep 3
   [ "$i" = 1 ] && adb exec-out screencap -p > "$OUT/shots/drag-open.png"
   sh input swipe $CX $((H * 85 / 100)) $CX $((H * 25 / 100)) 160
-  sleep 1.0
+  sleep 2.5
   dump_frames "drag-$i"
 done
 
@@ -102,7 +102,7 @@ dump_frames "rapid"
 adb exec-out screencap -p > "$OUT/shots/after-rapid.png"
 
 # 4) Home while open
-open_shade; sleep 1.0; sh input keyevent KEYCODE_HOME; sleep 1.2
+open_shade; sleep 3; sh input keyevent KEYCODE_HOME; sleep 2.5
 adb exec-out screencap -p > "$OUT/shots/after-home.png"
 sh dumpsys window | grep -E "mCurrentFocus" > "$OUT/focus-after-home.txt" || true
 

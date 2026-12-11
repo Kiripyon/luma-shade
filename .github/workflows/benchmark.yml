@@ -16,6 +16,9 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: write
+
 jobs:
   bench:
     runs-on: ubuntu-latest
@@ -77,7 +80,7 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
-          profile: pixel_7
+          profile: Nexus 4
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash bench-tools/scripts/ci/benchmark.sh "$APK" bench-out "${{ inputs.label || inputs.ref || github.sha }}-${{ inputs.variant }}"
@@ -85,6 +88,18 @@ jobs:
       - name: Report
         if: always()
         run: cat bench-out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Publish results to a branch
+        if: always()
+        run: |
+          set -e
+          BR="bench-results/${{ github.run_number }}-${{ inputs.variant }}"
+          mkdir -p /tmp/res && cp -r bench-out/. /tmp/res/
+          cd /tmp/res
+          git init -q -b "$BR"
+          git -c user.name=ci -c user.email=ci@localhost add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "bench ${{ github.run_number }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "HEAD:refs/heads/$BR"
 
       - uses: actions/upload-artifact@v4
         if: always()

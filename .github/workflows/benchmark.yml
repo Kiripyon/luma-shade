@@ -1,0 +1,94 @@
+name: Emulator benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Git ref to build and measure'
+        required: false
+        default: ''
+      variant:
+        description: 'debug or release'
+        required: false
+        default: 'release'
+      label:
+        description: 'Label for the report'
+        required: false
+        default: ''
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout tested source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: Checkout benchmark scripts
+        uses: actions/checkout@v4
+        with:
+          path: bench-tools
+          sparse-checkout: scripts/ci
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36 build-tools;36.0.0 platform-tools'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          V="${{ inputs.variant }}"
+          if [ "$V" = "release" ]; then
+            ./gradlew :app:assembleRelease --no-daemon -PversionCode=99999 -PversionName=bench
+            APK=$(ls app/build/outputs/apk/release/*.apk | grep -v unsigned | head -1)
+            [ -z "$APK" ] && APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          else
+            ./gradlew :app:assembleDebug --no-daemon -PversionCode=99999 -PversionName=bench
+            APK=$(ls app/build/outputs/apk/debug/*.apk | head -1)
+          fi
+          # Older sources leave release APKs unsigned: sign with the project's own key.
+          if echo "$APK" | grep -q unsigned; then
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" sign --ks app/debug.keystore \
+              --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey \
+              --out "$PWD/bench-signed.apk" "$APK"
+            APK="$PWD/bench-signed.apk"
+          fi
+          echo "APK=$APK" >> "$GITHUB_ENV"
+          ls -l "$APK"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash bench-tools/scripts/ci/benchmark.sh "$APK" bench-out "${{ inputs.label || inputs.ref || github.sha }}-${{ inputs.variant }}"
+
+      - name: Report
+        if: always()
+        run: cat bench-out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-${{ inputs.variant }}-${{ github.run_number }}
+          path: bench-out
+          retention-days: 30

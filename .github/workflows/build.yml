@@ -38,25 +38,31 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
+      - name: Build release and debug APKs
         run: |
           chmod +x gradlew
           CODE=$(( ${{ github.run_number }} + 100 ))   # stays above the source's versionCode 63
-          ./gradlew :app:assembleDebug --no-daemon --stacktrace \
+          ./gradlew :app:assembleRelease :app:assembleDebug --no-daemon --stacktrace \
             -PversionCode=$CODE \
             -PversionName=1.0.${{ github.run_number }}
 
-      - name: Rename APK
+      - name: Collect APKs
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/debug/*.apk out/Luma-Shade.apk
+          cp app/build/outputs/apk/release/*.apk out/Luma-Shade.apk
+          cp app/build/outputs/apk/debug/*.apk out/Luma-Shade-debug.apk
+          # Both must carry the same signer, or the phone refuses to update.
+          APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          "$APKSIGNER" verify --print-certs out/Luma-Shade.apk | grep SHA-256 | tee rel.txt
+          "$APKSIGNER" verify --print-certs out/Luma-Shade-debug.apk | grep SHA-256 | tee dbg.txt
+          diff rel.txt dbg.txt
           ls -l out
 
       - name: Upload APK as build artifact
         uses: actions/upload-artifact@v4
         with:
           name: Luma-Shade-apk
-          path: out/Luma-Shade.apk
+          path: out/*.apk
           retention-days: 30
 
       # Direct-download link for phones: the APK is attached unzipped to a
@@ -71,5 +77,8 @@ jobs:
           make_latest: false
           body: |
             Automatic build #${{ github.run_number }} from ${{ github.sha }}.
-            Tap **Luma-Shade.apk** below to download it on your phone.
-          files: out/Luma-Shade.apk
+            Tap **Luma-Shade.apk** below to download it on your phone (optimised build).
+            **Luma-Shade-debug.apk** is an unoptimised fallback with the same signature.
+          files: |
+            out/Luma-Shade.apk
+            out/Luma-Shade-debug.apk

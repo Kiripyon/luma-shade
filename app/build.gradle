@@ -44,10 +44,11 @@ android {
     buildTypes {
         release {
             minifyEnabled true
+            shrinkResources true
             def ksPath = System.getenv("KEYSTORE_PATH")
-            if (ksPath && new File(ksPath).exists()) {
-                signingConfig signingConfigs.release
-            }
+            // Without a dedicated release keystore, sign with the project's existing key so
+            // optimised builds install as updates over the builds already on the phone.
+            signingConfig (ksPath && new File(ksPath).exists()) ? signingConfigs.release : signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
@@ -134,6 +135,10 @@ dependencies {
 
     // HiddenApiBypass
     implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.1'
+
+    // Installs the bundled baseline profile (src/main/baseline-prof.txt) on sideloaded
+    // release builds so hot paths are AOT-compiled instead of interpreted at first use.
+    implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
 
     // Testing
     testImplementation 'junit:junit:4.13.2'

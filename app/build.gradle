@@ -48,7 +48,7 @@ android {
             def ksPath = System.getenv("KEYSTORE_PATH")
             // Without a dedicated release keystore, sign with the project's existing key so
             // optimised builds install as updates over the builds already on the phone.
-            signingConfig (ksPath && new File(ksPath).exists()) ? signingConfigs.release : signingConfigs.debug
+            signingConfig = (ksPath && new File(ksPath).exists()) ? signingConfigs.release : signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {

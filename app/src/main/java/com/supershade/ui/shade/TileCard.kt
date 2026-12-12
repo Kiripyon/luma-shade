@@ -325,7 +325,7 @@ fun TileCard(
                     },
                     onLongClick = if (onLongClick != null || tile.settingsAction != null) {
                         {
-                            haptics.sheetDetent()
+                            // combinedClickable already performs the system long-press haptic.
                             if (onLongClick != null) {
                                 onLongClick()
                             } else {

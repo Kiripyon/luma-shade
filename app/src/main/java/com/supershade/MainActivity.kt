@@ -57,6 +57,12 @@ class MainActivity : ComponentActivity() {
     private val governor: com.supershade.shizuku.StatusBarGovernor by inject()
     private val superHaptics: SuperHaptics by inject()
 
+    override fun onResume() {
+        super.onResume()
+        // Haptics are performed on the visible window's view (system-standard, no permission).
+        superHaptics.attachHost(window.decorView)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 

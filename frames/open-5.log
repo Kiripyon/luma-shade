@@ -1,0 +1,3 @@
+--------- beginning of main
+   103.592  2218  2218 D ShadeOpenReceiver: onReceive: action=com.lumashade.personal.action.OPEN_SHADE
+   103.592  2218  2218 D ShadeOpenReceiver: AccessibilityService not running — starting ShadeService directly

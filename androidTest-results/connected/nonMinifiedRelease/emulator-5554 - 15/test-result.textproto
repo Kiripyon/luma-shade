@@ -1,0 +1,175 @@
+# proto-message: google.testing.platform.proto.api.core.TestSuiteResult
+# 2026-12-12T02:02:17.419254002Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 1
+  device {
+    id: "emulator-5554"
+    friendly_name: "primary"
+  }
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "BaselineProfileGenerator"
+    test_package: "com.supershade.benchmark"
+    test_method: "generate"
+    start_time {
+      seconds: 1797040337
+      nanos: 347000000
+    }
+    end_time {
+      seconds: 1797040936
+      nanos: 157000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.message"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/nonMinifiedRelease/connected/emulator-5554 - 15/additionaltestoutput.benchmark.message_com.supershade.benchmark.BaselineProfileGenerator.generate.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/nonMinifiedRelease/connected/emulator-5554 - 15/BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/nonMinifiedRelease/emulator-5554 - 15/logcat-com.supershade.benchmark.BaselineProfileGenerator-generate.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/nonMinifiedRelease/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/nonMinifiedRelease/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/nonMinifiedRelease/emulator-5554 - 15/cpuinfo"
+    }
+  }
+  details {
+    key: "additionalTestOutputFile_BaselineProfileGenerator_generate-startup-prof.txt"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt"
+  }
+  details {
+    key: "additionalTestOutputFile_BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "BaselineProfileGenerator_generate\nTotal run time Ns: 598686602129.\nBaseline profile [results](file://BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt)\n\nTo copy the profile use:\nadb -e pull \"/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt\" .\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "BaselineProfileGenerator_generate\nTotal run time Ns: 598686602129.\nBaseline profile [results](file://BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt)\n\nTo copy the profile use:\nadb -e pull \"/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt\" .\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_BaselineProfileGenerator_generate-startup-prof.txt"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt"
+  }
+  details {
+    key: "additionalTestOutputFile_BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "BaselineProfileGenerator_generate\nTotal run time Ns: 598686602129.\nBaseline profile [results](file://BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt)\n\nTo copy the profile use:\nadb -e pull \"/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt\" .\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "BaselineProfileGenerator_generate\nTotal run time Ns: 598686602129.\nBaseline profile [results](file://BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt)\n\nTo copy the profile use:\nadb -e pull \"/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt\" .\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_BaselineProfileGenerator_generate-startup-prof.txt"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt"
+  }
+  details {
+    key: "additionalTestOutputFile_BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "BaselineProfileGenerator_generate\nTotal run time Ns: 598686602129.\nBaseline profile [results](file://BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt)\n\nTo copy the profile use:\nadb -e pull \"/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt\" .\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "BaselineProfileGenerator_generate\nTotal run time Ns: 598686602129.\nBaseline profile [results](file://BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt)\n\nTo copy the profile use:\nadb -e pull \"/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt\" .\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_BaselineProfileGenerator_generate-startup-prof.txt"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt"
+  }
+  details {
+    key: "additionalTestOutputFile_BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "BaselineProfileGenerator_generate\nTotal run time Ns: 598686602129.\nBaseline profile [results](file://BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt)\n\nTo copy the profile use:\nadb -e pull \"/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt\" .\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "BaselineProfileGenerator_generate\nTotal run time Ns: 598686602129.\nBaseline profile [results](file://BaselineProfileGenerator_generate-startup-prof-2026-12-12-02-02-15.txt)\n\nTo copy the profile use:\nadb -e pull \"/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt\" .\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/nonMinifiedRelease/emulator-5554 - 15/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

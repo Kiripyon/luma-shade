@@ -1,0 +1,38 @@
+12-12 01:51:47.415  5278  5295 I TestRunner: started: dragBalancedBlurOff(com.supershade.benchmark.ShadeMotionBenchmark)
+12-12 01:51:47.417  5278  5295 I GrantPermissionCallable: Permission: android.permission.READ_EXTERNAL_STORAGE is already granted!
+12-12 01:51:47.417  5278  5295 I GrantPermissionCallable: Permission: android.permission.WRITE_EXTERNAL_STORAGE is already granted!
+12-12 01:51:47.425  5278  5295 D UiDevice: Turning on screen.
+12-12 01:51:47.429  1474  7801 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 01:51:47.474 14202 14238 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-12 01:51:47.475 14202 14238 I EGL_emulation: Opening libGLESv2_emulation.so
+12-12 01:51:47.478   553  1135 I ArtService: Job is not running
+12-12 01:51:47.489 14202 14238 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 01:51:47.512   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 01:51:47.512  5278  5295 D Benchmark: Killing process com.lumashade.personal
+12-12 01:51:47.512  5278  5295 D UiDevice: Executing shell command: am force-stop com.lumashade.personal
+12-12 01:51:47.513 14202 14238 I Gralloc4: mapper 4.x is not supported
+12-12 01:51:47.527  1178 14111 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 984 [CONTEXT service_id=218 ]
+12-12 01:51:47.535   553   821 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 01:51:47.536   553   821 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 01:51:47.537   553   821 D InetDiagMessage: Destroyed live tcp sockets for uids={10211} in 3ms
+12-12 01:51:47.539   553   821 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 01:51:47.546   553   553 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10211, packageName = null, attributionTag = null, token = android.os.Binder@e15297d, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 01:51:47.548  1178 13816 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 42 uptime_millis: 42 exec_start_elapsed_seconds: 984 [CONTEXT service_id=218 ]
+12-12 01:51:47.549   553   821 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 01:51:47.549   553   821 D InetDiagMessage: Destroyed live tcp sockets for uids={20211} in 12ms
+12-12 01:51:47.551  5278  5295 D Benchmark: Clearing ART profiles for com.lumashade.personal
+12-12 01:51:47.551  5278  5295 D Benchmark: Resetting profiles for com.lumashade.personal
+12-12 01:51:47.553  1068  1068 D CarrierSvcBindHelper: onHandleForceStop: [com.lumashade.personal]
+12-12 01:51:47.554  1068  1068 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 01:51:47.558  1474  9510 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 01:51:47.567   553  2404 W InputManager-JNI: Input channel object '2e827ca LumaShadeStatusBarBlocker (client)' was disposed without first being removed with the input manager!
+12-12 01:51:47.568   553  2404 W InputManager-JNI: Input channel object 'c86dc79 LumaShade (client)' was disposed without first being removed with the input manager!
+12-12 01:51:47.568   553  2404 W InputManager-JNI: Input channel object 'e4a641 LumaShadeGestureStrip (client)' was disposed without first being removed with the input manager!
+12-12 01:51:47.583   438   438 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-12 01:51:47.584   553   589 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10211/pid_14202
+12-12 01:51:47.584   358   358 D Zygote  : Forked child process 14279
+12-12 01:51:47.586   358   358 I Zygote  : Process 14202 exited due to signal 9 (Killed)
+12-12 01:51:47.604 14279 14279 I ashade.personal: Using CollectorTypeCMC GC.
+12-12 01:51:47.605 14279 14279 W ashade.personal: Unexpected CPU variant for x86: x86_64.
+12-12 01:51:47.605 14279 14279 W ashade.personal: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+

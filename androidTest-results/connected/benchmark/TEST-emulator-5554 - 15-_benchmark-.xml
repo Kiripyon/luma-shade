@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.supershade.benchmark.ShadeMotionBenchmark" tests="5" failures="0" errors="0" skipped="0" time="812.349" timestamp="2026-12-12T01:51:48" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":benchmark" />
+  </properties>
+  <testcase name="dragPerformanceWarm" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="169.271" />
+  <testcase name="dragBalancedBlurFull" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="170.641" />
+  <testcase name="dragBalancedCold" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="176.934" />
+  <testcase name="dragBalancedWarm" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="174.45" />
+  <testcase name="broadcastOpenBackBalancedWarm" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="-1.797040187391E9" />
+  <system-err>ErrorName: PLUGIN_ERROR
+NameSpace: com.google.testing.platform
+ErrorCode: 2002
+ErrorType: TEST
+Message: Exception thrown during onAfterEach invocation of plugin AndroidAdditionalTestOutputPlugin for test case ShadeMotionBenchmark#broadcastOpenBackBalancedWarm: EOF
+Exception thrown during onAfterEach invocation of plugin AndroidAdditionalTestOutputPlugin for test case ShadeMotionBenchmark#broadcastOpenBackBalancedWarm: EOF
+EOF
+java.io.EOFException: EOF
+	at com.android.ddmlib.AdbHelper.read(AdbHelper.java:863)
+	at com.android.ddmlib.SyncService.doPullFile(SyncService.java:571)
+	at com.android.ddmlib.SyncService.pullFile(SyncService.java:355)
+	at com.android.ddmlib.internal.DeviceImpl.lambda$pullFile$29(DeviceImpl.java:1372)
+	at com.android.ddmlib.internal.DeviceImpl.logRun4(DeviceImpl.java:1849)
+	at com.android.ddmlib.internal.DeviceImpl.pullFile(DeviceImpl.java:1352)
+	at com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDevice.pullFile(DdmlibAndroidDevice.kt)
+	at com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDeviceController.pull(DdmlibAndroidDeviceController.kt:353)
+	at com.google.testing.platform.executor.DeviceControllerProxy$pull$2$2.invoke(DeviceControllerProxy.kt:134)
+	at com.google.testing.platform.executor.DeviceControllerProxy$pull$2$2.invoke(DeviceControllerProxy.kt:134)
+	at com.google.testing.platform.core.telemetry.common.noop.NoopDiagnosticsScope.recordEvent(NoopDiagnosticsScope.kt:35)
+	at com.google.testing.platform.core.telemetry.SequentialEventRecordRequest.record$java_com_google_testing_platform_core_telemetry_telemetry_api(EventRecordRequest.kt:71)
+	at com.google.testing.platform.core.telemetry.DiagnosticsExtKt.record(DiagnosticsExt.kt:27)
+	at com.google.testing.platform.core.telemetry.TelemetryKt.createEvent(Telemetry.kt:60)
+	at com.google.testing.platform.executor.DeviceControllerProxy.pull(DeviceControllerProxy.kt:130)
+	at com.android.tools.utp.plugins.host.additionaltestoutput.AndroidAdditionalTestOutputPlugin.copyFilesFromDeviceToHost(AndroidAdditionalTestOutputPlugin.kt:343)
+	at com.android.tools.utp.plugins.host.additionaltestoutput.AndroidAdditionalTestOutputPlugin.addBenchmarkFiles(AndroidAdditionalTestOutputPlugin.kt:226)
+	at com.android.tools.utp.plugins.host.additionaltestoutput.AndroidAdditionalTestOutputPlugin.addBenchmarkOutput(AndroidAdditionalTestOutputPlugin.kt:175)
+	at com.android.tools.utp.plugins.host.additionaltestoutput.AndroidAdditionalTestOutputPlugin.afterEachWithReturn(AndroidAdditionalTestOutputPlugin.kt:137)
+	at com.android.tools.utp.plugins.common.HostPluginAdapter.afterEach(HostPluginAdapter.kt:41)
+	at com.google.testing.platform.plugin.PluginLifecycle$onAfterEach$2$1$1$1$1.invoke(PluginLifecycle.kt:324)
+	at com.google.testing.platform.plugin.PluginLifecycle$onAfterEach$2$1$1$1$1.invoke(PluginLifecycle.kt:320)
+	at com.google.testing.platform.plugin.PluginLifecycle$verify$1.invoke(PluginLifecycle.kt:165)
+	at com.google.testing.platform.api.event.Events$DefaultImpls.verify(Events.kt:38)
+	at com.google.testing.platform.core.event.MutableEvents$DefaultImpls.verify(MutableEvents.kt:7)
+	at com.google.testing.platform.core.event.PhaseGlobalEvents.verify(PhaseGlobalEvents.kt:20)
+	at com.google.testing.platform.plugin.PluginLifecycle.verify(PluginLifecycle.kt:165)
+	at com.google.testing.platform.plugin.PluginLifecycle.access$verify(PluginLifecycle.kt:59)
+	at com.google.testing.platform.plugin.PluginLifecycle$onAfterEach$2$1$1$1.invoke(PluginLifecycle.kt:320)
+	at com.google.testing.platform.plugin.PluginLifecycle$onAfterEach$2$1$1$1.invoke(PluginLifecycle.kt:313)
+	at com.google.testing.platform.plugin.PluginLifecycleKt$invokeOrThrow$1$1.invoke(PluginLifecycle.kt:541)
+	at com.google.testing.platform.plugin.PluginLifecycleKt$invokeOrThrow$1$1.invoke(PluginLifecycle.kt:541)
+	at com.google.testing.platform.core.telemetry.common.noop.NoopDiagnosticsScope.recordEvent(NoopDiagnosticsScope.kt:35)
+	at com.google.testing.platform.core.telemetry.SequentialEventRecordRequest.record$java_com_google_testing_platform_core_telemetry_telemetry_api(EventRecordRequest.kt:71)
+	at com.google.testing.platform.core.telemetry.DiagnosticsExtKt.record(DiagnosticsExt.kt:27)
+	at com.google.testing.platform.core.telemetry.TelemetryKt.createEvent(Telemetry.kt:60)
+	at com.google.testing.platform.plugin.PluginLifecycleKt.invokeOrThrow(PluginLifecycle.kt:536)
+	at com.google.testing.platform.plugin.PluginLifecycleKt.access$invokeOrThrow(PluginLifecycle.kt:1)
+	at com.google.testing.platform.plugin.PluginLifecycle$onAfterEach$2$1.invoke(PluginLifecycle.kt:313)
+	at com.google.testing.platform.plugin.PluginLifecycle$onAfterEach$2$1.invoke(PluginLifecycle.kt:305)
+	at com.google.testing.platform.core.telemetry.common.noop.NoopDiagnosticsScope.recordEvent(NoopDiagnosticsScope.kt:35)
+	at com.google.testing.platform.core.telemetry.SequentialEventRecordRequest.record$java_com_google_testing_platform_core_telemetry_telemetry_api(EventRecordRequest.kt:71)
+	at com.google.testing.platform.core.telemetry.DiagnosticsExtKt.record(DiagnosticsExt.kt:27)
+	at com.google.testing.platform.core.telemetry.TelemetryKt.createEvent(Telemetry.kt:60)
+	at com.google.testing.platform.plugin.PluginLifecycle.onAfterEach(PluginLifecycle.kt:302)
+	at com.google.testing.platform.plugin.PluginLifecycle$hookPublisher$1.afterTest(PluginLifecycle.kt:110)
+	at com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver$InstrumentationListener.testEnded(AndroidInstrumentationDriver.kt:435)
+	at com.google.testing.platform.lib.adb.command.instrument.AmInstrumentationParser.reportTestEnded(AmInstrumentationParser.kt:332)
+	at com.google.testing.platform.lib.adb.command.instrument.AmInstrumentationParser.handleStatusCode(AmInstrumentationParser.kt:229)
+	at com.google.testing.platform.lib.adb.command.instrument.AmInstrumentationParser.parse(AmInstrumentationParser.kt:121)
+	at com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver$runTestSuite$2.invoke(AndroidInstrumentationDriver.kt:298)
+	at com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver$runTestSuite$2.invoke(AndroidInstrumentationDriver.kt:296)
+	at com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDeviceController$executeAsync$deferred$1$receiver$receiver$1.processNewLines(DdmlibAndroidDeviceController.kt:166)
+	at com.android.ddmlib.MultiLineReceiver.addOutput(MultiLineReceiver.java:104)
+	at com.android.ddmlib.internal.DeviceImpl.lambda$executeRemoteCommand$18(DeviceImpl.java:908)
+	at com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)
+	at com.android.ddmlib.internal.DeviceImpl.executeRemoteCommand(DeviceImpl.java:755)
+	at com.android.ddmlib.internal.DeviceImpl.lambda$executeRemoteCommand$15(DeviceImpl.java:618)
+	at com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)
+	at com.android.ddmlib.internal.DeviceImpl.executeRemoteCommand(DeviceImpl.java:615)
+	at com.android.ddmlib.internal.DeviceImpl.lambda$executeShellCommand$14(DeviceImpl.java:573)
+	at com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)
+	at com.android.ddmlib.internal.DeviceImpl.executeShellCommand(DeviceImpl.java:570)
+	at com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDevice.executeShellCommand(DdmlibAndroidDevice.kt)
+	at com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDeviceController$executeAsync$deferred$1.invokeSuspend(DdmlibAndroidDeviceController.kt:171)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+Exception thrown during onAfterAll invocation of plugin AndroidTestApkInstallerPlugin: device offline
+device offline
+com.android.ddmlib.AdbCommandRejectedException: device offline
+	at com.android.ddmlib.AdbHelper.setDevice(AdbHelper.java:967)
+	at com.android.ddmlib.AdbHelper.setDevice(AdbHelper.java:986)
+	at com.android.ddmlib.internal.DeviceImpl.lambda$executeRemoteCommand$18(DeviceImpl.java:785)
+	at com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)
+	at com.android.ddmlib.internal.DeviceImpl.executeRemoteCommand(DeviceImpl.java:755)
+	at com.android.ddmlib.internal.DeviceImpl.lambda$executeRemoteCommand$15(DeviceImpl.java:618)
+	at com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)
+	at com.android.ddmlib.internal.DeviceImpl.executeRemoteCommand(DeviceImpl.java:615)
+	at com.android.ddmlib.internal.DeviceImpl.lambda$executeShellCommand$14(DeviceImpl.java:573)
+	at com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)
+	at com.android.ddmlib.internal.DeviceImpl.executeShellCommand(DeviceImpl.java:570)
+	at com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDevice.executeShellCommand(DdmlibAndroidDevice.kt)
+	at com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDeviceController$executeAsync$deferred$1.invokeSuspend(DdmlibAndroidDeviceController.kt:171)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+</system-err>
+</testsuite>

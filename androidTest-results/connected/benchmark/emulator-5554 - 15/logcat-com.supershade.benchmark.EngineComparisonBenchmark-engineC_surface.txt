@@ -1,0 +1,214 @@
+12-12 02:41:39.789  3777  3795 I TestRunner: started: engineC_surface(com.supershade.benchmark.EngineComparisonBenchmark)
+12-12 02:41:39.790  3777  3795 I GrantPermissionCallable: Permission: android.permission.READ_EXTERNAL_STORAGE is already granted!
+12-12 02:41:39.791  3777  3795 I GrantPermissionCallable: Permission: android.permission.WRITE_EXTERNAL_STORAGE is already granted!
+12-12 02:41:39.793  3777  3795 D UiDevice: Turning on screen.
+12-12 02:41:39.795  1528  4600 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:41:39.816  1171  6460 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 304 [CONTEXT service_id=218 ]
+12-12 02:41:39.823   559  1192 I ArtService: Job is not running
+12-12 02:41:39.830  1171  6051 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 15 uptime_millis: 15 exec_start_elapsed_seconds: 304 [CONTEXT service_id=218 ]
+12-12 02:41:39.847  3777  3795 D Benchmark: Killing process com.lumashade.personal
+12-12 02:41:39.847  3777  3795 D UiDevice: Executing shell command: am force-stop com.lumashade.personal
+12-12 02:41:39.858   559   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 02:41:39.858   559   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 02:41:39.858   559   827 D InetDiagMessage: Destroyed live tcp sockets for uids={10209} in 0ms
+12-12 02:41:39.859   559   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 02:41:39.864  3777  3795 D Benchmark: Clearing ART profiles for com.lumashade.personal
+12-12 02:41:39.864  3777  3795 D Benchmark: Resetting profiles for com.lumashade.personal
+12-12 02:41:39.864   559   827 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 02:41:39.864   559   827 D InetDiagMessage: Destroyed live tcp sockets for uids={20209} in 6ms
+12-12 02:41:39.867   360   360 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-12 02:41:39.873   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-12 02:41:39.874  1084  1084 D CarrierSvcBindHelper: onHandleForceStop: [com.lumashade.personal]
+12-12 02:41:39.874  1084  1084 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 02:41:39.875   559   559 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@e07e78b, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 02:41:39.883  1528  4600 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:41:39.899   559   595 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_6295
+12-12 02:41:39.900  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/base.apk' with 1 weak references
+12-12 02:41:39.900  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTube/YouTube.apk' with 1 weak references
+12-12 02:41:39.900  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk' with 1 weak references
+12-12 02:41:39.900  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.extservices/priv-app/GoogleExtServices@350820300/GoogleExtServices.apk' with 1 weak references
+12-12 02:41:39.900  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk' with 1 weak references
+12-12 02:41:39.900   441   441 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-12 02:41:39.901   559  1644 W InputManager-JNI: Input channel object '9bc9bbc LumaShadeStatusBarBlocker (client)' was disposed without first being removed with the input manager!
+12-12 02:41:39.901   559  1644 W InputManager-JNI: Input channel object 'bd68d53 LumaShade (client)' was disposed without first being removed with the input manager!
+12-12 02:41:39.902  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TelephonyProvider/TelephonyProvider.apk' with 1 weak references
+12-12 02:41:39.902  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TelephonyProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.902  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk' with 1 weak references
+12-12 02:41:39.902  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+12-12 02:41:39.902   559  1644 W InputManager-JNI: Input channel object '94bb7b6 LumaShadeGestureStrip (client)' was disposed without first being removed with the input manager!
+12-12 02:41:39.902  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CalendarProvider/CalendarProvider.apk' with 1 weak references
+12-12 02:41:39.903  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk' with 1 weak references
+12-12 02:41:39.903  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GoogleExtShared/GoogleExtShared.apk' with 1 weak references
+12-12 02:41:39.903  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk' with 1 weak references
+12-12 02:41:39.903  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/HTMLViewer/HTMLViewer.apk' with 1 weak references
+12-12 02:41:39.903  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CompanionDeviceManager/CompanionDeviceManager.apk' with 1 weak references
+12-12 02:41:39.903  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProvider/DownloadProvider.apk' with 1 weak references
+12-12 02:41:39.903  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk' with 1 weak references
+12-12 02:41:39.904  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/SoundPickerPrebuilt/SoundPickerPrebuilt.apk' with 1 weak references
+12-12 02:41:39.904  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@350820300/MediaProviderGoogle.apk' with 1 weak references
+12-12 02:41:39.904  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SafetyHubPrebuilt/SafetyHubPrebuilt.apk' with 1 weak references
+12-12 02:41:39.904  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProviderUi/DownloadProviderUi.apk' with 1 weak references
+12-12 02:41:39.904  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/app/OsuLoginGoogle@350820300/OsuLoginGoogle.apk' with 1 weak references
+12-12 02:41:39.904  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PacProcessor/PacProcessor.apk' with 1 weak references
+12-12 02:41:39.904  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/SimAppDialog/SimAppDialog.apk' with 1 weak references
+12-12 02:41:39.904  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SimAppDialog__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.904  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.adservices/priv-app/AdServicesApkGoogle@350820260/AdServicesApkGoogle.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CertInstaller/CertInstaller.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Camera2/Camera2.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/EasterEgg/EasterEgg.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MtpService/MtpService.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@AE3A.240806.043/NfcNciApexGoogle.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Stk/Stk.apk' with 1 weak references
+12-12 02:41:39.905  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk' with 1 weak references
+12-12 02:41:39.906  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode2Button/NavigationBarMode2ButtonOverlay.apk' with 1 weak references
+12-12 02:41:39.906  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16.apk' with 1 weak references
+12-12 02:41:39.906  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+12-12 02:41:39.906  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GooglePermissionController@350820360/GooglePermissionController.apk' with 1 weak references
+12-12 02:41:39.905   361   361 D Zygote  : Forked child process 6502
+12-12 02:41:39.907   361   361 I Zygote  : Process 6295 exited due to signal 9 (Killed)
+12-12 02:41:39.913  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/GooglePermissionControllerOverlay.apk' with 1 weak references
+12-12 02:41:39.913  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.btservices/app/BluetoothGoogle@342010060/BluetoothGoogle.apk' with 1 weak references
+12-12 02:41:39.916  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SettingsProvider/SettingsProvider.apk' with 1 weak references
+12-12 02:41:39.916  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/LargeScreenSettingsProviderOverlay.apk' with 1 weak references
+12-12 02:41:39.916  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.917  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PrintSpooler/PrintSpooler.apk' with 1 weak references
+12-12 02:41:39.917  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BasicDreams/BasicDreams.apk' with 1 weak references
+12-12 02:41:39.917  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02.apk' with 1 weak references
+12-12 02:41:39.917  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+12-12 02:41:39.917  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@AE3A.240806.043/DeviceLockControllerGoogle.apk' with 1 weak references
+12-12 02:41:39.918  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleDialer/GoogleDialer.apk' with 1 weak references
+12-12 02:41:39.918  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BuiltInPrintService/BuiltInPrintService.apk' with 1 weak references
+12-12 02:41:39.918  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/BuiltInPrintService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.918  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk' with 1 weak references
+12-12 02:41:39.918  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MusicFX/MusicFX.apk' with 1 weak references
+12-12 02:41:39.918  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+12-12 02:41:39.918  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Maps/Maps.apk' with 1 weak references
+12-12 02:41:39.918  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/ModuleMetadataGoogle/ModuleMetadataGoogle.apk' with 1 weak references
+12-12 02:41:39.918  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationEmu01/DisplayCutoutEmulationEmu01Overlay.apk' with 1 weak references
+12-12 02:41:39.918  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/AvatarPickerGoogle/AvatarPickerGoogle.apk' with 1 weak references
+12-12 02:41:39.925  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/MarkupGoogle_v2/MarkupGoogle_v2.apk' with 1 weak references
+12-12 02:41:39.925  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk' with 1 weak references
+12-12 02:41:39.925  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.rkpd/priv-app/rkpdapp.google@350820300/rkpdapp.google.apk' with 1 weak references
+12-12 02:41:39.925  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleContacts/GoogleContacts.apk' with 1 weak references
+12-12 02:41:39.925  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Telecom/Telecom.apk' with 1 weak references
+12-12 02:41:39.925  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/Telecom__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.925  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/KeyChain/KeyChain.apk' with 1 weak references
+12-12 02:41:39.925  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~0wlPd7E5mOLKVWmZrRUU9A==/com.android.chrome-i5pBWwSSk5xkzl1rmB4ZSg==/Chrome.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QO9YEzsqAtOEpD-2oJrCaw==/com.google.android.trichromelibrary_636771938-UAFQek7w2A8PuSSDxnLOrg==/TrichromeLibrary.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PixelThemesStub/PixelThemesStub.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TagGoogle/TagGoogle.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CallLogBackup/CallLogBackup.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PartnerSetupPrebuilt/PartnerSetupPrebuilt.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/NexusWallpapersStubPrebuilt2018/NexusWallpapersStubPrebuilt2018.apk' with 1 weak references
+12-12 02:41:39.926  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk' with 1 weak references
+12-12 02:41:39.928  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CarrierDefaultApp/CarrierDefaultApp.apk' with 1 weak references
+12-12 02:41:39.928  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CredentialManager/CredentialManager.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceAsWebcam/DeviceAsWebcam.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ProxyHandler/ProxyHandler.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/E2eeContactKeysProvider/E2eeContactKeysProvider.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.tethering/priv-app/ServiceConnectivityResourcesGoogle@350820300/ServiceConnectivityResourcesGoogle.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/goldfish_overlay_connectivity_google.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk' with 1 weak references
+12-12 02:41:39.929  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Photos/Photos.apk' with 1 weak references
+12-12 02:41:39.930  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+12-12 02:41:39.931  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ManagedProvisioning/ManagedProvisioning.apk' with 1 weak references
+12-12 02:41:39.931  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SoundPicker/SoundPicker.apk' with 1 weak references
+12-12 02:41:39.931  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk' with 1 weak references
+12-12 02:41:39.931  6502  6502 I ashade.personal: Using CollectorTypeCMC GC.
+12-12 02:41:39.932  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleTelemetryTvp/PrebuiltGoogleTelemetryTvp.apk' with 1 weak references
+12-12 02:41:39.932  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/MultiDisplayProvider/MultiDisplayProvider.apk' with 1 weak references
+12-12 02:41:39.932  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceDiagnostics/DeviceDiagnostics.apk' with 1 weak references
+12-12 02:41:39.932  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/DeviceDiagnostics__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.932  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk' with 1 weak references
+12-12 02:41:39.932  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk' with 1 weak references
+12-12 02:41:39.932  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleAdservicesTvp/PrebuiltGoogleAdservicesTvp.apk' with 1 weak references
+12-12 02:41:39.932  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@350820300/HealthConnectControllerGoogle.apk' with 1 weak references
+12-12 02:41:39.932  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/KidsSupervisionStub/KidsSupervisionStub.apk' with 1 weak references
+12-12 02:41:39.932  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/StorageManager/StorageManager.apk' with 1 weak references
+12-12 02:41:39.933  6502  6502 W ashade.personal: Unexpected CPU variant for x86: x86_64.
+12-12 02:41:39.933  6502  6502 W ashade.personal: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-12 02:41:39.933  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/StorageManager__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.933  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BookmarkProvider/BookmarkProvider.apk' with 1 weak references
+12-12 02:41:39.933  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+12-12 02:41:39.933  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.933  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk' with 1 weak references
+12-12 02:41:39.933  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.uwb/priv-app/ServiceUwbResourcesGoogle@350820300/ServiceUwbResourcesGoogle.apk' with 1 weak references
+12-12 02:41:39.933  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle@350820300/ServiceWifiResourcesGoogle.apk' with 1 weak references
+12-12 02:41:39.933  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/ThemePicker/ThemePicker.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/WallpaperPickerGoogleRelease/WallpaperPickerGoogleRelease.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/OdadPrebuilt/OdadPrebuilt.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TeleService/TeleService.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/EmergencyInfoGoogleNoUi/EmergencyInfoGoogleNoUi.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FusedLocation/FusedLocation.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.934  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicPrebuilt/YouTubeMusicPrebuilt.apk' with 1 weak references
+12-12 02:41:39.951   908  1054 D EGL_emulation: app_time_stats: avg=839.14ms min=14.74ms max=13153.36ms count=16
+12-12 02:41:39.953  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BluetoothMidiService/BluetoothMidiService.apk' with 1 weak references
+12-12 02:41:39.953   433   433 E BpTransactionCompletedListener: Failed to transact (-32)
+12-12 02:41:39.955  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Traceur/Traceur.apk' with 1 weak references
+12-12 02:41:39.955  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@350820300/GoogleCellBroadcastApp.apk' with 1 weak references
+12-12 02:41:39.955   441   449 I adbd    : jdwp connection from 6502
+12-12 02:41:39.956  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ContactsProvider/ContactsProvider.apk' with 1 weak references
+12-12 02:41:39.956  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/ContactsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 02:41:39.956  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-12 02:41:39.957  1401  1414 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleRestorePrebuilt-v526684/GoogleRestorePrebuilt-v526684.apk' with 1 weak references
+12-12 02:41:39.958  6355  6359 I artd    : Dex parent of /data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/base.apk is not writable: Permission denied
+12-12 02:41:39.958  6355  6359 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~MqYi8JxnsdIA_NLREuOhxQ==@com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==@base.apk@classes.dex)
+12-12 02:41:39.958  6355  6359 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~MqYi8JxnsdIA_NLREuOhxQ==@com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==@base.apk@classes.dex with executable: 0
+12-12 02:41:39.958  6355  6359 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~MqYi8JxnsdIA_NLREuOhxQ==@com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~MqYi8JxnsdIA_NLREuOhxQ==@com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==@base.apk@classes.vdex does not exist.
+12-12 02:41:39.958  6355  6359 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/oat/x86_64/base.odex)
+12-12 02:41:39.958  6355  6359 I artd    : Loading /data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/oat/x86_64/base.odex with executable: 0
+12-12 02:41:39.958  6355  6359 I artd    : Successfully loaded /data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/oat/x86_64/base.odex with executable: 0
+12-12 02:41:39.959  6355  6359 I artd    : /data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/oat/x86_64/base.odex is kOatUpToDate with filter speed-profile
+12-12 02:41:39.959  6355  6359 I artd    : Should recompile: targetFilterIsWorse (current: speed-profile, target: verify)
+12-12 02:41:39.963  6502  6502 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-12 02:41:39.998  6355  6359 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10:11:12:13 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/base.apk --oat-fd=8 --oat-location=/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg== --input-vdex-fd=13 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-12 02:41:39.998  6355  6359 I artd    : Opened FDs: 7:/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/base.apk 8:/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/oat/x86_64/base.odex.wz7nSo.tmp 9:/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/oat/x86_64/base.vdex.Qwt55E.tmp 10:/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/oat/x86_64/base.odex.swap.l6nxSH.tmp 11:/system_ext/framework/androidx.window.sidecar.jar 12:/system_ext/framework/androidx.window.extensions.jar 13:/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/oat/x86_64/base.vdex
+12-12 02:41:40.010  6502  6502 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-12 02:41:40.010  6502  6502 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-12 02:41:40.016  6502  6502 D nativeloader: Configuring clns-7 for other apk /data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/lib/x86_64:/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.lumashade.personal
+12-12 02:41:40.021  6502  6502 V GraphicsEnvironment: Currently set values for:
+12-12 02:41:40.021  6502  6502 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 02:41:40.021  6502  6502 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 02:41:40.021  6502  6502 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-12 02:41:40.021  6502  6502 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 02:41:40.025  6502  6502 W ashade.personal: Unsupported class loader
+12-12 02:41:40.066  6520  6520 W dex2oat64: Obsolete flag --compact-dex-level ignored
+12-12 02:41:40.066  6520  6520 W dex2oat64: Unexpected CPU variant for x86: x86_64.
+12-12 02:41:40.066  6520  6520 W dex2oat64: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-12 02:41:40.068  6520  6520 W dex2oat64: Mismatch between dex2oat instruction set features to use (ISA: X86_64 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86_64 Feature string: ssse3,sse4.1,sse4.2,-avx,-avx2,popcnt) for the command line:
+12-12 02:41:40.068  6520  6520 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/base.apk --oat-fd=8 --oat-location=/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg== --input-vdex-fd=13 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-12 02:41:40.070  6520  6520 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~MqYi8JxnsdIA_NLREuOhxQ==/com.lumashade.personal-kQQjA5I-v2PocZYiRValYg== --input-vdex-fd=13 --compiler-filter=verify --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-12 02:41:40.072  6502  6502 W ashade.personal: Unsupported class loader
+12-12 02:41:40.072  6502  6502 W ashade.personal: Unsupported class loader
+12-12 02:41:40.080  6520  6520 I dex2oat64: Using CollectorTypeCMC GC.
+12-12 02:41:40.083  1171  2218 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 304 [CONTEXT service_id=218 ]
+12-12 02:41:40.103  1171  6051 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 43 uptime_millis: 43 exec_start_elapsed_seconds: 304 [CONTEXT service_id=218 ]
+12-12 02:41:40.152  6502  6502 I CameraManagerGlobal: Connecting to camera service
+12-12 02:41:40.206  6502  6502 W HWUI    : Unknown dataspace 0
+12-12 02:41:40.250  6502  6539 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-12 02:41:40.251  6502  6539 I EGL_emulation: Opening libGLESv2_emulation.so
+

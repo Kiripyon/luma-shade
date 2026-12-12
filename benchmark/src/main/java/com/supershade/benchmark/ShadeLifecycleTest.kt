@@ -98,8 +98,14 @@ class ShadeLifecycleTest {
 
     @Test
     fun doesNotOpenOverKeyguard() {
-        sh("input keyevent KEYCODE_SLEEP"); Thread.sleep(800)
-        sh("input keyevent KEYCODE_WAKEUP"); Thread.sleep(800)
+        // Make sure a (swipe) lock screen exists, then lock and wake.
+        sh("locksettings set-disabled false")
+        sh("input keyevent KEYCODE_SLEEP"); Thread.sleep(1000)
+        sh("input keyevent KEYCODE_WAKEUP"); Thread.sleep(1000)
+        val keyguardShowing = sh("dumpsys window").let {
+            it.contains("isKeyguardShowing=true") || it.contains("mKeyguardShowing=true") || it.contains("KeyguardShowing=true")
+        }
+        org.junit.Assume.assumeTrue("no keyguard on this device", keyguardShowing)
         try {
             broadcastOpen(); Thread.sleep(1200)
             assertFalse("shade opened while the keyguard was showing", isWindowVisible(shade))

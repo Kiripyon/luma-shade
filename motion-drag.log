@@ -1,0 +1,25 @@
+--------- beginning of main
+   132.483  2674  2674 D LumaMotion: down x=384.0 y=72.0 mode=NONE phase=HIDDEN
+   132.505  2674  2674 D LumaMotion: drag start dy=20.077148 phase=HIDDEN
+   132.800  2674  2674 D LumaMotion: up vy=0.0 progress=0.37807158
+   132.816  2674  2674 D LumaMotion: settle to 1.0 from 0.37807158 v=0.0
+   136.541  2674  2674 D LumaMotion: settle to 0.0 from 0.7210226 v=0.0
+   139.773  2674  2674 D LumaMotion: down x=384.0 y=72.0 mode=NONE phase=HIDDEN
+   139.804  2674  2674 D LumaMotion: drag start dy=60.231445 phase=HIDDEN
+   140.133  2674  2674 D LumaMotion: up vy=0.0 progress=0.55407083
+   140.138  2674  2674 D LumaMotion: settle to 1.0 from 0.55407083 v=0.0
+   143.761  2674  2674 D LumaMotion: settle to 1.0 from 0.8271913 v=0.0
+   146.765  2674  2674 D LumaMotion: settle to 1.0 from 1.010615 v=0.0
+   150.427  2674  2674 D LumaMotion: settle to 1.0 from 0.8448867 v=0.0
+   153.362  2674  2674 D LumaMotion: settle to 1.0 from 1.03 v=0.0
+   157.013  2674  2674 D LumaMotion: settle to 0.0 from 0.4202112 v=0.0
+   159.639  2674  2674 D LumaMotion: down x=384.0 y=72.0 mode=NONE phase=HIDDEN
+   159.671  2674  2674 D LumaMotion: drag start dy=65.58496 phase=HIDDEN
+   160.013  2674  2674 D LumaMotion: up vy=0.0 progress=0.4975776
+   160.013  2674  2674 D LumaMotion: settle to 1.0 from 0.4975776 v=0.0
+   163.682  2674  2674 D LumaMotion: settle to 0.0 from 0.7431411 v=0.0
+   166.297  2674  2674 D LumaMotion: down x=384.0 y=72.0 mode=NONE phase=HIDDEN
+   166.321  2674  2674 D LumaMotion: drag start dy=30.78418 phase=HIDDEN
+   166.679  2674  2674 D LumaMotion: up vy=0.0 progress=0.4780218
+   166.679  2674  2674 D LumaMotion: settle to 1.0 from 0.4780218 v=0.0
+   170.383  2674  2674 D LumaMotion: settle to 0.0 from 0.69005716 v=0.0

@@ -1,0 +1,14 @@
+  Window #6 Window{802259c u0 LumaShadeStatusBarBlocker}:
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    isVisible=true
+--
+  Window #8 Window{d8f4072 u0 LumaShade}:
+    mViewVisibility=0x0 mHaveFrame=true mObscured=false
+    isVisible=true
+  Window #9 Window{d157ad1 u0 LumaShadeGestureStrip}:
+    mViewVisibility=0x4 mHaveFrame=true mObscured=false
+    isVisible=false
+--
+  imeLayeringTarget in display# 0 Window{d8f4072 u0 LumaShade}
+  imeInputTarget in display# 0 Window{d8f4072 u0 LumaShade}
+  imeControlTarget in display# 0 Window{d8f4072 u0 LumaShade}

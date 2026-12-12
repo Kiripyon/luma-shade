@@ -52,6 +52,37 @@ class ShadeLifecycleTest {
         assertHidden("swipe-up")
     }
 
+    /**
+     * A swipe that starts ON the status bar. Only the accessibility overlay can receive it,
+     * so the accessibility service is enabled first. A diagnostics recording is written to
+     * logcat (tag LumaDiag) for every run, pass or fail.
+     */
+    @Test
+    fun statusBarSwipeOpensWithAccessibilityService() {
+        val svc = "${ShadeDevice.PKG}/com.supershade.service.SuperShadeAccessibilityService"
+        sh("settings put secure enabled_accessibility_services $svc")
+        sh("settings put secure accessibility_enabled 1")
+        Thread.sleep(3000)
+        sh("am broadcast -a com.lumashade.personal.debug.DIAG_START -p ${ShadeDevice.PKG}")
+        Thread.sleep(500)
+        try {
+            val x = device.displayWidth / 2
+            device.swipe(x, 8, x, device.displayHeight * 6 / 10, 40)
+            val opened = waitFor(3000) { isWindowVisible(shade) }
+            Thread.sleep(800)
+            val stillOpen = isWindowVisible(shade)
+            sh("am broadcast -a com.lumashade.personal.debug.DIAG_STOP -p ${ShadeDevice.PKG}")
+            Thread.sleep(800)
+            assertTrue("status-bar swipe did not open the shade", opened)
+            assertTrue("shade opened from the status bar but closed again by itself", stillOpen)
+            device.pressBack()
+            assertHidden("after status-bar swipe")
+        } finally {
+            sh("settings put secure enabled_accessibility_services ''")
+            sh("settings put secure accessibility_enabled 0")
+        }
+    }
+
     @Test
     fun backCloses() {
         broadcastOpen()

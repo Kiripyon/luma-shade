@@ -199,6 +199,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
         try {
             wm.addView(view, params)
             android.util.Log.i("SuperShadeA11y", "TYPE_ACCESSIBILITY_OVERLAY touch window added successfully at height $statusBarHeightPx px")
+            com.supershade.diagnostics.ShadeDiagnostics.event("a11y_strip", "attached height=$statusBarHeightPx")
         } catch (e: Exception) {
             android.util.Log.e("SuperShadeA11y", "Failed to add TYPE_ACCESSIBILITY_OVERLAY window", e)
         }

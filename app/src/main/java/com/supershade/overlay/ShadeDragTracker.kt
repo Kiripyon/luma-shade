@@ -41,6 +41,7 @@ class ShadeDragTracker(
     override fun onTouch(v: View, event: MotionEvent): Boolean {
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                com.supershade.diagnostics.ShadeDiagnostics.event("strip_down", "${stripName(v)} y=${event.rawY.toInt()} phase=${motion.phase}")
                 if (motion.phase == ShadePhase.OPEN || motion.phase == ShadePhase.OPENING) {
                     android.util.Log.d(TAG, "down ignored: phase=${motion.phase}")
                     return false
@@ -77,6 +78,8 @@ class ShadeDragTracker(
                             android.util.Log.d(TAG, "drag start dy=$dy phase=${motion.phase}")
                             if (motion.beginOpenDrag(resolveExpandQs(v))) {
                                 com.supershade.diagnostics.ShadeDiagnostics.onGestureRecognised(downEventTime, event.eventTime)
+                            } else {
+                                com.supershade.diagnostics.ShadeDiagnostics.event("open_refused", "phase=${motion.phase} dragging=${motion.isDragging} canOpen=${motion.canOpen()}")
                             }
                             // Catch up with the finger immediately: no slop-sized lag.
                             motion.dragBy(dy)
@@ -105,6 +108,7 @@ class ShadeDragTracker(
             }
             MotionEvent.ACTION_CANCEL -> {
                 android.util.Log.d(TAG, "cancel mode=$mode")
+                com.supershade.diagnostics.ShadeDiagnostics.event("strip_cancel", "${stripName(v)} mode=$mode")
                 if (mode == Mode.DRAG) motion.cancelDrag() else motion.onPotentialOpenAborted()
                 reset()
                 return true
@@ -112,6 +116,9 @@ class ShadeDragTracker(
         }
         return false
     }
+
+    private fun stripName(v: View): String =
+        (v.rootView.layoutParams as? android.view.WindowManager.LayoutParams)?.title?.toString() ?: "strip"
 
     private fun reset() {
         mode = Mode.NONE

@@ -1,0 +1,1997 @@
+# proto-message: google.testing.platform.proto.api.core.TestSuiteResult
+# 2026-12-12T02:28:33.597049603Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 4
+  device {
+    id: "emulator-5554"
+    friendly_name: "primary"
+  }
+}
+test_status: ERROR
+test_result {
+  test_case {
+    test_class: "EngineComparisonBenchmark"
+    test_package: "com.supershade.benchmark"
+    test_method: "engineFull_compose"
+    start_time {
+      seconds: 1797041570
+      nanos: 437000000
+    }
+    end_time {
+      seconds: 1797041829
+      nanos: 349000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.message"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/additionaltestoutput.benchmark.message_com.supershade.benchmark.EngineComparisonBenchmark.engineFull_compose.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/logcat-com.supershade.benchmark.EngineComparisonBenchmark-engineFull_compose.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/cpuinfo"
+    }
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "156.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "151.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "22.5055548698538"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "44.525751"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "103.7366085"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "133.6504045"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "216.49443100000002"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "36.7806165"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "135.4405345"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "183.4676055"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "287.05751425"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineFull_compose\nframeCount           min 151.0,   median 156.0,   max 218.0\nframeDurationCpuMs   P50   44.5,   P90  103.7,   P95  133.7,   P99  216.5\nframeOverrunMs       P50   36.8,   P90  135.4,   P95  183.5,   P99  287.1\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineFull_compose\nframeCount           [min 151.0](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace),   [median 156.0](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace),   [max 218.0](file://EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace)\nframeDurationCpuMs   P50   44.5,   P90  103.7,   P95  133.7,   P99  216.5\nframeOverrunMs       P50   36.8,   P90  135.4,   P95  183.5,   P99  287.1\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace) [1](file://EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace) [2](file://EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace) [3](file://EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace) [4](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace) [5](file://EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace) [6](file://EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace) [7](file://EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "156.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "151.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "22.5055548698538"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "44.525751"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "103.7366085"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "133.6504045"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "216.49443100000002"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "36.7806165"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "135.4405345"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "183.4676055"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "287.05751425"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineFull_compose\nframeCount           min 151.0,   median 156.0,   max 218.0\nframeDurationCpuMs   P50   44.5,   P90  103.7,   P95  133.7,   P99  216.5\nframeOverrunMs       P50   36.8,   P90  135.4,   P95  183.5,   P99  287.1\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineFull_compose\nframeCount           [min 151.0](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace),   [median 156.0](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace),   [max 218.0](file://EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace)\nframeDurationCpuMs   P50   44.5,   P90  103.7,   P95  133.7,   P99  216.5\nframeOverrunMs       P50   36.8,   P90  135.4,   P95  183.5,   P99  287.1\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace) [1](file://EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace) [2](file://EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace) [3](file://EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace) [4](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace) [5](file://EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace) [6](file://EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace) [7](file://EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "156.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "151.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "22.5055548698538"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "44.525751"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "103.7366085"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "133.6504045"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "216.49443100000002"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "36.7806165"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "135.4405345"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "183.4676055"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "287.05751425"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineFull_compose\nframeCount           min 151.0,   median 156.0,   max 218.0\nframeDurationCpuMs   P50   44.5,   P90  103.7,   P95  133.7,   P99  216.5\nframeOverrunMs       P50   36.8,   P90  135.4,   P95  183.5,   P99  287.1\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineFull_compose\nframeCount           [min 151.0](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace),   [median 156.0](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace),   [max 218.0](file://EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace)\nframeDurationCpuMs   P50   44.5,   P90  103.7,   P95  133.7,   P99  216.5\nframeOverrunMs       P50   36.8,   P90  135.4,   P95  183.5,   P99  287.1\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace) [1](file://EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace) [2](file://EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace) [3](file://EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace) [4](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace) [5](file://EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace) [6](file://EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace) [7](file://EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "156.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "151.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "22.5055548698538"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "44.525751"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "103.7366085"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "133.6504045"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "216.49443100000002"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "36.7806165"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "135.4405345"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "183.4676055"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "287.05751425"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineFull_compose\nframeCount           min 151.0,   median 156.0,   max 218.0\nframeDurationCpuMs   P50   44.5,   P90  103.7,   P95  133.7,   P99  216.5\nframeOverrunMs       P50   36.8,   P90  135.4,   P95  183.5,   P99  287.1\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineFull_compose\nframeCount           [min 151.0](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace),   [median 156.0](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace),   [max 218.0](file://EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace)\nframeDurationCpuMs   P50   44.5,   P90  103.7,   P95  133.7,   P99  216.5\nframeOverrunMs       P50   36.8,   P90  135.4,   P95  183.5,   P99  287.1\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace) [1](file://EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace) [2](file://EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace) [3](file://EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace) [4](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace) [5](file://EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace) [6](file://EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace) [7](file://EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+}
+test_result {
+  test_case {
+    test_class: "EngineComparisonBenchmark"
+    test_package: "com.supershade.benchmark"
+    test_method: "engineC_surface"
+    start_time {
+      seconds: 1797041832
+      nanos: 580000000
+    }
+    end_time {
+      seconds: 1797042053
+      nanos: 554000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.message"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/additionaltestoutput.benchmark.message_com.supershade.benchmark.EngineComparisonBenchmark.engineC_surface.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/logcat-com.supershade.benchmark.EngineComparisonBenchmark-engineC_surface.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/cpuinfo"
+    }
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "118.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "114.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "2.2320714274285347"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "37.31768"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "84.61919440000001"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "96.97139089999999"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "123.21704456"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "29.121199"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "97.92461460000003"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "115.9010543"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "152.88410978000002"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineC_surface\nframeCount           min 114.0,   median 118.0,   max 120.0\nframeDurationCpuMs   P50   37.3,   P90   84.6,   P95   97.0,   P99  123.2\nframeOverrunMs       P50   29.1,   P90   97.9,   P95  115.9,   P99  152.9\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineC_surface\nframeCount           [min 114.0](file://EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace),   [median 118.0](file://EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace),   [max 120.0](file://EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace)\nframeDurationCpuMs   P50   37.3,   P90   84.6,   P95   97.0,   P99  123.2\nframeOverrunMs       P50   29.1,   P90   97.9,   P95  115.9,   P99  152.9\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace) [1](file://EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace) [2](file://EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace) [3](file://EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace) [4](file://EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace) [5](file://EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace) [6](file://EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace) [7](file://EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "118.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "114.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "2.2320714274285347"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "37.31768"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "84.61919440000001"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "96.97139089999999"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "123.21704456"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "29.121199"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "97.92461460000003"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "115.9010543"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "152.88410978000002"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineC_surface\nframeCount           min 114.0,   median 118.0,   max 120.0\nframeDurationCpuMs   P50   37.3,   P90   84.6,   P95   97.0,   P99  123.2\nframeOverrunMs       P50   29.1,   P90   97.9,   P95  115.9,   P99  152.9\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineC_surface\nframeCount           [min 114.0](file://EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace),   [median 118.0](file://EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace),   [max 120.0](file://EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace)\nframeDurationCpuMs   P50   37.3,   P90   84.6,   P95   97.0,   P99  123.2\nframeOverrunMs       P50   29.1,   P90   97.9,   P95  115.9,   P99  152.9\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace) [1](file://EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace) [2](file://EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace) [3](file://EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace) [4](file://EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace) [5](file://EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace) [6](file://EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace) [7](file://EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "118.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "114.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "2.2320714274285347"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "37.31768"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "84.61919440000001"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "96.97139089999999"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "123.21704456"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "29.121199"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "97.92461460000003"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "115.9010543"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "152.88410978000002"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineC_surface\nframeCount           min 114.0,   median 118.0,   max 120.0\nframeDurationCpuMs   P50   37.3,   P90   84.6,   P95   97.0,   P99  123.2\nframeOverrunMs       P50   29.1,   P90   97.9,   P95  115.9,   P99  152.9\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineC_surface\nframeCount           [min 114.0](file://EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace),   [median 118.0](file://EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace),   [max 120.0](file://EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace)\nframeDurationCpuMs   P50   37.3,   P90   84.6,   P95   97.0,   P99  123.2\nframeOverrunMs       P50   29.1,   P90   97.9,   P95  115.9,   P99  152.9\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace) [1](file://EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace) [2](file://EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace) [3](file://EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace) [4](file://EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace) [5](file://EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace) [6](file://EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace) [7](file://EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "118.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "114.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "2.2320714274285347"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "37.31768"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "84.61919440000001"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "96.97139089999999"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "123.21704456"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "29.121199"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "97.92461460000003"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "115.9010543"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "152.88410978000002"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineC_surface\nframeCount           min 114.0,   median 118.0,   max 120.0\nframeDurationCpuMs   P50   37.3,   P90   84.6,   P95   97.0,   P99  123.2\nframeOverrunMs       P50   29.1,   P90   97.9,   P95  115.9,   P99  152.9\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineC_surface\nframeCount           [min 114.0](file://EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace),   [median 118.0](file://EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace),   [max 120.0](file://EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace)\nframeDurationCpuMs   P50   37.3,   P90   84.6,   P95   97.0,   P99  123.2\nframeOverrunMs       P50   29.1,   P90   97.9,   P95  115.9,   P99  152.9\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineC_surface_iter000_2026-12-12-02-17-36.perfetto-trace) [1](file://EngineComparisonBenchmark_engineC_surface_iter001_2026-12-12-02-18-01.perfetto-trace) [2](file://EngineComparisonBenchmark_engineC_surface_iter002_2026-12-12-02-18-26.perfetto-trace) [3](file://EngineComparisonBenchmark_engineC_surface_iter003_2026-12-12-02-18-51.perfetto-trace) [4](file://EngineComparisonBenchmark_engineC_surface_iter004_2026-12-12-02-19-15.perfetto-trace) [5](file://EngineComparisonBenchmark_engineC_surface_iter005_2026-12-12-02-19-39.perfetto-trace) [6](file://EngineComparisonBenchmark_engineC_surface_iter006_2026-12-12-02-20-04.perfetto-trace) [7](file://EngineComparisonBenchmark_engineC_surface_iter007_2026-12-12-02-20-28.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+}
+test_result {
+  test_case {
+    test_class: "EngineComparisonBenchmark"
+    test_package: "com.supershade.benchmark"
+    test_method: "engineA_compose"
+    start_time {
+      seconds: 1797042056
+      nanos: 3000000
+    }
+    end_time {
+      seconds: 1797042279
+      nanos: 89000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.message"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/additionaltestoutput.benchmark.message_com.supershade.benchmark.EngineComparisonBenchmark.engineA_compose.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/logcat-com.supershade.benchmark.EngineComparisonBenchmark-engineA_compose.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/cpuinfo"
+    }
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "164.5"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "151.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "13.152267593732377"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "32.545567"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "73.61898840000002"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "82.8272881"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "104.23227528000004"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "23.298741"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "77.48278940000003"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "93.77135919999999"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "124.07617112000045"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineA_compose\nframeCount           min 151.0,   median 164.5,   max 189.0\nframeDurationCpuMs   P50   32.5,   P90   73.6,   P95   82.8,   P99  104.2\nframeOverrunMs       P50   23.3,   P90   77.5,   P95   93.8,   P99  124.1\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineA_compose\nframeCount           [min 151.0](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace),   [median 164.5](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace),   [max 189.0](file://EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace)\nframeDurationCpuMs   P50   32.5,   P90   73.6,   P95   82.8,   P99  104.2\nframeOverrunMs       P50   23.3,   P90   77.5,   P95   93.8,   P99  124.1\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace) [1](file://EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace) [2](file://EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace) [3](file://EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace) [4](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace) [5](file://EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace) [6](file://EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace) [7](file://EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "164.5"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "151.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "13.152267593732377"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "32.545567"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "73.61898840000002"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "82.8272881"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "104.23227528000004"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "23.298741"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "77.48278940000003"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "93.77135919999999"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "124.07617112000045"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineA_compose\nframeCount           min 151.0,   median 164.5,   max 189.0\nframeDurationCpuMs   P50   32.5,   P90   73.6,   P95   82.8,   P99  104.2\nframeOverrunMs       P50   23.3,   P90   77.5,   P95   93.8,   P99  124.1\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineA_compose\nframeCount           [min 151.0](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace),   [median 164.5](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace),   [max 189.0](file://EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace)\nframeDurationCpuMs   P50   32.5,   P90   73.6,   P95   82.8,   P99  104.2\nframeOverrunMs       P50   23.3,   P90   77.5,   P95   93.8,   P99  124.1\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace) [1](file://EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace) [2](file://EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace) [3](file://EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace) [4](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace) [5](file://EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace) [6](file://EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace) [7](file://EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "164.5"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "151.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "13.152267593732377"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "32.545567"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "73.61898840000002"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "82.8272881"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "104.23227528000004"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "23.298741"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "77.48278940000003"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "93.77135919999999"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "124.07617112000045"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineA_compose\nframeCount           min 151.0,   median 164.5,   max 189.0\nframeDurationCpuMs   P50   32.5,   P90   73.6,   P95   82.8,   P99  104.2\nframeOverrunMs       P50   23.3,   P90   77.5,   P95   93.8,   P99  124.1\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineA_compose\nframeCount           [min 151.0](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace),   [median 164.5](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace),   [max 189.0](file://EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace)\nframeDurationCpuMs   P50   32.5,   P90   73.6,   P95   82.8,   P99  104.2\nframeOverrunMs       P50   23.3,   P90   77.5,   P95   93.8,   P99  124.1\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace) [1](file://EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace) [2](file://EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace) [3](file://EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace) [4](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace) [5](file://EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace) [6](file://EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace) [7](file://EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "164.5"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "151.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "13.152267593732377"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "32.545567"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "73.61898840000002"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "82.8272881"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "104.23227528000004"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "23.298741"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "77.48278940000003"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "93.77135919999999"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "124.07617112000045"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineA_compose\nframeCount           min 151.0,   median 164.5,   max 189.0\nframeDurationCpuMs   P50   32.5,   P90   73.6,   P95   82.8,   P99  104.2\nframeOverrunMs       P50   23.3,   P90   77.5,   P95   93.8,   P99  124.1\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineA_compose\nframeCount           [min 151.0](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace),   [median 164.5](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace),   [max 189.0](file://EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace)\nframeDurationCpuMs   P50   32.5,   P90   73.6,   P95   82.8,   P99  104.2\nframeOverrunMs       P50   23.3,   P90   77.5,   P95   93.8,   P99  124.1\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineA_compose_iter000_2026-12-12-02-21-21.perfetto-trace) [1](file://EngineComparisonBenchmark_engineA_compose_iter001_2026-12-12-02-21-46.perfetto-trace) [2](file://EngineComparisonBenchmark_engineA_compose_iter002_2026-12-12-02-22-11.perfetto-trace) [3](file://EngineComparisonBenchmark_engineA_compose_iter003_2026-12-12-02-22-35.perfetto-trace) [4](file://EngineComparisonBenchmark_engineA_compose_iter004_2026-12-12-02-23-00.perfetto-trace) [5](file://EngineComparisonBenchmark_engineA_compose_iter005_2026-12-12-02-23-25.perfetto-trace) [6](file://EngineComparisonBenchmark_engineA_compose_iter006_2026-12-12-02-23-50.perfetto-trace) [7](file://EngineComparisonBenchmark_engineA_compose_iter007_2026-12-12-02-24-14.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+}
+test_result {
+  test_case {
+    test_class: "EngineComparisonBenchmark"
+    test_package: "com.supershade.benchmark"
+    test_method: "engineB_views"
+    start_time {
+      seconds: 1797042282
+      nanos: 95000000
+    }
+    end_time {
+      seconds: 1797042506
+      nanos: 972000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.message"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/additionaltestoutput.benchmark.message_com.supershade.benchmark.EngineComparisonBenchmark.engineB_views.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/logcat-com.supershade.benchmark.EngineComparisonBenchmark-engineB_views.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/cpuinfo"
+    }
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "209.5"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "180.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "15.263752581103471"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "59.741376"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "95.2534422"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "103.65980579999996"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "125.56504384000013"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "56.532094"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "115.4934016"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "125.85364999999996"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "153.84226696000002"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineB_views\nframeCount           min 180.0,   median 209.5,   max 218.0\nframeDurationCpuMs   P50   59.7,   P90   95.3,   P95  103.7,   P99  125.6\nframeOverrunMs       P50   56.5,   P90  115.5,   P95  125.9,   P99  153.8\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineB_views\nframeCount           [min 180.0](file://EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace),   [median 209.5](file://EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace),   [max 218.0](file://EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace)\nframeDurationCpuMs   P50   59.7,   P90   95.3,   P95  103.7,   P99  125.6\nframeOverrunMs       P50   56.5,   P90  115.5,   P95  125.9,   P99  153.8\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace) [1](file://EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace) [2](file://EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace) [3](file://EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace) [4](file://EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace) [5](file://EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace) [6](file://EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace) [7](file://EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "209.5"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "180.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "15.263752581103471"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "59.741376"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "95.2534422"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "103.65980579999996"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "125.56504384000013"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "56.532094"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "115.4934016"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "125.85364999999996"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "153.84226696000002"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineB_views\nframeCount           min 180.0,   median 209.5,   max 218.0\nframeDurationCpuMs   P50   59.7,   P90   95.3,   P95  103.7,   P99  125.6\nframeOverrunMs       P50   56.5,   P90  115.5,   P95  125.9,   P99  153.8\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineB_views\nframeCount           [min 180.0](file://EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace),   [median 209.5](file://EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace),   [max 218.0](file://EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace)\nframeDurationCpuMs   P50   59.7,   P90   95.3,   P95  103.7,   P99  125.6\nframeOverrunMs       P50   56.5,   P90  115.5,   P95  125.9,   P99  153.8\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace) [1](file://EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace) [2](file://EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace) [3](file://EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace) [4](file://EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace) [5](file://EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace) [6](file://EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace) [7](file://EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "209.5"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "180.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "15.263752581103471"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "59.741376"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "95.2534422"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "103.65980579999996"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "125.56504384000013"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "56.532094"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "115.4934016"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "125.85364999999996"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "153.84226696000002"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineB_views\nframeCount           min 180.0,   median 209.5,   max 218.0\nframeDurationCpuMs   P50   59.7,   P90   95.3,   P95  103.7,   P99  125.6\nframeOverrunMs       P50   56.5,   P90  115.5,   P95  125.9,   P99  153.8\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineB_views\nframeCount           [min 180.0](file://EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace),   [median 209.5](file://EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace),   [max 218.0](file://EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace)\nframeDurationCpuMs   P50   59.7,   P90   95.3,   P95  103.7,   P99  125.6\nframeOverrunMs       P50   56.5,   P90  115.5,   P95  125.9,   P99  153.8\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace) [1](file://EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace) [2](file://EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace) [3](file://EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace) [4](file://EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace) [5](file://EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace) [6](file://EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace) [7](file://EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "209.5"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "180.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "15.263752581103471"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "59.741376"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "95.2534422"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "103.65980579999996"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "125.56504384000013"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "56.532094"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "115.4934016"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "125.85364999999996"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "153.84226696000002"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineB_views\nframeCount           min 180.0,   median 209.5,   max 218.0\nframeDurationCpuMs   P50   59.7,   P90   95.3,   P95  103.7,   P99  125.6\nframeOverrunMs       P50   56.5,   P90  115.5,   P95  125.9,   P99  153.8\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nEngineComparisonBenchmark_engineB_views\nframeCount           [min 180.0](file://EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace),   [median 209.5](file://EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace),   [max 218.0](file://EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace)\nframeDurationCpuMs   P50   59.7,   P90   95.3,   P95  103.7,   P99  125.6\nframeOverrunMs       P50   56.5,   P90  115.5,   P95  125.9,   P99  153.8\nTraces: Iteration [0](file://EngineComparisonBenchmark_engineB_views_iter000_2026-12-12-02-25-07.perfetto-trace) [1](file://EngineComparisonBenchmark_engineB_views_iter001_2026-12-12-02-25-32.perfetto-trace) [2](file://EngineComparisonBenchmark_engineB_views_iter002_2026-12-12-02-25-56.perfetto-trace) [3](file://EngineComparisonBenchmark_engineB_views_iter003_2026-12-12-02-26-22.perfetto-trace) [4](file://EngineComparisonBenchmark_engineB_views_iter004_2026-12-12-02-26-46.perfetto-trace) [5](file://EngineComparisonBenchmark_engineB_views_iter005_2026-12-12-02-27-11.perfetto-trace) [6](file://EngineComparisonBenchmark_engineB_views_iter006_2026-12-12-02-27-36.perfetto-trace) [7](file://EngineComparisonBenchmark_engineB_views_iter007_2026-12-12-02-28-02.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+}
+platform_error {
+  errors {
+    summary {
+      namespace {
+        namespace: "com.google.testing.platform"
+      }
+      error_code: 2002
+      error_name: "PLUGIN_ERROR"
+      error_classification: "TEST"
+      error_message: "Exception thrown during onAfterAll invocation of plugin AndroidTestApkInstallerPlugin: device offline"
+      stack_trace: "com.google.testing.platform.api.plugin.PluginException: ErrorName: PLUGIN_ERROR\nNameSpace: com.google.testing.platform\nErrorCode: 2002\nErrorType: TEST\nMessage: Exception thrown during onAfterAll invocation of plugin AndroidTestApkInstallerPlugin: device offline\n\tat com.google.testing.platform.plugin.PluginLifecycleKt.invokeOrThrow(PluginLifecycle.kt:561)\n\tat com.google.testing.platform.plugin.PluginLifecycleKt.invokeOrThrow$default(PluginLifecycle.kt:519)\n\tat com.google.testing.platform.plugin.PluginLifecycle$onAfterAll$1$1$1.invoke(PluginLifecycle.kt:388)\n\tat com.google.testing.platform.plugin.PluginLifecycle$onAfterAll$1$1$1.invoke(PluginLifecycle.kt:385)\n\tat com.google.testing.platform.lib.cancellation.ProcessCancellationContext.runWithTimeoutDuringCancellation(ProcessCancellationContext.kt:182)\n\tat com.google.testing.platform.plugin.PluginLifecycle$onAfterAll$1$1.invoke(PluginLifecycle.kt:385)\n\tat com.google.testing.platform.plugin.PluginLifecycle$onAfterAll$1$1.invoke(PluginLifecycle.kt:381)\n\tat com.google.testing.platform.core.telemetry.common.noop.NoopDiagnosticsScope.recordEvent(NoopDiagnosticsScope.kt:35)\n\tat com.google.testing.platform.core.telemetry.SequentialEventRecordRequest.record$java_com_google_testing_platform_core_telemetry_telemetry_api(EventRecordRequest.kt:71)\n\tat com.google.testing.platform.core.telemetry.DiagnosticsExtKt.record(DiagnosticsExt.kt:27)\n\tat com.google.testing.platform.core.telemetry.TelemetryKt.createEvent(Telemetry.kt:60)\n\tat com.google.testing.platform.plugin.PluginLifecycle.onAfterAll(PluginLifecycle.kt:378)\n\tat com.google.testing.platform.executor.SingleDeviceExecutor.execute(SingleDeviceExecutor.kt:190)\n\tat com.google.testing.platform.RunnerImpl.run(RunnerImpl.kt:132)\n\tat com.google.testing.platform.server.strategy.NonInteractiveServerStrategy$run$exitCode$1$2.invoke(NonInteractiveServerStrategy.kt:126)\n\tat com.google.testing.platform.server.strategy.NonInteractiveServerStrategy$run$exitCode$1$2.invoke(NonInteractiveServerStrategy.kt:126)\n\tat com.google.testing.platform.core.telemetry.common.noop.NoopDiagnosticsScope.recordEvent(NoopDiagnosticsScope.kt:35)\n\tat com.google.testing.platform.core.telemetry.SequentialEventRecordRequest.record$java_com_google_testing_platform_core_telemetry_telemetry_api(EventRecordRequest.kt:71)\n\tat com.google.testing.platform.core.telemetry.DiagnosticsExtKt.record(DiagnosticsExt.kt:27)\n\tat com.google.testing.platform.core.telemetry.TelemetryKt.createEvent(Telemetry.kt:60)\n\tat com.google.testing.platform.server.strategy.NonInteractiveServerStrategy.run(NonInteractiveServerStrategy.kt:123)\n\tat com.google.testing.platform.main.MainKt$main$3.invokeSuspend(Main.kt:74)\n\tat kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)\n\tat kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)\n\tat java.base/java.lang.Thread.run(Thread.java:1583)\nCaused by: com.android.ddmlib.AdbCommandRejectedException: device offline\n\tat com.android.ddmlib.AdbHelper.setDevice(AdbHelper.java:967)\n\tat com.android.ddmlib.AdbHelper.setDevice(AdbHelper.java:986)\n\tat com.android.ddmlib.internal.DeviceImpl.lambda$executeRemoteCommand$18(DeviceImpl.java:785)\n\tat com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)\n\tat com.android.ddmlib.internal.DeviceImpl.executeRemoteCommand(DeviceImpl.java:755)\n\tat com.android.ddmlib.internal.DeviceImpl.lambda$executeRemoteCommand$15(DeviceImpl.java:618)\n\tat com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)\n\tat com.android.ddmlib.internal.DeviceImpl.executeRemoteCommand(DeviceImpl.java:615)\n\tat com.android.ddmlib.internal.DeviceImpl.lambda$executeShellCommand$14(DeviceImpl.java:573)\n\tat com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)\n\tat com.android.ddmlib.internal.DeviceImpl.executeShellCommand(DeviceImpl.java:570)\n\tat com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDevice.executeShellCommand(DdmlibAndroidDevice.kt)\n\tat com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDeviceController$executeAsync$deferred$1.invokeSuspend(DdmlibAndroidDeviceController.kt:171)\n\tat kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)\n\tat kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)\n\tat kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)\n\tat kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)\n\tat kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)\n\tat kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)\n"
+    }
+    cause {
+      summary {
+        error_message: "device offline"
+        stack_trace: "com.android.ddmlib.AdbCommandRejectedException: device offline\n\tat com.android.ddmlib.AdbHelper.setDevice(AdbHelper.java:967)\n\tat com.android.ddmlib.AdbHelper.setDevice(AdbHelper.java:986)\n\tat com.android.ddmlib.internal.DeviceImpl.lambda$executeRemoteCommand$18(DeviceImpl.java:785)\n\tat com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)\n\tat com.android.ddmlib.internal.DeviceImpl.executeRemoteCommand(DeviceImpl.java:755)\n\tat com.android.ddmlib.internal.DeviceImpl.lambda$executeRemoteCommand$15(DeviceImpl.java:618)\n\tat com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)\n\tat com.android.ddmlib.internal.DeviceImpl.executeRemoteCommand(DeviceImpl.java:615)\n\tat com.android.ddmlib.internal.DeviceImpl.lambda$executeShellCommand$14(DeviceImpl.java:573)\n\tat com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)\n\tat com.android.ddmlib.internal.DeviceImpl.executeShellCommand(DeviceImpl.java:570)\n\tat com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDevice.executeShellCommand(DdmlibAndroidDevice.kt)\n\tat com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDeviceController$executeAsync$deferred$1.invokeSuspend(DdmlibAndroidDeviceController.kt:171)\n\tat kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)\n\tat kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)\n\tat kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)\n\tat kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)\n\tat kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)\n\tat kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)\n"
+      }
+    }
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

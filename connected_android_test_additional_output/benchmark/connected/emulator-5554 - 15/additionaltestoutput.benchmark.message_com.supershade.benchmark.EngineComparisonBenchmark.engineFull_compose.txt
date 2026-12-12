@@ -1,0 +1,11 @@
+WARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+EngineComparisonBenchmark_engineFull_compose
+frameCount           [min 151.0](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace),   [median 156.0](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace),   [max 218.0](file://EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace)
+frameDurationCpuMs   P50   44.5,   P90  103.7,   P95  133.7,   P99  216.5
+frameOverrunMs       P50   36.8,   P90  135.4,   P95  183.5,   P99  287.1
+Traces: Iteration [0](file://EngineComparisonBenchmark_engineFull_compose_iter000_2026-12-12-02-13-38.perfetto-trace) [1](file://EngineComparisonBenchmark_engineFull_compose_iter001_2026-12-12-02-14-11.perfetto-trace) [2](file://EngineComparisonBenchmark_engineFull_compose_iter002_2026-12-12-02-14-38.perfetto-trace) [3](file://EngineComparisonBenchmark_engineFull_compose_iter003_2026-12-12-02-15-03.perfetto-trace) [4](file://EngineComparisonBenchmark_engineFull_compose_iter004_2026-12-12-02-15-28.perfetto-trace) [5](file://EngineComparisonBenchmark_engineFull_compose_iter005_2026-12-12-02-15-53.perfetto-trace) [6](file://EngineComparisonBenchmark_engineFull_compose_iter006_2026-12-12-02-16-18.perfetto-trace) [7](file://EngineComparisonBenchmark_engineFull_compose_iter007_2026-12-12-02-16-43.perfetto-trace)

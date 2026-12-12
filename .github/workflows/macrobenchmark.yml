@@ -7,10 +7,10 @@ on:
         description: 'Branch or commit to test'
         required: true
         default: 'exp/1.2'
-      suite:
-        description: 'all, lifecycle, benchmarks or profile'
+      suites:
+        description: 'JSON list of suites: lifecycle, benchmarks, engines, profile'
         required: true
-        default: 'all'
+        default: '["lifecycle","benchmarks","profile"]'
 
 permissions:
   contents: write
@@ -19,6 +19,10 @@ jobs:
   macro:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: ${{ fromJSON(inputs.suites) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,7 +57,7 @@ jobs:
           profile: Nexus 4
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash scripts/ci/run_macro.sh "${{ inputs.suite }}"
+          script: bash scripts/ci/run_macro.sh "${{ matrix.suite }}"
 
       - name: Summarise
         if: always()
@@ -69,7 +73,7 @@ jobs:
       - name: Publish results to a branch
         if: always()
         run: |
-          BR="macro-results/${{ github.run_number }}"
+          BR="macro-results/${{ github.run_number }}-${{ matrix.suite }}"
           cd macro-out
           git init -q -b "$BR"
           git -c user.name=ci -c user.email=ci@localhost add -A

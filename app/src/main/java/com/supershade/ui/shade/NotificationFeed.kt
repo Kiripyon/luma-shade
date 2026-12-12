@@ -317,7 +317,7 @@ fun FeedSectionHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = 6.dp),
+            .padding(horizontal = 6.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -735,7 +735,7 @@ fun NotificationFeed(
         LazyColumn(
             modifier = modifier.fillMaxWidth(),
             contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = if (compact) 4.dp else 6.dp, bottom = 68.dp),
-            verticalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 8.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 4.dp),
         ) {
             item(key = "feed_header_row") {
                 Row(
@@ -759,16 +759,6 @@ fun NotificationFeed(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        HeaderActionButton(
-                            icon = Icons.Default.Search,
-                            label = "Search",
-                            isPrimary = isSearchExpanded,
-                            onClick = {
-                                haptics.sheetDetent()
-                                isSearchExpanded = !isSearchExpanded
-                                if (!isSearchExpanded) searchQuery = ""
-                            },
-                        )
 
                         HeaderActionButton(
                             icon = Icons.Default.History,
@@ -828,7 +818,7 @@ fun NotificationFeed(
             }
 
             sections.forEach { section ->
-                if (sections.size > 1 || section.type == FeedSectionType.PINNED || section.type == FeedSectionType.CONVERSATIONS) {
+                if (sections.size > 1 && (section.type == FeedSectionType.PINNED || section.type == FeedSectionType.SILENT)) {
                     item(key = "section_header_${section.type.name}") {
                         FeedSectionHeader(section = section, theme = shadeTheme)
                     }
@@ -942,7 +932,7 @@ fun TogetherNotificationFeed(
                         stiffness = Spring.StiffnessMediumLow,
                     )
                 ),
-            verticalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 8.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 4.dp),
         ) {
             // Header row
             Row(
@@ -966,16 +956,6 @@ fun TogetherNotificationFeed(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    HeaderActionButton(
-                        icon = Icons.Default.Search,
-                        label = "Search",
-                        isPrimary = isSearchExpanded,
-                        onClick = {
-                            haptics.sheetDetent()
-                            isSearchExpanded = !isSearchExpanded
-                            if (!isSearchExpanded) searchQuery = ""
-                        },
-                    )
 
                     HeaderActionButton(
                         icon = Icons.Default.History,
@@ -1032,7 +1012,7 @@ fun TogetherNotificationFeed(
 
             // Notification groups organized by sections (Column, not LazyColumn)
             sections.forEach { section ->
-                if (sections.size > 1 || section.type == FeedSectionType.PINNED || section.type == FeedSectionType.CONVERSATIONS) {
+                if (sections.size > 1 && (section.type == FeedSectionType.PINNED || section.type == FeedSectionType.SILENT)) {
                     FeedSectionHeader(section = section, theme = shadeTheme)
                 }
                 section.groups.forEach { group ->

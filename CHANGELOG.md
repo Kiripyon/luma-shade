@@ -5,6 +5,40 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.2.0-beta.1] — 2026-12-12 — Native Feel (beta)
+
+Built on 1.1. Focus: perceived responsiveness, native-quality motion and real-device
+measurement. No design changes. Full audit: `docs/PERFORMANCE-1.2.md`.
+
+### Motion
+- Separate springs for opening, closing, system dismissals (Home/Recents/app launch:
+  faster, no overshoot) and Quick Settings expand/collapse (no bounce).
+- Gentle rubber-band stretch when pulling past fully open.
+- Interrupting an animation keeps its speed as well as its position.
+- The hidden shade starts preparing the moment your finger touches the top edge.
+
+### Haptics (previously not working at all)
+- System-standard haptics for tile toggles, slider detents, long presses, the
+  open/close commit point and expand/collapse. No vibration permission; follows
+  Android's touch-feedback setting; can be turned off in Performance & Motion.
+
+### System integration
+- Never opens over the lock screen (1.1 could open invisibly underneath it).
+- Recovers cleanly if Android removes the overlay (e.g. overlay permission revoked).
+- Keyboard resizes the shade instead of covering inline replies.
+
+### Diagnostics
+- Settings → Developer diagnostics (off by default): record, use the shade, export a
+  sanitised performance report (frame timing, missed deadlines, P50–P99, gesture and
+  overlay latency, refresh rates, memory, lifecycle and dismissal events, fold state).
+
+### Testing & build
+- Macrobenchmark suite (FrameTimeline frame overruns per preset, blur on/off, warm/cold),
+  gesture/lifecycle regression tests, generated Baseline Profile, unit-tested physics.
+- Versioned stable/beta releases with monotonic version codes and rollback builds.
+
+---
+
 ## [1.1.0] — 2026-12-12 — Fluid Update (Luma Shade)
 
 Focus: responsiveness and fluidity. No new shade features; appearance unchanged.

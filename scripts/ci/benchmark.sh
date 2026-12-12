@@ -56,6 +56,9 @@ SB=$(sh dumpsys window | grep -oE 'type=statusBars frame=\[0,0\]\[[0-9]+,[0-9]+\
 SB=${SB:-140}
 read -r W H < <(sh wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | tr 'x' ' ')
 CX=$((W / 2))
+NAV=$(sh dumpsys window | grep -oE 'type=navigationBars frame=\[0,[0-9]+\]\[[0-9]+,[0-9]+\]' | head -1 | grep -oE '\[0,[0-9]+\]' | grep -oE '[0-9]+\]' | tr -d ']')
+NAV=$(( ${NAV:-$((H - 96))} ))
+NAV=$((H - NAV))
 log "status bar ${SB}px, screen ${W}x${H}"
 
 open_shade() { sh cmd activity broadcast -a com.lumashade.personal.action.OPEN_SHADE -n $RECEIVER >/dev/null; }
@@ -91,7 +94,9 @@ for i in $(seq 1 6); do
   sleep 3
   [ "$i" = 1 ] && adb exec-out screencap -p > "$OUT/shots/drag-open.png"
   dump_frames "dragopen-$i"
-  sh input swipe $CX $((H * 85 / 100)) $CX $((H * 25 / 100)) 160
+  # Start on the bottom handle row (just above the navigation bar): the panel's own
+  # close affordance. Swipes that start on the list scroll it first, by design.
+  sh input swipe $CX $((H - NAV - 40)) $CX $((H * 25 / 100)) 160
   sleep 2.5
   [ "$i" = 1 ] && adb exec-out screencap -p > "$OUT/shots/drag-closed.png"
   dump_frames "dragclose-$i"

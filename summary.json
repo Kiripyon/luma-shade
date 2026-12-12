@@ -1,0 +1,18 @@
+{
+  "label": "baseline-1.0-release",
+  "open-back": {
+    "frames": 0
+  },
+  "drag": {
+    "frames": 0
+  },
+  "rapid": {
+    "frames": 0
+  },
+  "trigger_to_first_frame_ms_median": null,
+  "trigger_to_settled_ms_median": null,
+  "latency_samples": 0,
+  "pss_mb": 68.3,
+  "idle_cpu_ticks_30s": 0,
+  "crashes": 0
+}

@@ -1,0 +1,51 @@
+{
+  "label": "baseline-1.0-release",
+  "scenarios": {
+    "open (broadcast)": {
+      "frames": 39,
+      "over_16ms_pct": 100.0,
+      "over_33ms_pct": 100.0,
+      "p50_ms": 150,
+      "p90_ms": 850,
+      "p99_ms": 1050
+    },
+    "close (Back)": {
+      "frames": 30,
+      "over_16ms_pct": 100.0,
+      "over_33ms_pct": 93.3,
+      "p50_ms": 65,
+      "p90_ms": 117,
+      "p99_ms": 150
+    },
+    "drag open": {
+      "frames": 33,
+      "over_16ms_pct": 100.0,
+      "over_33ms_pct": 97.0,
+      "p50_ms": 101,
+      "p90_ms": 150,
+      "p99_ms": 350
+    },
+    "swipe-up close": {
+      "frames": 73,
+      "over_16ms_pct": 100.0,
+      "over_33ms_pct": 91.8,
+      "p50_ms": 65,
+      "p90_ms": 150,
+      "p99_ms": 600
+    },
+    "rapid open/close": {
+      "frames": 56,
+      "over_16ms_pct": 100.0,
+      "over_33ms_pct": 100.0,
+      "p50_ms": 85,
+      "p90_ms": 150,
+      "p99_ms": 250
+    }
+  },
+  "trigger_to_first_frame_ms_median": 506.6,
+  "trigger_to_settled_ms_median": 644.7,
+  "latency_samples": 8,
+  "pss_mb": 52.4,
+  "idle_cpu_ticks_30s": 0,
+  "crashes": 0
+}

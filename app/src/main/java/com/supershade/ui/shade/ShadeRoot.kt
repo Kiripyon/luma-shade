@@ -261,6 +261,41 @@ fun ShadeRoot(
     val isTogether = state.splitGestureMode.isTogether
     val activePanel = state.activePanel
 
+    // Two-step Quick Settings (One UI): the first swipe opens the quick panel; a second,
+    // deliberate pull (56 dp, or a downward flick) expands the full tile grid, and pulling
+    // up collapses it before a further swipe closes the shade. At most one change per
+    // gesture, so a single swipe can never flip back and forth.
+    val qsPullThresholdPx = with(androidx.compose.ui.platform.LocalDensity.current) { 56.dp.toPx() }
+    val qsFlingPx = with(androidx.compose.ui.platform.LocalDensity.current) { 600.dp.toPx() }
+    val qsPull = remember { QsPullTracker() }
+    fun qsPullBy(delta: Float, expanded: Boolean): Boolean {
+        if (qsPull.fired) return true
+        if (!expanded) {
+            if (delta < 0f && qsPull.acc <= 0f) return false
+            qsPull.acc = (qsPull.acc + delta).coerceAtLeast(0f)
+            if (qsPull.acc >= qsPullThresholdPx) {
+                haptics.sheetDetent(); viewModel.setQsExpanded(true); qsPull.fired = true
+            }
+        } else {
+            if (delta > 0f && qsPull.acc >= 0f) return false
+            qsPull.acc = (qsPull.acc + delta).coerceAtMost(0f)
+            if (qsPull.acc <= -qsPullThresholdPx) {
+                haptics.sheetDetent(); viewModel.setQsExpanded(false); qsPull.fired = true
+            }
+        }
+        return true
+    }
+    fun qsPullRelease(velocity: Float, expanded: Boolean) {
+        if (!qsPull.fired) {
+            if (!expanded && velocity > qsFlingPx && qsPull.acc > 0f) {
+                haptics.sheetDetent(); viewModel.setQsExpanded(true)
+            } else if (expanded && velocity < -qsFlingPx && qsPull.acc < 0f) {
+                haptics.sheetDetent(); viewModel.setQsExpanded(false)
+            }
+        }
+        qsPull.reset()
+    }
+
     val nestedScrollConnection = remember(isTogether, isQsExpanded, activePanel, isEditingTiles) {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
@@ -272,10 +307,10 @@ fun ShadeRoot(
                     motion.dragBy(dy)
                     return Offset(0f, dy)
                 }
-                // Swiping UP in Together mode while Quick Settings is expanded:
-                if (dy < -12f && isTogether && isQsExpanded) {
-                    haptics.sheetDetent()
-                    viewModel.setQsExpanded(false)
+                // Swiping UP in Together mode while Quick Settings is expanded collapses
+                // it first (after a deliberate pull), before the list or panel moves.
+                if (dy < 0f && isTogether && isQsExpanded && source == NestedScrollSource.UserInput) {
+                    qsPullBy(dy, expanded = true)
                     return Offset(0f, dy)
                 }
                 return Offset.Zero
@@ -284,10 +319,10 @@ fun ShadeRoot(
             override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
                 if (isEditingTiles) return Offset.Zero
                 val dy = available.y
-                // Pulled down in Together mode: expand Quick Settings
-                if (dy > 20f && isTogether && !isQsExpanded) {
-                    haptics.sheetDetent()
-                    viewModel.setQsExpanded(true)
+                // Pulled down past the top of the list in Together mode: second step,
+                // expand Quick Settings once the pull is deliberate.
+                if (dy > 0f && isTogether && !isQsExpanded && source == NestedScrollSource.UserInput) {
+                    qsPullBy(dy, expanded = false)
                     return Offset(0f, dy)
                 }
                 // Upward scroll the list could not use (it is at its end, or too short to
@@ -302,10 +337,13 @@ fun ShadeRoot(
 
             override suspend fun onPreFling(available: Velocity): Velocity {
                 if (motion.isDragging) {
+                    qsPull.reset()
                     motion.endDrag(available.y)
                     return available
                 }
-                return Velocity.Zero
+                val consumedByQs = qsPull.fired || qsPull.acc != 0f
+                if (isTogether) qsPullRelease(available.y, isQsExpanded) else qsPull.reset()
+                return if (consumedByQs) available else Velocity.Zero
             }
         }
     }
@@ -422,9 +460,26 @@ fun ShadeRoot(
                             .draggable(
                                 orientation = Orientation.Vertical,
                                 enabled = !isEditingTiles,
-                                state = rememberDraggableState { delta -> motion.dragBy(delta) },
-                                onDragStarted = { motion.beginCloseDrag() },
-                                onDragStopped = { velocity -> motion.endDrag(velocity) },
+                                state = rememberDraggableState { delta ->
+                                    if (!motion.isDragging) {
+                                        // Together mode: pulls on the open shade's header first
+                                        // serve the two-step Quick Settings gesture.
+                                        if (isTogether && motion.isSettledOpen && qsPullBy(delta, isQsExpanded)) {
+                                            return@rememberDraggableState
+                                        }
+                                        motion.beginCloseDrag()
+                                    }
+                                    motion.dragBy(delta)
+                                },
+                                onDragStarted = { qsPull.reset() },
+                                onDragStopped = { velocity ->
+                                    if (motion.isDragging) {
+                                        qsPull.reset()
+                                        motion.endDrag(velocity)
+                                    } else {
+                                        qsPullRelease(velocity, isQsExpanded)
+                                    }
+                                },
                             ),
                     ) {
                         if (backdropTheme == BackdropTheme.LIQUID_GLASS) {
@@ -535,20 +590,20 @@ fun ShadeRoot(
                                                 state = rememberDraggableState { delta ->
                                                     if (motion.isDragging) {
                                                         motion.dragBy(delta)
-                                                    } else if (delta > 10f && !isQsExpanded) {
-                                                        haptics.sheetDetent()
-                                                        viewModel.setQsExpanded(true)
-                                                    } else if (delta < -10f && isQsExpanded) {
-                                                        haptics.sheetDetent()
-                                                        viewModel.setQsExpanded(false)
-                                                    } else if (delta < 0f && !isQsExpanded) {
+                                                    } else if (!qsPullBy(delta, isQsExpanded) && delta < 0f && !isQsExpanded) {
                                                         // Swipe up on collapsed tiles closes the shade.
                                                         motion.beginCloseDrag()
                                                         motion.dragBy(delta)
                                                     }
                                                 },
+                                                onDragStarted = { qsPull.reset() },
                                                 onDragStopped = { velocity ->
-                                                    if (motion.isDragging) motion.endDrag(velocity)
+                                                    if (motion.isDragging) {
+                                                        qsPull.reset()
+                                                        motion.endDrag(velocity)
+                                                    } else {
+                                                        qsPullRelease(velocity, isQsExpanded)
+                                                    }
                                                 },
                                             )
                                     ) {
@@ -572,6 +627,7 @@ fun ShadeRoot(
                                     )
 
                                     state.media?.let { media ->
+ SwipeToDismissMedia(onDismiss = { viewModel.dismissMedia() }) {
                                         PixelMediaCard(
                                                 media = media,
                                                 onPlayPause = { viewModel.mediaPlayPause() },
@@ -582,6 +638,7 @@ fun ShadeRoot(
                                                 onToggleCollapse = { mediaCollapsed = !mediaCollapsed },
                                             )
                                     }
+}
                                 } else {
                                     // ── One UI Layout in Together Mode ──
                                     // Compact QS row (always visible at top, draggable to expand/collapse with spring physics)
@@ -594,20 +651,20 @@ fun ShadeRoot(
                                                 state = rememberDraggableState { delta ->
                                                     if (motion.isDragging) {
                                                         motion.dragBy(delta)
-                                                    } else if (delta > 10f && !isQsExpanded) {
-                                                        haptics.sheetDetent()
-                                                        viewModel.setQsExpanded(true)
-                                                    } else if (delta < -10f && isQsExpanded) {
-                                                        haptics.sheetDetent()
-                                                        viewModel.setQsExpanded(false)
-                                                    } else if (delta < 0f && !isQsExpanded) {
+                                                    } else if (!qsPullBy(delta, isQsExpanded) && delta < 0f && !isQsExpanded) {
                                                         // Swipe up on collapsed tiles closes the shade.
                                                         motion.beginCloseDrag()
                                                         motion.dragBy(delta)
                                                     }
                                                 },
+                                                onDragStarted = { qsPull.reset() },
                                                 onDragStopped = { velocity ->
-                                                    if (motion.isDragging) motion.endDrag(velocity)
+                                                    if (motion.isDragging) {
+                                                        qsPull.reset()
+                                                        motion.endDrag(velocity)
+                                                    } else {
+                                                        qsPullRelease(velocity, isQsExpanded)
+                                                    }
                                                 },
                                             )
                                     ) {
@@ -672,6 +729,7 @@ fun ShadeRoot(
 
                                     // Media card
                                     state.media?.let { media ->
+ SwipeToDismissMedia(onDismiss = { viewModel.dismissMedia() }) {
                                         MediaCard(
                                                 media = media,
                                                 onPlayPause = { viewModel.mediaPlayPause() },
@@ -682,6 +740,7 @@ fun ShadeRoot(
                                                 onToggleCollapse = { mediaCollapsed = !mediaCollapsed },
                                             )
                                     }
+}
                                     AnimatedVisibility(
                                         visible = (state.theme == ShadeTheme.OneUI) && (isEditingTiles || (state.deviceControlMode == com.supershade.settings.DeviceControlMode.SHOW_ALWAYS) || (state.deviceControlMode == com.supershade.settings.DeviceControlMode.SHOW_WHEN_EXPANDED && isQsExpanded)),
                                         enter = expandVertically(spring(1f, 500f)) + fadeIn(tween(140)),
@@ -777,6 +836,7 @@ fun ShadeRoot(
                                     Column(modifier = Modifier.fillMaxSize()) {
                                         // Media playback card (if active)
                                     state.media?.let { media ->
+ SwipeToDismissMedia(onDismiss = { viewModel.dismissMedia() }) {
                                         if (state.theme == ShadeTheme.Pixel) {
                                             PixelMediaCard(
                                                 media = media,
@@ -799,6 +859,7 @@ fun ShadeRoot(
                                             )
                                         }
                                     }
+}
 
                                     // Notification category bar
                                     val showCategoriesSplit = state.showCategoryBar &&
@@ -884,6 +945,7 @@ fun ShadeRoot(
                                         )
 
                                         state.media?.let { media ->
+ SwipeToDismissMedia(onDismiss = { viewModel.dismissMedia() }) {
                                             PixelMediaCard(
                                                 media = media,
                                                 onPlayPause = { viewModel.mediaPlayPause() },
@@ -894,6 +956,7 @@ fun ShadeRoot(
                                                 onToggleCollapse = { mediaCollapsed = !mediaCollapsed },
                                             )
                                         }
+}
                                     } else {
                                         QuickSettingsGrid(
                                             tiles = state.tiles,
@@ -958,6 +1021,7 @@ fun ShadeRoot(
 
                                         // Media playback card (if active)
                                         state.media?.let { media ->
+ SwipeToDismissMedia(onDismiss = { viewModel.dismissMedia() }) {
                                             MediaCard(
                                                 media = media,
                                                 onPlayPause = { viewModel.mediaPlayPause() },
@@ -968,6 +1032,7 @@ fun ShadeRoot(
                                                 onToggleCollapse = { mediaCollapsed = !mediaCollapsed },
                                             )
                                         }
+}
                                     }
                                 }
                             }
@@ -1223,4 +1288,12 @@ fun ShadeRoot(
             )
         }
     }
+}
+
+
+/** Accumulated pull for the two-step Quick Settings gesture (one change per gesture). */
+private class QsPullTracker {
+    var acc = 0f
+    var fired = false
+    fun reset() { acc = 0f; fired = false }
 }

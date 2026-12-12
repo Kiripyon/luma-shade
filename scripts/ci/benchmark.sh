@@ -36,9 +36,14 @@ sleep 4
 sh input keyevent KEYCODE_HOME
 sh cmd statusbar add-tile $TILE || true
 sleep 2
-sh cmd statusbar click-tile $TILE || true
-sleep 4
-sh cmd statusbar collapse || true
+# The tile toggles "active"; retry until the service stays up (tile clicks can be dropped).
+for attempt in 1 2 3 4; do
+  sh cmd statusbar click-tile $TILE || true
+  sleep 5
+  sh cmd statusbar collapse || true
+  if sh dumpsys activity services $PKG | grep -q ShadeService; then break; fi
+  log "activation attempt $attempt did not start ShadeService"
+done
 
 for i in $(seq 1 6); do
   sh cmd notification post -S bigtext -t "Benchmark $i" "bench$i" \

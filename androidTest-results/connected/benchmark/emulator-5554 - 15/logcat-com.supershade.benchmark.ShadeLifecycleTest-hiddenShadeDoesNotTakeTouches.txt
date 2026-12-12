@@ -1,0 +1,600 @@
+12-12 04:53:28.446  4117  4137 I TestRunner: started: hiddenShadeDoesNotTakeTouches(com.supershade.benchmark.ShadeLifecycleTest)
+12-12 04:53:28.447  4117  4137 D UiDevice: Executing shell command: appops set com.lumashade.personal SYSTEM_ALERT_WINDOW allow
+12-12 04:53:28.455  4117  4137 D UiDevice: Executing shell command: cmd notification allow_listener com.lumashade.personal/com.supershade.service.NotificationCollector
+12-12 04:53:28.462  4117  4137 D UiDevice: Executing shell command: pm grant com.lumashade.personal android.permission.POST_NOTIFICATIONS
+12-12 04:53:28.463  4117  4137 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-12 04:53:28.469  4117  4137 D UiDevice: Executing shell command: wm dismiss-keyguard
+12-12 04:53:28.475  4117  4137 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.ACTIVATE -p com.lumashade.personal
+12-12 04:53:28.480   555  1667 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.ACTIVATE flg=0x400000 pkg=com.lumashade.personal }
+12-12 04:53:28.483  4154  4154 I LumaDiag: activated
+12-12 04:53:28.483   555   577 I ActivityManager: Broadcast completed: result=0
+12-12 04:53:28.483  4117  4137 D UiDevice: Executing shell command: dumpsys activity services com.lumashade.personal
+12-12 04:53:28.487  4117  4137 D UiDevice: Executing shell command: cmd statusbar collapse
+12-12 04:53:28.491  4117  4137 D UiDevice: Pressing home button.
+12-12 04:53:28.508   900   900 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 04:53:28.508   555   578 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10178, packageName = null, attributionTag = null, token = android.os.Binder@dffb3a0, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 04:53:28.510   900  2230 D KeyguardService: setOccluded(false)
+12-12 04:53:28.510   900  2230 D KeyguardViewMediator: setOccluded(false)
+12-12 04:53:28.510  1148  1148 W SplitSelectStateCtor: Missing session instanceIds
+12-12 04:53:28.510  1148  1148 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-12 04:53:28.510  1148  1148 D OverviewCommandHelper: clearing pending commands - size: 0
+12-12 04:53:28.510   900   900 D KeyguardViewMediator: handleSetOccluded(false)
+12-12 04:53:28.510   900   900 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-12 04:53:28.512  1148  1148 D StatsLog: LAUNCHER_ONRESUME
+12-12 04:53:28.513   555  1457 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: 	... 8 more
+12-12 04:53:28.513  1148  1735 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-12 04:53:28.521  1412  1557 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-12 04:53:28.521  1412  1557 I AiAiEcho: EchoTargets:
+12-12 04:53:28.521  1412  1557 I AiAiEcho: Filtered by AiAi flag check:
+12-12 04:53:28.521  1412  1557 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-12 04:53:28.521  1412  1557 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-12 04:53:28.521  1412  1557 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-12 04:53:28.521  1148  1181 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-12 04:53:28.525  1412  1557 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-12 04:53:28.526  1148  1148 D SsBaseTemplateCard: No text view can be set up
+12-12 04:53:28.526  1148  1148 D SsBaseTemplateCard: Passed-in item info is null
+12-12 04:53:28.526  1148  1148 D SsBaseTemplateCard: Passed-in item info is null
+12-12 04:53:28.526  1148  1148 D SsBaseTemplateCard: Passed-in item info is null
+12-12 04:53:28.526  1148  1148 I SsBaseTemplateCard: Secondary card pane is null
+12-12 04:53:28.530  1148  1148 D SearchTargetUtil: query= size=15
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=millennials old school habits,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=millennials old school habits searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 62a01aa1-eef3-4768-bf64-4b5313509ccc
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nvidia gaming pc deal costco,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=nvidia gaming pc deal costco searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f022cbd5-fb18-435e-9f22-683a270f945e
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=pete hegseth mark kelly,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=pete hegseth mark kelly searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 4ba77bf9-bd37-4917-a1aa-b10ed8014146
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nike kith air max 95,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=nike kith air max 95 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 9441abc8-b963-4e8e-b77a-6c33c19f771c
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=costco chocolate truffle cheesecake,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=costco chocolate truffle cheesecake searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 7e03a453-9aad-42ec-8d5b-2ba9339c648c
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=snow storm weather forecast,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=snow storm weather forecast searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 46089b12-d268-4b1e-971e-a23aa44fc64e
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nasa probe solar system edge,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=nasa probe solar system edge searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 3b62dd82-d694-431c-8494-9a2f2bd9cc41
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=slayer kerry king gta 6,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=slayer kerry king gta 6 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f26e5e57-ed23-4922-8b08-c9d44c74639c
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=injustice 3 game,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=injustice 3 game searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: cc3badf2-3ec1-49f2-bafa-5b45d75c2e8f
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=iowa football dolly parton,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=iowa football dolly parton searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: c690b371-4e0b-4263-89fc-b2f512096cf9
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=san diego airport runway closure,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=san diego airport runway closure searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 3685fb45-95af-499b-8a21-1ca5652fc1f5
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=anthropic shares trump accounts,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=anthropic shares trump accounts searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 99521c6d-413e-451c-a057-fbb6462025de
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=google pixel 11 pro,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=google pixel 11 pro searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: df484b53-51be-4a12-9b77-9ee0dcd58ee2
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=billboard best kpop albums 2026,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=billboard best kpop albums 2026 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 6437ddec-08f8-4426-982e-99cbfbe645f7
+12-12 04:53:28.531  1148  1148 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=seahawks rare nfl schedule quirk,input_query=android.app.search.Query@34715c6,group_id=web112931,response_id=9268bcd0-7d97-4ae3-b5a5-9c2af667301f,support_query_builder=false,} searchAction=seahawks rare nfl schedule quirk searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: e3c127cf-b51f-42c3-8c4b-f2518d3b6c51
+12-12 04:53:28.533   359   406 I netd    : tetherGetStats() -> {[]} <0.45ms>
+12-12 04:53:28.538  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PacProcessor/PacProcessor.apk' with 1 weak references
+12-12 04:53:28.538  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/SimAppDialog/SimAppDialog.apk' with 1 weak references
+12-12 04:53:28.538  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SimAppDialog__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 04:53:28.539  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.adservices/priv-app/AdServicesApkGoogle@350820260/AdServicesApkGoogle.apk' with 1 weak references
+12-12 04:53:28.539  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk' with 1 weak references
+12-12 04:53:28.539  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk' with 1 weak references
+12-12 04:53:28.539  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CertInstaller/CertInstaller.apk' with 1 weak references
+12-12 04:53:28.539  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+12-12 04:53:28.539  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+12-12 04:53:28.539  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk' with 1 weak references
+12-12 04:53:28.539  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Camera2/Camera2.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/EasterEgg/EasterEgg.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MtpService/MtpService.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@AE3A.240806.043/NfcNciApexGoogle.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Stk/Stk.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode2Button/NavigationBarMode2ButtonOverlay.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GooglePermissionController@350820360/GooglePermissionController.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/GooglePermissionControllerOverlay.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.btservices/app/BluetoothGoogle@342010060/BluetoothGoogle.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SettingsProvider/SettingsProvider.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/LargeScreenSettingsProviderOverlay.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PrintSpooler/PrintSpooler.apk' with 1 weak references
+12-12 04:53:28.540  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BasicDreams/BasicDreams.apk' with 1 weak references
+12-12 04:53:28.541  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02.apk' with 1 weak references
+12-12 04:53:28.541  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+12-12 04:53:28.541  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@AE3A.240806.043/DeviceLockControllerGoogle.apk' with 1 weak references
+12-12 04:53:28.541  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleDialer/GoogleDialer.apk' with 1 weak references
+12-12 04:53:28.541  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BuiltInPrintService/BuiltInPrintService.apk' with 1 weak references
+12-12 04:53:28.541  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/BuiltInPrintService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 04:53:28.541  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk' with 1 weak references
+12-12 04:53:28.541  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MusicFX/MusicFX.apk' with 1 weak references
+12-12 04:53:28.541  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+12-12 04:53:28.541  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Maps/Maps.apk' with 1 weak references
+12-12 04:53:28.542  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/ModuleMetadataGoogle/ModuleMetadataGoogle.apk' with 1 weak references
+12-12 04:53:28.542  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationEmu01/DisplayCutoutEmulationEmu01Overlay.apk' with 1 weak references
+12-12 04:53:28.542  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/AvatarPickerGoogle/AvatarPickerGoogle.apk' with 1 weak references
+12-12 04:53:28.542  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/MarkupGoogle_v2/MarkupGoogle_v2.apk' with 1 weak references
+12-12 04:53:28.542  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk' with 1 weak references
+12-12 04:53:28.542  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.rkpd/priv-app/rkpdapp.google@350820300/rkpdapp.google.apk' with 1 weak references
+12-12 04:53:28.542  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleContacts/GoogleContacts.apk' with 1 weak references
+12-12 04:53:28.542  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Telecom/Telecom.apk' with 1 weak references
+12-12 04:53:28.542  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/Telecom__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 04:53:28.542  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/KeyChain/KeyChain.apk' with 1 weak references
+12-12 04:53:28.543  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Q5cJ1bejMGcVsuH8w_X7Ew==/com.android.chrome-cpgobE9FZ4PAYU9GNFXnww==/Chrome.apk' with 1 weak references
+12-12 04:53:28.543  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~cw8UP4ZmBg-ixEqPU1DeJA==/com.google.android.trichromelibrary_636771938-ih8QXWeZLhLxfwzMDt4nSw==/TrichromeLibrary.apk' with 1 weak references
+12-12 04:53:28.543  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk' with 1 weak references
+12-12 04:53:28.544  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PixelThemesStub/PixelThemesStub.apk' with 1 weak references
+12-12 04:53:28.544  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-12 04:53:28.544  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TagGoogle/TagGoogle.apk' with 1 weak references
+12-12 04:53:28.544  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-12 04:53:28.544  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CallLogBackup/CallLogBackup.apk' with 1 weak references
+12-12 04:53:28.544  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PartnerSetupPrebuilt/PartnerSetupPrebuilt.apk' with 1 weak references
+12-12 04:53:28.544  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk' with 1 weak references
+12-12 04:53:28.544  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/NexusWallpapersStubPrebuilt2018/NexusWallpapersStubPrebuilt2018.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CarrierDefaultApp/CarrierDefaultApp.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CredentialManager/CredentialManager.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceAsWebcam/DeviceAsWebcam.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ProxyHandler/ProxyHandler.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/E2eeContactKeysProvider/E2eeContactKeysProvider.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.tethering/priv-app/ServiceConnectivityResourcesGoogle@350820300/ServiceConnectivityResourcesGoogle.apk' with 1 weak references
+12-12 04:53:28.545  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/goldfish_overlay_connectivity_google.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Photos/Photos.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ManagedProvisioning/ManagedProvisioning.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SoundPicker/SoundPicker.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleTelemetryTvp/PrebuiltGoogleTelemetryTvp.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/MultiDisplayProvider/MultiDisplayProvider.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceDiagnostics/DeviceDiagnostics.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/DeviceDiagnostics__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk' with 1 weak references
+12-12 04:53:28.546  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleAdservicesTvp/PrebuiltGoogleAdservicesTvp.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@350820300/HealthConnectControllerGoogle.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/KidsSupervisionStub/KidsSupervisionStub.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/StorageManager/StorageManager.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/StorageManager__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BookmarkProvider/BookmarkProvider.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.uwb/priv-app/ServiceUwbResourcesGoogle@350820300/ServiceUwbResourcesGoogle.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle@350820300/ServiceWifiResourcesGoogle.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/ThemePicker/ThemePicker.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/WallpaperPickerGoogleRelease/WallpaperPickerGoogleRelease.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/OdadPrebuilt/OdadPrebuilt.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TeleService/TeleService.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+12-12 04:53:28.547  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/EmergencyInfoGoogleNoUi/EmergencyInfoGoogleNoUi.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FusedLocation/FusedLocation.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicPrebuilt/YouTubeMusicPrebuilt.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BluetoothMidiService/BluetoothMidiService.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Traceur/Traceur.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@350820300/GoogleCellBroadcastApp.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ContactsProvider/ContactsProvider.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/ContactsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-12 04:53:28.548  1344  1361 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleRestorePrebuilt-v526684/GoogleRestorePrebuilt-v526684.apk' with 1 weak references
+12-12 04:53:28.595  3160  3276 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160086
+12-12 04:53:28.596  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160087
+12-12 04:53:28.597  3160  3276 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1fa87/lottie.json
+12-12 04:53:28.598  3160  3276 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1fa87/lottie.json)
+12-12 04:53:28.598  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f941/lottie.json
+12-12 04:53:28.598  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f941/lottie.json)
+12-12 04:53:28.624  3160  3276 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160089
+12-12 04:53:28.625  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160088
+12-12 04:53:28.628  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f50b/lottie.json
+12-12 04:53:28.628  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f50b/lottie.json)
+12-12 04:53:28.628  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1faab/lottie.json
+12-12 04:53:28.628  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1faab/lottie.json)
+12-12 04:53:28.631   359  2352 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-12 04:53:28.631   359  2352 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-12 04:53:28.633   359  2352 W resolv  : TLS Handshake failed
+12-12 04:53:28.634   359  2352 W resolv  : query failed
+12-12 04:53:28.634   359  2352 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-12 04:53:28.636   359  2352 W resolv  : Validation failed
+12-12 04:53:28.698  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160091
+12-12 04:53:28.702  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160090
+12-12 04:53:28.704  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f4b8/lottie.json
+12-12 04:53:28.704  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f4b8/lottie.json)
+12-12 04:53:28.705  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f48e/lottie.json
+12-12 04:53:28.705  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f48e/lottie.json)
+12-12 04:53:28.730  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160092
+12-12 04:53:28.732  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160093
+12-12 04:53:28.733  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2696_fe0f/lottie.json
+12-12 04:53:28.733  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2696_fe0f/lottie.json)
+12-12 04:53:28.735  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f4a1/lottie.json
+12-12 04:53:28.735  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f4a1/lottie.json)
+12-12 04:53:28.934  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160094
+12-12 04:53:28.935  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160095
+12-12 04:53:28.936  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2602_fe0f/lottie.json
+12-12 04:53:28.936  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2602_fe0f/lottie.json)
+12-12 04:53:28.936  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f393/lottie.json
+12-12 04:53:28.936  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f393/lottie.json)
+12-12 04:53:28.962  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160097
+12-12 04:53:28.963  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2699_fe0f/lottie.json
+12-12 04:53:28.963  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2699_fe0f/lottie.json)
+12-12 04:53:28.965  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160096
+12-12 04:53:28.970  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/270f_fe0f/lottie.json
+12-12 04:53:28.970  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/270f_fe0f/lottie.json)
+12-12 04:53:28.982  1148  1684 D EGL_emulation: app_time_stats: avg=166.22ms min=7.90ms max=1080.08ms count=7
+12-12 04:53:28.991  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160098
+12-12 04:53:28.992  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/23f0/lottie.json
+12-12 04:53:28.992  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/23f0/lottie.json)
+12-12 04:53:29.004  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160099
+12-12 04:53:29.006  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f6ce_fe0f/lottie.json
+12-12 04:53:29.006  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f6ce_fe0f/lottie.json)
+12-12 04:53:29.018  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160100
+12-12 04:53:29.019  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f514/lottie.json
+12-12 04:53:29.019  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f514/lottie.json)
+12-12 04:53:29.032  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160101
+12-12 04:53:29.033  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f52e/lottie.json
+12-12 04:53:29.033  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f52e/lottie.json)
+12-12 04:53:29.044  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160102
+12-12 04:53:29.045  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2648/lottie.json
+12-12 04:53:29.045  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2648/lottie.json)
+12-12 04:53:29.058  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160103
+12-12 04:53:29.059  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2649/lottie.json
+12-12 04:53:29.059  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2649/lottie.json)
+12-12 04:53:29.083  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160104
+12-12 04:53:29.084  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/264a/lottie.json
+12-12 04:53:29.084  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/264a/lottie.json)
+12-12 04:53:29.108  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160105
+12-12 04:53:29.109  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/264b/lottie.json
+12-12 04:53:29.109  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/264b/lottie.json)
+12-12 04:53:29.132  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160106
+12-12 04:53:29.135  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/264c/lottie.json
+12-12 04:53:29.135  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/264c/lottie.json)
+12-12 04:53:29.157  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160107
+12-12 04:53:29.158  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/264d/lottie.json
+12-12 04:53:29.158  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/264d/lottie.json)
+12-12 04:53:29.182  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160108
+12-12 04:53:29.184  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/264e/lottie.json
+12-12 04:53:29.184  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/264e/lottie.json)
+12-12 04:53:29.207  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160109
+12-12 04:53:29.209  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160110
+12-12 04:53:29.210  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/264f/lottie.json
+12-12 04:53:29.210  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/264f/lottie.json)
+12-12 04:53:29.213  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2650/lottie.json
+12-12 04:53:29.213  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2650/lottie.json)
+12-12 04:53:29.236  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160111
+12-12 04:53:29.238  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160112
+12-12 04:53:29.239  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2651/lottie.json
+12-12 04:53:29.239  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2651/lottie.json)
+12-12 04:53:29.241  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2652/lottie.json
+12-12 04:53:29.241  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2652/lottie.json)
+12-12 04:53:29.265  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160113
+12-12 04:53:29.266  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160114
+12-12 04:53:29.267  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2653/lottie.json
+12-12 04:53:29.268  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2653/lottie.json)
+12-12 04:53:29.268  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/26ce/lottie.json
+12-12 04:53:29.268  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/26ce/lottie.json)
+12-12 04:53:29.293  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160115
+12-12 04:53:29.296  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2757/lottie.json
+12-12 04:53:29.296  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2757/lottie.json)
+12-12 04:53:29.318  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160116
+12-12 04:53:29.320  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2753/lottie.json
+12-12 04:53:29.320  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2753/lottie.json)
+12-12 04:53:29.321  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160117
+12-12 04:53:29.322  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2049_fe0f/lottie.json
+12-12 04:53:29.322  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2049_fe0f/lottie.json)
+12-12 04:53:29.345  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160118
+12-12 04:53:29.348  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/203c_fe0f/lottie.json
+12-12 04:53:29.348  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/203c_fe0f/lottie.json)
+12-12 04:53:29.348  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160119
+12-12 04:53:29.351  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/274c/lottie.json
+12-12 04:53:29.351  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/274c/lottie.json)
+12-12 04:53:29.373  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160120
+12-12 04:53:29.375  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f198/lottie.json
+12-12 04:53:29.375  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f198/lottie.json)
+12-12 04:53:29.398  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160121
+12-12 04:53:29.399  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f4f4/lottie.json
+12-12 04:53:29.399  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f4f4/lottie.json)
+12-12 04:53:29.422  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160122
+12-12 04:53:29.424  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2705/lottie.json
+12-12 04:53:29.424  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2705/lottie.json)
+12-12 04:53:29.447  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160123
+12-12 04:53:29.448  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f195/lottie.json
+12-12 04:53:29.448  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f195/lottie.json)
+12-12 04:53:29.472  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160124
+12-12 04:53:29.472  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f193/lottie.json
+12-12 04:53:29.472  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f193/lottie.json)
+12-12 04:53:29.496  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160125
+12-12 04:53:29.497  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f199/lottie.json
+12-12 04:53:29.497  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f199/lottie.json)
+12-12 04:53:29.521  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160126
+12-12 04:53:29.522  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f192/lottie.json
+12-12 04:53:29.522  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f192/lottie.json)
+12-12 04:53:29.545  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160127
+12-12 04:53:29.546  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f6ae/lottie.json
+12-12 04:53:29.546  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f6ae/lottie.json)
+12-12 04:53:29.564  4117  4137 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal --es preset balanced --ez preload true
+12-12 04:53:29.571  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160128
+12-12 04:53:29.571   555  1242 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.SET_MOTION flg=0x400000 pkg=com.lumashade.personal (has extras) }
+12-12 04:53:29.572  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3b6/lottie.json
+12-12 04:53:29.572  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3b6/lottie.json)
+12-12 04:53:29.578  4154  4154 I LumaDiag: motion settings applied
+12-12 04:53:29.578   555   577 I ActivityManager: Broadcast completed: result=0
+12-12 04:53:29.596  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160129
+12-12 04:53:29.597  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2795/lottie.json
+12-12 04:53:29.597  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2795/lottie.json)
+12-12 04:53:29.620  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160130
+12-12 04:53:29.622  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3c1/lottie.json
+12-12 04:53:29.622  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3c1/lottie.json)
+12-12 04:53:29.645  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160131
+12-12 04:53:29.646  3160  3811 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f6a9/lottie.json
+12-12 04:53:29.646  3160  3811 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f6a9/lottie.json)
+12-12 04:53:29.670  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160132
+12-12 04:53:29.675  3160  3275 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3f4/lottie.json
+12-12 04:53:29.675  3160  3275 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3f4/lottie.json)
+12-12 04:53:29.695  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160133
+12-12 04:53:29.700  3160  3256 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3f3_fe0f/lottie.json
+12-12 04:53:29.700  3160  3256 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3f3_fe0f/lottie.json)
+12-12 04:53:29.702  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160134
+12-12 04:53:29.705  3160  3811 D dasx    : Starting download: https://www.gstatic.com/messages/emoji/animated_emoji/animated_emojis_mapping.json_1742470951863
+12-12 04:53:29.705  3160  3811 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/emoji/animated_emoji/animated_emojis_mapping.json_1742470951863)
+12-12 04:53:29.735  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160135
+12-12 04:53:29.736  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160136
+12-12 04:53:29.743  3160  3275 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/laugh_reaction_effect.binarypb_1698178504983
+12-12 04:53:29.743  3160  3275 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/laugh_reaction_effect.binarypb_1698178504983)
+12-12 04:53:29.771  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160143
+12-12 04:53:29.772  3160  3811 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/poop_reaction_effect.binarypb_1698178504983
+12-12 04:53:29.772  3160  3811 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/poop_reaction_effect.binarypb_1698178504983)
+12-12 04:53:29.787  3160  3275 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/thumbs_down_reaction_effect.binarypb_1698178504983
+12-12 04:53:29.787  3160  3275 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/thumbs_down_reaction_effect.binarypb_1698178504983)
+12-12 04:53:29.802  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160144
+12-12 04:53:29.813  3160  3256 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/thumbs_up_reaction_effect.binarypb_1698178504983
+12-12 04:53:29.817  3160  3256 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/thumbs_up_reaction_effect.binarypb_1698178504983)
+12-12 04:53:29.819  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160145
+12-12 04:53:29.823  3160  3811 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/anger_reaction_effect.binarypb_1698178504983
+12-12 04:53:29.823  3160  3811 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/anger_reaction_effect.binarypb_1698178504983)
+12-12 04:53:29.853  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160149
+12-12 04:53:29.856  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160154
+12-12 04:53:29.858  3160  3275 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/surprise_reaction_effect.binarypb_1698178504983
+12-12 04:53:29.858  3160  3275 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/surprise_reaction_effect.binarypb_1698178504983)
+12-12 04:53:29.876  3160  3256 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/celebrate_reaction_effect.binarypb_1698178504983
+12-12 04:53:29.876  3160  3256 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/celebrate_reaction_effect.binarypb_1698178504983)
+12-12 04:53:29.907  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160156
+12-12 04:53:29.914  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160162
+12-12 04:53:29.916  3160  3811 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/love_reaction_effect.binarypb_1698178504983
+12-12 04:53:29.916  3160  3811 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/love_reaction_effect.binarypb_1698178504983)
+12-12 04:53:29.923  3160  3275 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/sad_reaction_effect.binarypb_1698178504983
+12-12 04:53:29.923  3160  3275 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/sad_reaction_effect.binarypb_1698178504983)
+12-12 04:53:29.951  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160164
+12-12 04:53:29.960  3160  3256 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_suggestion_reranker_models/smart_suggestion_reranker_models/tff_suggestion_triggering_2022_03_30d_train_s1.0c1.0.10_examples_optimized_checkpoint_03570.tflite_1651164981810
+12-12 04:53:29.960  3160  3256 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_suggestion_reranker_models/smart_suggestion_reranker_models/tff_suggestion_triggering_2022_03_30d_train_s1.0c1.0.10_examples_optimized_checkpoint_03570.tflite_1651164981810)
+12-12 04:53:29.973  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160166
+12-12 04:53:29.986  3160  3811 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/birthday_suggestion/CuratedBirthdaySuggestionList.pb_1644248717638
+12-12 04:53:29.986  3160  3811 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/birthday_suggestion/CuratedBirthdaySuggestionList.pb_1644248717638)
+12-12 04:53:29.991  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051159702_db989a6348a79f88359bcaf1740203754be6f8d3
+12-12 04:53:29.992  1148  1684 D EGL_emulation: app_time_stats: avg=52.95ms min=3.81ms max=716.22ms count=17
+12-12 04:53:30.044  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051159720_8c4f9a5469b22fd2c9db484174d189afb553cac4
+12-12 04:53:30.049  3160  3275 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/birthday_suggestion/BirthdaySuggestionsConfig.pb_1644437564314
+12-12 04:53:30.049  3160  3275 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/birthday_suggestion/BirthdaySuggestionsConfig.pb_1644437564314)
+12-12 04:53:30.059  3160  3811 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/scripted_reply/model_based_provider_configs_pumpkin_model_config_scripted_reply_2020021300.pb_1581713444820
+12-12 04:53:30.059  3160  3811 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/scripted_reply/model_based_provider_configs_pumpkin_model_config_scripted_reply_2020021300.pb_1581713444820)
+12-12 04:53:30.084  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051159721
+12-12 04:53:30.087  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051159689
+12-12 04:53:30.089  3160  3275 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/scripted_reply/ScriptedReply_android.far_1674236595521
+12-12 04:53:30.089  3160  3275 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/scripted_reply/ScriptedReply_android.far_1674236595521)
+12-12 04:53:30.094  3160  3256 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/scripted_reply/regex_patterns.pb_1623954250394
+12-12 04:53:30.094  3160  3256 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/scripted_reply/regex_patterns.pb_1623954250394)
+12-12 04:53:30.095  3160  3160 W JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override in a subclass.
+12-12 04:53:30.109   555   820 W IPCThreadState: Sending oneway calls to frozen process.
+12-12 04:53:30.110   555   820 W IPCThreadState: Sending oneway calls to frozen process.
+12-12 04:53:30.114  3395  3699 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[b1e00170-e573]>Handler" thread_id=79 ]
+12-12 04:53:30.116  1215  1569 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-12 04:53:30.116  1215  1569 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-12 04:53:30.118  3395  3699 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=79 ]
+12-12 04:53:30.119  3395  3466 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-12 04:53:30.125  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051159691
+12-12 04:53:30.131  3160  3811 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/scripted_reply/pumpkin_model_config_scripted_reply_2020021300.pb_1581713444820
+12-12 04:53:30.132  3160  3811 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/scripted_reply/pumpkin_model_config_scripted_reply_2020021300.pb_1581713444820)
+12-12 04:53:30.149  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051159690
+12-12 04:53:30.150  3160  3275 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/scripted_reply/scripted_reply_templates.pb_1594412191210
+12-12 04:53:30.150  3160  3275 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/scripted_reply/scripted_reply_templates.pb_1594412191210)
+12-12 04:53:30.177  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051159692
+12-12 04:53:30.182  4117  4137 D UiDevice: Executing shell command: dumpsys window windows
+12-12 04:53:30.196  3160  3256 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/Selfie_Gif_android.far_1721865243584
+12-12 04:53:30.197  3160  3256 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/Selfie_Gif_android.far_1721865243584)
+12-12 04:53:30.209  4117  4137 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.action.OPEN_SHADE -n com.lumashade.personal/com.supershade.service.ShadeOpenReceiver
+12-12 04:53:30.230  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051159693
+12-12 04:53:30.243   555  1827 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.action.OPEN_SHADE flg=0x400000 cmp=com.lumashade.personal/com.supershade.service.ShadeOpenReceiver }
+12-12 04:53:30.246  4154  4154 I ShadeOpenReceiver: onReceive: action=com.lumashade.personal.action.OPEN_SHADE
+12-12 04:53:30.250   555   577 I ActivityManager: Broadcast completed: result=0
+12-12 04:53:30.259  3160  3811 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/selfie_gif_templates.pb_1721865243584
+12-12 04:53:30.259  3160  3811 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/selfie_gif_templates.pb_1721865243584)
+12-12 04:53:30.276  4117  4137 D UiDevice: Executing shell command: dumpsys window windows
+12-12 04:53:30.371   429   429 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-12 04:53:30.371   429   429 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-12 04:53:30.371   429   429 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-12 04:53:30.371   429   429 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-12 04:53:30.371   429   429 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-12 04:53:30.411  4117  4137 D UiDevice: Executing shell command: dumpsys window windows
+12-12 04:53:30.542  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160209
+12-12 04:53:30.549  3160  3275 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/pumpkin_model_config_selfie_gif.pb_1721865243584
+12-12 04:53:30.549  3160  3275 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/pumpkin_model_config_selfie_gif.pb_1721865243584)
+12-12 04:53:30.558  3160  3256 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160208
+12-12 04:53:30.558   555   580 W system_server: Long monitor contention with owner binder:555_D (1149) at void com.android.server.wm.WindowManagerService.doDump(java.io.FileDescriptor, java.io.PrintWriter, java.lang.String[], boolean)(WindowManagerService.java:7295) waiters=0 in java.util.HashMap com.android.server.wm.AccessibilityWindowsPopulator.getWindowsTransformMatrix(java.util.List) for 110ms
+12-12 04:53:30.582   555   673 I ImeTracker: com.lumashade.personal:9b6599d2: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-12 04:53:30.582   555   673 I ImeTracker: com.lumashade.personal:9b6599d2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 04:53:30.594  1324  1324 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-12 04:53:30.602  1324  1324 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-12 04:53:30.603  1324  1324 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-12 04:53:30.603  1324  1324 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-12 04:53:30.603  1324  1324 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-12 04:53:30.610  3160  3811 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/model_based_provider_configs_pumpkin_selfie_gif.pb_1721865243584
+12-12 04:53:30.610  3160  3811 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/model_based_provider_configs_pumpkin_selfie_gif.pb_1721865243584)
+12-12 04:53:30.612   402   417 I RanchuHwc: logCompositionFallbackIfChanged: layer 67 CompositionType fallback from 2 to 1
+12-12 04:53:30.612   402   417 I RanchuHwc: logCompositionFallbackIfChanged: layer 66 CompositionType fallback from 2 to 1
+12-12 04:53:30.645  3160  3811 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160211
+12-12 04:53:30.715  3160  3275 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1797051160210
+12-12 04:53:30.834  3160  3256 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=faf1095e-1c8b-4217-b2ca-4689011d1bd5, tags={ com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker,MDD.CELLULAR.CHARGING.PERIODIC.TASK } ]
+12-12 04:53:30.844  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.845  3160  3264 E dqod    : RuntimeException while executing runnable dqra{dkqj@76182c4} with executor MoreExecutors.directExecutor()
+12-12 04:53:30.845  3160  3264 E dqod    : java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cyar.b(PG:11)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dkqj.b(PG:13)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqra.run(PG:30)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqqd.execute(PG:1)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqod.o(PG:1)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqod.b(PG:41)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqrh.s(PG:9)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dksz.l(PG:5)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cyat.a(PG:138)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at bilp.a(PG:29)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cwzc.r(PG:24)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cwws.a(PG:5)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dkqe.a(PG:13)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqoh.d(PG:3)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqoj.run(PG:42)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqso.run(PG:76)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at crzm.run(PG:3)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cryq.run(PG:6)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at java.lang.Thread.run(Thread.java:1012)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at csaw.run(PG:64)
+12-12 04:53:30.845  3160  3264 E dqod    : RuntimeException while executing runnable dqra{dkqj@b8ca0e2} with executor MoreExecutors.directExecutor()
+12-12 04:53:30.845  3160  3264 E dqod    : java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cyar.b(PG:11)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dkqj.b(PG:13)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqra.run(PG:30)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqqd.execute(PG:1)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqod.o(PG:1)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqod.b(PG:41)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqrh.s(PG:9)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dksz.l(PG:5)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cyat.a(PG:138)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at bilp.a(PG:29)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cwzc.r(PG:24)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cwws.a(PG:5)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dkqe.a(PG:13)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqoh.d(PG:3)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqoj.run(PG:42)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqso.run(PG:76)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at crzm.run(PG:3)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cryq.run(PG:6)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at java.lang.Thread.run(Thread.java:1012)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at csaw.run(PG:64)
+12-12 04:53:30.845  3160  3264 E dqod    : RuntimeException while executing runnable dqra{dkqj@c560730} with executor MoreExecutors.directExecutor()
+12-12 04:53:30.845  3160  3264 E dqod    : java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cyar.b(PG:11)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dkqj.b(PG:13)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqra.run(PG:30)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqqd.execute(PG:1)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqod.o(PG:1)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqod.b(PG:41)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqrh.s(PG:9)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dksz.l(PG:5)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cyat.a(PG:138)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at bilp.a(PG:29)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cwzc.r(PG:24)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cwws.a(PG:5)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dkqe.a(PG:13)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqoh.d(PG:3)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqoj.run(PG:42)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at dqso.run(PG:76)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at crzm.run(PG:3)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at cryq.run(PG:6)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at java.lang.Thread.run(Thread.java:1012)
+12-12 04:53:30.845  3160  3264 E dqod    : 	at csaw.run(PG:64)
+12-12 04:53:30.845  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.846  3160  3264 E MDD     : FileGroupManager: Trying to add expired group webref-model-local-index.
+12-12 04:53:30.846  3160  3264 W MDD     : MDDManager class cxev
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: Failed to add file group
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: cxev
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at cxns.a(PG:941)
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at dkqe.a(PG:13)
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at dqoh.d(PG:3)
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at dqoj.run(PG:42)
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at dqso.run(PG:76)
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at crzm.run(PG:3)
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at cryq.run(PG:6)
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at java.lang.Thread.run(Thread.java:1012)
+12-12 04:53:30.846  3160  3264 E PhFileGroupPop: 	at csaw.run(PG:64)
+12-12 04:53:30.846  3160  3264 D PhFileGroupPop: Added file groups smart_actions_grammars
+12-12 04:53:30.846  3160  3264 D PhFileGroupPop: Added file groups smart_actions_ml_models
+12-12 04:53:30.846  3160  3264 D PhFileGroupPop: Added file groups text_classifier
+12-12 04:53:30.846  3160  3254 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_BUGLE_EMOJIFY, configuration: GddBugleEmojify
+12-12 04:53:30.846  3160  3264 D PhFileGroupPop: Added file groups smart_actions_emotive_models
+12-12 04:53:30.847  3160  3254 W GellerSyncSchedulerImpl: Corpus: GDD_BUGLE_EMOJIFY is disabled
+12-12 04:53:30.849  3160  3264 D PhFileGroupPop: Added file groups smarts_expressive_content_scoped_v1
+12-12 04:53:30.849  3160  3264 D PhFileGroupPop: Added file groups smart_actions_sensitive_classifier_models
+12-12 04:53:30.849  3160  3264 D PhFileGroupPop: Added file groups scripted_reply
+12-12 04:53:30.849  3160  3264 D PhFileGroupPop: Added file groups multitask_experiment
+12-12 04:53:30.850  3160  3264 D PhFileGroupPop: Added file groups spam_verdict_enforcement_policy_config
+12-12 04:53:30.850  3160  3264 D PhFileGroupPop: Added file groups smart_suggestion_reranker_models
+12-12 04:53:30.850  3160  3264 D PhFileGroupPop: Added file groups supersort_us_grammars
+12-12 04:53:30.850  3160  3264 D PhFileGroupPop: Added file groups nudge
+12-12 04:53:30.850  3160  3264 D PhFileGroupPop: Added file groups calendar_appointment_grammar
+12-12 04:53:30.850  3160  3264 D PhFileGroupPop: Added file groups birthday_suggestion
+12-12 04:53:30.850  3160  3264 D PhFileGroupPop: Added file groups birthday_grammars
+12-12 04:53:30.852  3160  3264 D PhFileGroupPop: Added file groups animated_emoji
+12-12 04:53:30.852  3160  3264 D PhFileGroupPop: Added file groups voice_moods
+12-12 04:53:30.852  3160  3264 D PhFileGroupPop: Added file groups screen_effects
+12-12 04:53:30.853  3160  3264 D PhFileGroupPop: Added file groups screen_effect_suggestions
+12-12 04:53:30.853  3160  3264 D PhFileGroupPop: Added file groups selfie_gif_grammars
+12-12 04:53:30.853  3160  3264 D PhFileGroupPop: Added file groups spam_fm_templates
+12-12 04:53:30.953  3160  3264 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=a8036802-4ef3-4c9e-936e-c5b0cf609aa6, tags={ com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker,MDD.WIFI.CHARGING.PERIODIC.TASK } ]
+12-12 04:53:30.953  4117  4137 D UiDevice: Pressing back button.
+12-12 04:53:30.980  1324  1324 I StylusModule: StylusModule.onUpdateToolType():770 Update tool type = 0
+12-12 04:53:31.371   429   429 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-12 04:53:31.371   429   429 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-12 04:53:31.371   429   429 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-12 04:53:31.371   429   429 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-12 04:53:31.371   429   429 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-12 04:53:31.402   555   673 I ImeTracker: com.google.android.apps.nexuslauncher:7fddb1e4: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-12 04:53:31.402   555   673 I ImeTracker: com.google.android.apps.nexuslauncher:7fddb1e4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 04:53:31.403  1324  1324 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-12 04:53:31.404  1324  1324 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-12 04:53:31.404  1324  1324 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-12 04:53:31.404  1324  1324 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-12 04:53:31.405  1324  1324 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-12 04:53:31.421  1148  1684 D EGL_emulation: app_time_stats: avg=42.07ms min=4.43ms max=830.02ms count=30
+12-12 04:53:31.864  4117  4137 D UiDevice: Executing shell command: dumpsys window windows
+12-12 04:53:31.877  4117  4137 D UiDevice: Executing shell command: dumpsys window windows
+12-12 04:53:31.921  4117  4137 D UiDevice: Executing shell command: dumpsys window
+12-12 04:53:31.948  4117  4137 D UiDevice: Executing shell command: dumpsys window
+12-12 04:53:32.020  4117  4137 D UiDevice: Clicking on (384, 640).
+12-12 04:53:32.061   555   567 I system_server: Background concurrent mark compact GC freed 34MB AllocSpace bytes, 34(712KB) LOS objects, 47% free, 26MB/50MB, paused 770us,1.436ms total 184.938ms
+12-12 04:53:32.666  4117  4137 D UiDevice: Executing shell command: dumpsys window
+12-12 04:53:32.679  4117  4137 I TestRunner: finished: hiddenShadeDoesNotTakeTouches(com.supershade.benchmark.ShadeLifecycleTest)

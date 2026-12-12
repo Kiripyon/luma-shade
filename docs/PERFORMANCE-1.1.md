@@ -78,7 +78,7 @@ Release builds, same script and emulator profile. Each line is a single run, and
 | Drag open | 109 | 69 | 101 | 89 |
 | Swipe-up close | 89 | 53 | 65 | 81 |
 | Rapid open/close | 97 | 65 | 85 | 77 |
-| Frames rendered, all scenarios | 202 | 457 | 231 | 389 |
+| Frames rendered, all scenarios | 201 | 457 | 231 | 389 |
 | Trigger → first frame (median) | 633 | 442 | 507 | 498 |
 | PSS after test (MB) | 57.8 | 47.4 | 52.4 | 45.9 |
 
@@ -90,4 +90,4 @@ What the emulator does show:
 - No crashes in any run, including R8 release builds.
 - Home and Back closed the shade in every run, with the launcher holding focus afterwards.
 
-What it cannot show: real 120 Hz frame pacing and touch-to-photon latency. Those need the phone (see section 3). Run B (1.0 runs 11 and 15, 1.1 runs 13 and 17) is the `bench-results` set with the handle swipe for closing.
+What it cannot show: real 120 Hz frame pacing and touch-to-photon latency. Those need the phone (see section 3). Run A is `bench-results/11-release` (1.0) vs `13-release` (1.1). Run B is `15-release` vs `17-release`, where the swipe-up close starts on the panel handle.

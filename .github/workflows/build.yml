@@ -42,7 +42,7 @@ jobs:
         run: |
           chmod +x gradlew
           CODE=$(( ${{ github.run_number }} + 100 ))   # stays above the source's versionCode 63
-          ./gradlew :app:assembleRelease :app:assembleDebug --no-daemon --stacktrace \
+          ./gradlew :app:testDebugUnitTest :app:assembleRelease :app:assembleDebug --no-daemon --stacktrace \
             -PversionCode=$CODE \
             -PversionName=1.1.${{ github.run_number }}
 

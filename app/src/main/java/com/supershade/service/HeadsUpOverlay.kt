@@ -173,12 +173,9 @@ class HeadsUpOverlay(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            @Suppress("DEPRECATION")
-            flags = flags or WindowManager.LayoutParams.FLAG_BLUR_BEHIND
-            val density = context.resources.displayMetrics.density
-            blurBehindRadius = (22 * density).toInt().coerceIn(50, 90)
-        }
+        // No FLAG_BLUR_BEHIND: Android applies "blur behind" to the whole screen, not just
+        // the popup's bounds, and apps cannot blur only the area under a small overlay.
+        // The card uses a near-opaque frosted colour instead.
     }
 
     /**
@@ -478,7 +475,7 @@ class HeadsUpOverlay(
                 isAmoled -> Color(0xF005070A)
                 theme is ShadeTheme.Cyberpunk -> Color(0xEB060A14)
                 theme is ShadeTheme.Nothing -> Color(0xEB0A0B0E)
-                else -> MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.84f)
+                else -> MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.97f)
             }
             Card(
                 shape = cardShape,
@@ -965,7 +962,7 @@ class HeadsUpOverlay(
             } else when (theme) {
                 is ShadeTheme.Cyberpunk -> Color(0xF0080C14)
                 is ShadeTheme.Nothing -> Color(0xF00A0C0E)
-                else -> MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.90f)
+                else -> MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.97f)
             }
 
             Card(

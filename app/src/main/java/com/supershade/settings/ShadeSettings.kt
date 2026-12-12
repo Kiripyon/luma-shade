@@ -455,14 +455,10 @@ class ShadeSettings(private val context: Context) {
     }
 
     val splitGestureMode: Flow<SplitGestureMode> = context.dataStore.data.map { prefs ->
-        when (prefs[SPLIT_GESTURE_MODE_KEY]) {
-            "split_50_50" -> SplitGestureMode.SEPARATE_50_50
-            "split_30_70" -> SplitGestureMode.SEPARATE_30_70
-            "always_notifs" -> SplitGestureMode.ALWAYS_NOTIFICATIONS
-            "always_qs" -> SplitGestureMode.ALWAYS_QUICK_SETTINGS
-            "together" -> SplitGestureMode.TOGETHER
-            else -> SplitGestureMode.TOGETHER
-        }
+        // Match every mode by its own id (SEPARATE_70_30 used to fall through to TOGETHER,
+        // so "Separate" could never be selected).
+        val id = prefs[SPLIT_GESTURE_MODE_KEY]
+        SplitGestureMode.entries.firstOrNull { it.id == id } ?: SplitGestureMode.TOGETHER
     }
 
     val cardBorderWidth: Flow<CardBorderWidth> = context.dataStore.data.map { prefs ->

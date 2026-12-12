@@ -5,6 +5,43 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.1] — 2026-12-13
+
+### Fixed
+- **Separate panel mode can now be selected.** Choosing it was saved but read back as
+  Together every time.
+- **Theme names no longer clipped** ("Cyberpunk"): the theme picker wraps onto a second line.
+- **Tile editor:** Wi-Fi and Bluetooth are no longer listed — on One UI they always have
+  their own cards.
+
+### Changed
+- **Mobile data icon:** up/down transfer arrows (crossed out when off) instead of signal bars.
+
+## [1.3.0] — 2026-12-13
+
+Shade-only, and the status-bar swipe finally works.
+
+### Fixed
+- **Swiping down from the status bar opens Luma Shade.** Two causes, found with on-device
+  diagnostics: the top capture strip was laid out *below* the status bar (Android 11+
+  inset fitting), and Android's own status-bar gesture handling takes the swipe away a few
+  milliseconds in. The strip now covers the status bar, and a taken-over swipe finishes
+  opening instead of snapping shut.
+- The shade always opens at the top (tiles and brightness first).
+- Heads-up pop-ups no longer blur the whole screen.
+
+### Changed
+- **Luma Shade no longer replaces your normal notifications.** Its own pop-up cards and the
+  media pop-up are off by default ("Luma Shade Pop-ups" switch to turn them back on);
+  Android's own notifications are untouched.
+- **Quick tiles scroll sideways:** the collapsed row and expanded grid page through all
+  tiles, with page dots.
+- Volume slider removed from the shade (use the volume keys).
+- Two-step Quick Settings pull; tighter Conversations/Alerts spacing; search buttons removed;
+  swipe a media card away to dismiss it.
+- Accessibility settings row explains the status-bar swipe and Android's "restricted
+  settings" step; diagnostics report shows gesture-capture status.
+
 ## [1.2.0-beta.1] — 2026-12-12 — Native Feel (beta)
 
 Built on 1.1. Focus: perceived responsiveness, native-quality motion and real-device

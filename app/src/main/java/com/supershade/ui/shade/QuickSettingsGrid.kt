@@ -143,8 +143,17 @@ fun QuickSettingsGrid(
     val hotspotTile = if (showOneUiIslandCards) tiles.firstOrNull { it.id == "hotspot" || it.id.contains("tether") } else null
     val hasCluster = wifiTile != null && btTile != null
 
+    // One UI shows Wi-Fi and Bluetooth as their own cards, so they're not offered in the
+    // tile editor (can't be removed or moved there). Only hidden while both are present.
+    val pinnedIds: Set<String> = if (theme is ShadeTheme.OneUI && showWideCards) {
+        val ids = tiles.map { it.id }
+        val w = ids.firstOrNull { it == "wifi" || it == "internet" }
+        val b = ids.firstOrNull { it == "bt" || it == "bluetooth" }
+        if (w != null && b != null) setOf(w, b) else emptySet()
+    } else emptySet()
+
     val displayedTiles = when {
-        isEditing  -> tiles
+        isEditing  -> tiles.filter { it.id !in pinnedIds }
         hasCluster -> {
             val clusterIds = setOfNotNull(wifiTile?.id, btTile?.id, airplaneTile?.id, hotspotTile?.id)
             tiles.filter { it.id !in clusterIds }.take(colCount * 2)
@@ -326,7 +335,12 @@ fun QuickSettingsGrid(
                     tileSize = tileSize,
                     colCount = colCount,
                     haptics = haptics,
-                    onMoveTile = onMoveTile,
+                    onMoveTile = { from, to ->
+                        // Editor indices skip the pinned tiles; translate back to the full list.
+                        val f = displayedTiles.getOrNull(from)?.let { tiles.indexOf(it) } ?: -1
+                        val t = displayedTiles.getOrNull(to)?.let { tiles.indexOf(it) } ?: -1
+                        if (f >= 0 && t >= 0) onMoveTile(f, t)
+                    },
                     onRemoveTile = onRemoveTile,
                 )
             } else {
@@ -359,9 +373,10 @@ fun QuickSettingsGrid(
 
             // ── Available Buttons drawer ───────────────────────────────────────
             if (isEditing) {
-                val availableTileIds = remember(tiles) {
+                val availableTileIds = remember(tiles, pinnedIds) {
                     val activeCanonical = tiles.map { canonicalTileId(it.id) }.toSet()
-                    CANONICAL_TILES.filter { canonicalTileId(it) !in activeCanonical }
+                    val pinnedCanonical = pinnedIds.map { canonicalTileId(it) }.toSet()
+                    CANONICAL_TILES.filter { canonicalTileId(it) !in activeCanonical && canonicalTileId(it) !in pinnedCanonical }
                 }
                 if (availableTileIds.isNotEmpty()) {
                     HorizontalDivider(

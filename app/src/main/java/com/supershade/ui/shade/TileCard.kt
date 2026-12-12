@@ -73,6 +73,8 @@ import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.SignalCellularAlt
+import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.filled.MobiledataOff
 import androidx.compose.material.icons.filled.StickyNote2
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Vibration
@@ -525,7 +527,10 @@ fun tileIcon(id: String, isActive: Boolean, subtitle: String?): ImageVector {
         key.contains("record")                          -> Icons.Default.Videocam
         key.contains("cast") || key.contains("smart") || key.contains("mirror") -> Icons.Default.Cast
         key.contains("vpn")                             -> Icons.Default.VpnKey
-        key.contains("cell") || key.contains("data") || key.contains("mobile") -> Icons.Default.SignalCellularAlt
+        // Mobile data: up/down transfer arrows (One UI style) instead of signal bars,
+        // which looked like the status-bar signal indicator.
+        key.contains("cell") || key.contains("data") || key.contains("mobile") ->
+            if (isActive) Icons.Default.SwapVert else Icons.Default.MobiledataOff
         key.contains("powershare")                      -> Icons.Default.ChargingStation
         key.contains("battery") || key.contains("saver") -> Icons.Default.Battery5Bar
         key.contains("chargi")                          -> Icons.Default.BatteryChargingFull

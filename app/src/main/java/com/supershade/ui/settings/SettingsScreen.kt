@@ -2229,24 +2229,29 @@ fun SettingsScreen(
                         ShadeTheme.Cyberpunk,
                     )
                     val labels = listOf("One UI 8", "Pixel", "Material", "Nothing", "Cyberpunk")
-                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                    // Chips wrap onto a second line instead of clipping long names.
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
                         themes.forEachIndexed { index, theme ->
-                            SegmentedButton(
-                                selected = selectedTheme == theme,
+                            val selected = selectedTheme == theme
+                            androidx.compose.material3.FilterChip(
+                                selected = selected,
                                 onClick = { onThemeChange(theme) },
-                                shape = SegmentedButtonDefaults.itemShape(index, themes.size),
-                                icon = {},
-                            ) {
-                                Text(
-                                    text = labels[index],
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.Medium,
-                                        fontSize = 10.sp,
-                                    ),
-                                    maxLines = 1,
-                                    softWrap = false,
-                                )
-                            }
+                                label = {
+                                    Text(
+                                        text = labels[index],
+                                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
+                                        maxLines = 1,
+                                        softWrap = false,
+                                    )
+                                },
+                                leadingIcon = if (selected) {
+                                    { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                                } else null,
+                            )
                         }
                     }
                 }

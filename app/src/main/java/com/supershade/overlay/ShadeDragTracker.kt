@@ -34,6 +34,7 @@ class ShadeDragTracker(
     private var startX = 0f
     private var startY = 0f
     private var lastY = 0f
+    private var downEventTime = 0L
     private var lastBrightnessStep = -1
     private var velocityTracker: VelocityTracker? = null
 
@@ -54,6 +55,10 @@ class ShadeDragTracker(
                 val width = v.rootView.width.takeIf { it > 0 } ?: context.resources.displayMetrics.widthPixels
                 mode = if (startX < edge || startX > width - edge) Mode.IGNORED else Mode.NONE
                 android.util.Log.d(TAG, "down x=$startX y=$startY mode=$mode phase=${motion.phase}")
+                downEventTime = event.eventTime
+                // Resume the (hidden) shade's UI now, while the finger is still inside the
+                // touch slop, so the first visible frame has no composition backlog.
+                if (mode == Mode.NONE) motion.onPotentialOpen()
                 return mode != Mode.IGNORED
             }
             MotionEvent.ACTION_MOVE -> {
@@ -70,8 +75,9 @@ class ShadeDragTracker(
                         } else if (dy > touchSlop && dy > dx) {
                             mode = Mode.DRAG
                             android.util.Log.d(TAG, "drag start dy=$dy phase=${motion.phase}")
-                            v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-                            motion.beginOpenDrag(resolveExpandQs(v))
+                            if (motion.beginOpenDrag(resolveExpandQs(v))) {
+                                com.supershade.diagnostics.ShadeDiagnostics.onGestureRecognised(downEventTime, event.eventTime)
+                            }
                             // Catch up with the finger immediately: no slop-sized lag.
                             motion.dragBy(dy)
                             lastY = event.rawY
@@ -87,6 +93,7 @@ class ShadeDragTracker(
                 return true
             }
             MotionEvent.ACTION_UP -> {
+                if (mode != Mode.DRAG) motion.onPotentialOpenAborted()
                 if (mode == Mode.DRAG) {
                     velocityTracker?.addMovement(event)
                     velocityTracker?.computeCurrentVelocity(1000)
@@ -98,7 +105,7 @@ class ShadeDragTracker(
             }
             MotionEvent.ACTION_CANCEL -> {
                 android.util.Log.d(TAG, "cancel mode=$mode")
-                if (mode == Mode.DRAG) motion.cancelDrag()
+                if (mode == Mode.DRAG) motion.cancelDrag() else motion.onPotentialOpenAborted()
                 reset()
                 return true
             }

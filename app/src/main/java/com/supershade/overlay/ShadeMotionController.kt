@@ -1,6 +1,7 @@
 package com.supershade.overlay
 
 import android.animation.ValueAnimator
+import android.app.KeyguardManager
 import android.content.Context
 import android.os.Trace
 import androidx.compose.animation.core.Animatable
@@ -9,7 +10,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.platform.AndroidUiDispatcher
+import com.supershade.diagnostics.ShadeDiagnostics
 import com.supershade.haptics.SuperHaptics
 import com.supershade.settings.MotionProfile
 import com.supershade.viewmodel.ShadeViewModel
@@ -28,15 +31,14 @@ enum class DismissReason { SWIPE, BACK, HOME, RECENTS, FOCUS_LOST, SCREEN_OFF, L
  * Single source of truth for the shade's position and the only place that starts
  * open/close animations.
  *
- * Progress runs from 0 (hidden) to 1 (fully open). While a finger is down the value is
- * written directly from touch deltas (1:1 tracking); on release a velocity-aware spring
- * takes over from the exact position and speed of the finger. Starting a new drag or a
- * new transition cancels whatever animation is running, so gestures can always interrupt
- * motion and competing dismissals collapse into one.
+ * Progress runs from 0 (hidden) to 1 (fully open), with a small rubber-banded stretch past
+ * 1. While a finger is down the value is written directly from touch deltas (1:1); on
+ * release a spring takes over from the exact position and speed of the finger. Retargeting
+ * an animation (e.g. Home arrives while opening) keeps the current velocity, so neither
+ * position nor speed jumps. Rules live in [ShadePhysics].
  *
- * Progress is snapshot state: UI reads it inside graphicsLayer/draw lambdas, so a frame
- * of motion costs a layer redraw, not a recomposition. All methods must be called on the
- * main thread.
+ * Progress is snapshot state read only inside graphicsLayer/draw lambdas, so a frame of
+ * motion costs a layer redraw, not a recomposition. Main thread only.
  */
 class ShadeMotionController(
     context: Context,
@@ -49,14 +51,20 @@ class ShadeMotionController(
         fun ensureVisible()
         /** The closing transition finished: hide the window and suspend its UI. */
         fun onFullyHidden()
+        /** A touch might become an opening drag: get the UI ready without showing it. */
+        fun prewarm() {}
+        /** The touch did not become a drag. */
+        fun cooldown() {}
     }
 
     var host: Host? = null
 
     private val density = context.resources.displayMetrics.density
+    private val keyguard = context.getSystemService(KeyguardManager::class.java)
     private val scope = CoroutineScope(SupervisorJob() + AndroidUiDispatcher.Main)
     private val anim = Animatable(0f, visibilityThreshold = 0.0005f)
     private val dragValue = mutableFloatStateOf(0f)
+    private var dragFinger = 0f
     private var dragging by mutableStateOf(false)
     private var animJob: Job? = null
     private var dragStartProgress = 0f
@@ -74,7 +82,7 @@ class ShadeMotionController(
     var travelPx: Float = context.resources.displayMetrics.heightPixels.toFloat().coerceAtLeast(1f)
         set(value) { if (value > 0f) field = value }
 
-    /** Current position, 0..1 (may very slightly exceed the range during a spring). */
+    /** Current position, 0..1 (slightly above 1 while over-pulled). */
     val progress: Float get() = if (dragging) dragValue.floatValue else anim.value
 
     val isDragging: Boolean get() = dragging
@@ -84,18 +92,43 @@ class ShadeMotionController(
 
     val isVisible: Boolean get() = phase != ShadePhase.HIDDEN
 
-    private val flingThreshold: Float get() = (350f * density) / travelPx
+    private val flingThreshold: Float get() = (ShadePhysics.FLING_DP_PER_SEC * density) / travelPx
+
+    /** The lock screen owns the shade while locked: never open over (or under) the keyguard. */
+    fun canOpen(): Boolean = keyguard?.isKeyguardLocked != true
+
+    private fun setPhase(p: ShadePhase) {
+        if (phase == p) return
+        phase = p
+        ShadeDiagnostics.motionActive = p == ShadePhase.DRAGGING || p == ShadePhase.OPENING || p == ShadePhase.CLOSING
+        ShadeDiagnostics.event("phase", p.name)
+    }
 
     // ------------------------------------------------------------------ drags
 
+    /** Finger went down on a capture strip; a drag may follow. */
+    fun onPotentialOpen() {
+        if (phase == ShadePhase.HIDDEN && canOpen()) host?.prewarm()
+    }
+
+    /** The finger lifted without starting a drag. */
+    fun onPotentialOpenAborted() {
+        if (phase == ShadePhase.HIDDEN) host?.cooldown()
+    }
+
     /** A downward drag started on the capture strip below the status bar. */
-    fun beginOpenDrag(expandQs: Boolean) {
-        if (phase == ShadePhase.OPEN || phase == ShadePhase.OPENING || dragging) return
+    fun beginOpenDrag(expandQs: Boolean): Boolean {
+        if (phase == ShadePhase.OPEN || phase == ShadePhase.OPENING || dragging) return false
+        if (!canOpen()) {
+            ShadeDiagnostics.event("open_blocked", "keyguard")
+            return false
+        }
         Trace.beginSection("LumaShade:beginOpenDrag")
         startDrag()
         host?.ensureVisible()
         if (!viewModel.state.value.isOpen) viewModel.open(expandQs)
         Trace.endSection()
+        return true
     }
 
     /** A drag started on the panel itself (header, handle, or an over-scrolled list). */
@@ -112,52 +145,58 @@ class ShadeMotionController(
     private fun startDrag() {
         animJob?.cancel()
         animJob = null
-        val from = progress.coerceIn(0f, 1f)
+        val from = progress.coerceIn(0f, 1f + ShadePhysics.MAX_OVERPULL)
+        dragFinger = ShadePhysics.fingerFor(from)
         dragValue.floatValue = from
         dragStartProgress = from
         committedHapticFired = false
         dragging = true
-        phase = ShadePhase.DRAGGING
+        setPhase(ShadePhase.DRAGGING)
     }
 
     /** Positive [dyPx] moves the panel down (towards open). */
     fun dragBy(dyPx: Float) {
-        if (!dragging) return
-        val raw = dragValue.floatValue + dyPx / travelPx
-        val next = if (raw > 1f) 1f + (raw - 1f) * 0.15f else raw
-        dragValue.floatValue = next.coerceIn(0f, 1.03f)
-        val wouldOpen = next >= commitThreshold()
+        if (!dragging || dyPx == 0f) return
+        // Unresisted finger position; displayed value is rubber-banded past fully open.
+        dragFinger = (dragFinger + dyPx / travelPx).coerceAtLeast(0f)
+        val next = ShadePhysics.rubberBand(dragFinger)
+        dragValue.floatValue = next
+        // Publish now so this frame's draw sees it (writes happen outside composition).
+        Snapshot.sendApplyNotifications()
         val startedClosed = dragStartProgress < 0.5f
+        val wouldOpen = next >= ShadePhysics.commitThreshold(startedClosed)
         if (wouldOpen == startedClosed && !committedHapticFired) {
             committedHapticFired = true
-            haptics?.sheetDetent()
+            haptics?.gestureThreshold()
         } else if (wouldOpen != startedClosed) {
             committedHapticFired = false
         }
     }
-
-    private fun commitThreshold(): Float = if (dragStartProgress < 0.5f) 0.30f else 0.88f
 
     /** Finger lifted. [velocityPxPerSec] is positive downward. */
     fun endDrag(velocityPxPerSec: Float) {
         if (!dragging) return
         val v = velocityPxPerSec / travelPx
         val p = dragValue.floatValue
-        val open = when {
-            v > flingThreshold -> true
-            v < -flingThreshold -> false
-            else -> p >= commitThreshold()
+        val open = ShadePhysics.shouldOpenOnRelease(
+            p, v, startedClosed = dragStartProgress < 0.5f, flingThreshold = flingThreshold,
+        )
+        if (ShadeDiagnostics.isRecording) {
+            ShadeDiagnostics.event("release", "v=${velocityPxPerSec.toInt()}px/s p=${(p * 100).toInt()}% open=$open")
         }
-        if (open) settle(1f, v) else {
+        if (open) settle(1f, v, ShadePhysics.Transition.OPEN) else {
             lastDismissReason = DismissReason.SWIPE
-            settle(0f, v)
+            ShadeDiagnostics.onDismissRequested(DismissReason.SWIPE.name)
+            settle(0f, v, ShadePhysics.Transition.CLOSE)
         }
     }
 
     /** Drag was cancelled by the system (e.g. it took over for a navigation gesture). */
     fun cancelDrag() {
         if (!dragging) return
-        settle(if (dragStartProgress >= 0.5f || dragValue.floatValue >= 0.5f) 1f else 0f, 0f)
+        val open = dragStartProgress >= 0.5f || dragValue.floatValue >= 0.5f
+        ShadeDiagnostics.event("drag_cancelled", if (open) "restore open" else "restore closed")
+        settle(if (open) 1f else 0f, 0f, if (open) ShadePhysics.Transition.OPEN else ShadePhysics.Transition.CLOSE)
     }
 
     // ------------------------------------------------------------ transitions
@@ -165,8 +204,13 @@ class ShadeMotionController(
     /** Animate open from wherever the panel is (programmatic open, key, broadcast). */
     fun animateOpen() {
         if (dragging || phase == ShadePhase.OPEN || phase == ShadePhase.OPENING) return
+        if (!canOpen()) {
+            ShadeDiagnostics.event("open_blocked", "keyguard")
+            if (viewModel.state.value.isOpen) viewModel.close()
+            return
+        }
         host?.ensureVisible()
-        settle(1f, 0f)
+        settle(1f, null, ShadePhysics.Transition.OPEN)
     }
 
     /**
@@ -181,24 +225,26 @@ class ShadeMotionController(
                 return
             }
             ShadePhase.CLOSING -> {
+                ShadeDiagnostics.event("dismiss_ignored", "${reason.name} (already closing)")
                 if (!animate) jumpToHidden()
                 return
             }
             else -> Unit
         }
         lastDismissReason = reason
-        android.util.Log.d("LumaMotion", "dismiss $reason phase=$phase progress=$progress")
+        ShadeDiagnostics.onDismissRequested(reason.name)
         if (!animate || !ValueAnimator.areAnimatorsEnabled()) {
             jumpToHidden()
         } else {
-            settle(0f, velocityPxPerSec / travelPx)
+            val v = if (velocityPxPerSec != 0f) velocityPxPerSec / travelPx else null
+            settle(0f, v, ShadePhysics.transitionFor(reason))
         }
     }
 
     private fun jumpToHidden() {
         animJob?.cancel()
         dragging = false
-        phase = ShadePhase.CLOSING
+        setPhase(ShadePhase.CLOSING)
         if (viewModel.state.value.isOpen) viewModel.close()
         animJob = scope.launch {
             anim.snapTo(0f)
@@ -206,13 +252,19 @@ class ShadeMotionController(
         }
     }
 
-    private fun settle(target: Float, velocity: Float) {
+    /**
+     * @param velocity release velocity (progress/s). Null = keep the velocity of whatever
+     *   animation is running, so retargeting is smooth in both position and speed.
+     */
+    private fun settle(target: Float, velocity: Float?, transition: ShadePhysics.Transition) {
+        val inheritedVelocity = if (!dragging) anim.velocity else 0f
         animJob?.cancel()
         val from = progress
         val opening = target >= 1f
-        android.util.Log.d("LumaMotion", "settle to $target from $from v=$velocity")
-        phase = if (opening) ShadePhase.OPENING else ShadePhase.CLOSING
+        setPhase(if (opening) ShadePhase.OPENING else ShadePhase.CLOSING)
         if (!opening && viewModel.state.value.isOpen) viewModel.close()
+        val spec = ShadePhysics.springFor(transition, profile)
+        val v0 = (velocity ?: inheritedVelocity).coerceIn(-14f, 14f)
         animJob = scope.launch {
             Trace.beginSection(if (opening) "LumaShade:settleOpen" else "LumaShade:settleClose")
             try {
@@ -224,14 +276,14 @@ class ShadeMotionController(
                     anim.animateTo(
                         targetValue = target,
                         animationSpec = spring(
-                            dampingRatio = profile.dampingRatio,
-                            stiffness = profile.stiffness,
+                            dampingRatio = spec.dampingRatio,
+                            stiffness = spec.stiffness,
                             visibilityThreshold = 0.0005f,
                         ),
-                        initialVelocity = velocity.coerceIn(-14f, 14f),
+                        initialVelocity = v0,
                     )
                 }
-                if (opening) phase = ShadePhase.OPEN else finishHidden()
+                if (opening) setPhase(ShadePhase.OPEN) else finishHidden()
             } finally {
                 Trace.endSection()
             }
@@ -239,7 +291,17 @@ class ShadeMotionController(
     }
 
     private fun finishHidden() {
-        phase = ShadePhase.HIDDEN
+        setPhase(ShadePhase.HIDDEN)
         host?.onFullyHidden()
+    }
+
+    /** The window was removed by the system (permission revoked, etc.): reset cleanly. */
+    fun onWindowLost() {
+        animJob?.cancel()
+        dragging = false
+        scope.launch { anim.snapTo(0f) }
+        setPhase(ShadePhase.HIDDEN)
+        if (viewModel.state.value.isOpen) viewModel.close()
+        ShadeDiagnostics.event("error", "overlay window lost")
     }
 }

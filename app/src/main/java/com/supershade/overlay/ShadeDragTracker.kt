@@ -24,6 +24,8 @@ class ShadeDragTracker(
     private val onBrightnessSwipe: ((Int) -> Unit)? = null,
 ) : View.OnTouchListener {
 
+    private companion object { const val TAG = "LumaMotion" }
+
     private enum class Mode { NONE, DRAG, BRIGHTNESS, IGNORED }
 
     private val density = context.resources.displayMetrics.density
@@ -38,7 +40,10 @@ class ShadeDragTracker(
     override fun onTouch(v: View, event: MotionEvent): Boolean {
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
-                if (motion.phase == ShadePhase.OPEN || motion.phase == ShadePhase.OPENING) return false
+                if (motion.phase == ShadePhase.OPEN || motion.phase == ShadePhase.OPENING) {
+                    android.util.Log.d(TAG, "down ignored: phase=${motion.phase}")
+                    return false
+                }
                 startX = event.rawX
                 startY = event.rawY
                 lastY = event.rawY
@@ -48,6 +53,7 @@ class ShadeDragTracker(
                 val edge = 10f * density
                 val width = v.rootView.width.takeIf { it > 0 } ?: context.resources.displayMetrics.widthPixels
                 mode = if (startX < edge || startX > width - edge) Mode.IGNORED else Mode.NONE
+                android.util.Log.d(TAG, "down x=$startX y=$startY mode=$mode phase=${motion.phase}")
                 return mode != Mode.IGNORED
             }
             MotionEvent.ACTION_MOVE -> {
@@ -63,6 +69,7 @@ class ShadeDragTracker(
                             scrubBrightness(v, event)
                         } else if (dy > touchSlop && dy > dx) {
                             mode = Mode.DRAG
+                            android.util.Log.d(TAG, "drag start dy=$dy phase=${motion.phase}")
                             v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                             motion.beginOpenDrag(resolveExpandQs(v))
                             // Catch up with the finger immediately: no slop-sized lag.
@@ -83,12 +90,14 @@ class ShadeDragTracker(
                 if (mode == Mode.DRAG) {
                     velocityTracker?.addMovement(event)
                     velocityTracker?.computeCurrentVelocity(1000)
+                    android.util.Log.d(TAG, "up vy=${velocityTracker?.yVelocity} progress=${motion.progress}")
                     motion.endDrag(velocityTracker?.yVelocity ?: 0f)
                 }
                 reset()
                 return true
             }
             MotionEvent.ACTION_CANCEL -> {
+                android.util.Log.d(TAG, "cancel mode=$mode")
                 if (mode == Mode.DRAG) motion.cancelDrag()
                 reset()
                 return true

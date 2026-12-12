@@ -92,12 +92,15 @@ for i in $(seq 1 8); do
   dump_frames "close-$i"
 done
 
+sh logcat -G 8M || true
+sh logcat -c
 # 2) Finger drag from just below the status bar, then swipe up inside the panel
 for i in $(seq 1 6); do
   reset_frames
   sh input swipe $CX $((SB + 24)) $CX $((H * 6 / 10)) 260
   sleep 3
-  [ "$i" = 1 ] && adb exec-out screencap -p > "$OUT/shots/drag-open.png"
+  adb exec-out screencap -p > "$OUT/shots/drag-open-$i.png"
+  sh dumpsys window windows | grep -E "Window\{.*LumaShade|mViewVisibility|isVisible" | grep -A2 LumaShade > "$OUT/frames/windows-drag-$i.txt" || true
   dump_frames "dragopen-$i"
   # Start on the bottom handle row (just above the navigation bar): the panel's own
   # close affordance. Swipes that start on the list scroll it first, by design.
@@ -107,6 +110,7 @@ for i in $(seq 1 6); do
   dump_frames "dragclose-$i"
 done
 
+sh logcat -d -v monotonic -s LumaMotion:* > "$OUT/motion-drag.log"
 # 3) Rapid repeated open/close
 reset_frames
 for i in $(seq 1 6); do

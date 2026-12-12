@@ -187,6 +187,7 @@ class ShadeMotionController(
             else -> Unit
         }
         lastDismissReason = reason
+        android.util.Log.d("LumaMotion", "dismiss $reason phase=$phase progress=$progress")
         if (!animate || !ValueAnimator.areAnimatorsEnabled()) {
             jumpToHidden()
         } else {
@@ -209,6 +210,7 @@ class ShadeMotionController(
         animJob?.cancel()
         val from = progress
         val opening = target >= 1f
+        android.util.Log.d("LumaMotion", "settle to $target from $from v=$velocity")
         phase = if (opening) ShadePhase.OPENING else ShadePhase.CLOSING
         if (!opening && viewModel.state.value.isOpen) viewModel.close()
         animJob = scope.launch {

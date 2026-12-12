@@ -56,7 +56,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     private val headsUpOverlay: HeadsUpOverlay by inject()
     private val notificationRepo: com.supershade.domain.notification.NotificationRepository by inject()
     private val brightnessRepo: com.supershade.domain.brightness.BrightnessRepository by inject()
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val motion: com.supershade.overlay.ShadeMotionController by inject()
 
     /** Packages that host the home screen / Recents (resolved at connect time, not hard-coded only). */
@@ -253,7 +253,13 @@ class SuperShadeAccessibilityService : AccessibilityService() {
                 val cls = event.className?.toString().orEmpty()
 
                 // Pixel Launcher/Recents may announce navigation without a hardware key event.
-                if (motion.isVisible && !motion.isDragging && pkg in homePackages) {
+                // Only a settled-open shade reacts, and only to the launcher's own home/recents
+                // activities: showing the shade over the home screen can itself make the
+                // launcher announce a window change, which must not close it again.
+                val isHomeOrRecents = cls.contains("Launcher", ignoreCase = true) ||
+                    cls.contains("Recents", ignoreCase = true) || cls.contains("Overview", ignoreCase = true) ||
+                    cls.contains("Home", ignoreCase = true)
+                if (motion.phase == com.supershade.overlay.ShadePhase.OPEN && pkg in homePackages && isHomeOrRecents) {
                     val recents = cls.contains("Recents", ignoreCase = true) || cls.contains("Overview", ignoreCase = true)
                     motion.dismiss(
                         if (recents) com.supershade.overlay.DismissReason.RECENTS

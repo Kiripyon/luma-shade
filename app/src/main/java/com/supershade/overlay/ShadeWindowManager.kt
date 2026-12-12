@@ -191,7 +191,8 @@ class ShadeWindowManager(
 
     override fun prewarm() {
         if (visible || prewarmed) return
-        ensureAttached() ?: return
+        // Never create windows on touch-down; only resume an already-built (preloaded) UI.
+        if (overlayView == null) return
         prewarmed = true
         // RESUMED while still INVISIBLE: pending recompositions run now, inside the touch
         // slop, instead of on the first visible frame. Nothing is drawn or shown.

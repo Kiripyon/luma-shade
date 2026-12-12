@@ -62,9 +62,10 @@ fun rememberAppLabel(packageName: String): String {
             ?: packageName.substringAfterLast('.').replaceFirstChar { it.uppercase() }
     }
     val label by produceState(fallback, packageName) {
-        if (AppInfoCache.cachedLabel(packageName) == null) {
-            value = withContext(Dispatchers.IO) { AppInfoCache.label(context.applicationContext, packageName) }
-        }
+        // Always assign: produceState keeps its previous value when the key changes (e.g.
+        // a lazy-list row reused for another app), so a cache hit must still be written.
+        value = AppInfoCache.cachedLabel(packageName)
+            ?: withContext(Dispatchers.IO) { AppInfoCache.label(context.applicationContext, packageName) }
     }
     return label
 }
@@ -74,9 +75,8 @@ fun rememberAppLabel(packageName: String): String {
 fun rememberAppIcon(packageName: String, sizePx: Int = 48): ImageBitmap? {
     val context = LocalContext.current
     val icon by produceState(AppInfoCache.cachedIcon(packageName, sizePx), packageName, sizePx) {
-        if (value == null) {
-            value = withContext(Dispatchers.IO) { AppInfoCache.icon(context.applicationContext, packageName, sizePx) }
-        }
+        value = AppInfoCache.cachedIcon(packageName, sizePx)
+            ?: withContext(Dispatchers.IO) { AppInfoCache.icon(context.applicationContext, packageName, sizePx) }
     }
     return icon
 }

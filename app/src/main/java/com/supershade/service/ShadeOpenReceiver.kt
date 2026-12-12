@@ -72,7 +72,7 @@ class ShadeOpenReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action ?: return
-        Log.d(TAG, "onReceive: action=$action")
+        Log.i(TAG, "onReceive: action=$action")
 
         val isQuickPanelAction = when (action) {
             GOODLOCK_OHO_QUICK_PANEL,

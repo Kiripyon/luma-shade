@@ -97,7 +97,7 @@ class ShadeMotionController(
     /** The lock screen owns the shade while locked: never open over (or under) the keyguard. */
     fun canOpen(): Boolean = keyguard?.isKeyguardLocked != true
 
-    private fun setPhase(p: ShadePhase) {
+    private fun enterPhase(p: ShadePhase) {
         if (phase == p) return
         phase = p
         ShadeDiagnostics.motionActive = p == ShadePhase.DRAGGING || p == ShadePhase.OPENING || p == ShadePhase.CLOSING
@@ -151,7 +151,7 @@ class ShadeMotionController(
         dragStartProgress = from
         committedHapticFired = false
         dragging = true
-        setPhase(ShadePhase.DRAGGING)
+        enterPhase(ShadePhase.DRAGGING)
     }
 
     /** Positive [dyPx] moves the panel down (towards open). */
@@ -244,7 +244,7 @@ class ShadeMotionController(
     private fun jumpToHidden() {
         animJob?.cancel()
         dragging = false
-        setPhase(ShadePhase.CLOSING)
+        enterPhase(ShadePhase.CLOSING)
         if (viewModel.state.value.isOpen) viewModel.close()
         animJob = scope.launch {
             anim.snapTo(0f)
@@ -261,7 +261,7 @@ class ShadeMotionController(
         animJob?.cancel()
         val from = progress
         val opening = target >= 1f
-        setPhase(if (opening) ShadePhase.OPENING else ShadePhase.CLOSING)
+        enterPhase(if (opening) ShadePhase.OPENING else ShadePhase.CLOSING)
         if (!opening && viewModel.state.value.isOpen) viewModel.close()
         val spec = ShadePhysics.springFor(transition, profile)
         val v0 = (velocity ?: inheritedVelocity).coerceIn(-14f, 14f)
@@ -283,7 +283,7 @@ class ShadeMotionController(
                         initialVelocity = v0,
                     )
                 }
-                if (opening) setPhase(ShadePhase.OPEN) else finishHidden()
+                if (opening) enterPhase(ShadePhase.OPEN) else finishHidden()
             } finally {
                 Trace.endSection()
             }
@@ -291,7 +291,7 @@ class ShadeMotionController(
     }
 
     private fun finishHidden() {
-        setPhase(ShadePhase.HIDDEN)
+        enterPhase(ShadePhase.HIDDEN)
         host?.onFullyHidden()
     }
 
@@ -300,7 +300,7 @@ class ShadeMotionController(
         animJob?.cancel()
         dragging = false
         scope.launch { anim.snapTo(0f) }
-        setPhase(ShadePhase.HIDDEN)
+        enterPhase(ShadePhase.HIDDEN)
         if (viewModel.state.value.isOpen) viewModel.close()
         ShadeDiagnostics.event("error", "overlay window lost")
     }

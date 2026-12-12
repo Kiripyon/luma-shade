@@ -47,6 +47,7 @@ object ShadeDevice {
 
     /** Appends a line to engine-metrics.csv in the instrumentation's additional output dir. */
     fun record(line: String) {
+        android.util.Log.i("LumaEngineMetrics", line)
         val dir = androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("additionalTestOutputDir") ?: return
         java.io.File(dir, "engine-metrics.csv").appendText(line + "\n")
     }

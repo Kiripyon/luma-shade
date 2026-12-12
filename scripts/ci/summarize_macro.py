@@ -41,3 +41,13 @@ for path in glob.glob(f"{out}/**/engine-metrics.csv", recursive=True):
     print("\n### Engine CPU / memory\n")
     for line in open(path):
         print("- " + line.strip())
+
+lines = set()
+for path in glob.glob(f"{out}/**/logcat-*.txt", recursive=True):
+    for line in open(path, errors="replace"):
+        if "LumaEngineMetrics" in line:
+            lines.add(line.split("LumaEngineMetrics:", 1)[-1].strip())
+if lines:
+    print("\n### Engine CPU / memory (from logcat)\n")
+    for l in sorted(lines):
+        print("- " + l)

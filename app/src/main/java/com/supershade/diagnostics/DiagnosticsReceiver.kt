@@ -20,6 +20,7 @@ import org.koin.core.component.inject
  * system hold, so ordinary apps cannot drive it. Examples:
  *   adb shell am broadcast -a com.lumashade.personal.debug.DIAG_START -p com.lumashade.personal
  *   adb shell am broadcast -a com.lumashade.personal.debug.DIAG_STOP  -p com.lumashade.personal
+ *   adb shell am broadcast -a com.lumashade.personal.debug.ACTIVATE   -p com.lumashade.personal
  *   adb shell am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal \
  *       --es preset performance --ez preload false --ef blur 0
  * DIAG_STOP writes the (sanitised) report to logcat under the tag "LumaDiag".
@@ -39,6 +40,12 @@ class DiagnosticsReceiver : BroadcastReceiver(), KoinComponent {
                         val report = controller.stop()
                         report.lineSequence().forEach { Log.i(TAG, it) }
                         Log.i(TAG, "END_OF_REPORT")
+                    }
+                    ACTION_ACTIVATE -> {
+                        settings.setActive(true)
+                        val i = Intent(context, com.supershade.service.ShadeService::class.java)
+                        try { context.startForegroundService(i) } catch (_: Exception) { context.startService(i) }
+                        Log.i(TAG, "activated")
                     }
                     ACTION_SET_MOTION -> {
                         intent.getStringExtra("preset")?.let { settings.setMotionPreset(MotionPreset.fromId(it)) }
@@ -61,5 +68,6 @@ class DiagnosticsReceiver : BroadcastReceiver(), KoinComponent {
         const val ACTION_START = "com.lumashade.personal.debug.DIAG_START"
         const val ACTION_STOP = "com.lumashade.personal.debug.DIAG_STOP"
         const val ACTION_SET_MOTION = "com.lumashade.personal.debug.SET_MOTION"
+        const val ACTION_ACTIVATE = "com.lumashade.personal.debug.ACTIVATE"
     }
 }

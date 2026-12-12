@@ -51,6 +51,20 @@ android {
             signingConfig = (ksPath && new File(ksPath).exists()) ? signingConfigs.release : signingConfigs.debug
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
+        // Release-equivalent build for Macrobenchmark (same R8/resources/profile; same key).
+        benchmark {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
+        // Release without R8, used only to record a Baseline Profile with real class names.
+        nonMinifiedRelease {
+            initWith release
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
         debug {
             signingConfig signingConfigs.debug
             minifyEnabled false

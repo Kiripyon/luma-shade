@@ -1,0 +1,124 @@
+package com.supershade.benchmark
+
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.supershade.benchmark.ShadeDevice.broadcastOpen
+import com.supershade.benchmark.ShadeDevice.device
+import com.supershade.benchmark.ShadeDevice.focusedWindow
+import com.supershade.benchmark.ShadeDevice.isWindowVisible
+import com.supershade.benchmark.ShadeDevice.sh
+import com.supershade.benchmark.ShadeDevice.swipeClose
+import com.supershade.benchmark.ShadeDevice.swipeOpen
+import com.supershade.benchmark.ShadeDevice.waitFor
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * Gesture and lifecycle regression tests, run against the release-equivalent build.
+ * They check window state through `dumpsys window`, so they verify what the system sees:
+ * a hidden shade must not be visible, focused, or able to take touches.
+ */
+@RunWith(AndroidJUnit4::class)
+class ShadeLifecycleTest {
+
+    private val shade = "LumaShade"
+    private val blocker = "LumaShadeStatusBarBlocker"
+
+    @Before
+    fun setUp() {
+        ShadeDevice.prepare()
+        ShadeDevice.setMotion("balanced", preload = true)
+        closeIfOpen()
+    }
+
+    private fun closeIfOpen() {
+        if (isWindowVisible(shade)) { device.pressBack(); waitFor(3000) { !isWindowVisible(shade) } }
+    }
+
+    private fun assertHidden(context: String) {
+        assertTrue("$context: shade window still visible", waitFor(3000) { !isWindowVisible(shade) })
+        assertFalse("$context: status-bar blocker still visible", isWindowVisible(blocker))
+        assertFalse("$context: shade still holds focus", focusedWindow().contains("LumaShade"))
+    }
+
+    @Test
+    fun dragOpensAndSwipeUpCloses() {
+        swipeOpen()
+        assertTrue("drag did not open the shade", waitFor(3000) { isWindowVisible(shade) })
+        Thread.sleep(600)
+        swipeClose()
+        assertHidden("swipe-up")
+    }
+
+    @Test
+    fun backCloses() {
+        broadcastOpen()
+        assertTrue(waitFor(3000) { isWindowVisible(shade) })
+        Thread.sleep(600)
+        device.pressBack()
+        assertHidden("back")
+    }
+
+    @Test
+    fun homeCloses() {
+        broadcastOpen()
+        assertTrue(waitFor(3000) { isWindowVisible(shade) })
+        Thread.sleep(600)
+        device.pressHome()
+        assertHidden("home")
+    }
+
+    @Test
+    fun rapidOpenCloseEndsHidden() {
+        repeat(8) {
+            broadcastOpen(); Thread.sleep(120)
+            device.pressBack(); Thread.sleep(120)
+        }
+        assertHidden("rapid open/close")
+        // And it still opens normally afterwards (no stuck phase).
+        swipeOpen()
+        assertTrue("shade stuck after rapid cycling", waitFor(3000) { isWindowVisible(shade) })
+        device.pressBack()
+        assertHidden("after rapid")
+    }
+
+    @Test
+    fun hiddenShadeDoesNotTakeTouches() {
+        broadcastOpen(); waitFor(3000) { isWindowVisible(shade) }
+        device.pressBack(); assertHidden("close")
+        // A tap in the middle of the screen must reach whatever is underneath.
+        val before = focusedWindow()
+        device.click(device.displayWidth / 2, device.displayHeight / 2)
+        Thread.sleep(500)
+        assertFalse("hidden shade took focus on tap", focusedWindow().contains("LumaShade"))
+        assertFalse(before.contains("LumaShade"))
+    }
+
+    @Test
+    fun doesNotOpenOverKeyguard() {
+        sh("input keyevent KEYCODE_SLEEP"); Thread.sleep(800)
+        sh("input keyevent KEYCODE_WAKEUP"); Thread.sleep(800)
+        try {
+            broadcastOpen(); Thread.sleep(1200)
+            assertFalse("shade opened while the keyguard was showing", isWindowVisible(shade))
+        } finally {
+            sh("wm dismiss-keyguard"); Thread.sleep(800)
+        }
+    }
+
+    @Test
+    fun recoversAfterOverlayPermissionRevoked() {
+        broadcastOpen(); assertTrue(waitFor(3000) { isWindowVisible(shade) })
+        sh("appops set ${ShadeDevice.PKG} SYSTEM_ALERT_WINDOW deny")
+        Thread.sleep(1500)
+        assertFalse("overlay still visible after permission revoked", isWindowVisible(shade))
+        sh("appops set ${ShadeDevice.PKG} SYSTEM_ALERT_WINDOW allow")
+        Thread.sleep(500)
+        broadcastOpen()
+        assertTrue("shade did not recover after permission restored", waitFor(4000) { isWindowVisible(shade) })
+        device.pressBack()
+        assertHidden("after recovery")
+    }
+}

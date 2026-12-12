@@ -15,3 +15,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "LumaShade"
 include ':app'
+include ':benchmark'

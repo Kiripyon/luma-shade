@@ -1,0 +1,30 @@
+{
+  "label": "develop-release",
+  "open-back": {
+    "frames": 126,
+    "janky_pct": 100.0,
+    "p50_ms": 133.7,
+    "p90_ms": 216.6,
+    "p99_ms": 468.3
+  },
+  "drag": {
+    "frames": 179,
+    "janky_pct": 98.9,
+    "p50_ms": 93.9,
+    "p90_ms": 136.3,
+    "p99_ms": 184.3
+  },
+  "rapid": {
+    "frames": 119,
+    "janky_pct": 100.0,
+    "p50_ms": 83.8,
+    "p90_ms": 118.9,
+    "p99_ms": 150.6
+  },
+  "trigger_to_first_frame_ms_median": null,
+  "trigger_to_settled_ms_median": null,
+  "latency_samples": 0,
+  "pss_mb": 43.5,
+  "idle_cpu_ticks_30s": 3,
+  "crashes": 0
+}

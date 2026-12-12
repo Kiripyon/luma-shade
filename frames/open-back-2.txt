@@ -1,0 +1,224 @@
+Applications Graphics Acceleration Info:
+Uptime: 76414 Realtime: 76414
+
+** Graphics info for pid 2442 [com.lumashade.personal] **
+
+Stats since: 70650508530ns
+Total frames rendered: 19
+Janky frames: 16 (84.21%)
+Janky frames (legacy): 19 (100.00%)
+50th percentile: 73ms
+90th percentile: 150ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Missed Vsync: 9
+Number High input latency: 6
+Number Slow UI thread: 10
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 14
+Number Frame deadline missed: 16
+Number Frame deadline missed (legacy): 16
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=2 34ms=0 36ms=0 38ms=1 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=1 61ms=1 65ms=4 69ms=0 73ms=1 77ms=0 81ms=1 85ms=1 89ms=0 93ms=0 97ms=1 101ms=1 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=1 129ms=1 133ms=1 150ms=1 200ms=1 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+95th gpu percentile: 4950ms
+99th gpu percentile: 4950ms
+GPU HISTOGRAM: 1ms=0 2ms=2 3ms=0 4ms=0 5ms=1 6ms=0 7ms=1 8ms=1 9ms=0 10ms=1 11ms=0 12ms=1 13ms=0 14ms=1 15ms=0 16ms=0 17ms=0 18ms=1 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=10
+
+Pipeline=Skia (OpenGL)
+Memory policy:
+  Max surface area: 2073600
+  Max resource usage: 99.53MB (x48)
+  Background retention: 50% (altUiHidden = true)
+  GPU Context timeout: 10
+Contexts: 4 (stopped = 3)
+CPU Caches:
+  Glyph Cache: 132.14 KB (1 entry)
+  Glyph Count: 61 
+Total CPU memory usage:
+  135310 bytes, 132.14 KB (0.00 bytes is purgeable)
+GPU Caches:
+  Other:
+    Other: 0.00 bytes (1 entry)
+    Buffer Object: 2.05 KB (2 entries)
+  Image:
+    Texture: 228.02 KB (85 entries)
+  Scratch:
+    RenderTarget: 4.53 MB (3 entries)
+    Texture: 2.01 MB (4 entries)
+    Buffer Object: 142.00 KB (4 entries)
+Total GPU memory usage:
+  7236444 bytes, 6.90 MB (4.82 MB is purgeable)
+
+GraphicBufferAllocator buffers:
+        Handle |        Size |     W (Stride) x H | Layers |   Format |      Usage | Requestor
+0x7e445d505d50 |     unknown |  768 (   0) x   88 |      1 |        1 | 0x     b00 | VRI[LumaShadeGestureStrip]#1(BLAST Consumer)1
+0x7e445d506650 |     unknown |  768 (   0) x   88 |      1 |        1 | 0x     b00 | VRI[LumaShadeGestureStrip]#1(BLAST Consumer)1
+0x7e445d506e30 |     unknown |  768 (   0) x   88 |      1 |        1 | 0x     b00 | VRI[LumaShadeGestureStrip]#1(BLAST Consumer)1
+Total allocated by GraphicBufferAllocator (estimate): 0.00 KB
+GoldfishAllocator::dumpDebugInfo is not implemented
+Profile data in ms:
+
+	com.lumashade.personal/com.supershade.MainActivity/android.view.ViewRootImpl@fc99e87 (visibility=8)
+Window: com.lumashade.personal/com.supershade.MainActivity
+Stats since: 70648333234ns
+Total frames rendered: 0
+Janky frames: 0 (0.00%)
+Janky frames (legacy): 0 (0.00%)
+50th percentile: 4950ms
+90th percentile: 4950ms
+95th percentile: 4950ms
+99th percentile: 4950ms
+Number Missed Vsync: 0
+Number High input latency: 0
+Number Slow UI thread: 0
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 0
+Number Frame deadline missed: 0
+Number Frame deadline missed (legacy): 0
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+95th gpu percentile: 4950ms
+99th gpu percentile: 4950ms
+GPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=0
+
+
+
+---PROFILEDATA---
+Flags,FrameTimelineVsyncId,IntendedVsync,Vsync,InputEventId,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,FrameDeadline,FrameInterval,FrameStartTime,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,GpuCompleted,SwapBuffersCompleted,DisplayPresentTime,CommandSubmissionCompleted,
+---PROFILEDATA---
+
+
+	LumaShadeGestureStrip/android.view.ViewRootImpl@a8fd1b4 (visibility=0)
+Window: LumaShadeGestureStrip
+Stats since: 70649733117ns
+Total frames rendered: 0
+Janky frames: 0 (0.00%)
+Janky frames (legacy): 0 (0.00%)
+50th percentile: 4950ms
+90th percentile: 4950ms
+95th percentile: 4950ms
+99th percentile: 4950ms
+Number Missed Vsync: 0
+Number High input latency: 0
+Number Slow UI thread: 0
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 0
+Number Frame deadline missed: 0
+Number Frame deadline missed (legacy): 0
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+95th gpu percentile: 4950ms
+99th gpu percentile: 4950ms
+GPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=0
+
+
+
+---PROFILEDATA---
+Flags,FrameTimelineVsyncId,IntendedVsync,Vsync,InputEventId,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,FrameDeadline,FrameInterval,FrameStartTime,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,GpuCompleted,SwapBuffersCompleted,DisplayPresentTime,CommandSubmissionCompleted,
+---PROFILEDATA---
+
+
+	LumaShade/android.view.ViewRootImpl@65951dd (visibility=4)
+Window: LumaShade
+Stats since: 70650114975ns
+Total frames rendered: 18
+Janky frames: 15 (83.33%)
+Janky frames (legacy): 18 (100.00%)
+50th percentile: 81ms
+90th percentile: 150ms
+95th percentile: 200ms
+99th percentile: 200ms
+Number Missed Vsync: 9
+Number High input latency: 6
+Number Slow UI thread: 9
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 14
+Number Frame deadline missed: 15
+Number Frame deadline missed (legacy): 15
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=2 34ms=0 36ms=0 38ms=1 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=1 61ms=1 65ms=4 69ms=0 73ms=0 77ms=0 81ms=1 85ms=1 89ms=0 93ms=0 97ms=1 101ms=1 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=1 129ms=1 133ms=1 150ms=1 200ms=1 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 4950ms
+90th gpu percentile: 4950ms
+95th gpu percentile: 4950ms
+99th gpu percentile: 4950ms
+GPU HISTOGRAM: 1ms=0 2ms=1 3ms=0 4ms=0 5ms=1 6ms=0 7ms=1 8ms=1 9ms=0 10ms=1 11ms=0 12ms=1 13ms=0 14ms=1 15ms=0 16ms=0 17ms=0 18ms=1 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=10
+
+
+
+---PROFILEDATA---
+Flags,FrameTimelineVsyncId,IntendedVsync,Vsync,InputEventId,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,FrameDeadline,FrameInterval,FrameStartTime,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,GpuCompleted,SwapBuffersCompleted,DisplayPresentTime,CommandSubmissionCompleted,
+1,12104,70798734733,70798734733,0,70799776886,70799777447,70802336273,70821326104,70815401399,70799773811,16666666,70828229645,70829449129,70829804888,70830798196,70838857405,2344,402870,70838714873,70838857405,0,70830798196,
+0,12173,70898734729,70898734729,0,70906460172,70906460573,70906614291,70906850353,70915401395,70906458349,16666666,70907219101,70942621479,70942898411,70946208746,70995339658,2554,217954,70995339658,70991111347,0,70946208746,
+0,12195,70915401395,70932068061,0,70943215262,70943215743,70943496561,70943539685,71015401391,70943213129,16666666,70943936235,70991222573,70991342010,71057160458,71121769606,2644,633102,71121769606,71103373749,0,71057160458,
+0,12218,70948734727,71048734723,0,71061000200,71061000831,71061321168,71061542447,71148734719,71060768636,16666666,71062075400,71103458675,71103580406,71125777088,71196000008,6099,19766256,71195902724,71196000008,0,71125777088,
+0,12283,71065401389,71115401387,0,71124402413,71124403164,71128280202,71128331508,71215401383,71124399299,16666666,71131918355,71196597748,71196857364,71208665511,71263944960,4437,1908670,71263869377,71263944960,0,71208665511,
+0,12300,71132068053,71182068051,0,71198593967,71198594548,71205443537,71205480532,71282068047,71198591664,16666666,71212266528,71264065449,71264216774,71286144686,71312687103,4927,710667,71312172708,71312687103,0,71286144686,
+0,12308,71198734717,71265401381,0,71269602697,71269603207,71272766794,71272798100,71332068045,71269599812,16666666,71273306286,71312769145,71312878868,71339526341,71365611158,3305,221940,71365611158,71358930399,0,71339526341,
+0,13536,73882067943,73882067943,-866552624,73882360376,73882361137,73883204952,73883268106,73898734609,73882357342,16666666,73883611487,73884121792,73884250223,73885371391,73915542881,4356,331002,73915542881,73902646576,0,73885371391,
+0,13551,73915401275,73915401275,0,73915611483,73915612184,73915788657,73915817620,73948734607,73915608078,16666666,73916823687,73933201842,73933365336,73937975745,73964830086,3065,865998,73964447146,73964830086,0,73937975745,
+0,13558,73932067941,73932067941,0,73936364718,73936365249,73936519098,73936844021,73982067939,73936362314,16666666,73937158008,73964906559,73965682283,73988673207,74024552714,18782793,1625538,74006079272,74024552714,0,73988673207,
+0,13565,73948734607,73965401273,0,73967547388,73967547789,73972202143,73972276654,74032067937,73967545245,16666666,73972864038,74024658241,74024767013,74029538602,74067327690,8091267,225235,74067327690,74064810546,0,74029538602,
+0,13574,73982067939,74015401271,0,74031391649,74031392089,74031546699,74031790242,74098734601,74031389245,16666666,74032335202,74064890214,74065019396,74068609753,74098553214,25933231,164215,74097967949,74098553214,0,74068609753,
+0,13596,74032067937,74065401269,0,74066417146,74066417486,74066529523,74066735990,74115401267,74066415543,16666666,74067061825,74098655487,74099115150,74143219865,74147770845,3175,419835,74147685839,74147770845,0,74143219865,
+0,13612,74082067935,74132067933,0,74140268569,74140268730,74140429238,74140482468,74165401265,74140267568,16666666,74141780569,74147873087,74147986085,74183638966,74190863063,2601916,264804,74190540173,74190863063,0,74183638966,
+0,13641,74148734599,74148734599,0,74149077264,74149077414,74149280837,74149336249,74215401263,74149076493,16666666,74185924221,74190941640,74191056220,74203553177,74213470491,2734,177374,74213407257,74213470491,0,74203553177,
+0,13656,74165401265,74182067931,0,74193584251,74193584672,74193744730,74193769988,74232067929,74193581998,16666666,74194290452,74213539754,74213653083,74247672153,74249581924,4657,620042,74249506252,74249581924,0,74247672153,
+0,13664,74198734597,74198734597,0,74215339036,74215339517,74215479274,74231803565,74282067927,74215336813,16666666,74232508724,74249666450,74249866748,74301708797,74315625431,3986,291264,74315625431,74305373680,0,74301708797,
+0,13672,74215401263,74248734595,0,74252286097,74252286798,74252518152,74252546474,74348734591,74252283613,16666666,74252970475,74305448090,74305567268,74323042475,74334377293,2646728,197093,74334377293,74332501227,0,74323042475,
+0,13680,74265401261,74298734593,0,74305827771,74305828201,74306011193,74306037613,74282067927,74305825497,16666666,74306479330,74332578111,74332700133,74332821113,66882517554,1139385,162822,66882462091,74342122861,0,74332821113,
+---PROFILEDATA---
+
+
+	LumaShadeStatusBarBlocker/android.view.ViewRootImpl@8e76152 (visibility=4)
+Window: LumaShadeStatusBarBlocker
+Stats since: 70650508310ns
+Total frames rendered: 1
+Janky frames: 1 (100.00%)
+Janky frames (legacy): 1 (100.00%)
+50th percentile: 73ms
+90th percentile: 73ms
+95th percentile: 73ms
+99th percentile: 73ms
+Number Missed Vsync: 0
+Number High input latency: 0
+Number Slow UI thread: 1
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 0
+Number Frame deadline missed: 1
+Number Frame deadline missed (legacy): 1
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=1 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 2ms
+90th gpu percentile: 2ms
+95th gpu percentile: 2ms
+99th gpu percentile: 2ms
+GPU HISTOGRAM: 1ms=0 2ms=1 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=0
+
+
+
+---PROFILEDATA---
+Flags,FrameTimelineVsyncId,IntendedVsync,Vsync,InputEventId,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,FrameDeadline,FrameInterval,FrameStartTime,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,GpuCompleted,SwapBuffersCompleted,DisplayPresentTime,CommandSubmissionCompleted,
+1,12104,70798734733,70798734733,0,70799776886,70799777447,70802336273,70871369618,70815401399,70799773811,16666666,70871392152,70871542986,70871599410,70871651217,70873433749,2423,476950,70873394180,70873433749,0,70871651217,
+---PROFILEDATA---
+
+
+View hierarchy:
+
+  com.lumashade.personal/com.supershade.MainActivity/android.view.ViewRootImpl@fc99e87
+  7 views, 10.06 kB of render nodes
+
+  LumaShadeGestureStrip/android.view.ViewRootImpl@a8fd1b4
+  1 views, 1.26 kB of render nodes
+
+  LumaShade/android.view.ViewRootImpl@65951dd
+  3 views, 3.77 kB of render nodes
+
+  LumaShadeStatusBarBlocker/android.view.ViewRootImpl@8e76152
+  1 views, 1.26 kB of render nodes
+
+
+Total ViewRootImpl   : 4
+Total attached Views : 12
+Total RenderNode     : 16.35 kB (used) / 16.35 kB (capacity)
+

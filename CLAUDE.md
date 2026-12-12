@@ -15,7 +15,8 @@ Local Android SDK is set up (`local.properties` → `sdk.dir`). Builds run on-de
 | CI status | `gh run list --limit 5` |
 
 CI (GitHub Actions) runs on push to `main`/`develop` and on `v*` tags.
-- `build.yml` — debug APK
+- `build.yml` — R8-optimised release APK + debug fallback (same signing key)
+- `benchmark.yml` — manual: emulator smoke test + motion benchmark (`ref`, `variant` inputs)
 - `release.yml` — signed release APK + GitHub Release on `v*` tag
 
 ## Architecture
@@ -23,7 +24,7 @@ CI (GitHub Actions) runs on push to `main`/`develop` and on `v*` tags.
 | Layer | Key classes |
 |-------|------------|
 | Entry | `MainActivity.kt`, `SuperShadeApplication.kt` (Koin init) |
-| Overlay | `ShadeService` (foreground service), `ShadeWindowManager` |
+| Overlay | `ShadeService` (foreground service), `ShadeWindowManager`, `ShadeMotionController` (gesture/animation/dismiss state machine), `ShadeDragTracker` (capture strips) |
 | State | `ShadeViewModel` — Koin `single {}` (shared between Service and overlay) |
 | Notifications | `NotificationCollector` (NLS) → `NotificationRepository` |
 | Shizuku | `StatusBarGovernor` wraps `Shizuku.newProcess()` for `cmd statusbar` commands |
@@ -35,7 +36,8 @@ CI (GitHub Actions) runs on push to `main`/`develop` and on `v*` tags.
 | Rule | Why |
 |------|-----|
 | `ShadeViewModel` is `single {}` not `viewModel {}` | Shared between `ShadeService` and overlay — using `viewModel {}` would create a separate instance for each. Never change this. |
-| `ShadeWindowManager` creates a fresh `ShadeLifecycleOwner` on each `show()` | Lifecycle can't re-RESUME after DESTROY. Each overlay instance needs its own lifecycle. |
+| `ShadeWindowManager` keeps one window + `ShadeLifecycleOwner` alive; hidden = view INVISIBLE + lifecycle CREATED, visible = RESUMED | Lifecycle can't re-RESUME after DESTROY, so never DESTROY except when tearing the window down (`destroy()` / preloading off). CREATED stops collection and recomposition while hidden. |
+| All open/close motion goes through `ShadeMotionController` | It owns progress and the only animations. Dismiss via `motion.dismiss(reason)`; never add timers or `delay()` before/after animations. |
 | Shizuku binder required at runtime | `StatusBarGovernor` needs `Shizuku.newProcess()`. Always guard with `Shizuku.pingBinder()` before any Shizuku call. |
 
 ## On-device testing

@@ -66,6 +66,11 @@ class GestureOverlay(
         } catch (_: Exception) {}
     }
 
+    /** Hidden while the shade is settled open so it can never sit on top of the panel. */
+    fun setVisible(visible: Boolean) {
+        overlayView?.visibility = if (visible) View.VISIBLE else View.INVISIBLE
+    }
+
     /** Fold/unfold or rotation: the status bar height may have changed. */
     fun onConfigurationChanged() {
         val view = overlayView ?: return

@@ -129,6 +129,13 @@ class ShadeService : Service() {
         gestureOverlay?.attach()
         // Build the shade window and composition now so the first swipe is warm.
         windowManager.preload()
+        androidx.compose.runtime.snapshotFlow {
+            motion.phase == com.supershade.overlay.ShadePhase.OPEN ||
+                motion.phase == com.supershade.overlay.ShadePhase.OPENING
+        }
+            .distinctUntilChanged()
+            .onEach { open -> gestureOverlay?.setVisible(!open) }
+            .launchIn(scope)
 
         // Show peek cards for new notifications when the shade panel is closed.
         notificationRepo.newNotifications

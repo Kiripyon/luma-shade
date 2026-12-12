@@ -529,14 +529,23 @@ fun ShadeRoot(
                                                 orientation = Orientation.Vertical,
                                                 enabled = !isEditingTiles,
                                                 state = rememberDraggableState { delta ->
-                                                    if (delta > 10f && !isQsExpanded) {
+                                                    if (motion.isDragging) {
+                                                        motion.dragBy(delta)
+                                                    } else if (delta > 10f && !isQsExpanded) {
                                                         haptics.sheetDetent()
                                                         viewModel.setQsExpanded(true)
                                                     } else if (delta < -10f && isQsExpanded) {
                                                         haptics.sheetDetent()
                                                         viewModel.setQsExpanded(false)
+                                                    } else if (delta < 0f && !isQsExpanded) {
+                                                        // Swipe up on collapsed tiles closes the shade.
+                                                        motion.beginCloseDrag()
+                                                        motion.dragBy(delta)
                                                     }
-                                                }
+                                                },
+                                                onDragStopped = { velocity ->
+                                                    if (motion.isDragging) motion.endDrag(velocity)
+                                                },
                                             )
                                     ) {
                                         PixelQuickSettingsGrid(
@@ -579,14 +588,23 @@ fun ShadeRoot(
                                                 orientation = Orientation.Vertical,
                                                 enabled = !isEditingTiles,
                                                 state = rememberDraggableState { delta ->
-                                                    if (delta > 10f && !isQsExpanded) {
+                                                    if (motion.isDragging) {
+                                                        motion.dragBy(delta)
+                                                    } else if (delta > 10f && !isQsExpanded) {
                                                         haptics.sheetDetent()
                                                         viewModel.setQsExpanded(true)
                                                     } else if (delta < -10f && isQsExpanded) {
                                                         haptics.sheetDetent()
                                                         viewModel.setQsExpanded(false)
+                                                    } else if (delta < 0f && !isQsExpanded) {
+                                                        // Swipe up on collapsed tiles closes the shade.
+                                                        motion.beginCloseDrag()
+                                                        motion.dragBy(delta)
                                                     }
-                                                }
+                                                },
+                                                onDragStopped = { velocity ->
+                                                    if (motion.isDragging) motion.endDrag(velocity)
+                                                },
                                             )
                                     ) {
                                         QuickSettingsGrid(

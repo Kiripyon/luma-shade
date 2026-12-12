@@ -1,0 +1,36 @@
+{
+  "label": "develop-release",
+  "scenarios": {
+    "open (broadcast)": {
+      "frames": 46,
+      "over_16ms_pct": 100.0,
+      "over_33ms_pct": 100.0,
+      "p50_ms": 300,
+      "p90_ms": 1250,
+      "p99_ms": 2550
+    },
+    "close (Back)": {
+      "frames": 0
+    },
+    "drag open": {
+      "frames": 0
+    },
+    "swipe-up close": {
+      "frames": 0
+    },
+    "rapid open/close": {
+      "frames": 24,
+      "over_16ms_pct": 100.0,
+      "over_33ms_pct": 87.5,
+      "p50_ms": 81,
+      "p90_ms": 400,
+      "p99_ms": 800
+    }
+  },
+  "trigger_to_first_frame_ms_median": null,
+  "trigger_to_settled_ms_median": null,
+  "latency_samples": 0,
+  "pss_mb": 59.4,
+  "idle_cpu_ticks_30s": 0,
+  "crashes": 0
+}

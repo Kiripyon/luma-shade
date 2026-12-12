@@ -168,8 +168,9 @@ class ShadeViewModel(
             }
         }
         .onEach { media ->
-            _state.update { it.copy(media = media) }
-            updatePositionTicker(media)
+            val shown = visibleMedia(media)
+            _state.update { it.copy(media = shown) }
+            updatePositionTicker(shown)
         }
         .launchIn(viewModelScope)
 
@@ -789,6 +790,33 @@ class ShadeViewModel(
         } else {
             if (current?.isPlaying == true) mediaRepo.pause() else mediaRepo.play()
         }
+    }
+
+    // ---- Media player dismissal (swipe the card away, like Android's own controls) ----
+    private var dismissedMedia: Pair<String, String>? = null
+    private var dismissedAtMs = 0L
+
+    /** Hides a dismissed player until something else plays (or it plays again later). */
+    private fun visibleMedia(media: MediaState?): MediaState? {
+        val d = dismissedMedia ?: return media
+        if (media == null) { dismissedMedia = null; return null }
+        val sameSession = media.packageName == d.first && media.title == d.second
+        // Ignore the brief "still playing" update that can arrive right after we pause.
+        val resumedLater = media.isPlaying && android.os.SystemClock.uptimeMillis() - dismissedAtMs > 1500L
+        if (!sameSession || resumedLater) { dismissedMedia = null; return media }
+        return null
+    }
+
+    /** Swipe-to-dismiss on the media card: pauses playback and removes the player. */
+    fun dismissMedia() {
+        val m = state.value.media ?: return
+        if (m.isPlaying) {
+            if (m.customPlayPauseAction != null) m.customPlayPauseAction.invoke() else mediaRepo.pause()
+        }
+        dismissedMedia = m.packageName to m.title
+        dismissedAtMs = android.os.SystemClock.uptimeMillis()
+        _state.update { it.copy(media = null) }
+        updatePositionTicker(null)
     }
 
     fun mediaStop() {

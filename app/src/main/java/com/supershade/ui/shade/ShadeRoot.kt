@@ -261,6 +261,22 @@ fun ShadeRoot(
     val isTogether = state.splitGestureMode.isTogether
     val activePanel = state.activePanel
 
+    // The shade stays composed between openings (1.1+), so scroll positions would persist.
+    // Every opening should start at the top (tiles + brightness first), like the system shade.
+    val togetherScroll = rememberScrollState()
+    val qsPageScroll = rememberScrollState()
+    LaunchedEffect(Unit) {
+        var previous = motion.phase
+        androidx.compose.runtime.snapshotFlow { motion.phase }.collect { phase ->
+            val startingToOpen = previous == ShadePhase.HIDDEN && phase != ShadePhase.HIDDEN
+            if (phase == ShadePhase.HIDDEN || startingToOpen) {
+                togetherScroll.scrollTo(0)
+                qsPageScroll.scrollTo(0)
+            }
+            previous = phase
+        }
+    }
+
     // Two-step Quick Settings (One UI): the first swipe opens the quick panel; a second,
     // deliberate pull (56 dp, or a downward flick) expands the full tile grid, and pulling
     // up collapses it before a further swipe closes the shade. At most one change per
@@ -576,7 +592,7 @@ fun ShadeRoot(
                                     .weight(1f)
                                     .fillMaxWidth()
                                     .nestedScroll(nestedScrollConnection)
-                                    .verticalScroll(rememberScrollState(), enabled = !isEditingTiles),
+                                    .verticalScroll(togetherScroll, enabled = !isEditingTiles),
                                 verticalArrangement = Arrangement.spacedBy(2.dp),
                             ) {
                                 if (state.theme == ShadeTheme.Pixel) {
@@ -713,17 +729,7 @@ fun ShadeRoot(
                                                 compact = state.theme == ShadeTheme.OneUI && !isQsExpanded,
                                                 modifier = Modifier.fillMaxWidth(),
                                             )
-                                            AnimatedVisibility(
-                                                visible = isQsExpanded,
-                                                enter = expandVertically(spring(1f, 500f)) + fadeIn(tween(140)),
-                                                exit = shrinkVertically(tween(160)) + fadeOut(tween(120)),
-                                            ) {
-                                                VolumeSlider(
-                                                    compact = false,
-                                                    onOpenVolumeMixer = { viewModel.openSoundModeDetail() },
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                )
-                                            }
+                                            // Volume lives on the phone's volume keys, not in the shade.
                                         }
                                     }
 
@@ -922,7 +928,7 @@ fun ShadeRoot(
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .nestedScroll(nestedScrollConnection)
-                                        .verticalScroll(rememberScrollState()),
+                                        .verticalScroll(qsPageScroll),
                                     verticalArrangement = Arrangement.spacedBy(4.dp),
                                 ) {
                                     if (state.theme == ShadeTheme.Pixel) {
@@ -1009,11 +1015,6 @@ fun ShadeRoot(
                                                     brightness = state.brightness,
                                                     onBrightnessChange = { viewModel.setBrightness(it) },
                                                     compact = false,
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                )
-                                                VolumeSlider(
-                                                    compact = false,
-                                                    onOpenVolumeMixer = { viewModel.openSoundModeDetail() },
                                                     modifier = Modifier.fillMaxWidth(),
                                                 )
                                             }

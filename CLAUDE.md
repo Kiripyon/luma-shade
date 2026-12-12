@@ -1,7 +1,7 @@
-# SuperShade — Claude Code Guidelines
+# Luma Shade — Claude Code Guidelines
 
 Custom notification shade replacement for Android. Kotlin + Jetpack Compose + Koin + Shizuku.
-Path: `~/projects/SuperShade/`
+Repo: `Kiripyon/luma-shade` (Kotlin package `com.supershade` kept internally; app ID `com.lumashade.personal`)
 
 ## Build commands
 

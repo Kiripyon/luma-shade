@@ -80,6 +80,9 @@ class ShadeWindowManager(
     private var backdrop: BackdropTheme = BackdropTheme.FROSTED_GLASS
     private var backdropOpacity = 0.78f
     private var appliedBlurRadius = -1
+    private var prewarmed = false
+    private var removingWindow = false
+    private var stopFrameTracking: (() -> Unit)? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
@@ -95,6 +98,8 @@ class ShadeWindowManager(
         gravity = Gravity.TOP or Gravity.START
         layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
         title = "LumaShade"
+        // Reply fields inside the shade: let the IME resize the content instead of covering it.
+        softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
     }
 
     private val focusListener = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
@@ -119,6 +124,9 @@ class ShadeWindowManager(
                 }
         }
         settings?.let { s ->
+            scope.launch {
+                s.hapticsEnabled.distinctUntilChanged().collect { haptics?.enabled = it }
+            }
             scope.launch {
                 s.motionProfile.distinctUntilChanged().collect { p ->
                     val preloadChanged = p.preloadOverlay != profile.preloadOverlay
@@ -181,19 +189,48 @@ class ShadeWindowManager(
     // ShadeMotionController.Host
     // ---------------------------------------------------------------------------
 
+    override fun prewarm() {
+        if (visible || prewarmed) return
+        ensureAttached() ?: return
+        prewarmed = true
+        // RESUMED while still INVISIBLE: pending recompositions run now, inside the touch
+        // slop, instead of on the first visible frame. Nothing is drawn or shown.
+        lifecycleOwner?.resume()
+        com.supershade.diagnostics.ShadeDiagnostics.event("overlay", "prewarm")
+    }
+
+    override fun cooldown() {
+        if (visible || !prewarmed) return
+        prewarmed = false
+        lifecycleOwner?.suspend()
+    }
+
     override fun ensureVisible() {
         if (visible) return
         Trace.beginSection("LumaShade:ensureVisible")
         val view = ensureAttached() ?: run { Trace.endSection(); return }
         visible = true
+        prewarmed = false
         hadFocusSinceShow = false
         showUptimeMs = SystemClock.uptimeMillis()
         lifecycleOwner?.resume()
         applyRefreshRate()
         updateBlur()
+        haptics?.attachHost(view)
         view.visibility = View.VISIBLE
         view.requestFocus()
         showBlocker()
+        com.supershade.diagnostics.ShadeDiagnostics.onWindowShown()
+        if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
+            val refresh = com.supershade.diagnostics.ShadeDiagnostics.currentRefreshRate(context)
+            com.supershade.diagnostics.ShadeDiagnostics.event(
+                "refresh_rate", "requested=${params.preferredRefreshRate.toInt()} actual_at_show=${refresh.toInt()}",
+            )
+            stopFrameTracking?.invoke()
+            stopFrameTracking = com.supershade.diagnostics.ShadeDiagnostics.trackFrames(view) {
+                (1_000_000_000.0 / com.supershade.diagnostics.ShadeDiagnostics.currentRefreshRate(context)).toLong()
+            }
+        }
         scope.launch { governor?.collapse() }
         Trace.endSection()
     }
@@ -201,10 +238,13 @@ class ShadeWindowManager(
     override fun onFullyHidden() {
         if (!visible) return
         visible = false
+        stopFrameTracking?.invoke()
+        stopFrameTracking = null
         hideBlocker()
         overlayView?.visibility = View.INVISIBLE
         lifecycleOwner?.suspend()
         appliedBlurRadius = -1
+        com.supershade.diagnostics.ShadeDiagnostics.onWindowHidden()
         if (!profile.preloadOverlay) destroyWindow()
     }
 
@@ -253,10 +293,28 @@ class ShadeWindowManager(
             }
         }
         view.viewTreeObserver.addOnWindowFocusChangeListener(focusListener)
+        view.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(v: View) {}
+            override fun onViewDetachedFromWindow(v: View) {
+                // Removed by the system (overlay permission revoked, etc.), not by us:
+                // forget the window so the next open rebuilds it, and reset the motion state.
+                if (!removingWindow && overlayView === v) {
+                    overlayView = null
+                    visible = false
+                    prewarmed = false
+                    stopFrameTracking?.invoke(); stopFrameTracking = null
+                    lifecycleOwner?.destroy(); lifecycleOwner = null
+                    detachBlocker()
+                    motion.onWindowLost()
+                }
+            }
+        })
         try {
             windowManager.addView(view, params)
+            com.supershade.diagnostics.ShadeDiagnostics.event("overlay", "window created")
         } catch (e: Exception) {
             android.util.Log.e("ShadeWindowManager", "Failed to add overlay window", e)
+            com.supershade.diagnostics.ShadeDiagnostics.event("error", "addView failed: ${e.javaClass.simpleName}")
             lifecycleOwner = null
             owner.destroy()
             Trace.endSection()
@@ -273,8 +331,13 @@ class ShadeWindowManager(
         val view = overlayView ?: return
         overlayView = null
         visible = false
+        prewarmed = false
+        stopFrameTracking?.invoke(); stopFrameTracking = null
         try { view.viewTreeObserver.removeOnWindowFocusChangeListener(focusListener) } catch (_: Exception) {}
+        removingWindow = true
         try { windowManager.removeView(view) } catch (_: Exception) {}
+        removingWindow = false
+        com.supershade.diagnostics.ShadeDiagnostics.event("overlay", "window destroyed")
         lifecycleOwner?.destroy()
         lifecycleOwner = null
         detachBlocker()
@@ -340,6 +403,9 @@ class ShadeWindowManager(
         }
         params.blurBehindRadius = radius
         relayout()
+        if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
+            com.supershade.diagnostics.ShadeDiagnostics.event("blur", "radius=$radius")
+        }
     }
 
     private fun relayout() {

@@ -53,7 +53,7 @@ class ShadeService : Service() {
     private val shadeViewModel: ShadeViewModel by inject()
 
     /** Supervisor scope kept alive for the lifetime of the service. */
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private val windowManager: ShadeWindowManager by inject()
     private val headsUpOverlay: HeadsUpOverlay by inject()

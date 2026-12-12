@@ -56,7 +56,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     private val headsUpOverlay: HeadsUpOverlay by inject()
     private val notificationRepo: com.supershade.domain.notification.NotificationRepository by inject()
     private val brightnessRepo: com.supershade.domain.brightness.BrightnessRepository by inject()
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val motion: com.supershade.overlay.ShadeMotionController by inject()
 
     /** Packages that host the home screen / Recents (resolved at connect time, not hard-coded only). */

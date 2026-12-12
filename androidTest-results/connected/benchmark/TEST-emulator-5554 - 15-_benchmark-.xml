@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.supershade.benchmark.ShadeMotionBenchmark" tests="7" failures="1" errors="0" skipped="0" time="1039.006" timestamp="2026-12-12T02:28:20" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":benchmark" />
+  </properties>
+  <testcase name="dragPerformanceWarm" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="186.604" />
+  <testcase name="dragBalancedBlurFull" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="174.642" />
+  <testcase name="dragBalancedCold" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="178.094" />
+  <testcase name="dragBalancedWarm" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="179.942" />
+  <testcase name="broadcastOpenBackBalancedWarm" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="123.545" />
+  <testcase name="dragBalancedBlurOff" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="20.887">
+    <failure>java.lang.IllegalStateException: Observed no renderthread slices in trace - verify that your benchmark is redrawing and is hardware accelerated (which is the default).
+at androidx.benchmark.macro.perfetto.FrameTimingQuery.getFrameData$benchmark_macro_release(FrameTimingQuery.kt:186)
+at androidx.benchmark.macro.FrameTimingMetric.getMeasurements$benchmark_macro_release(Metric.kt:160)
+at androidx.benchmark.macro.MacrobenchmarkPhaseKt$runPhase$2$4.invoke(MacrobenchmarkPhase.kt:169)
+at androidx.benchmark.macro.MacrobenchmarkPhaseKt$runPhase$2$4.invoke(MacrobenchmarkPhase.kt:163)
+at androidx.benchmark.perfetto.PerfettoTraceProcessor.loadTrace(PerfettoTraceProcessor.kt:152)
+at androidx.benchmark.macro.MacrobenchmarkPhaseKt.runPhase(MacrobenchmarkPhase.kt:163)
+at androidx.benchmark.macro.MacrobenchmarkKt$macrobenchmark$4.invoke(Macrobenchmark.kt:267)
+at androidx.benchmark.macro.MacrobenchmarkKt$macrobenchmark$4.invoke(Macrobenchmark.kt:264)
+at androidx.benchmark.perfetto.PerfettoTraceProcessor$Companion.runServer-VtjQ1oo(PerfettoTraceProcessor.kt:133)
+at androidx.benchmark.perfetto.PerfettoTraceProcessor$Companion.runServer(PerfettoTraceProcessor.kt:108)
+at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark(Macrobenchmark.kt:264)
+at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmarkWithStartupMode(Macrobenchmark.kt:401)
+at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated(MacrobenchmarkRule.kt:108)
+at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated$default(MacrobenchmarkRule.kt:99)
+at com.supershade.benchmark.ShadeMotionBenchmark.run(ShadeMotionBenchmark.kt:28)
+at com.supershade.benchmark.ShadeMotionBenchmark.run$default(ShadeMotionBenchmark.kt:27)
+at com.supershade.benchmark.ShadeMotionBenchmark.dragBalancedBlurOff(ShadeMotionBenchmark.kt:55)
+</failure>
+  </testcase>
+  <testcase name="dragQualityWarm" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="172.006" />
+</testsuite>

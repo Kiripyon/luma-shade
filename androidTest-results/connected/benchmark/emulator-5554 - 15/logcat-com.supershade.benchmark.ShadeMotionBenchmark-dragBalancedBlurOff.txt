@@ -1,0 +1,759 @@
+12-12 02:25:01.529  3781  3794 I TestRunner: started: dragBalancedBlurOff(com.supershade.benchmark.ShadeMotionBenchmark)
+12-12 02:25:01.532  3781  3794 I GrantPermissionCallable: Permission: android.permission.READ_EXTERNAL_STORAGE is already granted!
+12-12 02:25:01.532  3781  3794 I GrantPermissionCallable: Permission: android.permission.WRITE_EXTERNAL_STORAGE is already granted!
+12-12 02:25:01.534  3781  3794 D UiDevice: Turning on screen.
+12-12 02:25:01.537 13288 13288 W HWUI    : Unknown dataspace 0
+12-12 02:25:01.538  1399  1704 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:25:01.577   554  2884 I ArtService: Job is not running
+12-12 02:25:01.606 13288 13325 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-12 02:25:01.607 13288 13325 I EGL_emulation: Opening libGLESv2_emulation.so
+12-12 02:25:01.614 13288 13325 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 02:25:01.615  3781  3794 D Benchmark: Killing process com.lumashade.personal
+12-12 02:25:01.615  3781  3794 D UiDevice: Executing shell command: am force-stop com.lumashade.personal
+12-12 02:25:01.628  1205 12523 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 916 [CONTEXT service_id=218 ]
+12-12 02:25:01.631   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 02:25:01.631 13288 13325 I Gralloc4: mapper 4.x is not supported
+12-12 02:25:01.646   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 02:25:01.647  3781  3794 D Benchmark: Clearing ART profiles for com.lumashade.personal
+12-12 02:25:01.647   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 02:25:01.647   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={10209} in 4ms
+12-12 02:25:01.647   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 02:25:01.648  1078  1078 D CarrierSvcBindHelper: onHandleForceStop: [com.lumashade.personal]
+12-12 02:25:01.649  1078  1078 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 02:25:01.649   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 02:25:01.649   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={20209} in 2ms
+12-12 02:25:01.652  3781  3794 D Benchmark: Resetting profiles for com.lumashade.personal
+12-12 02:25:01.655   554   554 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@8bfb96a, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 02:25:01.656  1205 12523 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 65 uptime_millis: 65 exec_start_elapsed_seconds: 916 [CONTEXT service_id=218 ]
+12-12 02:25:01.661  1399 12714 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:25:01.671   554   589 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_13288
+12-12 02:25:01.672   438   438 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-12 02:25:01.672   358   358 I Zygote  : Process 13288 exited due to signal 9 (Killed)
+12-12 02:25:01.672   554  2294 W InputManager-JNI: Input channel object '6bde144 LumaShadeStatusBarBlocker (client)' was disposed without first being removed with the input manager!
+12-12 02:25:01.674   554  2294 W InputManager-JNI: Input channel object '780397b LumaShade (client)' was disposed without first being removed with the input manager!
+12-12 02:25:01.675   554  2294 W InputManager-JNI: Input channel object '792efe LumaShadeGestureStrip (client)' was disposed without first being removed with the input manager!
+12-12 02:25:01.681   358   358 D Zygote  : Forked child process 13361
+12-12 02:25:01.696 13361 13361 I ashade.personal: Using CollectorTypeCMC GC.
+12-12 02:25:01.696 13361 13361 W ashade.personal: Unexpected CPU variant for x86: x86_64.
+12-12 02:25:01.696 13361 13361 W ashade.personal: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-12 02:25:01.707   438   451 I adbd    : jdwp connection from 13361
+12-12 02:25:01.712 13361 13361 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-12 02:25:01.726 13372 13372 I artd    : Starting artd
+12-12 02:25:01.730 13372 13372 I AidlLazyServiceRegistrar: Registering service artd
+12-12 02:25:01.733 13372 13372 I AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification artd has clients: 1
+12-12 02:25:01.745 13361 13361 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-12 02:25:01.746 13361 13361 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-12 02:25:01.749 13372 13380 I artd    : Dex parent of /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk is not writable: Permission denied
+12-12 02:25:01.749 13372 13380 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~aZMna8_yJps6JSlh_1W9zA==@com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==@base.apk@classes.dex)
+12-12 02:25:01.749 13372 13380 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~aZMna8_yJps6JSlh_1W9zA==@com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==@base.apk@classes.dex with executable: 0
+12-12 02:25:01.749 13372 13380 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~aZMna8_yJps6JSlh_1W9zA==@com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~aZMna8_yJps6JSlh_1W9zA==@com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==@base.apk@classes.vdex does not exist.
+12-12 02:25:01.749 13372 13380 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex)
+12-12 02:25:01.749 13372 13380 I artd    : Loading /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex with executable: 0
+12-12 02:25:01.749 13372 13380 I artd    : Successfully loaded /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex with executable: 0
+12-12 02:25:01.750 13372 13380 I artd    : /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex is kOatUpToDate with filter speed-profile
+12-12 02:25:01.750 13372 13380 I artd    : Should recompile: targetFilterIsWorse (current: speed-profile, target: verify)
+12-12 02:25:01.753 13361 13361 D nativeloader: Configuring clns-7 for other apk /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/lib/x86_64:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.lumashade.personal
+12-12 02:25:01.756 13372 13380 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10:11:12:13 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk --oat-fd=8 --oat-location=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A== --input-vdex-fd=13 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-12 02:25:01.756 13372 13380 I artd    : Opened FDs: 7:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk 8:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex.DKlqAg.tmp 9:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.vdex.8Vn02F.tmp 10:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex.swap.vbh12b.tmp 11:/system_ext/framework/androidx.window.sidecar.jar 12:/system_ext/framework/androidx.window.extensions.jar 13:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.vdex
+12-12 02:25:01.764 13361 13361 V GraphicsEnvironment: Currently set values for:
+12-12 02:25:01.764 13361 13361 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 02:25:01.764 13361 13361 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 02:25:01.764 13361 13361 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-12 02:25:01.764 13361 13361 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 02:25:01.770 13361 13361 W ashade.personal: Unsupported class loader
+12-12 02:25:01.777 13387 13387 W dex2oat64: Obsolete flag --compact-dex-level ignored
+12-12 02:25:01.777 13387 13387 W dex2oat64: Unexpected CPU variant for x86: x86_64.
+12-12 02:25:01.777 13387 13387 W dex2oat64: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-12 02:25:01.779 13387 13387 W dex2oat64: Mismatch between dex2oat instruction set features to use (ISA: X86_64 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86_64 Feature string: ssse3,sse4.1,sse4.2,-avx,-avx2,popcnt) for the command line:
+12-12 02:25:01.779 13387 13387 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk --oat-fd=8 --oat-location=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A== --input-vdex-fd=13 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-12 02:25:01.779 13387 13387 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A== --input-vdex-fd=13 --compiler-filter=verify --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-12 02:25:01.781 13387 13387 I dex2oat64: Using CollectorTypeCMC GC.
+12-12 02:25:01.796  1205 11479 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 916 [CONTEXT service_id=218 ]
+12-12 02:25:01.808 13361 13361 W ashade.personal: Unsupported class loader
+12-12 02:25:01.811 13361 13361 W ashade.personal: Unsupported class loader
+12-12 02:25:01.826  1205 11872 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 58 uptime_millis: 58 exec_start_elapsed_seconds: 916 [CONTEXT service_id=218 ]
+12-12 02:25:01.849   357   395 I netd    : tetherGetStats() -> {[]} <0.27ms>
+12-12 02:25:01.853   357   395 I netd    : bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-12 02:25:01.870 13361 13361 I CameraManagerGlobal: Connecting to camera service
+12-12 02:25:01.888 13387 13387 I dex2oat64: dex2oat took 111.988ms (91.094ms cpu) (threads: 2) arena alloc=0B (0B) java alloc=4011KB (4107360B) native alloc=1216KB (1245664B) free=1041KB (1066896B)
+12-12 02:25:01.897 13372 13380 I artd    : dex2oat returned code 0
+12-12 02:25:01.901   554  2294 I ArtService: Dexopt result: [packageName = com.lumashade.personal] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=145, dex2oatCpuTimeMillis=110, sizeBytes=234804, sizeBeforeBytes=8379476, extendedStatusFlags=[]}
+12-12 02:25:01.916 13361 13361 W HWUI    : Unknown dataspace 0
+12-12 02:25:01.977  1399 12714 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:25:01.991 13361 13415 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-12 02:25:01.992 13361 13415 I EGL_emulation: Opening libGLESv2_emulation.so
+12-12 02:25:02.011 13361 13415 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 02:25:02.046  1205 11479 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 916 [CONTEXT service_id=218 ]
+12-12 02:25:02.056   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 02:25:02.056  1205 11479 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 24 uptime_millis: 24 exec_start_elapsed_seconds: 916 [CONTEXT service_id=218 ]
+12-12 02:25:02.058 13361 13415 I Gralloc4: mapper 4.x is not supported
+12-12 02:25:02.102  3781  3794 D Benchmark: Profile Installer - Skip File Operation: WRITE_SKIP_FILE
+12-12 02:25:02.103  1380  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-12 02:25:02.103  1380  1744 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-12 02:25:02.119   897  1189 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 02:25:02.120   554  1894 I ActivityManager: Broadcasting: Intent { act=androidx.profileinstaller.action.SKIP_FILE flg=0x400000 cmp=com.lumashade.personal/androidx.profileinstaller.ProfileInstallReceiver (has extras) }
+12-12 02:25:02.126   897  1189 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 02:25:02.207   554   575 I ActivityManager: Broadcast completed: result=10
+12-12 02:25:02.211  3781  3794 D Benchmark: Killing process com.lumashade.personal
+12-12 02:25:02.211  3781  3794 D Benchmark: Killing process com.lumashade.personal
+12-12 02:25:02.211  3781  3794 D UiDevice: Executing shell command: am force-stop com.lumashade.personal
+12-12 02:25:02.233   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 02:25:02.235  3781  3794 D Benchmark: Profile Installer - Install profile
+12-12 02:25:02.253   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 02:25:02.253   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={10209} in 20ms
+12-12 02:25:02.253   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 02:25:02.254   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 02:25:02.254   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={20209} in 0ms
+12-12 02:25:02.260   554   572 I ActivityManager: Broadcasting: Intent { act=androidx.profileinstaller.action.INSTALL_PROFILE flg=0x400000 cmp=com.lumashade.personal/androidx.profileinstaller.ProfileInstallReceiver }
+12-12 02:25:02.266   554   587 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@8bfb96a, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 02:25:02.269  1078  1078 D CarrierSvcBindHelper: onHandleForceStop: [com.lumashade.personal]
+12-12 02:25:02.271  1078  1078 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 02:25:02.272   554   554 W IPCThreadState: Sending oneway calls to frozen process.
+12-12 02:25:02.294   554  1893 W InputManager-JNI: Input channel object '48faa3a LumaShadeStatusBarBlocker (client)' was disposed without first being removed with the input manager!
+12-12 02:25:02.302   554  1893 W InputManager-JNI: Input channel object '6311fa9 LumaShade (client)' was disposed without first being removed with the input manager!
+12-12 02:25:02.303   554  1893 W InputManager-JNI: Input channel object '151c2c4 LumaShadeGestureStrip (client)' was disposed without first being removed with the input manager!
+12-12 02:25:02.310   438   438 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-12 02:25:02.314   554   589 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_13361
+12-12 02:25:02.316   358   358 D Zygote  : Forked child process 13464
+12-12 02:25:02.316   358   358 I Zygote  : Process 13361 exited due to signal 9 (Killed)
+12-12 02:25:02.342 13464 13464 I ashade.personal: Using CollectorTypeCMC GC.
+12-12 02:25:02.343 13464 13464 W ashade.personal: Unexpected CPU variant for x86: x86_64.
+12-12 02:25:02.343 13464 13464 W ashade.personal: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-12 02:25:02.349   438   451 I adbd    : jdwp connection from 13464
+12-12 02:25:02.350 13464 13464 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-12 02:25:02.353   435   435 E BpTransactionCompletedListener: Failed to transact (-32)
+12-12 02:25:02.377   897   995 D EGL_emulation: app_time_stats: avg=59.91ms min=2.71ms max=697.37ms count=16
+12-12 02:25:02.382 13464 13464 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-12 02:25:02.382 13464 13464 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-12 02:25:02.385 13464 13464 D nativeloader: Configuring clns-7 for other apk /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/lib/x86_64:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.lumashade.personal
+12-12 02:25:02.395   357   395 I netd    : tetherGetStats() -> {[]} <1.59ms>
+12-12 02:25:02.404 13464 13464 V GraphicsEnvironment: Currently set values for:
+12-12 02:25:02.404 13464 13464 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 02:25:02.404 13464 13464 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 02:25:02.404 13464 13464 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-12 02:25:02.404 13464 13464 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 02:25:02.429 13464 13464 W ashade.personal: Unsupported class loader
+12-12 02:25:02.479 13464 13464 W ashade.personal: Unsupported class loader
+12-12 02:25:02.479 13464 13464 W ashade.personal: Unsupported class loader
+12-12 02:25:02.522   554   575 I ActivityManager: Broadcast completed: result=1
+12-12 02:25:02.523  3781  3794 D Benchmark: Killing process com.lumashade.personal
+12-12 02:25:02.523  3781  3794 D Benchmark: Killing process com.lumashade.personal
+12-12 02:25:02.524  3781  3794 D UiDevice: Executing shell command: am force-stop com.lumashade.personal
+12-12 02:25:02.539   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 02:25:02.540   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 02:25:02.540   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={10209} in 2ms
+12-12 02:25:02.540   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 02:25:02.541   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 02:25:02.541   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={20209} in 0ms
+12-12 02:25:02.545  1399  1702 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:25:02.552  1078  1078 D CarrierSvcBindHelper: onHandleForceStop: [com.lumashade.personal]
+12-12 02:25:02.555   554   554 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@8bfb96a, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 02:25:02.559  1078  1078 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 02:25:02.575   438   438 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-12 02:25:02.575   554   589 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_13464
+12-12 02:25:02.575   358   358 I Zygote  : Process 13464 exited due to signal 9 (Killed)
+12-12 02:25:02.581   358   358 D Zygote  : Forked child process 13501
+12-12 02:25:02.588 13372 13379 I artd    : Running profman: /apex/com.android.art/bin/art_exec --drop-capabilities --keep-fds=7:8:9 -- /apex/com.android.art/bin/profman --profile-file-fd=7 --reference-profile-file-fd=8 --apk-fd=9
+12-12 02:25:02.588 13372 13379 I artd    : Opened FDs: 7:/data/misc/profiles/cur/0/com.lumashade.personal/primary.prof 8:/data/misc/profiles/ref/com.lumashade.personal/primary.prof.ozSXwq.tmp 9:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk
+12-12 02:25:02.592 13501 13501 I ashade.personal: Using CollectorTypeCMC GC.
+12-12 02:25:02.595 13501 13501 W ashade.personal: Unexpected CPU variant for x86: x86_64.
+12-12 02:25:02.595 13501 13501 W ashade.personal: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-12 02:25:02.597 13501 13501 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-12 02:25:02.611 13372 13379 I artd    : profman returned code 1
+12-12 02:25:02.612 13372 13379 I artd    : Dex parent of /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk is not writable: Permission denied
+12-12 02:25:02.612 13372 13379 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~aZMna8_yJps6JSlh_1W9zA==@com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==@base.apk@classes.dex)
+12-12 02:25:02.612 13372 13379 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~aZMna8_yJps6JSlh_1W9zA==@com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==@base.apk@classes.dex with executable: 0
+12-12 02:25:02.612 13372 13379 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~aZMna8_yJps6JSlh_1W9zA==@com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~aZMna8_yJps6JSlh_1W9zA==@com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==@base.apk@classes.vdex does not exist.
+12-12 02:25:02.612 13372 13379 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex)
+12-12 02:25:02.612 13372 13379 I artd    : Loading /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex with executable: 0
+12-12 02:25:02.612 13372 13379 I artd    : Successfully loaded /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex with executable: 0
+12-12 02:25:02.612 13372 13379 I artd    : /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex is kOatUpToDate with filter verify
+12-12 02:25:02.612 13372 13379 I artd    : Should recompile: targetFilterIsBetter (current: verify, target: speed-profile)
+12-12 02:25:02.614   438   451 I adbd    : jdwp connection from 13501
+12-12 02:25:02.616 13372 13372 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10:11:12:13:14:15 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk --oat-fd=8 --oat-location=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex --output-vdex-fd=9 --app-image-fd=10 --image-format=lz4 --swap-fd=11 --class-loader-context-fds=12:13 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A== --input-vdex-fd=14 --profile-file-fd=15 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-12 02:25:02.616 13372 13372 I artd    : Opened FDs: 7:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk 8:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex.anbegm.tmp 9:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.vdex.UvCNWX.tmp 10:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.art.f7dNiC.tmp 11:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex.swap.6sZoNx.tmp 12:/system_ext/framework/androidx.window.sidecar.jar 13:/system_ext/framework/androidx.window.extensions.jar 14:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.vdex 15:/data/misc/profiles/ref/com.lumashade.personal/primary.prof.ozSXwq.tmp
+12-12 02:25:02.619 13501 13501 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-12 02:25:02.619 13501 13501 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-12 02:25:02.620 13501 13501 D nativeloader: Configuring clns-7 for other apk /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/lib/x86_64:/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.lumashade.personal
+12-12 02:25:02.625 13501 13501 V GraphicsEnvironment: Currently set values for:
+12-12 02:25:02.625 13501 13501 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-12 02:25:02.625 13501 13501 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-12 02:25:02.625 13501 13501 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-12 02:25:02.625 13501 13501 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-12 02:25:02.630 13501 13501 W ashade.personal: Unsupported class loader
+12-12 02:25:02.645 13515 13515 W dex2oat64: Obsolete flag --compact-dex-level ignored
+12-12 02:25:02.646 13515 13515 W dex2oat64: Unexpected CPU variant for x86: x86_64.
+12-12 02:25:02.646 13515 13515 W dex2oat64: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-12 02:25:02.648 13515 13515 W dex2oat64: Mismatch between dex2oat instruction set features to use (ISA: X86_64 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86_64 Feature string: ssse3,sse4.1,sse4.2,-avx,-avx2,popcnt) for the command line:
+12-12 02:25:02.648 13515 13515 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk --oat-fd=8 --oat-location=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/oat/x86_64/base.odex --output-vdex-fd=9 --app-image-fd=10 --image-format=lz4 --swap-fd=11 --class-loader-context-fds=12:13 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A== --input-vdex-fd=14 --profile-file-fd=15 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-12 02:25:02.652 13501 13501 W ashade.personal: Unsupported class loader
+12-12 02:25:02.652 13501 13501 W ashade.personal: Unsupported class loader
+12-12 02:25:02.652 13515 13515 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context-fds=12:13 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A== --input-vdex-fd=14 --profile-file-fd=15 --compiler-filter=speed-profile --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-12 02:25:02.655 13515 13515 I dex2oat64: Using CollectorTypeCMC GC.
+12-12 02:25:02.668  1205 11872 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 917 [CONTEXT service_id=218 ]
+12-12 02:25:02.675  1205 12523 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 20 uptime_millis: 20 exec_start_elapsed_seconds: 917 [CONTEXT service_id=218 ]
+12-12 02:25:02.702 13501 13501 I CameraManagerGlobal: Connecting to camera service
+12-12 02:25:02.737 13501 13501 W HWUI    : Unknown dataspace 0
+12-12 02:25:02.851 13501 13534 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-12 02:25:02.851 13501 13534 I EGL_emulation: Opening libGLESv2_emulation.so
+12-12 02:25:02.872 13501 13534 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-12 02:25:02.892   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-12 02:25:02.892 13501 13534 I Gralloc4: mapper 4.x is not supported
+12-12 02:25:02.924  1380  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-12 02:25:02.924  1380  1744 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-12 02:25:03.016   897  1189 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 02:25:03.104   897  1189 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 02:25:03.151  1205  1217 I .gms.persistent: Background concurrent mark compact GC freed 15MB AllocSpace bytes, 0(0B) LOS objects, 49% free, 15MB/30MB, paused 333us,1.474ms total 473.077ms
+12-12 02:25:03.242  1380  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-12 02:25:03.242  1380  1744 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-12 02:25:03.390   897   995 D EGL_emulation: app_time_stats: avg=66.98ms min=2.47ms max=704.69ms count=14
+12-12 02:25:03.419   897  1189 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 02:25:03.458   897  1189 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 02:25:03.645 13501 13501 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-12 02:25:03.751 13501 13501 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@575b877
+12-12 02:25:03.755   554   572 W InputManager-JNI: Input channel object 'ff6795d com.lumashade.personal (client)' was disposed without first being removed with the input manager!
+12-12 02:25:03.759 13501 13501 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@4fc3f98
+12-12 02:25:03.761   554   572 W InputManager-JNI: Input channel object '4aa1e com.lumashade.personal (client)' was disposed without first being removed with the input manager!
+12-12 02:25:03.766 13501 13501 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@4977255
+12-12 02:25:03.769   554   572 W InputManager-JNI: Input channel object '57d901b com.lumashade.personal (client)' was disposed without first being removed with the input manager!
+12-12 02:25:03.773 13501 13501 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@ddf05be
+12-12 02:25:03.775   554  2294 W InputManager-JNI: Input channel object '7188564 com.lumashade.personal (client)' was disposed without first being removed with the input manager!
+12-12 02:25:03.778 13501 13501 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@20cbca3
+12-12 02:25:03.779   554  2294 W InputManager-JNI: Input channel object '3ea7fc9 com.lumashade.personal (client)' was disposed without first being removed with the input manager!
+12-12 02:25:03.780 13501 13501 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@5d4e894
+12-12 02:25:03.781   554  2294 W InputManager-JNI: Input channel object 'e491da com.lumashade.personal (client)' was disposed without first being removed with the input manager!
+12-12 02:25:03.836   404   461 I RanchuHwc: logCompositionFallbackIfChanged: layer 636 CompositionType fallback from 2 to 1
+12-12 02:25:04.591 13501 13501 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-12 02:25:04.830 13515 13515 I dex2oat64: Explicit concurrent mark compact GC freed 2675KB AllocSpace bytes, 0(0B) LOS objects, 94% free, 1451KB/25MB, paused 23us,53us total 5.326ms
+12-12 02:25:04.918 13515 13515 I dex2oat64: dex2oat took 2.272s (2.204s cpu) (threads: 2) arena alloc=19MB (20173768B) java alloc=1451KB (1486560B) native alloc=15MB (15952512B) free=5492KB (5624576B)
+12-12 02:25:04.924 13372 13372 I artd    : dex2oat returned code 0
+12-12 02:25:04.926   554  1005 I ArtService: Dexopt result: [packageName = com.lumashade.personal] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=speed-profile, status=PERFORMED, dex2oatWallTimeMillis=2312, dex2oatCpuTimeMillis=2210, sizeBytes=8379476, sizeBeforeBytes=234804, extendedStatusFlags=[]}
+12-12 02:25:04.944  3781  3794 I System.out: startserver(1m)
+12-12 02:25:04.963   357 13625 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10210 0}
+12-12 02:25:04.963  3781  3794 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-12 02:25:04.971  3781  3794 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-12 02:25:04.984  3781  3794 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-12 02:25:04.988 13624 13624 W perfetto:            httpd.cc:102 [HTTP] Starting RPC server on localhost:9001
+12-12 02:25:04.988 13624 13624 I perfetto:            httpd.cc:107 [HTTP] This server can be used by reloading https://ui.perfetto.dev and clicking on YES on the "Trace Processor native acceleration" dialog or through the Python API (see https://perfetto.dev/docs/analysis/trace-processor#python-api).
+12-12 02:25:04.990  3781  3794 D TrafficStats: tagSocket(99) with statsTag=0xffffffff, statsUid=-1
+12-12 02:25:04.991 13624 13624 I perfetto:       http_server.cc:83 [HTTP] New connection
+12-12 02:25:04.991 13624 13624 I perfetto:      http_server.cc:231 [HTTP] GET /status [body=0B, origin=""]
+12-12 02:25:04.992  3781  3794 I PerfettoHttpServer: Perfetto trace processor shell server started (pid=13624).
+12-12 02:25:04.992  3781  3794 D UiDevice: Turning on screen.
+12-12 02:25:04.992  3781  3794 D UiDevice: Executing shell command: appops set com.lumashade.personal SYSTEM_ALERT_WINDOW allow
+12-12 02:25:05.002  3781  3794 D UiDevice: Executing shell command: cmd notification allow_listener com.lumashade.personal/com.supershade.service.NotificationCollector
+12-12 02:25:05.010  3781  3794 D UiDevice: Executing shell command: pm grant com.lumashade.personal android.permission.POST_NOTIFICATIONS
+12-12 02:25:05.012  3781  3794 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-12 02:25:05.020  3781  3794 D UiDevice: Executing shell command: wm dismiss-keyguard
+12-12 02:25:05.028  3781  3794 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.ACTIVATE -p com.lumashade.personal
+12-12 02:25:05.035   554   572 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.ACTIVATE flg=0x400000 pkg=com.lumashade.personal }
+12-12 02:25:05.038   483   533 W IPCThreadState: Sending oneway calls to frozen process.
+12-12 02:25:05.039 13501 13501 I LumaDiag: activated
+12-12 02:25:05.039   554   575 I ActivityManager: Broadcast completed: result=0
+12-12 02:25:05.040  3781  3794 D UiDevice: Executing shell command: dumpsys activity services com.lumashade.personal
+12-12 02:25:05.045  3781  3794 D UiDevice: Executing shell command: cmd statusbar collapse
+12-12 02:25:05.051   357   395 I netd    : tetherGetStats() -> {[]} <0.25ms>
+12-12 02:25:05.228  3781  3794 D UiDevice: Pressing home button.
+12-12 02:25:05.259   897   897 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-12 02:25:05.260   554   576 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10180, packageName = null, attributionTag = null, token = android.os.Binder@8bfb96a, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 02:25:05.262   897  1378 D KeyguardService: setOccluded(false)
+12-12 02:25:05.262   897  1378 D KeyguardViewMediator: setOccluded(false)
+12-12 02:25:05.262   897   897 D KeyguardViewMediator: handleSetOccluded(false)
+12-12 02:25:05.262   897   897 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-12 02:25:05.262  1145  1145 W SplitSelectStateCtor: Missing session instanceIds
+12-12 02:25:05.262  1145  1145 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-12 02:25:05.262  1145  1145 D OverviewCommandHelper: clearing pending commands - size: 0
+12-12 02:25:05.262  1145  1145 D StatsLog: LAUNCHER_ONRESUME
+12-12 02:25:05.265  1145  1170 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-12 02:25:05.265   554  1453 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: 	... 8 more
+12-12 02:25:05.266  1145  1871 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-12 02:25:05.269  1380  1628 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-12 02:25:05.269  1380  1628 I AiAiEcho: EchoTargets:
+12-12 02:25:05.269  1380  1628 I AiAiEcho: Filtered by AiAi flag check:
+12-12 02:25:05.269  1380  1628 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-12 02:25:05.269  1380  1628 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-12 02:25:05.269  1380  1628 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-12 02:25:05.270  1380  1628 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-12 02:25:05.270  1145  1145 D SsBaseTemplateCard: No text view can be set up
+12-12 02:25:05.270  1145  1145 D SsBaseTemplateCard: Passed-in item info is null
+12-12 02:25:05.270  1145  1145 D SsBaseTemplateCard: Passed-in item info is null
+12-12 02:25:05.270  1145  1145 D SsBaseTemplateCard: Passed-in item info is null
+12-12 02:25:05.270  1145  1145 I SsBaseTemplateCard: Secondary card pane is null
+12-12 02:25:05.286  1145  1145 D SearchTargetUtil: query= size=15
+12-12 02:25:05.286  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=why did iran reject the us medical aid offer for the flu outbreak,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=why did iran reject the us medical aid offer for the flu outbreak searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 68a66131-da4d-4e1d-bfad-977996286eae
+12-12 02:25:05.286  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=dare nijaat drama episode 38,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=dare nijaat drama episode 38 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 7d813fd0-8bf5-4ff2-b42d-12645b30ce5f
+12-12 02:25:05.286  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=free doughnuts krispy kreme,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=free doughnuts krispy kreme searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 5103bb4c-3327-4c28-9150-eec3aca0701c
+12-12 02:25:05.287  1145  1145 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/png;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=san francisco 49ers,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=San Francisco 49ers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 08f4b7cd-74b7-4057-b068-9bd157d1da8e
+12-12 02:25:05.287  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=resident evil requiem dlc,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=resident evil requiem dlc searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 2ad0a815-9a1b-4bea-aa44-3c046b8ebd8b
+12-12 02:25:05.287  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nasa voyager 1,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=nasa voyager 1 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: e6d76e84-6377-41bf-8d2b-65a1a300c976
+12-12 02:25:05.287  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=student discovers new snake species,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=student discovers new snake species searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: ee774a96-4a84-4f75-ae27-9be29ac1f37b
+12-12 02:25:05.287  1145  1145 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=oba femi wwe,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=oba femi wwe searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 315642a7-d6b4-4569-8b02-8e3445f821d1
+12-12 02:25:05.287  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ufc fighters,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=ufc fighters searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: e27fde32-6806-479e-b63d-01ecc8cf2ca6
+12-12 02:25:05.287  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=starbucks new coffee creamers,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=starbucks new coffee creamers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 1941d3b1-752f-4fd7-a3c1-7e7f62951b7e
+12-12 02:25:05.288  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=roblox anime pixel legends codes,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=roblox anime pixel legends codes searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 7f4bae37-bd35-4079-a9e3-c972b3666487
+12-12 02:25:05.288  1145  1145 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=robert eggers werwulf,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=robert eggers werwulf searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 37b2a801-f25c-42bb-8ac8-d9b9fcebbfe4
+12-12 02:25:05.288  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=snow storm weather forecast,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=snow storm weather forecast searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: a29debf7-06bc-4255-b284-faf7bb7d8f20
+12-12 02:25:05.289  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=2027 bah rates,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=2027 bah rates searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: adbadd0a-9fad-498e-ae0e-a835a6dd0cab
+12-12 02:25:05.289  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=kevin parlari accident,input_query=android.app.search.Query@d785b82,group_id=web919820,response_id=f86db972-c12c-4b27-b643-d525efdd7c0b,support_query_builder=false,} searchAction=kevin parlari accident searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 6b2d0088-588b-4e2c-b6cc-7f3efee93e26
+12-12 02:25:05.722  1145  1510 D EGL_emulation: app_time_stats: avg=5249.81ms min=5249.81ms max=5249.81ms count=1
+12-12 02:25:06.313  3781  3794 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal --es preset balanced --ez preload true --ef blur 0.0
+12-12 02:25:06.322   554  1894 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.SET_MOTION flg=0x400000 pkg=com.lumashade.personal (has extras) }
+12-12 02:25:06.341 13501 13501 I LumaDiag: motion settings applied
+12-12 02:25:06.342   554   575 I ActivityManager: Broadcast completed: result=0
+12-12 02:25:06.744  1145  1510 D EGL_emulation: app_time_stats: avg=74.68ms min=3.21ms max=716.23ms count=12
+12-12 02:25:06.943  3781  3794 D UiDevice: Executing shell command: cmd notification post -S bigtext -t Benchmark bench0 Benchmark_notification_0
+12-12 02:25:06.974  3781  3794 D UiDevice: Executing shell command: cmd notification post -S bigtext -t Benchmark bench1 Benchmark_notification_1
+12-12 02:25:06.983  3781  3794 D UiDevice: Executing shell command: cmd notification post -S bigtext -t Benchmark bench2 Benchmark_notification_2
+12-12 02:25:06.992  3781  3794 D UiDevice: Executing shell command: cmd notification post -S bigtext -t Benchmark bench3 Benchmark_notification_3
+12-12 02:25:07.032  3781  3794 D UiDevice: Executing shell command: cmd notification post -S bigtext -t Benchmark bench4 Benchmark_notification_4
+12-12 02:25:07.046  3781  3794 D UiDevice: Executing shell command: cmd notification post -S bigtext -t Benchmark bench5 Benchmark_notification_5
+12-12 02:25:07.058  3781  3794 D UiDevice: Swiping from (384, 72) to (384, 768) in 40 steps.
+12-12 02:25:07.175   554   554 D FlashNotifController: requestStartFlashNotification
+12-12 02:25:07.176   554   554 I FlashNotifController: startFlashNotification: type=1, tag=android
+12-12 02:25:07.176   554   554 D FlashNotifController: Flash notification is disabled
+12-12 02:25:07.194  1380  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-12 02:25:07.194  1380  1744 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-12 02:25:07.195  1380  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-12 02:25:07.195  1380  1744 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-12 02:25:07.195  1380  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-12 02:25:07.195  1380  1744 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-12 02:25:07.211   490   490 D NuPlayerDriver: NuPlayerDriver(0x7e1ec986dad0) created, clientPid(897)
+12-12 02:25:07.212   149   149 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-12 02:25:07.212   490   490 D MediaPlayerService: OMX service is not available
+12-12 02:25:07.214   490 13704 D GenericSource: FileSource remote
+12-12 02:25:07.217   554  1894 I MediaFocusControl: requestAudioFocus() from uid/pid 10181/897 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@ce44c64 callingPack=com.android.systemui req=3 flags=0x0 sdk=35
+12-12 02:25:07.266  1380  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-12 02:25:07.266  1380  1744 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-12 02:25:07.267  1380  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-12 02:25:07.267  1380  1744 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-12 02:25:07.268  1380  1744 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-12 02:25:07.268  1380  1744 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-12 02:25:07.718   490 13703 I GenericSource: start
+12-12 02:25:07.719   897   897 D MediaRouter: onRestoreRoute() : route=RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-12 02:25:07.720   897   897 V MediaRouter: Selecting route: RouteInfo{ name=Phone, description=null, status=null, category=RouteCategory{ name=System types=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO  groupable=false }, supportedTypes=ROUTE_TYPE_LIVE_AUDIO ROUTE_TYPE_LIVE_VIDEO , presentationDisplay=null }
+12-12 02:25:07.721   490 13708 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-12 02:25:07.721   490 13708 I CCodec  : setting up 'default' as default (vendor) store
+12-12 02:25:07.722   490  6579 D BufferPoolAccessor2.0: bufferpool2 0x7e1de98674d8 : 0(0 size) total buffers - 0(0 size) used buffers - 93/101 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 02:25:07.722   490  6579 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x7e1de98674d8 cached: 0/0M, 0/0% in use; allocs: 101, 92% recycled; transfers: 198, 96% unfetched
+12-12 02:25:07.722   490 13708 I CCodec  : Created component [c2.android.vorbis.decoder]
+12-12 02:25:07.722   490 13708 D CCodecConfig: read media type: audio/vorbis
+12-12 02:25:07.723   490 13708 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-12 02:25:07.723   490 13708 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-12 02:25:07.723   490 13708 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-12 02:25:07.723   490 13708 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-12 02:25:07.723   490 13708 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-12 02:25:07.723   490 13708 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-12 02:25:07.723   490 13708 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-12 02:25:07.723   490 13708 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-12 02:25:07.724   490 13708 D CCodecConfig: c2 config diff is Dict {
+12-12 02:25:07.724   490 13708 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-12 02:25:07.724   490 13708 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+12-12 02:25:07.724   490 13708 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-12 02:25:07.724   490 13708 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+12-12 02:25:07.724   490 13708 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+12-12 02:25:07.724   490 13708 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+12-12 02:25:07.724   490 13708 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-12 02:25:07.724   490 13708 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-12 02:25:07.724   490 13708 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+12-12 02:25:07.724   490 13708 D CCodecConfig: }
+12-12 02:25:07.725   490 13708 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+12-12 02:25:07.725   490 13708 D CCodecConfig: no c2 equivalents for durationUs
+12-12 02:25:07.725   490 13708 D CCodecConfig: no c2 equivalents for csd-1
+12-12 02:25:07.725   490 13708 D CCodecConfig: no c2 equivalents for flags
+12-12 02:25:07.725   490 13708 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 70000
+12-12 02:25:07.725   490 13708 W Codec2Client: query -- param skipped: index = 1107298332.
+12-12 02:25:07.725   490 13708 D CCodec  : encoding statistics level = 0
+12-12 02:25:07.725   490 13708 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-12 02:25:07.725   490 13708 D CCodec  :   int32_t bitrate = 70000
+12-12 02:25:07.725   490 13708 D CCodec  :   int32_t channel-count = 1
+12-12 02:25:07.725   490 13708 D CCodec  :   int32_t max-input-size = 32768
+12-12 02:25:07.725   490 13708 D CCodec  :   string mime = "audio/vorbis"
+12-12 02:25:07.725   490 13708 D CCodec  :   int32_t sample-rate = 48000
+12-12 02:25:07.725   490 13708 D CCodec  : }
+12-12 02:25:07.725   490 13708 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-12 02:25:07.725   490 13708 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+12-12 02:25:07.725   490 13708 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+12-12 02:25:07.725   490 13708 D CCodec  :   int32_t channel-count = 1
+12-12 02:25:07.725   490 13708 D CCodec  :   string mime = "audio/raw"
+12-12 02:25:07.725   490 13708 D CCodec  :   int32_t sample-rate = 48000
+12-12 02:25:07.725   490 13708 D CCodec  :   int32_t channel-mask = 1
+12-12 02:25:07.725   490 13708 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-12 02:25:07.725   490 13708 D CCodec  : }
+12-12 02:25:07.725   490 13708 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-12 02:25:07.726   490 13708 I MediaCodec: MediaCodec will operate in async mode
+12-12 02:25:07.726   490 13707 D MediaCodec: keep callback message for reclaim
+12-12 02:25:07.727   490 13708 W Codec2Client: query -- param skipped: index = 1342179345.
+12-12 02:25:07.727   490 13708 W Codec2Client: query -- param skipped: index = 2415921170.
+12-12 02:25:07.727   490 13708 D CCodecBufferChannel: [c2.android.vorbis.decoder#667] Created input block pool with allocatorID 16 => poolID 57 - OK (0)
+12-12 02:25:07.727   495   953 D BufferPoolAccessor2.0: bufferpool2 0x77efc1e55a68 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+12-12 02:25:07.727   495   953 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x77efc1e55a68 cached: 0/0M, 0/0% in use; allocs: 97, 96% recycled; transfers: 96, 96% unfetched
+12-12 02:25:07.728   490 13708 I CCodecBufferChannel: [c2.android.vorbis.decoder#667] Created output block pool with allocatorID 16 => poolID 116 - OK
+12-12 02:25:07.728   490 13708 D CCodecBufferChannel: [c2.android.vorbis.decoder#667] Configured output block pool ids 116 => OK
+12-12 02:25:07.728   495  5861 E Codec2-ComponentInterface: We have a failed config
+12-12 02:25:07.728   495 13709 D SimpleC2Component: Using output block pool with poolID 116 => got 116 - 0
+12-12 02:25:07.732   425  6183 D AudioFlinger: Client defaulted notificationFrames to 12512 for frameCount 25024
+12-12 02:25:07.734   425   840 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-12 02:25:07.735   490 13706 D AudioTrack: getTimestamp_l(55): device stall time corrected using current time 922293416440
+12-12 02:25:07.803   425   534 D AudioFlinger: mixer(0x7dd8b2d708e0) throttle end: throttle time(33)
+12-12 02:25:07.917   425   534 D AudioFlinger: mixer(0x7dd8b2d708e0) throttle end: throttle time(3)
+12-12 02:25:08.463  1565 13712 I GmscoreIpa: Starting mediastore instant index [CONTEXT service_id=255 ]
+12-12 02:25:08.605  1145  1510 D EGL_emulation: app_time_stats: avg=90.15ms min=2.38ms max=1342.38ms count=18
+12-12 02:25:08.819   490 13708 D CCodecBufferChannel: [c2.android.vorbis.decoder#667] buffers after EOS ignored (0 us)
+12-12 02:25:08.892   425   534 D AudioFlinger: mixer(0x7dd8b2d708e0) throttle end: throttle time(6)
+12-12 02:25:09.073   425   534 D AudioFlinger: mixer(0x7dd8b2d708e0) throttle end: throttle time(5)
+12-12 02:25:09.080   490 13706 D AudioTrack: stop(55): called with 82980 frames delivered
+12-12 02:25:09.141   425   534 D AudioFlinger: mixer(0x7dd8b2d708e0) throttle end: throttle time(8)
+12-12 02:25:09.236   425   534 D AudioFlinger: mixer(0x7dd8b2d708e0) throttle end: throttle time(1)
+12-12 02:25:09.413   425   534 D AudioFlinger: mixer(0x7dd8b2d708e0) throttle end: throttle time(2)
+12-12 02:25:09.487   554   572 I MediaFocusControl: abandonAudioFocus() from uid/pid 10181/897 clientId=android.media.AudioManager@ce44c64
+12-12 02:25:09.488   897 13701 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-12 02:25:09.488   897 13701 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-12 02:25:09.488   490   490 D NuPlayerDriver: reset(0x7e1ec986dad0) at state 6
+12-12 02:25:09.489   490 13708 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 02:25:09.489   495   965 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 02:25:09.490   495   965 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-12 02:25:09.490   495   965 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x77efc1e54ed8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-12 02:25:09.491   490 13703 D NuPlayerDriver: notifyResetComplete(0x7e1ec986dad0)
+12-12 02:25:09.492   490   490 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-12 02:25:09.549   425   534 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-12 02:25:09.561   425   534 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-12 02:25:09.918  3781  3794 D UiDevice: Pressing back button.
+12-12 02:25:09.972  1145  1510 D EGL_emulation: app_time_stats: avg=34.45ms min=2.57ms max=556.47ms count=28
+12-12 02:25:10.872  3781  3794 D PerfettoCapture: Supported ABIs: x86_64, arm64-v8a
+12-12 02:25:10.872  3781  3794 D PerfettoCapture: Recording perfetto trace
+12-12 02:25:10.875  1399  4478 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:25:10.877  3781  3794 I PerfettoCapture: Cleanup perfetto before starting.
+12-12 02:25:10.892  1205 11872 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 925 [CONTEXT service_id=218 ]
+12-12 02:25:10.895  1205  9703 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 6 uptime_millis: 6 exec_start_elapsed_seconds: 925 [CONTEXT service_id=218 ]
+12-12 02:25:10.909  1399 12714 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:25:10.926  1205 12523 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 925 [CONTEXT service_id=218 ]
+12-12 02:25:10.935  1205  9703 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 18 uptime_millis: 18 exec_start_elapsed_seconds: 925 [CONTEXT service_id=218 ]
+12-12 02:25:10.955  3781  3794 I PerfettoCapture: Starting perfetto tracing with cmd: cat /storage/emulated/0/Android/media/com.supershade.benchmark/trace_config.pb | perfetto --background-wait -c - -o /data/misc/perfetto-traces/trace_output.pb
+12-12 02:25:10.957  1399 12714 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:25:10.972 13737 13737 W perfetto: type=1400 audit(0.0:257): avc:  denied  { write } for  path="/data/local/tmp/temporaryScript7056773094137829794.tmp_stderr" dev="dm-46" ino=65548 scontext=u:r:perfetto:s0 tcontext=u:object_r:shell_data_file:s0 tclass=file permissive=0
+12-12 02:25:10.985 13738 13738 I perfetto:    perfetto_cmd.cc:1102 Connected to the Perfetto traced service, starting tracing
+12-12 02:25:10.986   477   477 I perfetto: ng_service_impl.cc:1125 Configured tracing session 41, #sources:9, duration:0 ms, #buffers:2, total buffer size:36864 KB, total sessions:1, uid:0 session name: ""
+12-12 02:25:10.987   468   468 I perfetto:  probes_producer.cc:132 Ftrace setup (target_buf=81)
+12-12 02:25:10.987   468   468 I perfetto:    ftrace_procfs.cc:441 disabled ftrace in /sys/kernel/tracing/
+12-12 02:25:11.000  1205 11872 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 925 [CONTEXT service_id=218 ]
+12-12 02:25:11.003  1205 12523 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 12 uptime_millis: 12 exec_start_elapsed_seconds: 925 [CONTEXT service_id=218 ]
+12-12 02:25:11.045   554   566 I system_server: Background concurrent mark compact GC freed 23MB AllocSpace bytes, 83(1724KB) LOS objects, 45% free, 28MB/52MB, paused 697us,1.869ms total 127.671ms
+12-12 02:25:11.049   554   567 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-12 02:25:11.051   554   568 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~aZMna8_yJps6JSlh_1W9zA==/com.lumashade.personal-BPkvszLdTndlZ89Junbh9A==/base.apk' with 1 weak references
+12-12 02:25:11.052   554   568 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+12-12 02:25:11.053   554   568 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-12 02:25:11.054   554   568 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-12 02:25:11.100   468   468 I perfetto:    ftrace_procfs.cc:438 enabled ftrace in /sys/kernel/tracing/
+12-12 02:25:11.130  3781  3794 I PerfettoCapture: Perfetto output - 13738
+12-12 02:25:11.130  3781  3794 I PerfettoCapture: EXITCODE=0
+12-12 02:25:11.145  3781  3794 I PerfettoCapture: Perfetto tracing started successfully with pid 13738.
+12-12 02:25:11.145  1399  1702 W MediaProvider: Ignoring param:deletedata post U for external apps
+12-12 02:25:11.146  1399  1702 I MediaProvider: Deleted 1 0 0 0 0 0 0 items on external_primary due to com.supershade.benchmark
+12-12 02:25:11.149  3781  3794 D UiDevice: Swiping from (384, 72) to (384, 768) in 40 steps.
+12-12 02:25:11.172  1205 11479 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 925 [CONTEXT service_id=218 ]
+12-12 02:25:11.178  1205 11872 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 12 uptime_millis: 12 exec_start_elapsed_seconds: 925 [CONTEXT service_id=218 ]
+12-12 02:25:12.416   366  4288 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 9368768
+12-12 02:25:12.723   490  4276 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 02:25:12.754  3781  3794 D UiDevice: Swiping from (384, 1192) to (384, 320) in 20 steps.
+12-12 02:25:12.790  1145  1145 I KeyboardInsetsHandler: shouldKeyboardTransition, status=false toState:AllApps StateManager(mLastStableState:Normal, mCurrentStableState:Normal, mState:Normal, mRestState:null, isInTransition:false) isImeShown:false isImeShowRequested:false enableKeyboardAlwaysUp:false isUserControlled:true isFromIntentOrA11y:false
+12-12 02:25:12.790  1145  1145 D StatsLog: LAUNCHER_GOOGLE_ALL_APPS_ENTRY_WITH_KEYBOARD_DISABLED
+12-12 02:25:12.790  1145  1145 D StateManager: onStateTransitionStart - state: AllApps
+12-12 02:25:13.025  1145  1510 D EGL_emulation: app_time_stats: avg=3053.00ms min=3053.00ms max=3053.00ms count=1
+12-12 02:25:13.026   435   443 D PermissionCache: checking android.permission.WAKEUP_SURFACE_FLINGER for uid=10180 => granted (358 us)
+12-12 02:25:13.031  1145  1510 D EGL_emulation: app_time_stats: avg=884372.81ms min=884372.81ms max=884372.81ms count=1
+12-12 02:25:13.470   435   484 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-12 02:25:13.557  1145  1145 D AutofillManager: notifyViewReadyInner:1073741824
+12-12 02:25:13.724   495   895 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-12 02:25:14.032  1145  1510 D EGL_emulation: app_time_stats: avg=63.62ms min=6.71ms max=289.59ms count=14
+12-12 02:25:14.047  1145  1510 D EGL_emulation: app_time_stats: avg=90.73ms min=10.39ms max=273.11ms count=11
+12-12 02:25:14.484  1145  1145 D StateManager: onStateTransitionStart - state: AllApps
+12-12 02:25:14.485  1145  1145 D StateManager: onStateTransitionEnd - state: AllApps
+12-12 02:25:14.494  1145  1145 D RecentsView: reset - mEnableDrawingLiveTile: false, mRecentsAnimationController: null
+12-12 02:25:14.498  1145  1145 D StatsLog: LAUNCHER_ALLAPPS_OPEN_UP
+12-12 02:25:14.499   554  1453 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-12 02:25:14.500  1145 13751 D StatsLog: LAUNCHER_GOOGLE_SEARCH_GMS_PLAY_INIT_CHANNEL
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-12 02:25:14.504  1145  1871 D OneSearchSuggestProvider: 	... 8 more
+12-12 02:25:14.510  1145  1871 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-12 02:25:14.520  1145 13751 D GmsPlayProvider: Created the binder channel successfully for end point component =ComponentInfo{com.google.android.gms/com.google.android.gms.play.cloud.search.PlayCloudSearchEndpointService} , mChannel=i1{delegate=f{logId=5, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=com.google.android.gms.play.cloud.search.grpc.io.action.BIND%20cmp=com.google.android.gms/.play.cloud.search.PlayCloudSearchEndpointService%20%7D%5D}} , mConnection=m2.v@7794062
+12-12 02:25:14.548  1205  1205 W ChimeraProxyRslvr: No registered Chimera impl for com.google.android.gms.play.cloud.search.PlayCloudSearchEndpointService
+12-12 02:25:14.548  1205  1205 E ChimeraSrvcProxy: Proxy without impl failing onBind()
+12-12 02:25:14.548  1205  1205 I ChimeraSrvcProxy: com.google.android.gms.play.cloud.search.PlayCloudSearchEndpointService returning NullBinder for action com.google.android.gms.play.cloud.search.grpc.io.action.BIND
+12-12 02:25:14.550   357   395 I netd    : tetherGetStats() -> {[]} <0.73ms>
+12-12 02:25:14.641  1145  1145 D SearchTargetUtil: query= size=4
+12-12 02:25:14.641  1145  1145 D SearchTargetUtil: layoutType=educard resultType=524288 packageName= extras=Bundle{block_id=1,rank=1.0,input_query=android.app.search.Query@75672b0,group_id=EDUCARD:0::EDUCARD,key_ipc_start=929122,hide_subtitle=true,}ParentID: null targetID: EDUCARD:0::EDUCARD
+12-12 02:25:14.641  1145  1145 D SearchTargetUtil: layoutType=empty_divider resultType=262144 packageName= extras=Bundle{block_id=1,input_query=android.app.search.Query@75672b0,}ParentID: null targetID: NO_FULFILLMENT:0::divider:id
+12-12 02:25:14.641  1145  1145 D SearchTargetUtil: layoutType=placeholder resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{block_id=0,rank=1.0,input_query=android.app.search.Query@75672b0,group_id=WEB_SUGGEST:0:com.google.android.googlequicksearchbox:SUGGESTION,hide_subtitle=true,}ParentID: null targetID: WEB_SUGGEST:0:com.google.android.googlequicksearchbox:SUGGESTION
+12-12 02:25:14.641  1145  1145 D SearchTargetUtil: layoutType=empty_divider resultType=262144 packageName= extras=Bundle{block_id=0,input_query=android.app.search.Query@75672b0,}ParentID: null targetID: NO_FULFILLMENT:0::divider:id
+12-12 02:25:14.647  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 12, 463944, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.648  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 12, 463944, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.648  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 463944, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.648  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 463959, 300202357, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.648  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 463959, 300202357, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.648  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 463982, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.648  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 463989, 76585951, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.648  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 463989, 76585951, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.648  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 464034, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 464034, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464034, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 464042, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 464042, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464042, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 464064, 149797831, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 464064, 149797831, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464078, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 464101, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 464101, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464101, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 24, 464138, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 24, 464138, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464138, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 72, 464153, 315080479, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 72, 464175, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464175, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 72, 464226, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464226, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 68, 464249, 82857575, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 72, 464263, 111484701, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 72, 464289, 48681764, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:JANK_APP_DEADLINE_MISSED, 464298, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464298, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 68, 464306, 49234205, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 464314, 39843550, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 464314, 39843550, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:JANK_SURFACEFLINGER_GPU_DEADLINE_MISSED, 464330, 14467673, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 12, 464338, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 12, 464338, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464338, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 464346, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 464346, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464346, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 464361, 72845481, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 464361, 72845481, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 464369, 99395279, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 464369, 99395279, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 464376, 116409392, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 464376, 116409392, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 72, 464384, 111264613, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed App frame:UNKNOWN: 76, 464393, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missed SF frame:UNKNOWN: 76, 464393, 0, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.649  1145  1145 W FrameTracker: Missing HWUI jank callback for vsyncId: 464393, CUJ=J<LAUNCHER_OPEN_ALL_APPS::swipe>
+12-12 02:25:14.702  1145  1145 D SearchTargetUtil: query= size=15
+12-12 02:25:14.702  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=why did iran reject the us medical aid offer for the flu outbreak,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=why did iran reject the us medical aid offer for the flu outbreak searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 7d3f1ed9-499a-49fa-9039-53ad68a965fe
+12-12 02:25:14.702  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=dare nijaat drama episode 38,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=dare nijaat drama episode 38 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f0698c06-89e6-4c1f-bc09-7ca114ff2e8a
+12-12 02:25:14.702  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=free doughnuts krispy kreme,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=free doughnuts krispy kreme searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: a14aecc9-26cb-4a7d-8c07-21436d07aee5
+12-12 02:25:14.702  1145  1145 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/png;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=san francisco 49ers,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=San Francisco 49ers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 381f126f-0917-4b0c-b74b-6e3d435e1b36
+12-12 02:25:14.702  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=resident evil requiem dlc,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=resident evil requiem dlc searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 07af436b-2a15-40f7-8023-d0ed5c55306b
+12-12 02:25:14.702  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nasa voyager 1,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=nasa voyager 1 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 833e3dbb-997f-4d2b-988f-31715834aa6b
+12-12 02:25:14.703  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=student discovers new snake species,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=student discovers new snake species searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 3cf18ef7-baaf-42f3-a1ee-e42d44885a3c
+12-12 02:25:14.703  1145  1145 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=oba femi wwe,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=oba femi wwe searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: aa7713d9-cd3d-4550-b16e-770db2f7d247
+12-12 02:25:14.703  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ufc fighters,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=ufc fighters searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: ab702a87-c03c-4079-9615-d3edb5607d90
+12-12 02:25:14.703  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=starbucks new coffee creamers,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=starbucks new coffee creamers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 8d6440d9-dc08-45ea-bb2b-2be57c77d0f5
+12-12 02:25:14.703  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=roblox anime pixel legends codes,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=roblox anime pixel legends codes searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 524c1477-4998-4352-917c-5a116f601cc9
+12-12 02:25:14.703  1145  1145 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=robert eggers werwulf,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=robert eggers werwulf searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: ab9840a6-e940-4332-8131-8066a3bd46da
+12-12 02:25:14.703  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=snow storm weather forecast,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=snow storm weather forecast searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: dec1a22b-f0f5-4a80-bc62-2e9ebd77117f
+12-12 02:25:14.703  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=2027 bah rates,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=2027 bah rates searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: e6c914da-cf97-4f59-8af6-cdd769564131
+12-12 02:25:14.703  1145  1145 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=kevin parlari accident,input_query=android.app.search.Query@62809dc,group_id=web929052,response_id=556ca80c-c8c8-4cd1-becf-8a59dab1e5f7,support_query_builder=false,} searchAction=kevin parlari accident searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 4cccf81e-873a-409f-a601-dde0146e1d8d
+12-12 02:25:14.726   495   895 D BufferPoolAccessor2.0: bufferpool2 0x77efc1e55a68 : 0(0 size) total buffers - 0(0 size) used buffers - 93/97 (recycle/alloc) - 4/96 (fetch/transfer)
+12-12 02:25:14.726   495   895 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 1
+12-12 02:25:14.766   490  4276 D BufferPoolAccessor2.0: bufferpool2 0x7e1de9873e08 : 0(0 size) total buffers - 0(0 size) used buffers - 94/102 (recycle/alloc) - 8/198 (fetch/transfer)
+12-12 02:25:14.766   490  4276 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-12 02:25:14.786  1468  1472 I earchbox:search: Background concurrent mark compact GC freed 20MB AllocSpace bytes, 29(884KB) LOS objects, 49% free, 19MB/39MB, paused 334us,1.318ms total 230.321ms
+12-12 02:25:15.422  3781  3794 D UiDevice: Swiping from (384, 72) to (384, 768) in 40 steps.
+12-12 02:25:15.492   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-12 02:25:15.492   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-12 02:25:15.494   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-12 02:25:15.494   554   819 W IPCThreadState: Sending oneway calls to frozen process.
+12-12 02:25:15.495  3347  3382 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=62 ]
+12-12 02:25:15.496  3347  3634 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[e9b44cc3-a2fe]>Handler" thread_id=69 ]
+12-12 02:25:15.499  1205  1802 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-12 02:25:15.499  1205  1802 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-12 02:25:15.502  3347  3634 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=69 ]
+12-12 02:25:15.503 13501 13509 W ashade.personal: Cleared Reference was only reachable from finalizer (only reported once)
+12-12 02:25:15.515 13501 13511 W ashade.personal: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+12-12 02:25:15.515 13501 13511 W ashade.personal: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+12-12 02:25:15.515 13501 13511 W ashade.personal: ApkAssets: Deleting an ApkAssets object '<empty> and /system/framework/framework-res.apk' with 1 weak references
+12-12 02:25:15.704  1205  1205 W ChimeraProxyRslvr: No registered Chimera impl for com.google.android.gms.play.cloud.search.PlayCloudSearchEndpointService
+12-12 02:25:15.704  1205  1205 E ChimeraSrvcProxy: Proxy without impl failing onBind()
+12-12 02:25:15.704  1205  1205 I ChimeraSrvcProxy: com.google.android.gms.play.cloud.search.PlayCloudSearchEndpointService returning NullBinder for action com.google.android.gms.play.cloud.search.grpc.io.action.BIND
+12-12 02:25:15.722   357   395 I netd    : tetherGetStats() -> {[]} <0.30ms>
+12-12 02:25:17.020  3781  3794 D UiDevice: Swiping from (384, 1192) to (384, 320) in 20 steps.
+12-12 02:25:17.058  1303  1303 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-12 02:25:17.059  1303  1303 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-12 02:25:17.059  1303  1303 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-12 02:25:17.059  1303  1303 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-12 02:25:17.059  1303  1303 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-12 02:25:17.072  1145  1510 D EGL_emulation: app_time_stats: avg=171.04ms min=10.84ms max=2330.33ms count=17
+12-12 02:25:17.614  1205  1205 W ChimeraProxyRslvr: No registered Chimera impl for com.google.android.gms.play.cloud.search.PlayCloudSearchEndpointService
+12-12 02:25:17.614  1205  1205 E ChimeraSrvcProxy: Proxy without impl failing onBind()
+12-12 02:25:17.614  1205  1205 I ChimeraSrvcProxy: com.google.android.gms.play.cloud.search.PlayCloudSearchEndpointService returning NullBinder for action com.google.android.gms.play.cloud.search.grpc.io.action.BIND
+12-12 02:25:17.629   357   395 I netd    : tetherGetStats() -> {[]} <0.27ms>
+12-12 02:25:17.911  1145  1145 D StatsLog: LAUNCHER_ALLAPPS_SCROLLED_UNKNOWN_DIRECTION
+12-12 02:25:18.100  1145  1510 D EGL_emulation: app_time_stats: avg=28.21ms min=17.12ms max=49.71ms count=29
+12-12 02:25:18.366  1411  1648 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-12 02:25:18.900  3781  3794 D UiDevice: Swiping from (384, 72) to (384, 768) in 40 steps.
+12-12 02:25:19.921  1205  1205 W ChimeraProxyRslvr: No registered Chimera impl for com.google.android.gms.play.cloud.search.PlayCloudSearchEndpointService
+12-12 02:25:19.921  1205  1205 E ChimeraSrvcProxy: Proxy without impl failing onBind()
+12-12 02:25:19.921  1205  1205 I ChimeraSrvcProxy: com.google.android.gms.play.cloud.search.PlayCloudSearchEndpointService returning NullBinder for action com.google.android.gms.play.cloud.search.grpc.io.action.BIND
+12-12 02:25:19.934   357   395 I netd    : tetherGetStats() -> {[]} <0.30ms>
+12-12 02:25:20.487  3781  3794 D UiDevice: Swiping from (384, 1192) to (384, 320) in 20 steps.
+12-12 02:25:20.536  1145  1510 D EGL_emulation: app_time_stats: avg=297.39ms min=7.05ms max=2209.38ms count=8
+12-12 02:25:21.305  1145  1145 D StatsLog: LAUNCHER_ALLAPPS_SCROLLED_UNKNOWN_DIRECTION
+12-12 02:25:21.542  1145  1510 D EGL_emulation: app_time_stats: avg=25.92ms min=16.67ms max=36.79ms count=29
+12-12 02:25:22.288  3781  3794 I PerfettoCapture: Stopping perfetto.
+12-12 02:25:22.291  1399  1704 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:25:22.303 13738 13738 I perfetto:    perfetto_cmd.cc:1308 SIGINT/SIGTERM received: disabling tracing.
+12-12 02:25:22.311   468   468 I perfetto:  probes_producer.cc:445 Producer stop (id=361)
+12-12 02:25:22.328  1205 11872 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 936 [CONTEXT service_id=218 ]
+12-12 02:25:22.329   468   468 I perfetto:    ftrace_procfs.cc:441 disabled ftrace in /sys/kernel/tracing/
+12-12 02:25:22.332  3781  3794 D Benchmark: kill -TERM command output - Output(stdout=, stderr=)
+12-12 02:25:22.334  1205 11479 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 18 uptime_millis: 18 exec_start_elapsed_seconds: 936 [CONTEXT service_id=218 ]
+12-12 02:25:22.423   468   468 I perfetto:    ftrace_procfs.cc:441 disabled ftrace in /sys/kernel/tracing/
+12-12 02:25:22.429   468   468 I perfetto:  probes_producer.cc:445 Producer stop (id=362)
+12-12 02:25:22.429   468   468 I perfetto:  probes_producer.cc:445 Producer stop (id=363)
+12-12 02:25:22.429   468   468 I perfetto:  probes_producer.cc:445 Producer stop (id=364)
+12-12 02:25:22.429   468   468 I perfetto:  probes_producer.cc:445 Producer stop (id=365)
+12-12 02:25:22.440 13738 13738 I perfetto:    perfetto_cmd.cc:1260 Trace written into the output file
+12-12 02:25:22.443   477   477 I perfetto: ng_service_impl.cc:2714 Tracing session 41 ended, total sessions:0
+12-12 02:25:22.449  3781  3794 D Benchmark: Waiting 100 ms for [ProcessPid(processName=perfetto, pid=13738)] to die
+12-12 02:25:22.463  3781  3794 I PerfettoCapture: Writing to /storage/emulated/0/Android/media/com.supershade.benchmark/ShadeMotionBenchmark_dragBalancedBlurOff_iter000_2026-12-12-02-25-22.perfetto-trace.
+12-12 02:25:22.464  1399  7754 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:25:22.481  1205 11479 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 937 [CONTEXT service_id=218 ]
+12-12 02:25:22.484  1205 13771 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 10 uptime_millis: 10 exec_start_elapsed_seconds: 937 [CONTEXT service_id=218 ]
+12-12 02:25:22.538  3781  3794 D Benchmark: Moving /storage/emulated/0/Android/media/com.supershade.benchmark/ShadeMotionBenchmark_dragBalancedBlurOff_iter000_2026-12-12-02-25-22.perfetto-trace to /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedBlurOff_iter000_2026-12-12-02-25-22.perfetto-trace
+12-12 02:25:22.541  3781  3794 D Benchmark: Iteration 0 captured UiState{highlight_process=HighlightProcess{cmdline=com.lumashade.personal}}
+12-12 02:25:22.549  3781  3788 W System  : A resource failed to call close.
+12-12 02:25:22.565 13624 13624 I perfetto:      http_server.cc:231 [HTTP] POST /parse [body=12671837B, origin=""]
+12-12 02:25:22.599 13624 13624 I perfetto:      http_server.cc:231 [HTTP] GET /notify_eof [body=0B, origin=""]
+12-12 02:25:22.606  3781  3788 W System  : A resource failed to call close.
+12-12 02:25:23.004 13624 13624 I perfetto:      http_server.cc:231 [HTTP] GET /status [body=0B, origin=""]
+12-12 02:25:23.006 13624 13624 I perfetto:      http_server.cc:231 [HTTP] POST /query [body=1470B, origin=""]
+12-12 02:25:23.019  3781  3794 D Benchmark: Killing process com.lumashade.personal
+12-12 02:25:23.019  3781  3794 D UiDevice: Executing shell command: am force-stop com.lumashade.personal
+12-12 02:25:23.035   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 02:25:23.035   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 02:25:23.036   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={10209} in 1ms
+12-12 02:25:23.037   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-12 02:25:23.040   554   819 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-12 02:25:23.040  3781  3794 I System.out: stopserver
+12-12 02:25:23.041  1078  1078 D CarrierSvcBindHelper: onHandleForceStop: [com.lumashade.personal]
+12-12 02:25:23.041   554   819 D InetDiagMessage: Destroyed live tcp sockets for uids={20209} in 5ms
+12-12 02:25:23.044   554   554 W IPCThreadState: Sending oneway calls to frozen process.
+12-12 02:25:23.047  1399  7754 W MediaProvider: isAppCloneUserPair for user 0: false
+12-12 02:25:23.046  1078  1078 D CarrierSvcBindHelper: No carrier app for: 0
+12-12 02:25:23.048   554   554 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@8bfb96a, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-12 02:25:23.050   357   395 I netd    : tetherGetStats() -> {[]} <0.57ms>
+12-12 02:25:23.062   438   438 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-12 02:25:23.065   554   633 W InputManager-JNI: Input channel object '540a7e7 com.lumashade.personal (client)' was disposed without first being removed with the input manager!
+12-12 02:25:23.067   554   633 W InputManager-JNI: Input channel object '7fea440 LumaShadeStatusBarBlocker (client)' was disposed without first being removed with the input manager!
+12-12 02:25:23.068   554   633 W InputManager-JNI: Input channel object 'c9efc27 LumaShade (client)' was disposed without first being removed with the input manager!
+12-12 02:25:23.069   554   633 W InputManager-JNI: Input channel object 'e2ed5c5 LumaShadeGestureStrip (client)' was disposed without first being removed with the input manager!
+12-12 02:25:23.070   554   579 W WindowManager: container Window{540a7e7 u0 com.lumashade.personal}does not have a surface
+12-12 02:25:23.086   358   358 D Zygote  : Forked child process 13797
+12-12 02:25:23.103   435   435 E BpTransactionCompletedListener: Failed to transact (-32)
+12-12 02:25:23.103   435   435 E BpTransactionCompletedListener: Failed to transact (-32)
+12-12 02:25:23.115   897   995 D EGL_emulation: app_time_stats: avg=3282.65ms min=9.07ms max=19633.54ms count=6
+12-12 02:25:23.126   554   589 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_13501
+12-12 02:25:23.130  3781  3794 I PerfettoHttpServer: Perfetto trace processor shell server stopped (pid=13624).
+12-12 02:25:23.130 13797 13797 I ashade.personal: Using CollectorTypeCMC GC.
+12-12 02:25:23.131 13797 13797 W ashade.personal: Unexpected CPU variant for x86: x86_64.
+12-12 02:25:23.131 13797 13797 W ashade.personal: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-12 02:25:23.131   358   358 I Zygote  : Process 13501 exited due to signal 9 (Killed)
+12-12 02:25:23.136   438   451 I adbd    : jdwp connection from 13797
+12-12 02:25:23.147  3781  3794 E TestRunner: failed: dragBalancedBlurOff(com.supershade.benchmark.ShadeMotionBenchmark)
+12-12 02:25:23.152 13797 13797 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-12 02:25:23.167  3781  3794 E TestRunner: ----- begin exception -----
+12-12 02:25:23.167  3781  3794 E TestRunner: java.lang.IllegalStateException: Observed no renderthread slices in trace - verify that your benchmark is redrawing and is hardware accelerated (which is the default).
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.perfetto.FrameTimingQuery.getFrameData$benchmark_macro_release(FrameTimingQuery.kt:186)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.FrameTimingMetric.getMeasurements$benchmark_macro_release(Metric.kt:160)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.MacrobenchmarkPhaseKt$runPhase$2$4.invoke(MacrobenchmarkPhase.kt:169)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.MacrobenchmarkPhaseKt$runPhase$2$4.invoke(MacrobenchmarkPhase.kt:163)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.perfetto.PerfettoTraceProcessor.loadTrace(PerfettoTraceProcessor.kt:152)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.MacrobenchmarkPhaseKt.runPhase(MacrobenchmarkPhase.kt:163)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.MacrobenchmarkKt$macrobenchmark$4.invoke(Macrobenchmark.kt:267)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.MacrobenchmarkKt$macrobenchmark$4.invoke(Macrobenchmark.kt:264)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.perfetto.PerfettoTraceProcessor$Companion.runServer-VtjQ1oo(PerfettoTraceProcessor.kt:133)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.perfetto.PerfettoTraceProcessor$Companion.runServer(PerfettoTraceProcessor.kt:108)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark(Macrobenchmark.kt:264)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmarkWithStartupMode(Macrobenchmark.kt:401)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated(MacrobenchmarkRule.kt:108)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated$default(MacrobenchmarkRule.kt:99)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at com.supershade.benchmark.ShadeMotionBenchmark.run(ShadeMotionBenchmark.kt:28)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at com.supershade.benchmark.ShadeMotionBenchmark.run$default(ShadeMotionBenchmark.kt:27)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at com.supershade.benchmark.ShadeMotionBenchmark.dragBalancedBlurOff(ShadeMotionBenchmark.kt:55)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.benchmark.macro.junit4.MacrobenchmarkRule$applyInternal$1.evaluate(MacrobenchmarkRule.kt:207)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.test.rule.GrantPermissionRule$RequestPermissionStatement.evaluate(GrantPermissionRule.java:136)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-12 02:25:23.167  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-12 02:25:23.168  3781  3794 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-12 02:25:23.168  3781  3794 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-12 02:25:23.168  3781  3794 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-12 02:25:23.168  3781  3794 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-12 02:25:23.168  3781  3794 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-12 02:25:23.168  3781  3794 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-12 02:25:23.168  3781  3794 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-12 02:25:23.168  3781  3794 E TestRunner: ----- end exception -----
+12-12 02:25:23.173  3781  3794 I TestRunner: finished: dragBalancedBlurOff(com.supershade.benchmark.ShadeMotionBenchmark)

@@ -1,0 +1,11 @@
+WARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+ShadeMotionBenchmark_dragBalancedBlurFull
+frameCount           [min 173.0](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter001_2026-12-12-02-14-51.perfetto-trace),   [median 176.0](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter004_2026-12-12-02-15-55.perfetto-trace),   [max 181.0](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter000_2026-12-12-02-14-30.perfetto-trace)
+frameDurationCpuMs   P50   51.9,   P90   99.5,   P95  112.5,   P99  139.5
+frameOverrunMs       P50   45.6,   P90  120.2,   P95  140.0,   P99  186.0
+Traces: Iteration [0](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter000_2026-12-12-02-14-30.perfetto-trace) [1](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter001_2026-12-12-02-14-51.perfetto-trace) [2](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter002_2026-12-12-02-15-13.perfetto-trace) [3](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter003_2026-12-12-02-15-34.perfetto-trace) [4](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter004_2026-12-12-02-15-55.perfetto-trace) [5](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter005_2026-12-12-02-16-16.perfetto-trace) [6](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter006_2026-12-12-02-16-37.perfetto-trace) [7](file://ShadeMotionBenchmark_dragBalancedBlurFull_iter007_2026-12-12-02-16-58.perfetto-trace)

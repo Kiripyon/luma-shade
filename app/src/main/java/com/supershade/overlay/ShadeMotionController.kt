@@ -136,7 +136,7 @@ class ShadeMotionController(
         }
     }
 
-    private fun commitThreshold(): Float = if (dragStartProgress < 0.5f) 0.30f else 0.82f
+    private fun commitThreshold(): Float = if (dragStartProgress < 0.5f) 0.30f else 0.88f
 
     /** Finger lifted. [velocityPxPerSec] is positive downward. */
     fun endDrag(velocityPxPerSec: Float) {

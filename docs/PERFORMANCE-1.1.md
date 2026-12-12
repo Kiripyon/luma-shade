@@ -68,3 +68,26 @@ These can't be checked on an emulator:
 ## 4. Measurements
 
 All figures are from GitHub-hosted emulators: Android 15, 768×1280, software rendering (SwiftShader) on 2 vCPUs. Every frame exceeds the 8.33 ms / 16.7 ms budgets there, so use them only to compare 1.0 against 1.1. They are not phone numbers. See `.github/workflows/benchmark.yml` and the `bench-results/*` branches.
+
+Release builds, same script and emulator profile. Each line is a single run, and two runs of identical code differed by up to ~40%, so treat small differences as noise.
+
+| Scenario (p50 frame time, ms) | 1.0 run A | 1.1 run A | 1.0 run B | 1.1 run B |
+|---|---|---|---|---|
+| Open (broadcast) | 200 | 117 | 150 | 150 |
+| Close (Back) | 109 | 89 | 65 | 93 |
+| Drag open | 109 | 69 | 101 | 89 |
+| Swipe-up close | 89 | 53 | 65 | 81 |
+| Rapid open/close | 97 | 65 | 85 | 77 |
+| Frames rendered, all scenarios | 202 | 457 | 231 | 389 |
+| Trigger → first frame (median) | 633 | 442 | 507 | 498 |
+| PSS after test (MB) | 57.8 | 47.4 | 52.4 | 45.9 |
+
+What the emulator does show:
+- 1.1 draws roughly 1.7 to 2.3 times as many frames during the same gestures. The panel now animates continuously with the finger and springs, instead of jumping.
+- 1.1 is never slower to open, despite keeping its window warm.
+- Memory after the test is a little lower (release vs. release).
+- Idle CPU over 30 s was 0 to 2 ticks for both versions.
+- No crashes in any run, including R8 release builds.
+- Home and Back closed the shade in every run, with the launcher holding focus afterwards.
+
+What it cannot show: real 120 Hz frame pacing and touch-to-photon latency. Those need the phone (see section 3). Run B (1.0 runs 11 and 15, 1.1 runs 13 and 17) is the `bench-results` set with the handle swipe for closing.

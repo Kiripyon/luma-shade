@@ -191,6 +191,27 @@ class ShadeMotionController(
         }
     }
 
+    /**
+     * The system took a swipe away from the status-bar strip (Android's own status-bar gesture
+     * handling pilfers the pointer a few ms after it is recognised). The user was pulling the
+     * shade down, so finish opening from wherever the panel is instead of backing out.
+     */
+    fun completeOpenAfterSystemTakeover(expandQs: Boolean) {
+        ShadeDiagnostics.event("system_takeover", "completing open dragging=$dragging phase=$phase")
+        if (dragging) {
+            settle(1f, 0f, ShadePhysics.Transition.OPEN)
+            return
+        }
+        if (phase == ShadePhase.OPEN || phase == ShadePhase.OPENING) return
+        if (!canOpen()) {
+            ShadeDiagnostics.event("open_blocked", "keyguard")
+            return
+        }
+        host?.ensureVisible()
+        if (!viewModel.state.value.isOpen) viewModel.open(expandQs)
+        animateOpen()
+    }
+
     /** Drag was cancelled by the system (e.g. it took over for a navigation gesture). */
     fun cancelDrag() {
         if (!dragging) return

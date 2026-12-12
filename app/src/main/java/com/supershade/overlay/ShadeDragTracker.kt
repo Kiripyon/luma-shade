@@ -22,6 +22,12 @@ class ShadeDragTracker(
     private val motion: ShadeMotionController,
     private val splitGestureMode: () -> SplitGestureMode,
     private val onBrightnessSwipe: ((Int) -> Unit)? = null,
+    /**
+     * Set for the strip that sits ON the status bar. Android's own status-bar gesture code can
+     * still steal (cancel) a swipe there right after it starts; for that strip a cancel means
+     * "the user is pulling down", so the shade finishes opening instead of snapping shut.
+     */
+    private val openOnSystemCancel: Boolean = false,
 ) : View.OnTouchListener {
 
     private companion object { const val TAG = "LumaMotion" }
@@ -109,7 +115,16 @@ class ShadeDragTracker(
             MotionEvent.ACTION_CANCEL -> {
                 android.util.Log.d(TAG, "cancel mode=$mode")
                 com.supershade.diagnostics.ShadeDiagnostics.event("strip_cancel", "${stripName(v)} mode=$mode")
-                if (mode == Mode.DRAG) motion.cancelDrag() else motion.onPotentialOpenAborted()
+                val quick = event.eventTime - downEventTime < 600
+                when {
+                    openOnSystemCancel && mode == Mode.DRAG ->
+                        motion.completeOpenAfterSystemTakeover(resolveExpandQs(v))
+                    // Stolen before our slop was reached: still a pull from the status bar.
+                    openOnSystemCancel && mode == Mode.NONE && quick ->
+                        motion.completeOpenAfterSystemTakeover(resolveExpandQs(v))
+                    mode == Mode.DRAG -> motion.cancelDrag()
+                    else -> motion.onPotentialOpenAborted()
+                }
                 reset()
                 return true
             }

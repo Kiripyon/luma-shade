@@ -193,6 +193,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             motion = motion,
             splitGestureMode = { currentSplitGestureMode },
             onBrightnessSwipe = { level -> scope.launch(Dispatchers.IO) { brightnessRepo.set(level) } },
+            openOnSystemCancel = true,
         )
         val view = View(this).apply {
             setOnTouchListener(tracker)

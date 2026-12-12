@@ -68,17 +68,20 @@ sh logcat -c
 open_shade; sleep 1.5; sh input keyevent KEYCODE_BACK; sleep 1.5
 adb exec-out screencap -p > "$OUT/shots/warmup-closed.png"
 
-# 1) Programmatic open (broadcast) + Back to close
+# 1) Programmatic open (broadcast) + Back to close.
+#    The open dump is taken while the shade window still exists (the 1.0 build destroys
+#    its window on close, which discards that window's per-frame records).
 for i in $(seq 1 8); do
   reset_frames
   sh logcat -c
   open_shade
   sleep 3
   [ "$i" = 1 ] && adb exec-out screencap -p > "$OUT/shots/open.png"
+  dump_frames "open-$i"
   sh logcat -d -v monotonic -s ShadeOpenReceiver:* > "$OUT/frames/open-$i.log"
   sh input keyevent KEYCODE_BACK
   sleep 2.5
-  dump_frames "open-back-$i"
+  dump_frames "close-$i"
 done
 
 # 2) Finger drag from just below the status bar, then swipe up inside the panel
@@ -87,9 +90,11 @@ for i in $(seq 1 6); do
   sh input swipe $CX $((SB + 24)) $CX $((H * 6 / 10)) 260
   sleep 3
   [ "$i" = 1 ] && adb exec-out screencap -p > "$OUT/shots/drag-open.png"
+  dump_frames "dragopen-$i"
   sh input swipe $CX $((H * 85 / 100)) $CX $((H * 25 / 100)) 160
   sleep 2.5
-  dump_frames "drag-$i"
+  [ "$i" = 1 ] && adb exec-out screencap -p > "$OUT/shots/drag-closed.png"
+  dump_frames "dragclose-$i"
 done
 
 # 3) Rapid repeated open/close
@@ -97,7 +102,7 @@ reset_frames
 for i in $(seq 1 6); do
   open_shade; sleep 0.25; sh input keyevent KEYCODE_BACK; sleep 0.25
 done
-sleep 1
+sleep 2
 dump_frames "rapid"
 adb exec-out screencap -p > "$OUT/shots/after-rapid.png"
 

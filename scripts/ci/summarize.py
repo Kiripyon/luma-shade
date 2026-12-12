@@ -1,70 +1,89 @@
 #!/usr/bin/env python3
-"""Summarise benchmark.sh output into a markdown table (and summary.json)."""
-import glob
+"""Summarise benchmark.sh output into markdown + summary.json.
+
+Frame-time distributions come from the per-process histogram in `dumpsys gfxinfo`
+(cumulative since the last reset), so they include windows that were destroyed before
+the dump. Close = (dump after close) - (dump while open). Trigger latency uses the
+per-frame records of the dump taken while the shade window is alive.
+"""
 import json
 import os
 import re
 import statistics
 import sys
+from collections import Counter
 
 out, label = sys.argv[1], sys.argv[2]
-JANK_NS = 16_666_667  # emulator renders at 60 Hz
+F = lambda name: os.path.join(out, "frames", name)
 
 
-def frames(path):
+def histogram(path):
+    if not os.path.exists(path):
+        return Counter()
+    for line in open(path, errors="replace"):
+        if line.startswith("HISTOGRAM:"):
+            return Counter({int(k[:-2]): int(v) for k, v in re.findall(r"(\d+ms)=(\d+)", line)})
+    return Counter()
+
+
+def framestats(path):
     rows, header = [], None
-    with open(path, errors="replace") as f:
-        for line in f:
-            line = line.strip()
-            if line.startswith("Flags,"):
-                header = line.rstrip(",").split(",")
-                continue
-            if line.startswith("---"):
-                if line.startswith("---PROFILEDATA---") and rows and header:
-                    pass
-                continue
-            if header and re.match(r"^\d+,", line):
-                vals = line.rstrip(",").split(",")
-                if len(vals) < len(header):
-                    continue
-                d = dict(zip(header, vals))
-                try:
-                    if int(d["Flags"]) != 0:
-                        continue
-                    start, done = int(d["IntendedVsync"]), int(d["FrameCompleted"])
-                except (KeyError, ValueError):
-                    continue
-                if done > start:
-                    rows.append((start, done))
-    return sorted(set(rows))
+    if not os.path.exists(path):
+        return rows
+    for line in open(path, errors="replace"):
+        line = line.strip()
+        if line.startswith("Flags,"):
+            header = line.rstrip(",").split(",")
+        elif header and re.match(r"^\d+,", line):
+            d = dict(zip(header, line.rstrip(",").split(",")))
+            try:
+                if int(d["Flags"]) == 0:
+                    rows.append((int(d["IntendedVsync"]), int(d["FrameCompleted"])))
+            except (KeyError, ValueError):
+                pass
+    return sorted(set(r for r in rows if r[1] > r[0]))
 
 
-def stats(durs):
-    if not durs:
+def stats(h):
+    n = sum(h.values())
+    if n <= 0:
         return {"frames": 0}
-    durs = sorted(durs)
-    pct = lambda p: durs[min(len(durs) - 1, int(len(durs) * p))] / 1e6
+    def pct(p):
+        target, acc = n * p, 0
+        for b in sorted(h):
+            acc += h[b]
+            if acc >= target:
+                return b
+        return max(h)
     return {
-        "frames": len(durs),
-        "janky_pct": round(100 * sum(d > JANK_NS for d in durs) / len(durs), 1),
-        "p50_ms": round(pct(0.50), 1),
-        "p90_ms": round(pct(0.90), 1),
-        "p99_ms": round(pct(0.99), 1),
+        "frames": n,
+        "over_16ms_pct": round(100 * sum(c for b, c in h.items() if b > 16) / n, 1),
+        "over_33ms_pct": round(100 * sum(c for b, c in h.items() if b > 33) / n, 1),
+        "p50_ms": pct(0.5), "p90_ms": pct(0.9), "p99_ms": pct(0.99),
     }
 
 
-result = {"label": label}
-for group in ("open-back", "drag", "rapid"):
-    durs = []
-    for p in glob.glob(f"{out}/frames/{group}*.txt"):
-        durs += [d - s for s, d in frames(p)]
-    result[group] = stats(durs)
+def pos(c):
+    return Counter({k: v for k, v in c.items() if v > 0})
 
-# Trigger -> first frame latency (receiver log line vs first FrameCompleted)
+
+groups = {"open (broadcast)": Counter(), "close (Back)": Counter(),
+          "drag open": Counter(), "swipe-up close": Counter(), "rapid open/close": Counter()}
+for i in range(1, 21):
+    o, c = histogram(F(f"open-{i}.txt")), histogram(F(f"close-{i}.txt"))
+    groups["open (broadcast)"] += o
+    groups["close (Back)"] += pos(c - o)
+    do, dc = histogram(F(f"dragopen-{i}.txt")), histogram(F(f"dragclose-{i}.txt"))
+    groups["drag open"] += do
+    groups["swipe-up close"] += pos(dc - do)
+groups["rapid open/close"] += histogram(F("rapid.txt"))
+
+result = {"label": label, "scenarios": {k: stats(v) for k, v in groups.items()}}
+
 lat_first, lat_settle = [], []
 for i in range(1, 21):
-    logp, fp = f"{out}/frames/open-{i}.log", f"{out}/frames/open-back-{i}.txt"
-    if not (os.path.exists(logp) and os.path.exists(fp)):
+    logp = F(f"open-{i}.log")
+    if not os.path.exists(logp):
         continue
     t0 = None
     for line in open(logp, errors="replace"):
@@ -72,14 +91,10 @@ for i in range(1, 21):
         if m and "ShadeOpenReceiver" in line:
             t0 = int(float(m.group(1)) * 1e9)
             break
-    fr = frames(fp)
-    if t0 is None or not fr:
-        continue
-    after = [f for f in fr if f[1] > t0]
+    after = [f for f in framestats(F(f"open-{i}.txt")) if t0 and f[1] > t0]
     if not after:
         continue
     lat_first.append((after[0][1] - t0) / 1e6)
-    # "settled": last frame of the opening burst (frames closer than 100 ms apart)
     last = after[0][1]
     for s, d in after[1:]:
         if s - last > 100e6:
@@ -92,27 +107,26 @@ result["trigger_to_first_frame_ms_median"] = med(lat_first)
 result["trigger_to_settled_ms_median"] = med(lat_settle)
 result["latency_samples"] = len(lat_first)
 
-try:
-    m = re.search(r"TOTAL PSS:\s+(\d+)", open(f"{out}/meminfo.txt").read()) or \
-        re.search(r"TOTAL\s+(\d+)", open(f"{out}/meminfo.txt").read())
-    result["pss_mb"] = round(int(m.group(1)) / 1024, 1) if m else None
-except OSError:
-    result["pss_mb"] = None
-try:
-    result["idle_cpu_ticks_30s"] = int(open(f"{out}/idle-cpu-ticks-30s.txt").read().strip())
-except (OSError, ValueError):
-    result["idle_cpu_ticks_30s"] = None
-crash = open(f"{out}/crash.txt", errors="replace").read() if os.path.exists(f"{out}/crash.txt") else ""
-result["crashes"] = crash.count("FATAL EXCEPTION")
+def read(name):
+    p = os.path.join(out, name)
+    return open(p, errors="replace").read() if os.path.exists(p) else ""
 
-json.dump(result, open(f"{out}/summary.json", "w"), indent=2)
+m = re.search(r"TOTAL PSS:\s+(\d+)", read("meminfo.txt")) or re.search(r"TOTAL\s+(\d+)", read("meminfo.txt"))
+result["pss_mb"] = round(int(m.group(1)) / 1024, 1) if m else None
+try:
+    result["idle_cpu_ticks_30s"] = int(read("idle-cpu-ticks-30s.txt").strip())
+except ValueError:
+    result["idle_cpu_ticks_30s"] = None
+result["crashes"] = read("crash.txt").count("FATAL EXCEPTION")
+
+json.dump(result, open(os.path.join(out, "summary.json"), "w"), indent=2)
 print(f"### Benchmark: {label}\n")
-print("| Scenario | Frames | Janky % | p50 ms | p90 ms | p99 ms |")
-print("|---|---|---|---|---|---|")
-for g in ("open-back", "drag", "rapid"):
-    s = result[g]
-    print(f"| {g} | {s.get('frames')} | {s.get('janky_pct','-')} | {s.get('p50_ms','-')} | {s.get('p90_ms','-')} | {s.get('p99_ms','-')} |")
+print("| Scenario | Frames | >16 ms % | >33 ms % | p50 ms | p90 ms | p99 ms |")
+print("|---|---|---|---|---|---|---|")
+for k, s in result["scenarios"].items():
+    print(f"| {k} | {s['frames']} | {s.get('over_16ms_pct','-')} | {s.get('over_33ms_pct','-')} | "
+          f"{s.get('p50_ms','-')} | {s.get('p90_ms','-')} | {s.get('p99_ms','-')} |")
 print()
 print(f"- Trigger → first frame (median of {result['latency_samples']}): {result['trigger_to_first_frame_ms_median']} ms")
-print(f"- Trigger → open animation settled (median): {result['trigger_to_settled_ms_median']} ms")
+print(f"- Trigger → opening settled (median): {result['trigger_to_settled_ms_median']} ms")
 print(f"- PSS after test: {result['pss_mb']} MB · idle CPU ticks/30 s: {result['idle_cpu_ticks_30s']} · crashes: {result['crashes']}")

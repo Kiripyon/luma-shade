@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to SuperShade are documented here.
+All notable changes to Luma Shade are documented here. Entries before 1.0.0 come from the project Luma Shade started from and are kept for reference.
 Releases follow [Semantic Versioning](https://semver.org/).
 
 ---

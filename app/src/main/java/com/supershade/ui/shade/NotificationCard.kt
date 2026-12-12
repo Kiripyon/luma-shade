@@ -140,15 +140,7 @@ fun NotificationCard(
 
     val appIconBitmap = rememberAppIcon(notification.packageName)
 
-    val largeIconBitmap by produceState<ImageBitmap?>(null, notification.largeIcon) {
-        value = withContext(Dispatchers.IO) {
-            try {
-                notification.largeIcon?.loadDrawable(context)
-                    ?.toBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
-                    ?.asImageBitmap()
-            } catch (_: Exception) { null }
-        }
-    }
+    val largeIconBitmap = rememberLargeIcon(notification.key, notification.postTime, notification.largeIcon)
 
     val postTimeLabel by produceState(
         initialValue = relativeTime(notification.postTime),

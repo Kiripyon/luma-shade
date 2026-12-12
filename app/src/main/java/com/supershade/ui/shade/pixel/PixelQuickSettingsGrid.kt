@@ -96,9 +96,10 @@ fun PixelQuickSettingsGrid(
             .fillMaxWidth()
             .padding(horizontal = 14.dp, vertical = 4.dp)
             .animateContentSize(
+                // Expand/collapse: no overshoot (matches the shade's own springs).
                 animationSpec = spring<IntSize>(
-                    dampingRatio = Spring.DampingRatioLowBouncy,
-                    stiffness = Spring.StiffnessMediumLow,
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = 500f,
                 )
             ),
         verticalArrangement = Arrangement.spacedBy(10.dp),

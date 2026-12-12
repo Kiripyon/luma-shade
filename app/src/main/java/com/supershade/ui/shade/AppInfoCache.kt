@@ -25,6 +25,22 @@ object AppInfoCache {
         override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4
     }
 
+    /** Notification large icons (avatars), keyed by notification key + post time. */
+    private val largeIcons = object : LruCache<String, ImageBitmap>(6 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4
+    }
+
+    fun cachedLargeIcon(key: String): ImageBitmap? = largeIcons.get(key)
+
+    fun largeIcon(context: Context, key: String, icon: android.graphics.drawable.Icon, sizePx: Int): ImageBitmap? {
+        largeIcons.get(key)?.let { return it }
+        val bmp = try {
+            icon.loadDrawable(context)?.toBitmap(sizePx, sizePx, android.graphics.Bitmap.Config.ARGB_8888)?.asImageBitmap()
+        } catch (_: Exception) { null }
+        if (bmp != null) largeIcons.put(key, bmp)
+        return bmp
+    }
+
     fun cachedLabel(packageName: String): String? = labels.get(packageName)
     fun cachedIcon(packageName: String, sizePx: Int): ImageBitmap? = icons.get("$packageName@$sizePx")
 
@@ -79,4 +95,16 @@ fun rememberAppIcon(packageName: String, sizePx: Int = 48): ImageBitmap? {
             ?: withContext(Dispatchers.IO) { AppInfoCache.icon(context.applicationContext, packageName, sizePx) }
     }
     return icon
+}
+
+/** Notification large icon, decoded once per notification revision. */
+@Composable
+fun rememberLargeIcon(notificationKey: String, postTime: Long, icon: android.graphics.drawable.Icon?, sizePx: Int = 96): ImageBitmap? {
+    val context = LocalContext.current
+    val cacheKey = "$notificationKey@$postTime@$sizePx"
+    val bitmap by produceState(AppInfoCache.cachedLargeIcon(cacheKey), cacheKey, icon) {
+        value = if (icon == null) null else AppInfoCache.cachedLargeIcon(cacheKey)
+            ?: withContext(Dispatchers.IO) { AppInfoCache.largeIcon(context.applicationContext, cacheKey, icon, sizePx) }
+    }
+    return bitmap
 }

@@ -165,9 +165,10 @@ fun QuickSettingsGrid(
             modifier = Modifier
                 .fillMaxWidth()
                 .animateContentSize(
+                    // Expand/collapse: no overshoot (matches the shade's own springs).
                     animationSpec = spring<IntSize>(
-                        dampingRatio = Spring.DampingRatioLowBouncy,
-                        stiffness = Spring.StiffnessMediumLow,
+                        dampingRatio = Spring.DampingRatioNoBouncy,
+                        stiffness = 500f,
                     )
                 )
                 .padding(horizontal = 10.dp, vertical = 10.dp),
@@ -744,7 +745,7 @@ private fun ConnectivityWideCard(
             }
         },
         animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
+            dampingRatio = Spring.DampingRatioNoBouncy,
             stiffness = Spring.StiffnessMedium,
         ),
         label = "connContainer",
@@ -764,7 +765,7 @@ private fun ConnectivityWideCard(
             }
         },
         animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
+            dampingRatio = Spring.DampingRatioNoBouncy,
             stiffness = Spring.StiffnessMedium,
         ),
         label = "connContent",

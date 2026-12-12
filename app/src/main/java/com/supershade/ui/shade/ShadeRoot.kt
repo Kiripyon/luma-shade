@@ -48,6 +48,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -237,8 +238,8 @@ fun ShadeRoot(
             pagerState.animateScrollToPage(
                 targetPage,
                 animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioLowBouncy,
-                    stiffness = Spring.StiffnessMediumLow,
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = 500f,
                 )
             )
         }
@@ -395,6 +396,10 @@ fun ShadeRoot(
                                 val p = motion.progress
                                 val profile = motion.profile
                                 val shown = p.coerceIn(0f, 1f)
+                                // Alpha is applied per draw op instead of through an offscreen
+                                // buffer the size of the panel (only matters during the fade-in).
+                                compositingStrategy = CompositingStrategy.ModulateAlpha
+                                transformOrigin = TransformOrigin(0.5f, 0f)
                                 if (profile.reducedMotion) {
                                     translationY = -(1f - shown) * size.height * 0.06f
                                     alpha = shown
@@ -402,12 +407,11 @@ fun ShadeRoot(
                                     // Bottom edge of the panel sits under the finger (1:1).
                                     translationY = -(1f - shown) * size.height
                                     alpha = (shown / 0.08f).coerceIn(0f, 1f)
-                                    if (profile.expressive) {
-                                        val s = 1f - 0.035f * (1f - shown)
-                                        scaleX = s
-                                        scaleY = s
-                                        transformOrigin = TransformOrigin(0.5f, 0f)
-                                    }
+                                    val expressiveScale = if (profile.expressive) 1f - 0.035f * (1f - shown) else 1f
+                                    scaleX = expressiveScale
+                                    // Pulling past fully open stretches the panel slightly from the
+                                    // top (rubber-banded in ShadePhysics), like Android's overscroll.
+                                    scaleY = expressiveScale * (1f + (p - 1f).coerceAtLeast(0f) * 1.2f)
                                 }
                                 if (isWideScreen) {
                                     shape = wideShape
@@ -654,7 +658,7 @@ fun ShadeRoot(
                                             )
                                             AnimatedVisibility(
                                                 visible = isQsExpanded,
-                                                enter = expandVertically(spring(0.8f, 380f)) + fadeIn(tween(140)),
+                                                enter = expandVertically(spring(1f, 500f)) + fadeIn(tween(140)),
                                                 exit = shrinkVertically(tween(160)) + fadeOut(tween(120)),
                                             ) {
                                                 VolumeSlider(
@@ -680,7 +684,7 @@ fun ShadeRoot(
                                     }
                                     AnimatedVisibility(
                                         visible = (state.theme == ShadeTheme.OneUI) && (isEditingTiles || (state.deviceControlMode == com.supershade.settings.DeviceControlMode.SHOW_ALWAYS) || (state.deviceControlMode == com.supershade.settings.DeviceControlMode.SHOW_WHEN_EXPANDED && isQsExpanded)),
-                                        enter = expandVertically(spring(0.8f, 380f)) + fadeIn(tween(140)),
+                                        enter = expandVertically(spring(1f, 500f)) + fadeIn(tween(140)),
                                         exit = shrinkVertically(tween(160)) + fadeOut(tween(120)),
                                     ) {
                                         OneUIDeviceControlRow(

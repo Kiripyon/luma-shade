@@ -1,0 +1,6 @@
+BaselineProfileGenerator_generate
+Total run time Ns: 641511241633.
+Baseline profile [results](file://BaselineProfileGenerator_generate-startup-prof-2026-12-12-06-36-22.txt)
+
+To copy the profile use:
+adb -e pull "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/BaselineProfileGenerator_generate-startup-prof.txt" .

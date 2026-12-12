@@ -263,6 +263,22 @@ class ShadeSettings(private val context: Context) {
         private val MOTION_PRELOAD_KEY = booleanPreferencesKey("motion_preload_overlay")
         private val MOTION_HIGH_REFRESH_KEY = booleanPreferencesKey("motion_prefer_high_refresh")
         private val MOTION_REDUCED_KEY = booleanPreferencesKey("motion_reduced_motion")
+        private val HAPTICS_ENABLED_KEY = booleanPreferencesKey("haptics_enabled")
+        private val DIAGNOSTICS_ENABLED_KEY = booleanPreferencesKey("diagnostics_enabled")
+    }
+
+    /** Subtle system-standard haptics (on by default; Android's own setting still applies). */
+    val hapticsEnabled: Flow<Boolean> = context.dataStore.data.map { it[HAPTICS_ENABLED_KEY] ?: true }
+
+    suspend fun setHapticsEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[HAPTICS_ENABLED_KEY] = enabled }
+    }
+
+    /** Shows the developer diagnostics controls. Off by default; nothing is recorded until started. */
+    val diagnosticsEnabled: Flow<Boolean> = context.dataStore.data.map { it[DIAGNOSTICS_ENABLED_KEY] ?: false }
+
+    suspend fun setDiagnosticsEnabled(enabled: Boolean) {
+        context.dataStore.edit { it[DIAGNOSTICS_ENABLED_KEY] = enabled }
     }
 
     /** Effective Performance & Motion profile: preset defaults plus any user overrides. */

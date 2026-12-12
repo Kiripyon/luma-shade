@@ -42,6 +42,23 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SuperShade">
 
+        <!-- Lets Perfetto / Macrobenchmark / gfxinfo profile release builds from adb.
+             Grants nothing to other apps. -->
+        <profileable android:shell="true" />
+
+        <!-- Benchmark / diagnostics automation. android.permission.DUMP is held only by the
+             shell (adb) and the system, so normal apps cannot send these broadcasts. -->
+        <receiver
+            android:name="com.supershade.diagnostics.DiagnosticsReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.lumashade.personal.debug.DIAG_START" />
+                <action android:name="com.lumashade.personal.debug.DIAG_STOP" />
+                <action android:name="com.lumashade.personal.debug.SET_MOTION" />
+            </intent-filter>
+        </receiver>
+
         <!-- Main config activity -->
         <activity
             android:name=".MainActivity"

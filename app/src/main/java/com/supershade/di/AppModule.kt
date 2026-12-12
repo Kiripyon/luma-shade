@@ -61,4 +61,5 @@ val appModule = module {
         )
     }
     single { HeadsUpOverlay(androidContext(), get(), get()) }
+    single { com.supershade.diagnostics.DiagnosticsController(androidContext(), get(), get()) }
 }

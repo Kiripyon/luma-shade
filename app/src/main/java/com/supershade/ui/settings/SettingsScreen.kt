@@ -3338,6 +3338,7 @@ fun SettingsScreen(
         // PERFORMANCE & MOTION
         // =======================================================================
         PerformanceMotionSection()
+        DiagnosticsSection()
 
         // =======================================================================
         // 7. ABOUT & UPDATES

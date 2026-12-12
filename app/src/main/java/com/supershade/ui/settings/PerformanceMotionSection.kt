@@ -43,7 +43,10 @@ import kotlin.math.roundToInt
  * value marks the profile as customised until a preset is chosen again.
  */
 @Composable
-fun PerformanceMotionSection(settings: ShadeSettings = koinInject()) {
+fun PerformanceMotionSection(
+    settings: ShadeSettings = koinInject(),
+    haptics: com.supershade.haptics.SuperHaptics = koinInject(),
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val profile by settings.motionProfile.collectAsState(initial = MotionProfile.defaultsFor(MotionPreset.BALANCED))
@@ -156,6 +159,17 @@ fun PerformanceMotionSection(settings: ShadeSettings = koinInject()) {
                         onChange = { scope.launch { settings.setMotionPreferHighRefresh(it) } },
                     )
                 }
+
+                val hapticsOn by settings.hapticsEnabled.collectAsState(initial = true)
+                SwitchSetting(
+                    title = "Haptic feedback",
+                    description = "Subtle system haptics for toggles, sliders, long presses and expand/collapse. Follows Android's touch-feedback setting.",
+                    checked = hapticsOn,
+                    onChange = { on ->
+                        scope.launch { settings.setHapticsEnabled(on) }
+                        haptics.enabled = on
+                    },
+                )
 
                 SwitchSetting(
                     title = "Reduced motion",

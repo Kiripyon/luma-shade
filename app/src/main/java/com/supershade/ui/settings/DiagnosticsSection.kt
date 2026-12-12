@@ -2,6 +2,7 @@ package com.supershade.ui.settings
 
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -90,6 +91,22 @@ fun DiagnosticsSection(
                     })
                 }
                 if (enabled) {
+                    val engine by settings.shadeEngine.collectAsState(initial = com.supershade.engine.ShadeEngine.FULL_COMPOSE)
+                    Text("Shade engine (experimental)", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
+                    Text(
+                        "Prototypes A–C show a minimal shade (clock, six tiles, brightness, notifications) for comparing how each rendering approach feels. Takes effect the next time the shade opens.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    com.supershade.engine.ShadeEngine.entries.forEach { e ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth().clickable { scope.launch { settings.setShadeEngine(e) } },
+                        ) {
+                            androidx.compose.material3.RadioButton(selected = engine == e, onClick = { scope.launch { settings.setShadeEngine(e) } })
+                            Text(e.label, style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
                     if (!recording) {
                         Button(onClick = {
                             scope.launch {

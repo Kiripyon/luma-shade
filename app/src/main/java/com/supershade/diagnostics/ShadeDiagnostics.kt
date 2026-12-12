@@ -65,6 +65,8 @@ object ShadeDiagnostics {
 
     private var memoryStart = ""
     private var profileText = ""
+    /** Set by the controller at start: which rendering engine is active. */
+    var engineText = "full"
     private var systemGfxStart: String? = null
     var lastReport: String? = null
         private set
@@ -220,6 +222,7 @@ object ShadeDiagnostics {
         appendLine("android=${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
         appendLine(String.format(Locale.US, "recording_seconds=%.1f", durationS))
         appendLine("motion_profile=$profileText")
+        appendLine("engine=$engineText")
         appendLine()
 
         appendLine("## Display / foldable configuration [MEASURED (app)]")

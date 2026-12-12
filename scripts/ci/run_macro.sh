@@ -16,6 +16,9 @@ fi
 if [ "$SUITE" = all ] || [ "$SUITE" = benchmarks ]; then
   run :benchmark:connectedBenchmarkAndroidTest $P.ShadeMotionBenchmark
 fi
+if [ "$SUITE" = all ] || [ "$SUITE" = engines ]; then
+  run :benchmark:connectedBenchmarkAndroidTest $P.EngineComparisonBenchmark
+fi
 if [ "$SUITE" = all ] || [ "$SUITE" = profile ]; then
   adb root || true
   sleep 3

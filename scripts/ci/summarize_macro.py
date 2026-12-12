@@ -24,3 +24,8 @@ print("| Test | overrun P50 | P90 | P95 | P99 | CPU P50 | CPU P90 | CPU P99 | fr
 print("|---|---|---|---|---|---|---|---|---|")
 for r in sorted(rows):
     print("| " + " | ".join(str(x) for x in r) + " |")
+
+for path in glob.glob(f"{out}/**/engine-metrics.csv", recursive=True):
+    print("\n### Engine CPU / memory\n")
+    for line in open(path):
+        print("- " + line.strip())

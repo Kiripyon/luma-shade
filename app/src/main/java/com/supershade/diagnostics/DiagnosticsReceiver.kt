@@ -51,6 +51,7 @@ class DiagnosticsReceiver : BroadcastReceiver(), KoinComponent {
                         intent.getStringExtra("preset")?.let { settings.setMotionPreset(MotionPreset.fromId(it)) }
                         if (intent.hasExtra("preload")) settings.setMotionPreloadOverlay(intent.getBooleanExtra("preload", true))
                         if (intent.hasExtra("blur")) settings.setMotionBlurIntensity(intent.getFloatExtra("blur", 0.75f))
+                        intent.getStringExtra("engine")?.let { settings.setShadeEngine(com.supershade.engine.ShadeEngine.fromId(it)) }
                         if (intent.hasExtra("reduced")) settings.setMotionReducedMotion(intent.getBooleanExtra("reduced", false))
                         Log.i(TAG, "motion settings applied")
                     }

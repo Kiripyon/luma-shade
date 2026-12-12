@@ -34,6 +34,7 @@ class DiagnosticsController(
 
     suspend fun start() {
         val profile: MotionProfile = settings.motionProfile.first()
+        ShadeDiagnostics.engineText = settings.shadeEngine.first().id
         ShadeDiagnostics.start(context, profile)
         if (governor.canRunPrivileged) {
             val ok = governor.runShell("dumpsys", "gfxinfo", context.packageName, "reset")

@@ -29,10 +29,26 @@ object ShadeDevice {
         device.waitForIdle()
     }
 
-    fun setMotion(preset: String, preload: Boolean = true, blur: Float? = null) {
+    fun setMotion(preset: String, preload: Boolean = true, blur: Float? = null, engine: String = "full") {
         val blurArg = if (blur != null) " --ef blur $blur" else ""
-        sh("am broadcast -a com.lumashade.personal.debug.SET_MOTION -p $PKG --es preset $preset --ez preload $preload$blurArg")
-        Thread.sleep(600)
+        sh("am broadcast -a com.lumashade.personal.debug.SET_MOTION -p $PKG --es preset $preset --ez preload $preload --es engine $engine$blurArg")
+        Thread.sleep(800)
+    }
+
+    /** CPU ticks (user+system, 1/100 s) consumed by the app process so far. */
+    fun cpuTicks(): Long {
+        val pid = sh("pidof $PKG").trim().split(" ").firstOrNull()?.toIntOrNull() ?: return -1
+        val f = sh("cat /proc/$pid/stat").split(" ")
+        return if (f.size > 15) (f[13].toLongOrNull() ?: 0) + (f[14].toLongOrNull() ?: 0) else -1
+    }
+
+    fun pssKb(): Long =
+        Regex("""TOTAL PSS:\s+(\d+)""").find(sh("dumpsys meminfo $PKG"))?.groupValues?.get(1)?.toLongOrNull() ?: -1
+
+    /** Appends a line to engine-metrics.csv in the instrumentation's additional output dir. */
+    fun record(line: String) {
+        val dir = androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("additionalTestOutputDir") ?: return
+        java.io.File(dir, "engine-metrics.csv").appendText(line + "\n")
     }
 
     fun postNotifications(count: Int = 6) {

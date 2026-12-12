@@ -59,6 +59,23 @@ class ShadeMotionController(
 
     var host: Host? = null
 
+    /**
+     * Synchronous per-change listeners for View/SurfaceControl engines: called in the same
+     * Choreographer frame the value changes in (touch input or animation tick), before
+     * traversal, so property updates land in that frame. Compose engines read [progress]
+     * from snapshot state instead.
+     */
+    private val progressListeners = ArrayList<(Float) -> Unit>(2)
+
+    fun addProgressListener(l: (Float) -> Unit) { progressListeners.add(l); l(progress) }
+    fun removeProgressListener(l: (Float) -> Unit) { progressListeners.remove(l) }
+
+    private fun notifyProgress() {
+        if (progressListeners.isEmpty()) return
+        val p = progress
+        for (i in progressListeners.indices) progressListeners[i](p)
+    }
+
     private val density = context.resources.displayMetrics.density
     private val keyguard = context.getSystemService(KeyguardManager::class.java)
     private val scope = CoroutineScope(SupervisorJob() + AndroidUiDispatcher.Main)
@@ -163,6 +180,7 @@ class ShadeMotionController(
         dragValue.floatValue = next
         // Publish now so this frame's draw sees it (writes happen outside composition).
         Snapshot.sendApplyNotifications()
+        notifyProgress()
         val startedClosed = dragStartProgress < 0.5f
         val wouldOpen = next >= ShadePhysics.commitThreshold(startedClosed)
         if (wouldOpen == startedClosed && !committedHapticFired) {
@@ -248,6 +266,7 @@ class ShadeMotionController(
         if (viewModel.state.value.isOpen) viewModel.close()
         animJob = scope.launch {
             anim.snapTo(0f)
+            notifyProgress()
             finishHidden()
         }
     }
@@ -272,6 +291,7 @@ class ShadeMotionController(
                 dragging = false
                 if (!ValueAnimator.areAnimatorsEnabled()) {
                     anim.snapTo(target)
+                    notifyProgress()
                 } else {
                     anim.animateTo(
                         targetValue = target,
@@ -281,7 +301,7 @@ class ShadeMotionController(
                             visibilityThreshold = 0.0005f,
                         ),
                         initialVelocity = v0,
-                    )
+                    ) { notifyProgress() }
                 }
                 if (opening) enterPhase(ShadePhase.OPEN) else finishHidden()
             } finally {

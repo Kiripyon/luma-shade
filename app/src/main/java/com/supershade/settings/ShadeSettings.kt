@@ -265,6 +265,16 @@ class ShadeSettings(private val context: Context) {
         private val MOTION_REDUCED_KEY = booleanPreferencesKey("motion_reduced_motion")
         private val HAPTICS_ENABLED_KEY = booleanPreferencesKey("haptics_enabled")
         private val DIAGNOSTICS_ENABLED_KEY = booleanPreferencesKey("diagnostics_enabled")
+        private val SHADE_ENGINE_KEY = stringPreferencesKey("shade_engine")
+    }
+
+    /** Experimental rendering engine selector (experimental/native-shade-engine only). */
+    val shadeEngine: Flow<com.supershade.engine.ShadeEngine> = context.dataStore.data.map {
+        com.supershade.engine.ShadeEngine.fromId(it[SHADE_ENGINE_KEY])
+    }
+
+    suspend fun setShadeEngine(engine: com.supershade.engine.ShadeEngine) {
+        context.dataStore.edit { it[SHADE_ENGINE_KEY] = engine.id }
     }
 
     /** Subtle system-standard haptics (on by default; Android's own setting still applies). */

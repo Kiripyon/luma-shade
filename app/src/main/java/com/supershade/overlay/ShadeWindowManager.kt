@@ -69,7 +69,10 @@ class ShadeWindowManager(
 ) : ShadeMotionController.Host {
 
     private val windowManager: WindowManager = context.getSystemService()!!
-    private var overlayView: ComposeView? = null
+    private var overlayView: View? = null
+    private var engine = com.supershade.engine.ShadeEngine.FULL_COMPOSE
+    private var engineContent: com.supershade.engine.ShadeEngineContent? = null
+    private var builtEngine: com.supershade.engine.ShadeEngine? = null
     private var statusBarBlockerView: View? = null
     private var blockerParams: WindowManager.LayoutParams? = null
     private var lifecycleOwner: ShadeLifecycleOwner? = null
@@ -105,7 +108,7 @@ class ShadeWindowManager(
     private val focusListener = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
         if (hasFocus) {
             hadFocusSinceShow = true
-        } else if (hadFocusSinceShow && motion.phase == ShadePhase.OPEN) {
+        } else if (hadFocusSinceShow && motion.phase == ShadePhase.OPEN && engineContent?.tolerateFocusLoss != true) {
             // Another window (system shade, keyguard, a system dialog) took input focus.
             motion.dismiss(DismissReason.FOCUS_LOST)
         }
@@ -126,6 +129,15 @@ class ShadeWindowManager(
         settings?.let { s ->
             scope.launch {
                 s.hapticsEnabled.distinctUntilChanged().collect { haptics?.enabled = it }
+            }
+            scope.launch {
+                s.shadeEngine.distinctUntilChanged().collect { e ->
+                    if (e == engine) return@collect
+                    engine = e
+                    com.supershade.diagnostics.ShadeDiagnostics.event("engine", e.id)
+                    // Rebuild with the new engine the next time the shade is hidden.
+                    if (!visible) { destroyWindow(); preload() }
+                }
             }
             scope.launch {
                 s.motionProfile.distinctUntilChanged().collect { p ->
@@ -217,6 +229,7 @@ class ShadeWindowManager(
         applyRefreshRate()
         updateBlur()
         haptics?.attachHost(view)
+        engineContent?.onShown()
         view.visibility = View.VISIBLE
         view.requestFocus()
         showBlocker()
@@ -227,7 +240,7 @@ class ShadeWindowManager(
                 "refresh_rate", "requested=${params.preferredRefreshRate.toInt()} actual_at_show=${refresh.toInt()}",
             )
             stopFrameTracking?.invoke()
-            stopFrameTracking = com.supershade.diagnostics.ShadeDiagnostics.trackFrames(view) {
+            stopFrameTracking = com.supershade.diagnostics.ShadeDiagnostics.trackFrames(engineContent?.frameView ?: view) {
                 (1_000_000_000.0 / com.supershade.diagnostics.ShadeDiagnostics.currentRefreshRate(context)).toLong()
             }
         }
@@ -242,23 +255,50 @@ class ShadeWindowManager(
         stopFrameTracking = null
         hideBlocker()
         overlayView?.visibility = View.INVISIBLE
+        engineContent?.onHidden()
         lifecycleOwner?.suspend()
         appliedBlurRadius = -1
         com.supershade.diagnostics.ShadeDiagnostics.onWindowHidden()
-        if (!profile.preloadOverlay) destroyWindow()
+        if (!profile.preloadOverlay || builtEngine != engine) destroyWindow()
     }
 
     // ---------------------------------------------------------------------------
     // Window construction
     // ---------------------------------------------------------------------------
 
-    private fun ensureAttached(): ComposeView? {
+    private fun ensureAttached(): View? {
         overlayView?.let { return it }
         Trace.beginSection("LumaShade:createOverlay")
         val owner = ShadeLifecycleOwner().also { lifecycleOwner = it }
         owner.create()
-        val view = ComposeView(context).apply {
-            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
+        builtEngine = engine
+        val view: View = when (engine) {
+            com.supershade.engine.ShadeEngine.PROTO_VIEWS ->
+                com.supershade.engine.NativeShadeContent(context, viewModel, motion, haptics)
+                    .also { engineContent = it }.rootView
+            com.supershade.engine.ShadeEngine.PROTO_SURFACE ->
+                com.supershade.engine.SurfaceShadeContent(context, viewModel, motion, haptics)
+                    .also { engineContent = it }.rootView
+            else -> ComposeView(context).apply {
+                val full = engine == com.supershade.engine.ShadeEngine.FULL_COMPOSE
+                setContent {
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        com.supershade.haptics.LocalSuperHaptics provides (haptics ?: com.supershade.haptics.SuperHaptics(context))
+                    ) {
+                        if (full) {
+                            ShadeRoot(
+                                viewModel = viewModel,
+                                motion = motion,
+                                onDismiss = { motion.dismiss(DismissReason.PROGRAMMATIC) },
+                            )
+                        } else {
+                            com.supershade.engine.ProtoComposeShade(viewModel = viewModel, motion = motion)
+                        }
+                    }
+                }
+            }
+        }
+        view.apply {
             setViewTreeLifecycleOwner(owner)
             setViewTreeViewModelStoreOwner(owner)
             setViewTreeSavedStateRegistryOwner(owner)
@@ -280,17 +320,6 @@ class ShadeWindowManager(
                 }
                 true
             }
-            setContent {
-                androidx.compose.runtime.CompositionLocalProvider(
-                    com.supershade.haptics.LocalSuperHaptics provides (haptics ?: com.supershade.haptics.SuperHaptics(context))
-                ) {
-                    ShadeRoot(
-                        viewModel = viewModel,
-                        motion = motion,
-                        onDismiss = { motion.dismiss(DismissReason.PROGRAMMATIC) },
-                    )
-                }
-            }
         }
         view.viewTreeObserver.addOnWindowFocusChangeListener(focusListener)
         view.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
@@ -304,6 +333,7 @@ class ShadeWindowManager(
                     prewarmed = false
                     stopFrameTracking?.invoke(); stopFrameTracking = null
                     lifecycleOwner?.destroy(); lifecycleOwner = null
+                    engineContent?.release(); engineContent = null
                     detachBlocker()
                     motion.onWindowLost()
                 }
@@ -340,6 +370,8 @@ class ShadeWindowManager(
         com.supershade.diagnostics.ShadeDiagnostics.event("overlay", "window destroyed")
         lifecycleOwner?.destroy()
         lifecycleOwner = null
+        engineContent?.release()
+        engineContent = null
         detachBlocker()
         appliedBlurRadius = -1
     }

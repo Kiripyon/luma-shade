@@ -3,7 +3,7 @@ name: Build Luma Shade APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, develop, 'exp/**']
+    branches: [main, develop, 'exp/**', 'experimental/**']
   pull_request:
     branches: [main]
 

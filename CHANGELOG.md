@@ -5,6 +5,54 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.1.0] — 2026-12-12 — Fluid Update (Luma Shade)
+
+Focus: responsiveness and fluidity. No new shade features; appearance unchanged.
+Details, audit and device-test list: `docs/PERFORMANCE-1.1.md`.
+
+### Motion & gestures
+- The shade now follows your finger from the first few pixels of a swipe and finishes
+  (or cancels) from the speed you let go at. Any touch interrupts a running animation.
+- One coordinator (`ShadeMotionController`) owns every open/close; simultaneous close
+  triggers (Home + Back + focus loss…) produce a single animation.
+- Swipe-up closes from the header, handle, collapsed tiles, or once the notification list
+  reaches its end; the list scrolls first, as on the system shade.
+- Removed the 120 ms input lockouts and the 145 ms delay after closing.
+
+### Dismissal
+- Home, Recents and assistant close the shade (system broadcast and accessibility
+  launcher detection using the device's actual home app); Home/Recents keys act on key-down.
+- Locking the phone hides the shade instantly. Opening a notification, Back, tapping
+  outside and another window taking focus all close it through the same path.
+
+### Performance
+- Shade window and UI are created once and kept warm; hidden = no input, no drawing,
+  no recomposition, no refresh-rate request.
+- Panel motion is a GPU layer transform (no per-frame recomposition or layout).
+- Nothing heavy runs on the main thread when the shade opens; notification re-scan
+  throttled; media position ticks inside the media card only; app icons/labels cached.
+- Capture strips no longer hold the display at its maximum refresh rate all day.
+- Blur follows the panel in a few steps (or only once settled) with a tinted fallback.
+- Foldables: strip/blocker heights and refresh rate update on fold/unfold; panel is capped
+  at 720 dp and centred on wide screens.
+
+### Settings
+- New **Performance & Motion** section: Quality / Balanced / Performance presets, plus
+  animation duration, blur intensity, keep shade preloaded, prefer high refresh rate and
+  reduced motion.
+
+### Build
+- CI ships an R8-optimised release APK (resource shrinking, baseline profile installed by
+  profileinstaller, debug logs stripped) signed with the existing key, so it installs over
+  1.0. A debug APK with the same signature is attached as a fallback.
+- New `benchmark.yml` emulator smoke test + motion benchmark.
+
+### Fixed
+- Theme no longer depends on AppCompat (build error).
+- Top ~20 dp of the open shade could not be touched (accessibility strip stayed on top).
+
+---
+
 ## [1.9.36] — 2026-10-06
 
 ### Added & Enhanced (One UI 9, Pixel Expressive, Nothing OS 3.0 & Cyberpunk HUD Theme Polish)

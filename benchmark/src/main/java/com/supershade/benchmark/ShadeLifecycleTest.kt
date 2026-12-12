@@ -62,7 +62,13 @@ class ShadeLifecycleTest {
         val svc = "${ShadeDevice.PKG}/com.supershade.service.SuperShadeAccessibilityService"
         sh("settings put secure enabled_accessibility_services $svc")
         sh("settings put secure accessibility_enabled 1")
-        Thread.sleep(3000)
+        // Wait for the service to bind and add its top-edge strip window.
+        val stripUp = waitFor(10_000) { sh("dumpsys window windows").contains("LumaShadeA11yGestureStrip") }
+        val a11yState = sh("dumpsys accessibility").lines()
+            .filter { it.contains("lumashade", true) || it.contains("Bound services", true) || it.contains("Enabled services", true) }
+            .joinToString(" | ").take(800)
+        android.util.Log.i("LumaDiag", "test: strip_window_present=$stripUp a11y=$a11yState")
+        assertTrue("accessibility strip window never appeared (a11y: $a11yState)", stripUp)
         sh("am broadcast -a com.lumashade.personal.debug.DIAG_START -p ${ShadeDevice.PKG}")
         Thread.sleep(500)
         try {

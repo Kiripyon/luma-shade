@@ -548,7 +548,11 @@ fun SettingsScreen(
                         PermissionRow(
                             icon = Icons.Default.TouchApp,
                             title = "Accessibility Service",
-                            subtitle = "Zero-ADB pull interception — catches status bar pulls seamlessly",
+                            subtitle = if (accessibilityGranted)
+                                "On — swiping down from the status bar opens Luma Shade"
+                            else
+                                "Needed for swiping down from the status bar. If the switch is greyed out " +
+                                    "(\"Restricted setting\"), open App info → ⋮ → Allow restricted settings, then try again.",
                             isGranted = accessibilityGranted,
                             isRequired = false,
                             isRecommended = true,

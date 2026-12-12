@@ -1034,7 +1034,11 @@ private fun PhotoOneUiGrid(
     val cluster = expanded && wide && wifi != null && bt != null
     val remaining = if (cluster) tiles.filter { it.id != wifi?.id && it.id != bt?.id } else tiles
     val columns = if (expanded) 4 else 6
-    val shown = remaining.take(if (expanded) 8 else 6)
+    // All tiles, in pages you can swipe through sideways: 6 per page collapsed (one row),
+    // 8 per page expanded (two rows of four). Order follows the tile editor (pencil).
+    val perPage = if (expanded) 8 else 6
+    val pages = remaining.chunked(perPage).ifEmpty { listOf(emptyList()) }
+    val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { pages.size })
     val scheme = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1050,28 +1054,43 @@ private fun PhotoOneUiGrid(
             color = if (expanded) scheme.surfaceContainer.copy(alpha = 0.58f) else Color.Transparent,
             border = if (expanded) BorderStroke(1.dp, scheme.onSurface.copy(alpha = 0.20f)) else null) {
             Column(Modifier.fillMaxWidth().padding(vertical = if (expanded) 14.dp else 2.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                shown.chunked(columns).forEach { row ->
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        row.forEach { tile ->
-                            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                                Box(Modifier.size(if (expanded) 48.dp else 40.dp).clip(CircleShape)
-                                    .background(if (tile.isActive) scheme.primary else scheme.onSurface.copy(alpha = 0.23f))
-                                    .combinedClickable(onClick = { onClick(tile) },
-                                        onLongClick = onLongClick?.let { cb -> { cb(tile) } }, role = Role.Switch)
-                                    .semantics { contentDescription = tile.label; stateDescription = if (tile.isActive) "On" else "Off" },
-                                    contentAlignment = Alignment.Center) {
-                                    Icon(tileIcon(tile.id, tile.isActive, tile.subtitle), null,
-                                        tint = if (tile.isActive) scheme.onPrimary else scheme.onSurface,
-                                        modifier = Modifier.size(23.dp))
+                verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                androidx.compose.foundation.pager.HorizontalPager(
+                    state = pagerState,
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.Top,
+                ) { pageIndex ->
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        pages[pageIndex].chunked(columns).forEach { row ->
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                row.forEach { tile ->
+                                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                        Box(Modifier.size(if (expanded) 48.dp else 40.dp).clip(CircleShape)
+                                            .background(if (tile.isActive) scheme.primary else scheme.onSurface.copy(alpha = 0.23f))
+                                            .combinedClickable(onClick = { onClick(tile) },
+                                                onLongClick = onLongClick?.let { cb -> { cb(tile) } }, role = Role.Switch)
+                                            .semantics { contentDescription = tile.label; stateDescription = if (tile.isActive) "On" else "Off" },
+                                            contentAlignment = Alignment.Center) {
+                                            Icon(tileIcon(tile.id, tile.isActive, tile.subtitle), null,
+                                                tint = if (tile.isActive) scheme.onPrimary else scheme.onSurface,
+                                                modifier = Modifier.size(23.dp))
+                                        }
+                                    }
                                 }
+                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
-                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
-                if (expanded) Box(Modifier.align(Alignment.CenterHorizontally).size(24.dp, 3.dp)
-                    .clip(CircleShape).background(scheme.onSurface.copy(alpha = 0.35f)))
+                if (pages.size > 1) {
+                    Row(Modifier.align(Alignment.CenterHorizontally), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        repeat(pages.size) { i ->
+                            val selected = i == pagerState.currentPage
+                            Box(Modifier.size(if (selected) 16.dp else 6.dp, 6.dp).clip(CircleShape)
+                                .background(scheme.onSurface.copy(alpha = if (selected) 0.75f else 0.30f)))
+                        }
+                    }
+                }
             }
         }
     }

@@ -252,6 +252,7 @@ class ShadeSettings(private val context: Context) {
         private val DEVICE_CONTROL_MODE_KEY = stringPreferencesKey("device_control_mode")
         private val MONET_ACCENT_STRENGTH_KEY = floatPreferencesKey("monet_accent_strength")
         private val AMBIENT_MEDIA_WIDGET_KEY = booleanPreferencesKey("ambient_media_widget_enabled")
+        private val NOTIFICATION_POPUPS_KEY = booleanPreferencesKey("notification_popups_enabled")
         private val CLASSIFICATION_MODE_KEY = stringPreferencesKey("classification_mode")
         private val SHOW_CATEGORY_BAR_KEY = booleanPreferencesKey("show_category_bar")
         private val APP_CATEGORY_OVERRIDES_KEY = stringPreferencesKey("app_category_overrides")
@@ -692,7 +693,19 @@ class ShadeSettings(private val context: Context) {
     }
 
     val ambientMediaWidgetEnabled: Flow<Boolean> = context.dataStore.data.map { prefs ->
-        prefs[AMBIENT_MEDIA_WIDGET_KEY] ?: true
+        prefs[AMBIENT_MEDIA_WIDGET_KEY] ?: false
+    }
+
+    /**
+     * Luma Shade's own pop-up cards for new notifications. Off by default: Android's own
+     * heads-up notifications are left alone and Luma Shade only replaces the pull-down shade.
+     */
+    val notificationPopupsEnabled: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[NOTIFICATION_POPUPS_KEY] ?: false
+    }
+
+    suspend fun setNotificationPopupsEnabled(enabled: Boolean) {
+        context.dataStore.edit { prefs -> prefs[NOTIFICATION_POPUPS_KEY] = enabled }
     }
 
     suspend fun setAmbientMediaWidgetEnabled(enabled: Boolean) {

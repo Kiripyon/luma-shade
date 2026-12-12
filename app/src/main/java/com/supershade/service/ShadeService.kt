@@ -137,10 +137,13 @@ class ShadeService : Service() {
             .onEach { open -> gestureOverlay?.setVisible(!open) }
             .launchIn(scope)
 
-        // Show peek cards for new notifications when the shade panel is closed.
+        // Optional Luma pop-up cards for new notifications (off by default — the system's
+        // own heads-up notifications are never suppressed).
+        var popupsEnabled = false
+        settings.notificationPopupsEnabled.onEach { popupsEnabled = it }.launchIn(scope)
         notificationRepo.newNotifications
             .onEach { notification ->
-                if (!shadeViewModel.state.value.isOpen) {
+                if (popupsEnabled && !shadeViewModel.state.value.isOpen) {
                     headsUpOverlay.show(notification)
                 }
             }

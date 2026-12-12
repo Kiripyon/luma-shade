@@ -84,14 +84,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             }
             .launchIn(scope)
 
-        // Show peek cards for incoming notifications when shade is closed.
-        notificationRepo.newNotifications
-            .onEach { notification ->
-                if (!shadeViewModel.state.value.isOpen) {
-                    headsUpOverlay.show(notification)
-                }
-            }
-            .launchIn(scope)
+        // Notification pop-ups are handled (and gated by a setting) in ShadeService only.
 
         combine(settings.isActive, settings.blockSystemShade) { active, block ->
             active to block

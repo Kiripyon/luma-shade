@@ -1,0 +1,86 @@
+name: Versioned release
+
+# Builds a tagged, versioned release from any branch/tag/commit.
+#   channel=stable -> normal release, marked "latest"
+#   channel=beta   -> pre-release; never replaces the stable download
+# Version codes are minutes since the Unix epoch, so every build (from this or the
+# build workflow) installs as an update over any earlier one. To roll back, run this
+# workflow again on the older source: it gets a newer version code and installs over
+# the newer version without uninstalling (settings are kept).
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch, tag or commit to build'
+        required: true
+        default: 'main'
+      version:
+        description: 'Version name, e.g. 1.1.0 or 1.2.0-beta.1'
+        required: true
+      channel:
+        description: 'stable or beta'
+        required: true
+        default: 'beta'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-36 build-tools;36.0.0 platform-tools'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build and test
+        run: |
+          chmod +x gradlew
+          CODE=$(( $(date +%s) / 60 ))
+          echo "CODE=$CODE" >> "$GITHUB_ENV"
+          ./gradlew :app:testDebugUnitTest :app:assembleRelease :app:assembleDebug --no-daemon --stacktrace \
+            -PversionCode=$CODE -PversionName=${{ inputs.version }}
+
+      - name: Collect APKs
+        run: |
+          V="${{ inputs.version }}"
+          mkdir -p out
+          cp app/build/outputs/apk/release/*.apk "out/Luma-Shade-$V.apk"
+          cp app/build/outputs/apk/debug/*.apk "out/Luma-Shade-$V-debug.apk"
+          A="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          "$A" verify --print-certs "out/Luma-Shade-$V.apk" | grep SHA-256 | tee rel.txt
+          "$A" verify --print-certs "out/Luma-Shade-$V-debug.apk" | grep SHA-256 | tee dbg.txt
+          diff rel.txt dbg.txt
+          echo "SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          ls -l out
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          target_commitish: ${{ env.SHA }}
+          name: Luma Shade ${{ inputs.version }}${{ inputs.channel == 'beta' && ' (beta)' || '' }}
+          prerelease: ${{ inputs.channel == 'beta' }}
+          make_latest: ${{ inputs.channel == 'stable' }}
+          body: |
+            **Luma Shade ${{ inputs.version }}** — ${{ inputs.channel }} channel · version code ${{ env.CODE }} · source ${{ env.SHA }}
+
+            Download **Luma-Shade-${{ inputs.version }}.apk** on your phone (optimised build).
+            The `-debug` APK is an unoptimised fallback with the same signature.
+
+            Installs as an update over any earlier Luma Shade build (same app ID and key).
+            To return to an older version, ask for a rollback build of that version: it is
+            rebuilt with a newer version code so it installs over this one without losing settings.
+          files: out/*.apk

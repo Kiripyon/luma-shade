@@ -63,6 +63,11 @@ class GestureOverlay(
         overlayView = view
         try {
             windowManager?.addView(view, buildParams())
+            view.post {
+                val loc = IntArray(2); view.getLocationOnScreen(loc)
+                com.supershade.diagnostics.ShadeDiagnostics.setStatus(
+                    "below_bar_strip", "attached top=${loc[1]}px height=${view.height}px")
+            }
         } catch (_: Exception) {}
     }
 

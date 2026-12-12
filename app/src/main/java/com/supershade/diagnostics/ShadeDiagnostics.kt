@@ -101,6 +101,11 @@ object ShadeDiagnostics {
 
     // ------------------------------------------------------------------ hooks
 
+    /** Current state of the gesture-capture windows. Kept even when not recording: no personal data. */
+    private val status = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    fun setStatus(key: String, value: String) { status[key] = value }
+
     fun event(type: String, detail: String = "") {
         if (!isRecording) return
         synchronized(this) {
@@ -220,6 +225,18 @@ object ShadeDiagnostics {
         appendLine("android=${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
         appendLine(String.format(Locale.US, "recording_seconds=%.1f", durationS))
         appendLine("motion_profile=$profileText")
+        appendLine()
+
+        appendLine("## Gesture capture status [MEASURED (app)]")
+        val a11yRunning = com.supershade.service.SuperShadeAccessibilityService.isRunning()
+        appendLine("a11y_service_running=$a11yRunning")
+        val enabledList = try {
+            android.provider.Settings.Secure.getString(context.contentResolver,
+                android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
+        } catch (_: Throwable) { "" }
+        appendLine("a11y_service_enabled_in_settings=${enabledList.contains(context.packageName)}")
+        if (status.isEmpty()) appendLine("(no gesture windows reported)")
+        status.toSortedMap().forEach { (k, v) -> appendLine("$k=$v") }
         appendLine()
 
         appendLine("## Display / foldable configuration [MEASURED (app)]")

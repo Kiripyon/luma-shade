@@ -125,6 +125,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             .distinctUntilChanged()
             .onEach { shadeOpen ->
                 touchCaptureView?.visibility = if (shadeOpen) View.INVISIBLE else View.VISIBLE
+                com.supershade.diagnostics.ShadeDiagnostics.setStatus("a11y_strip_visible", (!shadeOpen).toString())
             }
             .launchIn(scope)
     }
@@ -166,10 +167,21 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
             PixelFormat.TRANSLUCENT,
         ).apply {
             gravity = Gravity.TOP or Gravity.START
+            x = 0
+            y = 0
+            // Since Android 11 a window is laid out *inside* the system bars unless it opts out,
+            // which put this strip just below the status bar — swipes starting on the status bar
+            // never reached it. It must cover the status bar itself.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                fitInsetsTypes = 0
+                fitInsetsSides = 0
+                isFitInsetsIgnoringVisibility = true
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
             }
@@ -193,6 +205,12 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             wm.addView(view, params)
             android.util.Log.i("SuperShadeA11y", "TYPE_ACCESSIBILITY_OVERLAY touch window added successfully at height $statusBarHeightPx px")
             com.supershade.diagnostics.ShadeDiagnostics.event("a11y_strip", "attached height=$statusBarHeightPx")
+            com.supershade.diagnostics.ShadeDiagnostics.setStatus("a11y_service", "connected")
+            view.post {
+                val loc = IntArray(2); view.getLocationOnScreen(loc)
+                com.supershade.diagnostics.ShadeDiagnostics.setStatus(
+                    "a11y_strip", "attached top=${loc[1]}px height=${view.height}px (status bar should start at 0)")
+            }
         } catch (e: Exception) {
             android.util.Log.e("SuperShadeA11y", "Failed to add TYPE_ACCESSIBILITY_OVERLAY window", e)
         }
@@ -209,6 +227,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             }
         }
         touchCaptureView = null
+        com.supershade.diagnostics.ShadeDiagnostics.setStatus("a11y_strip", "detached")
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {

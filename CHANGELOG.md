@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.16] — 2026-12-14
+
+### Fixed
+- **Shade couldn't be opened while an alarm pop-up was showing.** The status-bar strip was
+  switched off under any pop-up — and alarm pop-ups stay until handled. The strip now just
+  shrinks to the status bar while a pop-up shows, so both the pop-up and the swipe work.
+- **Pop-ups move into the shade when it opens** instead of staying on top of it.
+
 ## [1.3.2-beta.15] — 2026-12-13
 
 ### Fixed

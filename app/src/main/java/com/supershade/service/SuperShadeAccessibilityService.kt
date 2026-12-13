@@ -67,14 +67,21 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     private var touchCaptureView: View? = null
     private var touchCaptureParams: WindowManager.LayoutParams? = null
 
-    /** Let touches through the status-bar strip while a pop-up is showing under it. */
-    private fun setStripPassThrough(pass: Boolean) {
+    private var stripFullHeightPx = 0
+    private var stripBarOnlyHeightPx = 0
+
+    /**
+     * While a pop-up is showing, shrink the strip to the status bar itself: the pop-up sits
+     * just below it and stays tappable, and a swipe from the status bar still opens the shade.
+     * (Switching the strip off instead blocked the shade for as long as an alarm pop-up stayed.)
+     */
+    private fun setStripPassThrough(popupShowing: Boolean) {
         val v = touchCaptureView ?: return
         val p = touchCaptureParams ?: return
-        val flags = if (pass) p.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
-            else p.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
-        if (flags == p.flags) return
-        p.flags = flags
+        if (stripFullHeightPx <= 0 || stripBarOnlyHeightPx <= 0) return
+        val h = if (popupShowing) stripBarOnlyHeightPx else stripFullHeightPx
+        if (p.height == h) return
+        p.height = h
         runCatching { (getSystemService(WINDOW_SERVICE) as WindowManager).updateViewLayout(v, p) }
     }
     @Volatile private var isSuperShadeActive = false
@@ -163,19 +170,23 @@ class SuperShadeAccessibilityService : AccessibilityService() {
 
         val statusBarHeightPx = run {
             val extra = (20 * resources.displayMetrics.density).toInt()
+            stripBarOnlyHeightPx = 0
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 try {
                     val insets = wm.currentWindowMetrics.windowInsets.getInsetsIgnoringVisibility(
                         android.view.WindowInsets.Type.statusBars()
                     )
                     val top = insets?.top ?: 0
-                    if (top > 0) return@run top + extra
+                    if (top > 0) { stripBarOnlyHeightPx = top; return@run top + extra }
                 } catch (_: Throwable) {}
             }
             val resId = resources.getIdentifier("status_bar_height", "dimen", "android")
             val h = if (resId > 0) resources.getDimensionPixelSize(resId) else 0
-            h.coerceAtLeast((28 * resources.displayMetrics.density).toInt()) + extra
+            val bar = h.coerceAtLeast((28 * resources.displayMetrics.density).toInt())
+            stripBarOnlyHeightPx = bar
+            bar + extra
         }
+        stripFullHeightPx = statusBarHeightPx
 
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,

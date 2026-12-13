@@ -190,6 +190,8 @@ class ShadeService : Service() {
             .map { it.isOpen }
             .distinctUntilChanged()
             .onEach { isOpen ->
+                // A pop-up moves into the shade when it opens (as on Android).
+                if (isOpen) headsUpOverlay.requestHide()
                 if (isOpen) windowManager.show() else windowManager.hide()
             }
             .launchIn(scope)

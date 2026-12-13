@@ -161,10 +161,12 @@ fun NotificationCard(
         notification.title.isNotBlank() -> notification.text
         else -> ""
     }
+    // Expanded: the app's longer text when it gives one (as Samsung/Android show it).
+    val expandedText = notification.bigText.takeIf { it.length > displayText.length } ?: displayText
 
     val swipeState = rememberFluidSwipeState(key = notification.key)
     // Same rule as the chevron below.
-    val canExpandByDrag = notification.actions.isNotEmpty() || notification.picture != null || displayText.length > 50
+    val canExpandByDrag = notification.actions.isNotEmpty() || notification.picture != null || displayText.length > 50 || expandedText.length > displayText.length
 
     FluidSwipeToDismiss(
         state = swipeState,
@@ -390,11 +392,11 @@ fun NotificationCard(
                         appIcon = appIconBitmap,
                         appName = appName,
                         title = displayTitle,
-                        text = displayText,
+                        text = if (expanded) expandedText else displayText,
                         time = postTimeLabel,
                         picture = if (!expanded) notification.picture?.asImageBitmap() else null,
                         expanded = expanded,
-                        canExpand = notification.actions.isNotEmpty() || notification.picture != null || displayText.length > 50,
+                        canExpand = notification.actions.isNotEmpty() || notification.picture != null || displayText.length > 50 || expandedText.length > displayText.length,
                         onToggleExpand = {
                             haptics.lightTap()
                             expanded = !expanded
@@ -1508,7 +1510,7 @@ private fun OneUiNotificationRow(
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // Icon: contact photo (round) or the app's own icon at full size.
         Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
@@ -1590,7 +1592,7 @@ private fun OneUiNotificationRow(
                     text = text,
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.sp),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
-                    maxLines = if (expanded) Int.MAX_VALUE else if (compact) 1 else 2,
+                    maxLines = if (expanded) Int.MAX_VALUE else 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -1604,7 +1606,7 @@ private fun OneUiNotificationRow(
             )
         }
         if (canExpand) {
-            IconButton(onClick = onToggleExpand, modifier = Modifier.size(32.dp)) {
+            IconButton(onClick = onToggleExpand, modifier = Modifier.size(28.dp).offset(x = 4.dp)) {
                 Icon(
                     imageVector = Icons.Default.KeyboardArrowDown,
                     contentDescription = if (expanded) "Collapse notification details" else "Expand notification details",

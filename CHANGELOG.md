@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.3] — 2026-12-13
+
+### Changed
+- **Notifications show more text, like Samsung's:** two lines in compact mode too (was one),
+  more room for text beside the arrow, and expanding a notification shows the app's full long
+  text (BigText / Inbox style) instead of only the short line.
+
 ## [1.3.2-beta.2] — 2026-12-13
 
 ### Added

@@ -34,6 +34,8 @@ data class ShadeNotification(
     val isUrgent: Boolean = false,
     /** The app's own layout, shown when it gives no title/text (custom-view notifications). */
     val customView: android.widget.RemoteViews? = null,
+    /** The longer text apps provide for the expanded view (BigTextStyle / InboxStyle). */
+    val bigText: String = "",
 )
 
 data class NotificationAction(
@@ -135,6 +137,9 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         otpCode = com.supershade.domain.notification.OtpDetector.extractOtp(rawTitle, rawText, rawSubText),
         isVipAlert = com.supershade.domain.notification.OtpDetector.isVipAlert(rawTitle, rawText, rawSubText),
         customView = customLayout,
+        bigText = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
+            ?: extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.joinToString("\n")
+            ?: "").trim(),
         isUrgent = notification.fullScreenIntent != null ||
             notification.category == Notification.CATEGORY_CALL ||
             (notification.category == Notification.CATEGORY_ALARM &&

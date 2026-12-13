@@ -5,6 +5,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.13] — 2026-12-13
+
+### Changed
+- **Wavy media seek bar** (as in Android's media player / Android Auto): the played part is a
+  moving wave while music plays, flattening when paused; drag to seek as before.
+
+### Fixed
+- **"Clear all" was hard to read** (light text on a light pill) — now uses the same colours
+  as an "on" tile.
+
 ## [1.3.1-beta.12] — 2026-12-13
 
 ### Fixed — Quick Settings tiles audit

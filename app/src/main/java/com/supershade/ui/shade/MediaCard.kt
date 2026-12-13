@@ -370,31 +370,15 @@ fun OneUi9PillScrubber(
                 },
             contentAlignment = Alignment.Center,
         ) {
-            // Track background capsule (height 8dp)
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(8.dp)
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(Color.White.copy(alpha = 0.22f)),
-            ) {
-                // Active progress fill pill
-                val fillFraction = effectiveFraction.coerceIn(0f, 1f)
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(fraction = fillFraction)
-                        .fillMaxHeight()
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(
-                                    accentColor.copy(alpha = 0.85f),
-                                    accentColor,
-                                )
-                            )
-                        ),
-                )
-            }
+            // Android 13+ style "squiggle": the played part is a moving wave while music
+            // plays and flattens out when paused; the rest is a flat line.
+            WavySeekTrack(
+                fraction = effectiveFraction.coerceIn(0f, 1f),
+                playing = media.isPlaying && !isSeeking,
+                activeColor = accentColor,
+                inactiveColor = Color.White.copy(alpha = 0.28f),
+                modifier = Modifier.fillMaxWidth().height(28.dp),
+            )
         }
 
         // Timestamps below scrubber
@@ -2143,5 +2127,79 @@ fun MediaCard(
                 onToggleCollapse = onToggleCollapse,
             )
         }
+    }
+}
+
+
+/**
+ * Wavy seek track (as in Android's media player / Android Auto). The wave's amplitude eases
+ * to zero when paused, and its phase travels while playing. Drawn on one Canvas — no layout
+ * work per frame — and the phase animation only runs while playing.
+ */
+@Composable
+fun WavySeekTrack(
+    fraction: Float,
+    playing: Boolean,
+    activeColor: Color,
+    inactiveColor: Color,
+    modifier: Modifier = Modifier,
+    strokeWidth: androidx.compose.ui.unit.Dp = 4.dp,
+    amplitude: androidx.compose.ui.unit.Dp = 3.dp,
+    wavelength: androidx.compose.ui.unit.Dp = 22.dp,
+) {
+    val amp by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (playing) 1f else 0f,
+        animationSpec = androidx.compose.animation.core.tween(450),
+        label = "waveAmp",
+    )
+    val phase = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(playing) {
+        if (playing) {
+            while (true) {
+                phase.animateTo(
+                    phase.value + 1f,
+                    androidx.compose.animation.core.tween(1400, easing = androidx.compose.animation.core.LinearEasing),
+                )
+                if (phase.value > 1000f) phase.snapTo(phase.value % 1f)
+            }
+        }
+    }
+    androidx.compose.foundation.Canvas(modifier) {
+        val sw = strokeWidth.toPx()
+        val cy = size.height / 2f
+        val startX = sw / 2f
+        val endX = size.width - sw / 2f
+        val px = startX + (endX - startX) * fraction
+        val a = amplitude.toPx() * amp
+        val wl = wavelength.toPx()
+        val gap = sw * 1.5f
+
+        // Remaining part: flat line after a small gap from the thumb.
+        if (px + gap < endX) {
+            drawLine(inactiveColor, androidx.compose.ui.geometry.Offset(px + gap, cy),
+                androidx.compose.ui.geometry.Offset(endX, cy), sw, androidx.compose.ui.graphics.StrokeCap.Round)
+        }
+        // Played part: sine wave (straight line when amplitude is 0).
+        if (px > startX) {
+            val path = androidx.compose.ui.graphics.Path()
+            val step = 2f
+            var x = startX
+            val shift = phase.value * wl
+            path.moveTo(x, cy + a * kotlin.math.sin(((x - shift) / wl) * 2f * Math.PI.toFloat()))
+            while (x < px) {
+                x = (x + step).coerceAtMost(px)
+                // Taper the wave into the thumb so it meets it cleanly.
+                val taper = ((px - x) / (wl * 0.5f)).coerceIn(0f, 1f)
+                val y = cy + a * taper * kotlin.math.sin(((x - shift) / wl) * 2f * Math.PI.toFloat())
+                path.lineTo(x, y)
+            }
+            drawPath(path, activeColor, style = androidx.compose.ui.graphics.drawscope.Stroke(
+                width = sw, cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                join = androidx.compose.ui.graphics.StrokeJoin.Round))
+        }
+        // Thumb: a short rounded vertical bar.
+        val th = sw * 4f
+        drawLine(activeColor, androidx.compose.ui.geometry.Offset(px, cy - th / 2f),
+            androidx.compose.ui.geometry.Offset(px, cy + th / 2f), sw * 1.1f, androidx.compose.ui.graphics.StrokeCap.Round)
     }
 }

@@ -1081,8 +1081,10 @@ private fun HeaderActionButton(
         onClick = onClick,
         interactionSource = interactionSource,
         shape = shapes.chip,
+        // Primary uses the same pair as an "on" tile (primary / onPrimary) — the old
+        // primaryContainer at 85% with onPrimaryContainer text was light-on-light.
         color = if (isPrimary) {
-            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f)
+            MaterialTheme.colorScheme.primary
         } else {
             MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.75f)
         },
@@ -1107,13 +1109,13 @@ private fun HeaderActionButton(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (isPrimary) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (isPrimary) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(14.dp),
             )
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                color = if (isPrimary) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (isPrimary) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

@@ -30,7 +30,13 @@ class ShadeDragTracker(
     private val openOnSystemCancel: Boolean = false,
 ) : View.OnTouchListener {
 
-    private companion object { const val TAG = "LumaMotion" }
+    companion object {
+        private const val TAG = "LumaMotion"
+
+        /** When the finger last went down on the status-bar strip (see SuperShadeAccessibilityService). */
+        @Volatile
+        var lastTopStripDownMs: Long = 0L
+    }
 
     private enum class Mode { NONE, DRAG, BRIGHTNESS, IGNORED }
 
@@ -173,15 +179,5 @@ class ShadeDragTracker(
             mode == SplitGestureMode.SEPARATE_70_30 -> ratio > 0.70f
             else -> false
         }
-    }
-
-    companion object {
-        /**
-         * When the finger last went down on the status-bar strip. With the system shade not
-         * blocked, a system "NotificationShade" window appearing right after this is the user's
-         * pull (close it, Luma opens); one appearing without it is a heads-up pop-up (leave it).
-         */
-        @Volatile
-        var lastTopStripDownMs: Long = 0L
     }
 }

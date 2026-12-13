@@ -227,7 +227,13 @@ class NotificationRepository(
         val category = categoryEngine.categorize(sbn, currentClassificationMode, currentAppOverrides, adaptiveLoop)
         val shade = sbn.toShadeNotification(category)
 
-        if (shade.title.isBlank() && shade.text.isBlank()) return
+        // Notifications with only a custom layout (the Clock app's ringing timer/alarm, many
+        // call screens) have no title or text. Keep them when they matter — urgent or with
+        // buttons — and give them a readable title; drop only truly empty ones.
+        if (shade.title.isBlank() && shade.text.isBlank() && !shade.isUrgent && shade.actions.isEmpty()) {
+            com.supershade.diagnostics.ShadeDiagnostics.event("notif_dropped", "empty")
+            return
+        }
         if (isSnoozed(shade.key)) return
 
         // Capture whether this key is genuinely new BEFORE updating the list.
@@ -254,6 +260,8 @@ class NotificationRepository(
         // ongoing and are often an *update* of an existing notification (a running timer turning
         // into "Time's up"), so they pop once per key when they become urgent.
         val urgent = shade.isUrgent
+        com.supershade.diagnostics.ShadeDiagnostics.event("notif_posted",
+            "new=$isNew urgent=$urgent ongoing=${shade.isOngoing} actions=${shade.actions.size} summary=${shade.isGroupSummary}")
         val isSelf = shade.packageName == com.supershade.BuildConfig.APPLICATION_ID
         if (!isSelf && !shade.isGroupSummary) {
             if (urgent) {

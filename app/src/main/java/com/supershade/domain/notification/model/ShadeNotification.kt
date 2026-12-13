@@ -80,10 +80,18 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         extras.containsKey(Notification.EXTRA_MESSAGES) ||
         !conversationTitle.isNullOrBlank()
 
+    // Custom-layout alerts (Clock's "Time's up", alarms, calls) carry no title/text.
+    val fallbackTitle = when {
+        rawTitle.isNotBlank() || rawText.isNotBlank() -> ""
+        notification.category == Notification.CATEGORY_CALL -> "Incoming call"
+        notification.category == Notification.CATEGORY_ALARM -> "Ringing"
+        notification.category == "stopwatch" -> "Stopwatch"
+        else -> ""
+    }
     return ShadeNotification(
         key = key,
         packageName = packageName,
-        title = rawTitle.trim(),
+        title = rawTitle.trim().ifBlank { fallbackTitle },
         text = rawText.trim(),
         subText = rawSubText?.trim(),
         category = category,

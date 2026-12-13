@@ -5,6 +5,18 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.10] — 2026-12-13
+
+### Fixed
+- **Ringing timer/alarm notifications were thrown away.** The Clock app's "Time's up" alert
+  uses only a custom layout (no title or text), and Luma dropped every notification without
+  either. Urgent alerts and notifications with buttons are now kept (titled "Ringing" /
+  "Incoming call" when they have no title), so they pop up with their Stop / +1 min buttons
+  and appear in the shade.
+
+### Diagnostics
+- Report records each pop-up decision (shown / skipped and why) — no app names or content.
+
 ## [1.3.1-beta.9] — 2026-12-13
 
 ### Changed

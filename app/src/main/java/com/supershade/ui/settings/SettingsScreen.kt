@@ -1167,8 +1167,8 @@ fun SettingsScreen(
                             text = when {
                                 !shizukuOk && blockSystemShade -> "Panel suppression will enforce as soon as Shizuku connects"
                                 !shizukuOk -> "Requires Shizuku connection to enforce native panel suppression"
-                                blockSystemShade -> "Native panel blocked — Luma Shade handles all pulls"
-                                else -> "Native system panel allowed to co-exist"
+                                blockSystemShade -> "On: no system pull-down at all. Android also hides its own notification pop-ups while this is on, so Luma shows its own"
+                                else -> "Off: your phone's own notification pop-ups work. A swipe from the top may briefly show the system pull-down before Luma takes over"
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,

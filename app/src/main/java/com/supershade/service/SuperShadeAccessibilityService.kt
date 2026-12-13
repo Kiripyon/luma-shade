@@ -65,6 +65,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     private var windowManager: WindowManager? = null
     private var touchCaptureView: View? = null
     @Volatile private var isSuperShadeActive = false
+    @Volatile private var isBlockingSystemShade = false
     @Volatile private var currentSplitGestureMode = com.supershade.settings.SplitGestureMode.SEPARATE_70_30
     /** Epoch-ms of the last time Luma Shade was opened via TYPE_WINDOWS_CHANGED; used to debounce false triggers. */
     @Volatile private var lastShadeOpenTimeMs = 0L
@@ -92,6 +93,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             .distinctUntilChanged()
             .onEach { (active, block) ->
                 isSuperShadeActive = active
+                isBlockingSystemShade = active && block
                 if (active) {
                     attachAccessibilityTouchCapture()
                     if (block) {
@@ -252,7 +254,12 @@ class SuperShadeAccessibilityService : AccessibilityService() {
                                 w.layer >= 2
                         } catch (t: Throwable) { false }
                     }
-                    if (isSystemShadeVisible) {
+                    // Heads-up pop-ups are drawn in the same system window. Only treat it as
+                    // the system shade when the user just swiped down from the status bar.
+                    val sinceStripTouch = android.os.SystemClock.uptimeMillis() -
+                        com.supershade.overlay.ShadeDragTracker.lastTopStripDownMs
+                    val userPulled = sinceStripTouch in 0..1500
+                    if (isSystemShadeVisible && userPulled) {
                         lastShadeOpenTimeMs = now
                         android.util.Log.d("SuperShadeA11y", "Intercepted native NotificationShade window expansion")
                         scope.launch { governor.runShell("cmd", "statusbar", "collapse") }
@@ -301,7 +308,12 @@ class SuperShadeAccessibilityService : AccessibilityService() {
                     cls == "com.android.systemui.shade.NotificationPanelViewController" ||
                     cls == "com.android.systemui.shade.SecNotificationPanelViewController"
 
-                if (isExactShadeController && !shadeViewModel.state.value.isOpen) {
+                // With the system shade allowed, this window also hosts heads-up pop-ups: only
+                // react right after a swipe from the status bar.
+                val recentTopSwipe = (android.os.SystemClock.uptimeMillis() -
+                    com.supershade.overlay.ShadeDragTracker.lastTopStripDownMs) in 0..1500
+                if (isExactShadeController && !shadeViewModel.state.value.isOpen &&
+                    (isBlockingSystemShade || recentTopSwipe)) {
                     android.util.Log.d("SuperShadeA11y", "Intercepted exact shade controller: $cls")
                     openSuperShade(expandQs = false)
                 }

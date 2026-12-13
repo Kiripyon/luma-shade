@@ -47,6 +47,7 @@ class ShadeDragTracker(
     override fun onTouch(v: View, event: MotionEvent): Boolean {
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                if (openOnSystemCancel) lastTopStripDownMs = android.os.SystemClock.uptimeMillis()
                 com.supershade.diagnostics.ShadeDiagnostics.event("strip_down", "${stripName(v)} y=${event.rawY.toInt()} phase=${motion.phase}")
                 if (motion.phase == ShadePhase.OPEN || motion.phase == ShadePhase.OPENING) {
                     android.util.Log.d(TAG, "down ignored: phase=${motion.phase}")
@@ -172,5 +173,15 @@ class ShadeDragTracker(
             mode == SplitGestureMode.SEPARATE_70_30 -> ratio > 0.70f
             else -> false
         }
+    }
+
+    companion object {
+        /**
+         * When the finger last went down on the status-bar strip. With the system shade not
+         * blocked, a system "NotificationShade" window appearing right after this is the user's
+         * pull (close it, Luma opens); one appearing without it is a heads-up pop-up (leave it).
+         */
+        @Volatile
+        var lastTopStripDownMs: Long = 0L
     }
 }

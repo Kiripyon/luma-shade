@@ -5,6 +5,15 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.5] — 2026-12-13
+
+### Changed
+- **Phone's own notification pop-ups with "Block system shade" off.** Luma now only closes
+  the system pull-down right after you swipe down from the status bar, so the system's
+  heads-up pop-ups (drawn in the same system window) are left alone. The setting explains
+  the trade-off: blocked = no system pull-down but only Luma's pop-ups; not blocked = the
+  phone's own pop-ups, with a possible brief flash of the system pull-down.
+
 ## [1.3.1-beta.4] — 2026-12-13
 
 ### Changed

@@ -189,6 +189,8 @@ fun SettingsScreen(
     hideOngoingNotifications: Boolean = false,
     hideSilentNotifications: Boolean = false,
     hideStatusBarWhenOpen: Boolean = true,
+    autoSilencedApps: List<String> = emptyList(),
+    onRestoreAutoSilenced: (String) -> Unit = {},
     onHideStatusBarWhenOpenChange: (Boolean) -> Unit = {},
     onHideSilentNotificationsChange: (Boolean) -> Unit = {},
     onHideOngoingNotificationsChange: (Boolean) -> Unit = {},
@@ -3250,6 +3252,36 @@ fun SettingsScreen(
                             onAmbientMediaWidgetEnabledChange(enabled)
                         },
                     )
+                }
+
+                // Apps Luma quieted automatically (after you kept swiping their notifications away)
+                if (autoSilencedApps.isNotEmpty()) {
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = "Quieted Automatically",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        )
+                        Text(
+                            text = "You often swiped these apps' notifications away, so Luma files them under Silent. Tap Restore to bring an app back.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        autoSilencedApps.forEach { pkg ->
+                            val label = remember(pkg) {
+                                runCatching {
+                                    context.packageManager.getApplicationLabel(
+                                        context.packageManager.getApplicationInfo(pkg, 0)).toString()
+                                }.getOrDefault(pkg)
+                            }
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                                androidx.compose.material3.FilledTonalButton(onClick = { onRestoreAutoSilenced(pkg) }) {
+                                    Text("Restore")
+                                }
+                            }
+                        }
+                    }
                 }
 
                 // Hidden Categories manager

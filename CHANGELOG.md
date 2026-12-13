@@ -5,6 +5,18 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.13] — 2026-12-13
+
+### Fixed
+- **Press-and-hold on a notification no longer breaks the shade.** The menu took focus, which
+  closed the shade underneath a still-open, invisible menu. Menus no longer take focus and
+  close whenever the shade closes.
+- **Apps were being silenced without asking.** Luma's adaptive sorting quieted an app after
+  ~4 quick swipe-aways (e.g. a few promos). It now needs sustained evidence, never applies to
+  Live Updates (order/ride tracking) or urgent alerts, and those are never filed as Silent.
+- **"Quieted Automatically" list** in Settings → Notifications shows apps Luma quieted, each
+  with a Restore button.
+
 ## [1.3.2-beta.12] — 2026-12-13
 
 ### Added

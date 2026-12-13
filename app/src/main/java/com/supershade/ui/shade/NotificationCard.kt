@@ -134,6 +134,13 @@ fun NotificationCard(
     var expanded by remember { mutableStateOf(false) }
     var replyingAction by remember { mutableStateOf<NotificationAction?>(null) }
     var showSettingsMenu by remember { mutableStateOf(false) }
+    // Close the menu whenever the shade is hidden (its lifecycle drops below RESUMED).
+    val menuLifecycle = androidx.compose.ui.platform.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(menuLifecycle) {
+        menuLifecycle.currentStateFlow.collect { st ->
+            if (!st.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) showSettingsMenu = false
+        }
+    }
 
     // Resolve readable app name from the package
     val appName = rememberAppLabel(notification.packageName)
@@ -884,6 +891,9 @@ fun NotificationCard(
                 DropdownMenu(
                     expanded = showSettingsMenu,
                     onDismissRequest = { showSettingsMenu = false },
+                    // Don't take focus: the shade closes when its window loses focus, which used to hide
+                    // the shade under a still-open (invisible) menu.
+                    properties = androidx.compose.ui.window.PopupProperties(focusable = false, dismissOnClickOutside = true),
                 ) {
                     DropdownMenuItem(
                         text = { Text("Notification settings", style = MaterialTheme.typography.bodyMedium) },

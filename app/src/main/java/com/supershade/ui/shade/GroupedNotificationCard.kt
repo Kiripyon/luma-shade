@@ -123,6 +123,13 @@ fun GroupedNotificationCard(
     val shadeTheme = LocalShadeTheme.current
     var expanded by remember { mutableStateOf(false) }
     var showSettingsMenu by remember { mutableStateOf(false) }
+    // Close the menu whenever the shade is hidden (its lifecycle drops below RESUMED).
+    val menuLifecycle = androidx.compose.ui.platform.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(menuLifecycle) {
+        menuLifecycle.currentStateFlow.collect { st ->
+            if (!st.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) showSettingsMenu = false
+        }
+    }
     val context = LocalContext.current
     val haptics = LocalSuperHaptics.current ?: remember(context) { com.supershade.haptics.SuperHaptics(context) }
 
@@ -650,6 +657,9 @@ fun GroupedNotificationCard(
                     DropdownMenu(
                         expanded = showSettingsMenu,
                         onDismissRequest = { showSettingsMenu = false },
+                        // Don't take focus: the shade closes when its window loses focus, which used to hide
+                        // the shade under a still-open (invisible) menu.
+                        properties = androidx.compose.ui.window.PopupProperties(focusable = false, dismissOnClickOutside = true),
                     ) {
                         DropdownMenuItem(
                             text = { Text("Notification settings", style = MaterialTheme.typography.bodyMedium) },

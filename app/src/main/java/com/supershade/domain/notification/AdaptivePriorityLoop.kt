@@ -39,7 +39,7 @@ data class AppAffinityScore(
     val lastUpdated: Long,
 ) {
     val isPromoted: Boolean get() = score >= 5.0f && interactionCount >= 3
-    val isDemotedToSilent: Boolean get() = score <= -5.0f && interactionCount >= 4
+    val isDemotedToSilent: Boolean get() = score <= AUTO_SILENT_SCORE && interactionCount >= AUTO_SILENT_MIN_INTERACTIONS
 }
 
 /**
@@ -51,6 +51,11 @@ data class AppAffinityScore(
  * 3. Self-corrects affinity scores and dynamically adjusts classification.
  * 4. Feeds directly into CategoryEngine and UI priority re-ranking.
  */
+// Auto-silencing used to kick in after ~4 quick dismissals (e.g. a few promo notifications),
+// silently hiding an app's important notifications too. It now needs sustained evidence.
+private const val AUTO_SILENT_SCORE = -9.0f
+private const val AUTO_SILENT_MIN_INTERACTIONS = 10
+
 class AdaptivePriorityLoop(
     private val context: Context,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
@@ -80,7 +85,18 @@ class AdaptivePriorityLoop(
     fun isAutoSilent(packageName: String): Boolean {
         val score = localScores[packageName] ?: 0f
         val count = interactionCounts[packageName] ?: 0
-        return score <= -5.0f && count >= 4
+        return score <= AUTO_SILENT_SCORE && count >= AUTO_SILENT_MIN_INTERACTIONS
+    }
+
+    /** Apps currently quieted automatically (shown in Settings with a Restore button). */
+    fun autoSilencedApps(): List<String> = localScores.keys.filter { isAutoSilent(it) }.sorted()
+
+    /** Forget what was learned about [packageName], so it's no longer auto-silenced. */
+    fun restore(packageName: String) {
+        localScores.remove(packageName)
+        interactionCounts.remove(packageName)
+        publishCurrentState()
+        scope.launch { evaluateAndPersistLoop() }
     }
 
     private fun startFeedbackLoop() {

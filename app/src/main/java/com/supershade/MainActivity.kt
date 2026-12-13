@@ -55,6 +55,7 @@ class MainActivity : ComponentActivity() {
     private val shadeViewModel: ShadeViewModel by inject()
     private val shadeWindowManager: com.supershade.overlay.ShadeWindowManager by inject()
     private val governor: com.supershade.shizuku.StatusBarGovernor by inject()
+    private val adaptiveLoop: com.supershade.domain.notification.AdaptivePriorityLoop by inject()
     private val superHaptics: SuperHaptics by inject()
 
     override fun onResume() {
@@ -92,6 +93,8 @@ class MainActivity : ComponentActivity() {
             val hideOngoingNotifications by settings.hideOngoingNotifications.collectAsState(initial = false)
             val hideSilentNotifications by settings.hideSilentNotifications.collectAsState(initial = false)
             val hideStatusBarWhenOpen by settings.hideStatusBarWhenOpen.collectAsState(initial = true)
+            val adaptiveScores by adaptiveLoop.scores.collectAsState()
+            val autoSilencedApps = remember(adaptiveScores) { adaptiveLoop.autoSilencedApps() }
             val ambientMediaWidgetEnabled by settings.ambientMediaWidgetEnabled.collectAsState(initial = false)
             val notificationPopupsEnabled by settings.notificationPopupsEnabled.collectAsState(initial = false)
             val deviceControlMode by settings.deviceControlMode.collectAsState(initial = com.supershade.settings.DeviceControlMode.SHOW_WHEN_EXPANDED)
@@ -207,6 +210,8 @@ class MainActivity : ComponentActivity() {
                         hideOngoingNotifications = hideOngoingNotifications,
                         hideSilentNotifications = hideSilentNotifications,
                         hideStatusBarWhenOpen = hideStatusBarWhenOpen,
+                        autoSilencedApps = autoSilencedApps,
+                        onRestoreAutoSilenced = { pkg -> adaptiveLoop.restore(pkg) },
                         onHideStatusBarWhenOpenChange = { hide -> scope.launch { settings.setHideStatusBarWhenOpen(hide) } },
                         onHideSilentNotificationsChange = { hide -> scope.launch { settings.setHideSilentNotifications(hide) } },
                         onHideOngoingNotificationsChange = { hide ->

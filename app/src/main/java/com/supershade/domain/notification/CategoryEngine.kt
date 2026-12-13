@@ -18,6 +18,15 @@ class CategoryEngine {
         // 1. Explicit user override always takes top precedence
         overrides[pkg]?.let { return it }
 
+        // Live Updates (order/ride tracking, navigation) and urgent alerts are never filed as
+        // Silent — not by the adaptive loop, not by the "ongoing = silent" rule below.
+        val n = sbn.notification
+        val template = n.extras.getString(Notification.EXTRA_TEMPLATE).orEmpty()
+        val isLiveUpdate = (n.flags and 0x00040000) != 0 || template.endsWith("ProgressStyle") ||
+            n.extras.containsKey("android.progressSegments")
+        val isUrgentAlert = n.fullScreenIntent != null || n.category == Notification.CATEGORY_CALL
+        if (isLiveUpdate || isUrgentAlert) return ShadeCategory.Alerting
+
         // 2. Adaptive Loop: If user consistently ignores/fast-dismisses, demote non-ongoing to Silent
         if (adaptiveLoop?.isAutoSilent(pkg) == true && (sbn.notification.flags and Notification.FLAG_ONGOING_EVENT) == 0) {
             return ShadeCategory.Silent

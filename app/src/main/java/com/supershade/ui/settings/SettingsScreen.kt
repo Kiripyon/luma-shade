@@ -3796,7 +3796,7 @@ private fun SettingsHome(
             SettingsCategory("appearance", Icons.Default.Palette, Color(0xFFFF6B9A), themeLabel),
             SettingsCategory("tiles", Icons.Default.GridView, Color(0xFF4F8DFF), tilesSummary),
             SettingsCategory("notifications", Icons.Default.Notifications, Color(0xFFFF9F43), notificationsSummary),
-            SettingsCategory("gestures", Icons.Default.Swipe, Color(0xFF2ED47A), gesturesSummary),
+            SettingsCategory("gestures", Icons.Default.TouchApp, Color(0xFF2ED47A), gesturesSummary),
             SettingsCategory("motion", Icons.Default.Speed, Color(0xFFA66BFF), "Animations, haptics, diagnostics"),
             SettingsCategory("system", Icons.Default.Security, Color(0xFF1FC8C8), "$readyCount of 5 ready"),
             SettingsCategory("about", Icons.Default.Info, Color(0xFF9AA0A6), "Version $appVersion"),

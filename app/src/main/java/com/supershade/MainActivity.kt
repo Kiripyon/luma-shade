@@ -90,6 +90,7 @@ class MainActivity : ComponentActivity() {
             val cardBorderWidth by settings.cardBorderWidth.collectAsState(initial = com.supershade.settings.CardBorderWidth.THIN)
             val hiddenChannels by settings.hiddenChannels.collectAsState(initial = emptySet())
             val hideOngoingNotifications by settings.hideOngoingNotifications.collectAsState(initial = false)
+            val hideSilentNotifications by settings.hideSilentNotifications.collectAsState(initial = false)
             val ambientMediaWidgetEnabled by settings.ambientMediaWidgetEnabled.collectAsState(initial = false)
             val notificationPopupsEnabled by settings.notificationPopupsEnabled.collectAsState(initial = false)
             val deviceControlMode by settings.deviceControlMode.collectAsState(initial = com.supershade.settings.DeviceControlMode.SHOW_WHEN_EXPANDED)
@@ -203,6 +204,8 @@ class MainActivity : ComponentActivity() {
                             scope.launch { settings.unhideChannel(channelKey) }
                         },
                         hideOngoingNotifications = hideOngoingNotifications,
+                        hideSilentNotifications = hideSilentNotifications,
+                        onHideSilentNotificationsChange = { hide -> scope.launch { settings.setHideSilentNotifications(hide) } },
                         onHideOngoingNotificationsChange = { hide ->
                             if (hide) superHaptics.tileToggleOn() else superHaptics.tileToggleOff()
                             scope.launch { settings.setHideOngoingNotifications(hide) }

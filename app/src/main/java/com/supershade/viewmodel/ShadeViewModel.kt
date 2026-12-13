@@ -115,6 +115,18 @@ class ShadeViewModel(
             }
             .launchIn(viewModelScope)
 
+        settings.hideSilentNotifications
+            .onEach { hide ->
+                _state.update { current ->
+                    current.copy(
+                        hideSilentNotifications = hide,
+                        visibleNotifications = filterFor(current.allNotifications, current.selectedCategory,
+                            current.hiddenChannels, current.hideOngoingNotifications, hideSilent = hide)
+                    )
+                }
+            }
+            .launchIn(viewModelScope)
+
         settings.hideOngoingNotifications
             .onEach { hide ->
                 _state.update { current ->
@@ -999,8 +1011,10 @@ class ShadeViewModel(
         category: ShadeCategory,
         hiddenChannels: Set<String> = _state.value.hiddenChannels,
         hideOngoing: Boolean = _state.value.hideOngoingNotifications,
+        hideSilent: Boolean = _state.value.hideSilentNotifications,
     ): List<com.supershade.domain.notification.model.ShadeNotification> {
-        val byOngoing = if (hideOngoing) notifications.filter { !it.isOngoing } else notifications
+        val byOngoing = (if (hideOngoing) notifications.filter { !it.isOngoing } else notifications)
+            .let { list -> if (hideSilent) list.filter { it.category != ShadeCategory.Silent } else list }
         val byCategory = if (category == ShadeCategory.All) byOngoing
             else byOngoing.filter { it.category == category }
         if (hiddenChannels.isEmpty()) return byCategory

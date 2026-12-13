@@ -85,6 +85,7 @@ data class ShadeState(
     val notificationDensity: com.supershade.settings.NotificationDensity = com.supershade.settings.NotificationDensity.BALANCED,
     val hiddenChannels: Set<String> = emptySet(),
     val hideOngoingNotifications: Boolean = false,
+    val hideSilentNotifications: Boolean = false,
     val deviceControlMode: com.supershade.settings.DeviceControlMode = com.supershade.settings.DeviceControlMode.SHOW_WHEN_EXPANDED,
     val monetAccentStrength: Float = 1.0f,
     val isHistorySheetOpen: Boolean = false,

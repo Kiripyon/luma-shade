@@ -276,7 +276,9 @@ class NotificationRepository(
                 if (urgentPopped.add(shade.key)) _newNotifications.tryEmit(shade)
             } else {
                 urgentPopped.remove(shade.key)
-                if (isNew && (!shade.isOngoing || promoted)) _newNotifications.tryEmit(shade)
+                // Silent notifications never pop up (as on Android), unless they're a Live Update.
+                val silent = shade.category == com.supershade.domain.notification.model.ShadeCategory.Silent
+                if (isNew && (!shade.isOngoing || promoted) && (!silent || promoted)) _newNotifications.tryEmit(shade)
             }
         }
     }

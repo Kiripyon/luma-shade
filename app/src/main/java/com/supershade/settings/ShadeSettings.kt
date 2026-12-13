@@ -249,6 +249,7 @@ class ShadeSettings(private val context: Context) {
         private val BACKDROP_OPACITY_KEY = floatPreferencesKey("backdrop_opacity")
         private val HIDDEN_CHANNELS_KEY = stringPreferencesKey("hidden_notification_channels")
         private val HIDE_ONGOING_NOTIFICATIONS_KEY = booleanPreferencesKey("hide_ongoing_notifications")
+        private val HIDE_SILENT_NOTIFICATIONS_KEY = booleanPreferencesKey("hide_silent_notifications")
         private val DEVICE_CONTROL_MODE_KEY = stringPreferencesKey("device_control_mode")
         private val MONET_ACCENT_STRENGTH_KEY = floatPreferencesKey("monet_accent_strength")
         private val AMBIENT_MEDIA_WIDGET_KEY = booleanPreferencesKey("ambient_media_widget_enabled")
@@ -672,6 +673,15 @@ class ShadeSettings(private val context: Context) {
 
     val hideOngoingNotifications: Flow<Boolean> = context.dataStore.data.map { prefs ->
         prefs[HIDE_ONGOING_NOTIFICATIONS_KEY] ?: false
+    }
+
+    /** Hide notifications filed as Silent (low-importance / quiet channels) from the shade. */
+    val hideSilentNotifications: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[HIDE_SILENT_NOTIFICATIONS_KEY] ?: false
+    }
+
+    suspend fun setHideSilentNotifications(hide: Boolean) {
+        context.dataStore.edit { prefs -> prefs[HIDE_SILENT_NOTIFICATIONS_KEY] = hide }
     }
 
     suspend fun setHideOngoingNotifications(hide: Boolean) {

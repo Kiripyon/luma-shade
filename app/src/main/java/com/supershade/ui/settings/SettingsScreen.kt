@@ -187,6 +187,8 @@ fun SettingsScreen(
     hiddenChannels: Set<String> = emptySet(),
     onUnhideChannel: (String) -> Unit = {},
     hideOngoingNotifications: Boolean = false,
+    hideSilentNotifications: Boolean = false,
+    onHideSilentNotificationsChange: (Boolean) -> Unit = {},
     onHideOngoingNotificationsChange: (Boolean) -> Unit = {},
     notificationPopupsEnabled: Boolean = false,
     onNotificationPopupsEnabledChange: (Boolean) -> Unit = {},
@@ -3083,6 +3085,40 @@ fun SettingsScreen(
                         onCheckedChange = { enabled ->
                             if (enabled) haptics?.tileToggleOn() else haptics?.tileToggleOff()
                             onHideOngoingNotificationsChange(enabled)
+                        },
+                    )
+                }
+
+                // Silent notifications toggle
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable {
+                            val next = !hideSilentNotifications
+                            if (next) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+                            onHideSilentNotificationsChange(next)
+                        }
+                        .padding(horizontal = 4.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Hide Silent Notifications",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        )
+                        Text(
+                            text = "Hide notifications from quiet channels (the Silent section) from the shade",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = hideSilentNotifications,
+                        onCheckedChange = { enabled ->
+                            if (enabled) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+                            onHideSilentNotificationsChange(enabled)
                         },
                     )
                 }

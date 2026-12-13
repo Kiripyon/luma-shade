@@ -5,6 +5,15 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.8] — 2026-12-13
+
+### Added
+- **Hide Silent Notifications** (Settings → Notifications): hides the Silent section's
+  notifications from the shade. Off by default.
+
+### Changed
+- Silent notifications no longer pop up (as on Android), unless they're a Live Update.
+
 ## [1.3.2-beta.7] — 2026-12-13
 
 ### Changed

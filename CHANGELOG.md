@@ -5,6 +5,15 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.5] — 2026-12-13
+
+### Added
+- **Glass theme** (Settings → shade style → Glass): a Control Center-style layout with
+  frosted rounded modules — a connectivity square (Airplane, Mobile Data, Wi-Fi, Bluetooth
+  bubbles in their own colours), a square media player, rotation and cast squares, a wide
+  Do Not Disturb pill, a tall finger-following brightness slider and a torch, then every
+  other tile as rounded squares. Notifications below as frosted cards. Uses Android's icons.
+
 ## [1.3.2-beta.4] — 2026-12-13
 
 ### Fixed

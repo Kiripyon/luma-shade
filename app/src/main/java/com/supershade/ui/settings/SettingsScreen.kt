@@ -2176,6 +2176,28 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    // Is the system's window blur actually on right now? (Battery Saver and some
+                    // accessibility settings turn it off for every app.)
+                    val windowBlurOn = remember(backdropTheme, backdropOpacity) {
+                        android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S && runCatching {
+                            context.getSystemService(android.view.WindowManager::class.java)?.isCrossWindowBlurEnabled == true
+                        }.getOrDefault(false)
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (windowBlurOn) MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
+                            else MaterialTheme.colorScheme.errorContainer,
+                    ) {
+                        Text(
+                            text = if (windowBlurOn) "Window blur is on — styles blur what's behind the shade"
+                                else "Android has window blur turned off right now (Battery Saver or Reduce transparency), " +
+                                    "so the shade can't blur what's behind it. Styles still differ in tint.",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = if (windowBlurOn) MaterialTheme.colorScheme.onSecondaryContainer
+                                else MaterialTheme.colorScheme.onErrorContainer,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        )
+                    }
                     val backdropOptions = listOf(
                         BackdropTheme.FROSTED_GLASS,
                         BackdropTheme.LIQUID_GLASS,

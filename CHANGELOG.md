@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.11] — 2026-12-13
+
+### Changed
+- **Backdrop styles look different even without blur:** Frosted has a milky light tint,
+  Blurry a deep dark one, Liquid Glass an accent-tinted body with a stronger sheen.
+- **Settings shows whether window blur is on.** Android turns window blur off for all apps
+  in Battery Saver (and with Reduce transparency); the Look & feel page now says so.
+
 ## [1.3.2-beta.10] — 2026-12-13
 
 ### Fixed

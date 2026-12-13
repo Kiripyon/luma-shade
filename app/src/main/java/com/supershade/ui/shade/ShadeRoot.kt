@@ -458,19 +458,30 @@ fun ShadeRoot(
                     }
                     val panelAlpha = when {
                         backdropTheme == BackdropTheme.OPAQUE || opacity >= 0.99f -> 1f
-                        !blurAvailable -> opacity.coerceAtLeast(0.85f)
+                        !blurAvailable -> opacity.coerceAtLeast(0.88f)
                         backdropTheme == BackdropTheme.BLURRY -> opacity * 0.42f
                         backdropTheme == BackdropTheme.LIQUID_GLASS -> opacity * 0.50f
                         backdropTheme == BackdropTheme.FROSTED_GLASS -> opacity * 0.66f
                         backdropTheme == BackdropTheme.TRANSPARENT -> opacity * 0.30f
                         else -> opacity
                     }
+                    // Each style also has its own tint, so they differ even when the system has
+                    // window blur off: Frosted milky/light, Blurry deep/dark, Liquid cool + sheen.
+                    val baseTint = when {
+                        isAmoled -> Color(0xFF05070A)
+                        backdropTheme == BackdropTheme.FROSTED_GLASS ->
+                            androidx.compose.ui.graphics.lerp(MaterialTheme.colorScheme.surface, Color.White, 0.16f)
+                        backdropTheme == BackdropTheme.BLURRY ->
+                            androidx.compose.ui.graphics.lerp(MaterialTheme.colorScheme.surface, Color.Black, 0.35f)
+                        backdropTheme == BackdropTheme.LIQUID_GLASS ->
+                            androidx.compose.ui.graphics.lerp(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.primary, 0.14f)
+                        else -> MaterialTheme.colorScheme.surface
+                    }
                     val glassBackdrop = when {
                         panelAlpha >= 0.99f -> {
                             if (isAmoled) Color(0xFF000000) else MaterialTheme.colorScheme.surface
                         }
-                        isAmoled -> Color(0xFF05070A).copy(alpha = panelAlpha)
-                        else -> MaterialTheme.colorScheme.surface.copy(alpha = panelAlpha)
+                        else -> baseTint.copy(alpha = panelAlpha)
                     }
                     val isTogether = state.splitGestureMode.isTogether
                     val isCombined = isTogether ||
@@ -542,10 +553,10 @@ fun ShadeRoot(
                                     .background(
                                         Brush.linearGradient(
                                             colors = listOf(
-                                                Color.White.copy(alpha = 0.12f),
-                                                Color.White.copy(alpha = 0.03f),
-                                                Color.Transparent,
-                                                MaterialTheme.colorScheme.primary.copy(alpha = 0.07f),
+                                                Color.White.copy(alpha = 0.20f),
+                                                Color.White.copy(alpha = 0.04f),
+                                                MaterialTheme.colorScheme.tertiary.copy(alpha = 0.10f),
+                                                MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
                                                 Color.Transparent,
                                             ),
                                             start = Offset.Zero,

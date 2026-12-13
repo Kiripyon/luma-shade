@@ -216,6 +216,16 @@ class ShadeService : Service() {
                 if (shouldBlock) governor.disableExpansion() else governor.enableExpansion()
             }
             .launchIn(scope)
+
+        // Hide the status bar's clock and icons while the shade is showing.
+        combine(
+            androidx.compose.runtime.snapshotFlow { motion.phase != com.supershade.overlay.ShadePhase.HIDDEN },
+            settings.hideStatusBarWhenOpen,
+            settings.isActive,
+        ) { showing, hideWanted, active -> showing && hideWanted && active }
+            .distinctUntilChanged()
+            .onEach { hide -> governor.setStatusBarContentHidden(hide) }
+            .launchIn(scope)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

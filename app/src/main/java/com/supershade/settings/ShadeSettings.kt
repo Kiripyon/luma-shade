@@ -250,6 +250,7 @@ class ShadeSettings(private val context: Context) {
         private val HIDDEN_CHANNELS_KEY = stringPreferencesKey("hidden_notification_channels")
         private val HIDE_ONGOING_NOTIFICATIONS_KEY = booleanPreferencesKey("hide_ongoing_notifications")
         private val HIDE_SILENT_NOTIFICATIONS_KEY = booleanPreferencesKey("hide_silent_notifications")
+        private val HIDE_STATUS_BAR_WHEN_OPEN_KEY = booleanPreferencesKey("hide_status_bar_when_open")
         private val DEVICE_CONTROL_MODE_KEY = stringPreferencesKey("device_control_mode")
         private val MONET_ACCENT_STRENGTH_KEY = floatPreferencesKey("monet_accent_strength")
         private val AMBIENT_MEDIA_WIDGET_KEY = booleanPreferencesKey("ambient_media_widget_enabled")
@@ -682,6 +683,15 @@ class ShadeSettings(private val context: Context) {
 
     suspend fun setHideSilentNotifications(hide: Boolean) {
         context.dataStore.edit { prefs -> prefs[HIDE_SILENT_NOTIFICATIONS_KEY] = hide }
+    }
+
+    /** Hide the system status bar's clock and icons while the shade is open (needs Shizuku). */
+    val hideStatusBarWhenOpen: Flow<Boolean> = context.dataStore.data.map { prefs ->
+        prefs[HIDE_STATUS_BAR_WHEN_OPEN_KEY] ?: true
+    }
+
+    suspend fun setHideStatusBarWhenOpen(hide: Boolean) {
+        context.dataStore.edit { prefs -> prefs[HIDE_STATUS_BAR_WHEN_OPEN_KEY] = hide }
     }
 
     suspend fun setHideOngoingNotifications(hide: Boolean) {

@@ -91,6 +91,7 @@ class MainActivity : ComponentActivity() {
             val hiddenChannels by settings.hiddenChannels.collectAsState(initial = emptySet())
             val hideOngoingNotifications by settings.hideOngoingNotifications.collectAsState(initial = false)
             val hideSilentNotifications by settings.hideSilentNotifications.collectAsState(initial = false)
+            val hideStatusBarWhenOpen by settings.hideStatusBarWhenOpen.collectAsState(initial = true)
             val ambientMediaWidgetEnabled by settings.ambientMediaWidgetEnabled.collectAsState(initial = false)
             val notificationPopupsEnabled by settings.notificationPopupsEnabled.collectAsState(initial = false)
             val deviceControlMode by settings.deviceControlMode.collectAsState(initial = com.supershade.settings.DeviceControlMode.SHOW_WHEN_EXPANDED)
@@ -205,6 +206,8 @@ class MainActivity : ComponentActivity() {
                         },
                         hideOngoingNotifications = hideOngoingNotifications,
                         hideSilentNotifications = hideSilentNotifications,
+                        hideStatusBarWhenOpen = hideStatusBarWhenOpen,
+                        onHideStatusBarWhenOpenChange = { hide -> scope.launch { settings.setHideStatusBarWhenOpen(hide) } },
                         onHideSilentNotificationsChange = { hide -> scope.launch { settings.setHideSilentNotifications(hide) } },
                         onHideOngoingNotificationsChange = { hide ->
                             if (hide) superHaptics.tileToggleOn() else superHaptics.tileToggleOff()

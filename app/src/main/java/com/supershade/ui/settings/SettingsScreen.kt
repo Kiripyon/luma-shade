@@ -188,6 +188,8 @@ fun SettingsScreen(
     onUnhideChannel: (String) -> Unit = {},
     hideOngoingNotifications: Boolean = false,
     hideSilentNotifications: Boolean = false,
+    hideStatusBarWhenOpen: Boolean = true,
+    onHideStatusBarWhenOpenChange: (Boolean) -> Unit = {},
     onHideSilentNotificationsChange: (Boolean) -> Unit = {},
     onHideOngoingNotificationsChange: (Boolean) -> Unit = {},
     notificationPopupsEnabled: Boolean = false,
@@ -3107,6 +3109,40 @@ fun SettingsScreen(
                         onCheckedChange = { enabled ->
                             if (enabled) haptics?.tileToggleOn() else haptics?.tileToggleOff()
                             onHideOngoingNotificationsChange(enabled)
+                        },
+                    )
+                }
+
+                // Hide the status bar while the shade is open
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable {
+                            val next = !hideStatusBarWhenOpen
+                            if (next) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+                            onHideStatusBarWhenOpenChange(next)
+                        }
+                        .padding(horizontal = 4.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Hide Status Bar When Open",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        )
+                        Text(
+                            text = "Clear the clock and icons at the top of the screen while the shade is pulled down (needs Shizuku)",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = hideStatusBarWhenOpen,
+                        onCheckedChange = { enabled ->
+                            if (enabled) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+                            onHideStatusBarWhenOpenChange(enabled)
                         },
                     )
                 }

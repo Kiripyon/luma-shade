@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.12] — 2026-12-13
+
+### Added
+- **Hide Status Bar When Open** (Settings → Notifications, on by default): the clock and
+  status/notification icons at the top of the screen are cleared while the shade is pulled
+  down and come back when it closes (via Shizuku; the system-shade block is kept).
+
 ## [1.3.2-beta.11] — 2026-12-13
 
 ### Changed

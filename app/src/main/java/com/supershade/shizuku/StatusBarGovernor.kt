@@ -158,6 +158,20 @@ class StatusBarGovernor(
     }
 
     /**
+     * Hides the status bar's clock and icons while Luma Shade is open (and shows them again
+     * when it closes), keeping the system-shade block if it is on. The status bar draws above
+     * every app window, so this is the only way to clear it.
+     */
+    suspend fun setStatusBarContentHidden(hidden: Boolean): Boolean {
+        if (!Shizuku.pingBinder()) return false
+        val flags = buildList {
+            if (shouldDisableExpansion) add("statusbar-expansion")
+            if (hidden) { add("clock"); add("system-icons"); add("notification-icons") }
+        }.ifEmpty { listOf("none") }
+        return runShell("cmd", "statusbar", "send-disable-flag", *flags.toTypedArray())
+    }
+
+    /**
      * Completely restores the native system status bar and all elements (clock, icons,
      * Good Lock QuickStar battery bar, notification icons, and expansion).
      */

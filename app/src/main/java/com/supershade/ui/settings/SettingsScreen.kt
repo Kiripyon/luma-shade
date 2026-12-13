@@ -1343,7 +1343,8 @@ fun SettingsScreen(
                                                     is ShadeTheme.Pixel -> ShadeTheme.PureMaterial
                                                     is ShadeTheme.PureMaterial -> ShadeTheme.Nothing
                                                     is ShadeTheme.Nothing -> ShadeTheme.Cyberpunk
-                                                    is ShadeTheme.Cyberpunk -> ShadeTheme.OneUI
+                                                    is ShadeTheme.Cyberpunk -> ShadeTheme.Glass
+                                                    is ShadeTheme.Glass -> ShadeTheme.OneUI
                                                 }
                                                 onThemeChange(nextTheme)
                                             },
@@ -1355,6 +1356,7 @@ fun SettingsScreen(
                                                 is ShadeTheme.PureMaterial -> "Material ↻"
                                                 is ShadeTheme.Nothing -> "Nothing ↻"
                                                 is ShadeTheme.Cyberpunk -> "Cyberpunk ↻"
+                                                is ShadeTheme.Glass -> "Glass ↻"
                                             },
                                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
                                             color = activeAccent,
@@ -2227,8 +2229,9 @@ fun SettingsScreen(
                         ShadeTheme.PureMaterial,
                         ShadeTheme.Nothing,
                         ShadeTheme.Cyberpunk,
+                        ShadeTheme.Glass,
                     )
-                    val labels = listOf("One UI 8", "Pixel", "Material", "Nothing", "Cyberpunk")
+                    val labels = listOf("One UI 8", "Pixel", "Material", "Nothing", "Cyberpunk", "Glass")
                     // Chips wrap onto a second line instead of clipping long names.
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),

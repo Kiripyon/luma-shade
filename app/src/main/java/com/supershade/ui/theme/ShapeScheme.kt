@@ -198,6 +198,7 @@ data class ShadeShapeScheme(
                 ShadeTheme.Cyberpunk -> CyberpunkTech
                 ShadeTheme.PureMaterial -> PureMaterialM3
                 ShadeTheme.OneUI -> OneUiStandard
+                ShadeTheme.Glass -> OneUiStandard
             }
         }
     }

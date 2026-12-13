@@ -633,7 +633,20 @@ fun ShadeRoot(
                                     .verticalScroll(togetherScroll, enabled = !isEditingTiles),
                                 verticalArrangement = Arrangement.spacedBy(2.dp),
                             ) {
-                                if (state.theme == ShadeTheme.Pixel) {
+                                if (state.theme == ShadeTheme.Glass) {
+                                    // ── Glass: Control Center-style modules ──
+                                    GlassControlCenter(
+                                        tiles = state.tiles,
+                                        media = state.media,
+                                        brightness = state.brightness,
+                                        onBrightnessChange = { viewModel.setBrightness(it) },
+                                        onTileClick = handleTileClick,
+                                        onTileLongClick = { viewModel.openTileDetail(it) },
+                                        onPlayPause = { viewModel.mediaPlayPause() },
+                                        onNext = { viewModel.mediaSkipNext() },
+                                        onPrevious = { viewModel.mediaSkipPrevious() },
+                                    )
+                                } else if (state.theme == ShadeTheme.Pixel) {
                                     // ── Pixel Material Expressive Layout in Together Mode ──
                                     Box(
                                         modifier = Modifier

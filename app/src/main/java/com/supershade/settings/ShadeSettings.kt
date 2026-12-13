@@ -358,6 +358,7 @@ class ShadeSettings(private val context: Context) {
             "material" -> ShadeTheme.PureMaterial
             "nothing" -> ShadeTheme.Nothing
             "cyberpunk" -> ShadeTheme.Cyberpunk
+            "glass" -> ShadeTheme.Glass
             else -> ShadeTheme.OneUI
         }
     }
@@ -495,6 +496,7 @@ class ShadeSettings(private val context: Context) {
                 is ShadeTheme.PureMaterial -> "material"
                 is ShadeTheme.Nothing -> "nothing"
                 is ShadeTheme.Cyberpunk -> "cyberpunk"
+                is ShadeTheme.Glass -> "glass"
                 else -> "oneui"
             }
         }

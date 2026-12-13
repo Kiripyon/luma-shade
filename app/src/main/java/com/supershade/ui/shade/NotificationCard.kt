@@ -313,6 +313,7 @@ fun NotificationCard(
         val cardElevation = (dragProgress * 8f).dp
         val baseThemeShape = when (shadeTheme) {
             is ShadeTheme.OneUI -> RoundedCornerShape(if (expanded) 30.dp else if (compact) 32.dp else 38.dp)
+            is ShadeTheme.Glass -> RoundedCornerShape(24.dp)
             is ShadeTheme.Cyberpunk -> ChamferedCornerShape(10.dp)
             is ShadeTheme.Nothing -> RoundedCornerShape(16.dp)
             is ShadeTheme.Pixel -> RoundedCornerShape(26.dp)
@@ -337,6 +338,7 @@ fun NotificationCard(
             is ShadeTheme.Cyberpunk -> Color(0xFF0A0E1A)
             is ShadeTheme.Nothing -> Color(0xFF0D0F12)
             is ShadeTheme.OneUI -> MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.78f)
+            is ShadeTheme.Glass -> Color.White.copy(alpha = 0.16f)
             else -> MaterialTheme.colorScheme.surfaceContainer
         }
 
@@ -368,7 +370,7 @@ fun NotificationCard(
                     },
                 ),
         ) {
-            val oneUiPill = shadeTheme is ShadeTheme.OneUI
+            val oneUiPill = shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass
             val hPadding = if (oneUiPill) 16.dp else if (compact) 10.dp else 14.dp
             val vPadding = if (oneUiPill) (if (compact) 9.dp else 13.dp) else if (compact) 6.dp else 12.dp
             val iconBoxSize = if (compact) 30.dp else 38.dp
@@ -384,7 +386,7 @@ fun NotificationCard(
             }
 
             Column(modifier = Modifier.padding(horizontal = hPadding, vertical = vPadding)) {
-                if (shadeTheme is ShadeTheme.OneUI) {
+                if (shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass) {
                     // One UI 8 card: big app icon (or contact photo), bold title with the time
                     // beside it, two lines of text, thumbnail + chevron on the right.
                     OneUiNotificationRow(

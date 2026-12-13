@@ -445,7 +445,7 @@ fun StatusBarRow(
         else            -> MaterialTheme.colorScheme.onBackground
     }
 
-    if (shadeTheme is ShadeTheme.OneUI) {
+    if (shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass) {
         // One UI header: pure white on the dark shade (Material's onSurface is a grey that
         // looks soft on the blurred background), a larger medium-weight clock with tabular
         // digits like Samsung's, and white action icons.

@@ -8,6 +8,8 @@ sealed class ShadeTheme {
     data object PureMaterial : ShadeTheme()
     data object Nothing : ShadeTheme()
     data object Cyberpunk : ShadeTheme()
+    /** Control Center-style: frosted modules, connectivity square, tall sliders. */
+    data object Glass : ShadeTheme()
 }
 
 enum class DarkThemeMode {

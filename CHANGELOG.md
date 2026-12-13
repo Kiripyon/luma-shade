@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.9] — 2026-12-13
+
+### Changed
+- **Glass is more colourful:** every switch lights up in its own colour when on (Wi-Fi/BT
+  blue, data/hotspot green, airplane orange, Do Not Disturb indigo, Battery Saver yellow,
+  recording red…), the media module takes its colour from the album art, the Do Not Disturb
+  pill turns indigo when on, and a soft blue/pink/purple colour wash sits behind the modules.
+
 ## [1.3.2-beta.8] — 2026-12-13
 
 ### Added

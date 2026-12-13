@@ -41,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
@@ -78,7 +79,27 @@ internal object Glass {
     val green = Color(0xFF30D158)
     val orange = Color(0xFFFF9F0A)
     val indigo = Color(0xFF5E5CE6)
+    val yellow = Color(0xFFFFD60A)
+    val red = Color(0xFFFF453A)
+    val pink = Color(0xFFFF375F)
+    val teal = Color(0xFF40C8E0)
+    val purple = Color(0xFFBF5AF2)
     val shape = RoundedCornerShape(26.dp)
+
+    /** Each switch lights up in its own colour when on, as in Control Center. */
+    fun activeColorFor(tile: TileDefinition): Color = when (canonicalTileId(tile.id)) {
+        "wifi", "bt", "nfc", "location", "quick_share", "cast" -> blue
+        "cell", "hotspot", "datasaver" -> green
+        "airplane", "night" -> orange
+        "dnd", "modes", "work" -> indigo
+        "battery", "powershare", "protect_battery" -> yellow
+        "screenrecord", "mictoggle", "cameratoggle", "sensors_off" -> red
+        "rotation" -> red
+        "extra_dim", "dark" -> purple
+        "alarm", "caffeinate" -> pink
+        "sync", "qr_code_scanner" -> teal
+        else -> activeLight
+    }
 }
 
 private fun Modifier.glassModule(shape: androidx.compose.ui.graphics.Shape = Glass.shape) =
@@ -111,7 +132,26 @@ fun GlassControlCenter(
     val gap = 12.dp
 
     Column(
-        modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+        modifier
+            .fillMaxWidth()
+            .drawBehind {
+                // Soft colour wash behind the modules (Control Center sits on a vivid,
+                // blurred wallpaper; the shade's own backdrop is neutral).
+                val w = size.width; val h = size.height
+                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(
+                    listOf(Glass.blue.copy(alpha = 0.55f), Color.Transparent),
+                    center = androidx.compose.ui.geometry.Offset(w * 0.15f, h * 0.15f), radius = w * 0.75f),
+                    radius = w * 0.75f, center = androidx.compose.ui.geometry.Offset(w * 0.15f, h * 0.15f))
+                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(
+                    listOf(Glass.pink.copy(alpha = 0.45f), Color.Transparent),
+                    center = androidx.compose.ui.geometry.Offset(w * 0.9f, h * 0.3f), radius = w * 0.7f),
+                    radius = w * 0.7f, center = androidx.compose.ui.geometry.Offset(w * 0.9f, h * 0.3f))
+                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(
+                    listOf(Glass.purple.copy(alpha = 0.45f), Color.Transparent),
+                    center = androidx.compose.ui.geometry.Offset(w * 0.5f, h * 0.85f), radius = w * 0.8f),
+                    radius = w * 0.8f, center = androidx.compose.ui.geometry.Offset(w * 0.5f, h * 0.85f))
+            }
+            .padding(horizontal = 16.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(gap),
     ) {
         // Row 1: connectivity square | media square
@@ -203,8 +243,9 @@ private fun GlassSquareTile(
         return
     }
     val haptics = LocalSuperHaptics.current
-    val bg by animateColorAsState(if (tile.isActive) activeColor else Glass.module, label = "square")
-    val fg = if (tile.isActive) Glass.onActiveLight else Glass.onOff
+    val color = if (activeColor == Glass.activeLight) Glass.activeColorFor(tile) else activeColor
+    val bg by animateColorAsState(if (tile.isActive) color else Glass.module, label = "square")
+    val fg = if (tile.isActive && color == Glass.activeLight) Glass.onActiveLight else Glass.onOff
     Box(
         modifier
             .aspectRatio(if (tall) 0.48f else 1f)
@@ -236,6 +277,7 @@ private fun GlassFocusPill(
             .fillMaxWidth()
             .height(64.dp)
             .glassModule(RoundedCornerShape(32.dp))
+            .background(if (active) Glass.indigo.copy(alpha = 0.55f) else Color.Transparent)
             .then(
                 if (tile != null) Modifier.combinedClickable(
                     onClick = { haptics?.lightTap(); onClick(tile) },
@@ -247,9 +289,9 @@ private fun GlassFocusPill(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.size(44.dp).clip(CircleShape).background(if (active) Glass.indigo else Glass.bubbleOff),
+            Modifier.size(44.dp).clip(CircleShape).background(if (active) Color.White else Glass.bubbleOff),
             contentAlignment = Alignment.Center,
-        ) { Icon(Icons.Default.DoNotDisturbOn, null, tint = Color.White, modifier = Modifier.size(24.dp)) }
+        ) { Icon(Icons.Default.DoNotDisturbOn, null, tint = if (active) Glass.indigo else Color.White, modifier = Modifier.size(24.dp)) }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text("Do Not Disturb", color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -316,8 +358,20 @@ private fun GlassMedia(
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalSuperHaptics.current
+    // Tint the module with the album art's average colour.
+    val artTint = remember(media?.albumArt) {
+        media?.albumArt?.let { bmp ->
+            runCatching {
+                val px = android.graphics.Bitmap.createScaledBitmap(bmp, 1, 1, true).getPixel(0, 0)
+                Color(px)
+            }.getOrNull()
+        }
+    }
+    val tintBrush = androidx.compose.ui.graphics.Brush.linearGradient(
+        listOf((artTint ?: Glass.pink).copy(alpha = 0.75f), (artTint ?: Glass.purple).copy(alpha = 0.35f)),
+    )
     Column(
-        modifier.glassModule().padding(14.dp),
+        modifier.glassModule().background(tintBrush).padding(14.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

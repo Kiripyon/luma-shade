@@ -5,6 +5,27 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.12] — 2026-12-13
+
+### Fixed — Quick Settings tiles audit
+Tiles were matched by loose name checks, so several did the wrong thing:
+- **Night Light** toggled Dark Mode → now toggles Night Light.
+- **Data Saver** toggled mobile data → now toggles Data Saver.
+- **Protect Battery** toggled Battery Saver → opens battery settings.
+- **Extra Dim** did nothing → toggles Extra Dim.
+- **Alarm** opened Settings → opens your alarms.
+- **Device Controls** → Android's device controls (or Google Home / SmartThings).
+- **Quick Share** → Quick Share receive screen (Samsung: Quick Share app).
+- **Link to Windows** → the Link to Windows app (or its Play Store page).
+- **Scan QR** → the system QR scanner, else Google Lens, else the camera.
+- **Quick Note** → your notes app.
+- **Hotspot** → hotspot settings (the old shell command doesn't exist).
+- **Camera / Mic access** → privacy settings (system-only switches).
+- **Screen Record** → explains that Android only allows its own Quick Settings to start it
+  (Samsung: opens the recorder app).
+- Wi-Fi uses the current `cmd wifi` command; tile on/off states fixed for the above.
+- Samsung-only tiles (Smart View, Dolby, Secure Folder, …) are no longer offered on other phones.
+
 ## [1.3.1-beta.11] — 2026-12-13
 
 ### Fixed

@@ -13,6 +13,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+private val STATEFUL_EXACT = setOf("night", "extra_dim", "datasaver", "wifi")
+
 class TileToggler(
     private val context: Context,
     private val governor: StatusBarGovernor,
@@ -38,6 +40,10 @@ class TileToggler(
         if (id != "wallet") tileRepo?.setTileActiveOptimistic(tile.id, newState)
 
         try {
+            // Tiles matched by exact id first: the loose name checks below used to send
+            // Night Light → Dark Mode, Data Saver → Mobile Data, Protect Battery → Battery
+            // Saver, and never reached Extra Dim. Anything handled here returns.
+            if (handleExact(canonicalTileId(tile.id), tile, newState)) return
             when {
                 // Flashlight: direct CameraManager
                 id.contains("flashlight") -> toggleFlashlight(newState)
@@ -438,6 +444,128 @@ class TileToggler(
             }
         }
     }
+
+    private val isSamsung = android.os.Build.MANUFACTURER.equals("samsung", ignoreCase = true)
+
+    /** Opens the first of [packages] that is installed. */
+    private fun launchFirstApp(vararg packages: String): Boolean {
+        val pm = context.packageManager
+        for (pkg in packages) {
+            val intent = pm.getLaunchIntentForPackage(pkg) ?: continue
+            if (runCatching { launch(intent.addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)) }.isSuccess) return true
+        }
+        return false
+    }
+
+    /** Starts the first intent that resolves and launches. */
+    private fun launchFirst(vararg intents: Intent?): Boolean {
+        for (intent in intents) {
+            if (intent == null) continue
+            if (runCatching { launch(intent) }.isSuccess) return true
+        }
+        return false
+    }
+
+    private suspend fun handleExact(cid: String, tile: TileDefinition, newState: Boolean): Boolean {
+        val priv = governor.canRunPrivileged
+        when (cid) {
+            "night" -> {
+                // Night Light (warm screen) — not Dark Mode.
+                if (!(priv && governor.putSetting("secure", "night_display_activated", if (newState) "1" else "0"))) {
+                    launchFirst(Intent("android.settings.NIGHT_DISPLAY_SETTINGS"), Intent(Settings.ACTION_DISPLAY_SETTINGS))
+                }
+            }
+            "extra_dim" -> {
+                if (!(priv && governor.setExtraDim(newState))) {
+                    launchFirst(Intent("android.settings.REDUCE_BRIGHT_COLORS_SETTINGS"), Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                }
+            }
+            "datasaver" -> {
+                if (!(priv && governor.runShell("cmd", "netpolicy", "set", "restrict-background", if (newState) "true" else "false"))) {
+                    launchFirst(Intent("android.settings.DATA_SAVER_SETTINGS"), Intent(Settings.ACTION_DATA_USAGE_SETTINGS))
+                }
+            }
+            "hotspot" -> {
+                // There is no shell command that starts the hotspot with the user's saved
+                // settings, so open the hotspot screen.
+                launchFirst(Intent("android.settings.TETHER_SETTINGS"), Intent(Settings.ACTION_WIRELESS_SETTINGS))
+            }
+            "alarm" -> launchFirst(Intent(android.provider.AlarmClock.ACTION_SHOW_ALARMS))
+            "controls" -> {
+                launchFirst(Intent("android.intent.action.VIEW_CONTROLS")) ||
+                    launchFirstApp("com.google.android.apps.chromecast.app", "com.samsung.android.oneconnect") ||
+                    launchFirst(Intent(Settings.ACTION_SETTINGS))
+            }
+            "quick_share" -> {
+                launchFirst(Intent("com.google.android.gms.RECEIVE_NEARBY")) ||
+                    launchFirstApp("com.samsung.android.app.sharelive") ||
+                    launchFirst(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+            }
+            "link_to_windows" -> {
+                launchFirstApp("com.microsoft.appmanager") ||
+                    launchFirst(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("market://details?id=com.microsoft.appmanager")))
+            }
+            "qr_code_scanner" -> {
+                // The system's own QR scanner (as used by Android's QR tile), then Lens, then camera.
+                val systemScanner = if (priv) {
+                    governor.runShellOutput("cmd", "device_config", "get", "systemui", "default_qr_code_scanner")
+                        .trim().takeIf { it.contains('/') }
+                        ?.let { android.content.ComponentName.unflattenFromString(it) }
+                        ?.let { Intent().setComponent(it) }
+                } else null
+                launchFirst(systemScanner) ||
+                    launchFirstApp("com.google.ar.lens") ||
+                    launchFirst(Intent(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))
+            }
+            "notes" -> {
+                launchFirst(Intent("android.intent.action.CREATE_NOTE")) ||
+                    launchFirstApp("com.samsung.android.app.notes", "com.google.android.keep")
+            }
+            "cameratoggle", "mictoggle", "sensors_off" -> {
+                // Camera/mic access are system-only switches; open the privacy screen that has them.
+                launchFirst(
+                    Intent(if (cid == "sensors_off") Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS else Settings.ACTION_PRIVACY_SETTINGS),
+                    Intent(Settings.ACTION_SECURITY_SETTINGS),
+                )
+            }
+            "screenrecord" -> {
+                // Android's recorder lives inside the system UI and can't be started by other
+                // apps; Samsung ships a separate recorder app.
+                if (!launchFirstApp("com.samsung.android.app.screenrecorder")) {
+                    android.widget.Toast.makeText(
+                        context,
+                        "Android only lets its own Quick Settings start screen recording",
+                        android.widget.Toast.LENGTH_LONG,
+                    ).show()
+                }
+            }
+            "protect_battery", "powershare" -> launchFirst(Intent(Intent.ACTION_POWER_USAGE_SUMMARY), Intent(Settings.ACTION_SETTINGS))
+            "work" -> launchFirst(Intent(Settings.ACTION_SYNC_SETTINGS))
+            "onehanded" -> launchFirst(Intent("android.settings.action.ONE_HANDED_SETTINGS"), Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            "hearing_devices" -> launchFirst(Intent("android.settings.HEARING_DEVICES_SETTINGS"), Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            "font_scaling" -> launchFirst(Intent("android.settings.TEXT_READING_SETTINGS"), Intent(Settings.ACTION_DISPLAY_SETTINGS))
+            "modes" -> {
+                launchFirstApp("com.samsung.android.app.routines") ||
+                    launchFirst(Intent("android.settings.AUTOMATIC_ZEN_RULE_SETTINGS"), Intent("android.settings.ZEN_MODE_SETTINGS"))
+            }
+            "smart_view" -> launchFirstApp("com.samsung.android.smartmirroring") || launchFirst(Intent(Settings.ACTION_CAST_SETTINGS))
+            "secure_folder" -> launchFirstApp("com.samsung.knox.securefolder")
+            "kids_mode" -> launchFirstApp("com.samsung.android.kidsinstaller")
+            "voicenote" -> launchFirstApp("com.sec.android.app.voicenote", "com.google.android.apps.recorder")
+            "smartthings" -> launchFirstApp("com.samsung.android.oneconnect")
+            "wallet" -> openWallet(tile)
+            "wifi" -> if (priv && governor.runShell("cmd", "wifi", "set-wifi-enabled", if (newState) "enabled" else "disabled")) Unit else return false
+            else -> return false
+        }
+        if (cid in STATEFUL_EXACT) tileRepo?.refreshActiveStates()
+        return true
+    }
+
+    /** Samsung-only tiles: hidden from the "add tiles" list on other phones. */
+    val samsungOnlyTiles = setOf(
+        "smart_view", "dolby", "secure_folder", "protect_battery", "kids_mode", "dex", "music_share", "powershare",
+    )
+    fun isTileAvailable(cid: String): Boolean = isSamsung || cid !in samsungOnlyTiles
 
     /**
      * Set by the shade: called whenever a tile opens a screen, so the shade closes instead of

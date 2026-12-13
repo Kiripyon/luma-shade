@@ -348,6 +348,20 @@ class TileRepository(
 
     private fun queryTileActiveState(id: String): Boolean {
         val key = id.lowercase()
+        // Exact ids first (loose "contains" checks mixed up Data Saver/Mobile Data,
+        // Protect Battery/Battery Saver, and missed Extra Dim and Night Light).
+        when (canonicalTileId(id)) {
+            "night" -> return Settings.Secure.getInt(context.contentResolver, "night_display_activated", 0) == 1
+            "extra_dim" -> return Settings.Secure.getInt(context.contentResolver, "reduce_bright_colors_activated", 0) == 1
+            "datasaver" -> return try {
+                val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager
+                cm?.restrictBackgroundStatus == android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED
+            } catch (_: Exception) { false }
+            "protect_battery", "powershare", "alarm", "controls", "quick_share", "link_to_windows",
+            "qr_code_scanner", "notes", "cameratoggle", "mictoggle", "sensors_off", "screenrecord",
+            "wallet", "work", "onehanded", "modes", "smart_view", "secure_folder", "kids_mode",
+            "voicenote", "smartthings", "hearing_devices", "font_scaling" -> return false
+        }
         return try {
             when {
                 key.contains("wifi") || key.contains("internet") -> {

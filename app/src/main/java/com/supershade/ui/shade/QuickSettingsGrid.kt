@@ -376,7 +376,12 @@ fun QuickSettingsGrid(
                 val availableTileIds = remember(tiles, pinnedIds) {
                     val activeCanonical = tiles.map { canonicalTileId(it.id) }.toSet()
                     val pinnedCanonical = pinnedIds.map { canonicalTileId(it) }.toSet()
-                    CANONICAL_TILES.filter { canonicalTileId(it) !in activeCanonical && canonicalTileId(it) !in pinnedCanonical }
+                    val isSamsung = android.os.Build.MANUFACTURER.equals("samsung", ignoreCase = true)
+                    val samsungOnly = setOf("smart_view", "dolby", "secure_folder", "protect_battery", "kids_mode", "dex", "music_share", "powershare")
+                    CANONICAL_TILES.filter {
+                        val c = canonicalTileId(it)
+                        c !in activeCanonical && c !in pinnedCanonical && (isSamsung || c !in samsungOnly)
+                    }
                 }
                 if (availableTileIds.isNotEmpty()) {
                     HorizontalDivider(

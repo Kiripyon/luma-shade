@@ -30,6 +30,8 @@ data class ShadeNotification(
     val isOngoing: Boolean = false,
     val otpCode: String? = null,
     val isVipAlert: Boolean = false,
+    /** Timer/alarm going off, incoming call or full-screen alert: pops up and stays until acted on. */
+    val isUrgent: Boolean = false,
 )
 
 data class NotificationAction(
@@ -110,5 +112,9 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         isOngoing = (notification.flags and Notification.FLAG_ONGOING_EVENT != 0) || !isClearable,
         otpCode = com.supershade.domain.notification.OtpDetector.extractOtp(rawTitle, rawText, rawSubText),
         isVipAlert = com.supershade.domain.notification.OtpDetector.isVipAlert(rawTitle, rawText, rawSubText),
+        isUrgent = notification.fullScreenIntent != null ||
+            notification.category == Notification.CATEGORY_CALL ||
+            (notification.category == Notification.CATEGORY_ALARM &&
+                (notification.flags and Notification.FLAG_INSISTENT) != 0),
     )
 }

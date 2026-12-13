@@ -157,6 +157,7 @@ class HeadsUpOverlay(
     private var currentView: ComposeView? = null
     private var currentLifecycleOwner: HeadsUpLifecycleOwner? = null
     private var currentDismissToken: Any? = null
+    private var currentExitSignal: androidx.compose.runtime.MutableState<Boolean>? = null
 
     private val params = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,
@@ -181,11 +182,14 @@ class HeadsUpOverlay(
     /**
      * Displays a peek card for [notification].
      */
-    fun show(notification: ShadeNotification, autoDismissMs: Long = 4_500L) {
+    fun show(notification: ShadeNotification, autoDismissMs: Long = 6_000L) {
         handler.post {
             dismissCurrent()
             val owner = HeadsUpLifecycleOwner()
             currentLifecycleOwner = owner
+            val exitSignal = androidx.compose.runtime.mutableStateOf(false)
+            currentExitSignal = exitSignal
+            val thisView = arrayOfNulls<ComposeView>(1)
 
             val view = ComposeView(context).apply {
                 setViewTreeLifecycleOwner(owner)
@@ -232,34 +236,26 @@ class HeadsUpOverlay(
                         LocalSuperHaptics provides superHaptics,
                     ) {
                         themeWrapper {
-                            HeadsUpCard(
+                            LumaHeadsUpCard(
                                 notification = notification,
                                 isAmoled = isAmoled,
-                                onTap = {
+                                timeoutMs = autoDismissMs,
+                                exitRequested = exitSignal,
+                                onOpen = {
                                     com.supershade.util.PendingIntents.openNotification(context, notification.contentIntent, notification.packageName)
-                                    handler.post { dismissCurrent() }
                                 },
-                                onHide = {
-                                    handler.post { dismissCurrent() }
-                                },
-                                onDismiss = {
-                                    notificationRepo?.cancelAndRemove(notification.key)
-                                    handler.post { dismissCurrent() }
-                                },
-                                onSnooze = { durationMs ->
-                                    notificationRepo?.snooze(notification.key, durationMs)
-                                    handler.post { dismissCurrent() }
-                                },
-                                onPauseAutoDismiss = {
-                                    currentDismissToken = null
-                                    handler.removeCallbacksAndMessages(null)
-                                },
+                                onClear = { notificationRepo?.cancelAndRemove(notification.key) },
+                                onSnooze = { durationMs -> notificationRepo?.snooze(notification.key, durationMs) },
+                                onNeedsKeyboard = { needs -> handler.post { setFocusable(needs) } },
+                                onGone = { handler.post { if (currentView === thisView[0]) dismissCurrent() } },
                             )
                         }
                     }
                 }
             }
+            thisView[0] = view
             currentView = view
+            setFocusable(false, apply = false)
             try {
                 wm.addView(view, params)
             } catch (_: Exception) {
@@ -268,13 +264,31 @@ class HeadsUpOverlay(
                 currentLifecycleOwner = null
                 return@post
             }
-
-            val token = Any()
-            currentDismissToken = token
-            handler.postDelayed({
-                if (currentDismissToken === token) dismissCurrent()
-            }, autoDismissMs)
+            // The card runs its own countdown (paused while touched/expanded; none for urgent
+            // alerts) and animates out before asking for removal.
         }
+    }
+
+    /** Ask the visible pop-up to animate away (e.g. when the shade opens). */
+    fun requestHide() {
+        handler.post { currentExitSignal?.value = true }
+    }
+
+    /** The pop-up window only takes focus while the inline reply field is open. */
+    private fun setFocusable(focusable: Boolean, apply: Boolean = true) {
+        val wanted = if (focusable) {
+            params.flags and WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE.inv()
+        } else {
+            params.flags or WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+        }
+        if (wanted == params.flags) return
+        params.flags = wanted
+        params.softInputMode = if (focusable) {
+            WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
+        } else {
+            WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED
+        }
+        if (apply) currentView?.let { v -> runCatching { wm.updateViewLayout(v, params) } }
     }
 
     /**
@@ -387,6 +401,8 @@ class HeadsUpOverlay(
         }
         currentLifecycleOwner?.destroy()
         currentLifecycleOwner = null
+        currentExitSignal = null
+        setFocusable(false, apply = false)
     }
 
     // ---------------------------------------------------------------------------

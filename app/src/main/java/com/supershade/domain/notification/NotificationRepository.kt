@@ -253,11 +253,7 @@ class NotificationRepository(
         // Exception: urgent alerts — a timer or alarm going off, an incoming call. These are
         // ongoing and are often an *update* of an existing notification (a running timer turning
         // into "Time's up"), so they pop once per key when they become urgent.
-        val n = sbn.notification
-        val urgent = n.fullScreenIntent != null ||
-            n.category == android.app.Notification.CATEGORY_CALL ||
-            (n.category == android.app.Notification.CATEGORY_ALARM &&
-                (n.flags and android.app.Notification.FLAG_INSISTENT) != 0)
+        val urgent = shade.isUrgent
         val isSelf = shade.packageName == com.supershade.BuildConfig.APPLICATION_ID
         if (!isSelf && !shade.isGroupSummary) {
             if (urgent) {

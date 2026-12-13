@@ -5,6 +5,19 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.9] — 2026-12-13
+
+### Changed
+- **New notification pop-up.** Redesigned after Android 16 / One UI heads-ups: contact photo
+  with app badge (or app icon), app · conversation · time, bold title, two lines of text,
+  picture thumbnail. Beyond the system ones:
+  - drag down on it to expand in place (full text, large picture, action buttons);
+  - a hairline countdown shows how long it stays — touching pauses it, expanding keeps it;
+  - urgent alerts (timer/alarm going off, incoming call) stay until handled, buttons shown;
+  - springs in and slides out; swipe up to tuck away, sideways to clear;
+  - inline reply now actually opens the keyboard (the pop-up takes focus only while replying);
+  - long-press for Turn off / Settings / Snooze.
+
 ## [1.3.1-beta.8] — 2026-12-13
 
 ### Fixed

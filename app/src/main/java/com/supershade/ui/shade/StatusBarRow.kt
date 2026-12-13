@@ -378,6 +378,7 @@ fun StatusBarRow(
     isEditing: Boolean = false,
     onOpenPowerMenu: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
+    onOpenLumaSettings: () -> Unit = onOpenSettings,
     onOpenDeviceSettings: () -> Unit = {},
     onOpenEdit: () -> Unit = {},
     onLockScreen: () -> Unit = {},
@@ -486,8 +487,19 @@ fun StatusBarRow(
                 IconButton(onClick = onOpenPowerMenu, modifier = Modifier.size(40.dp)) {
                     Icon(Icons.Default.PowerSettingsNew, "Power", tint = headerColor, modifier = Modifier.size(24.dp))
                 }
-                IconButton(onClick = onOpenSettings, modifier = Modifier.size(40.dp)) {
-                    Icon(Icons.Default.Settings, "Settings", tint = headerColor, modifier = Modifier.size(24.dp))
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .combinedClickable(
+                            onClick = onOpenSettings,
+                            onLongClick = onOpenLumaSettings,
+                            role = androidx.compose.ui.semantics.Role.Button,
+                            onLongClickLabel = "Luma Shade settings",
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Default.Settings, "Phone settings", tint = headerColor, modifier = Modifier.size(24.dp))
                 }
             }
         }

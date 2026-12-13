@@ -82,6 +82,7 @@ fun PixelHeader(
     isEditing: Boolean = false,
     onOpenPowerMenu: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
+    onOpenLumaSettings: () -> Unit = {},
     onOpenDeviceSettings: () -> Unit = {},
     onOpenEdit: () -> Unit = {},
     onLockScreen: () -> Unit = {},

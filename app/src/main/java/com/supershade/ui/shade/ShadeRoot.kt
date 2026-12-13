@@ -550,7 +550,16 @@ fun ShadeRoot(
                                     onOpenPowerMenu = { showPowerMenu = true },
                                     onOpenEdit = onOpenEditAction,
                                     onOpenDeviceSettings = { onDismiss() },
+                                    // Cog = the phone's Settings (as in the system shade);
+                                    // long-press = Luma Shade's own settings.
                                     onOpenSettings = {
+                                        try {
+                                            context.startActivity(Intent(android.provider.Settings.ACTION_SETTINGS)
+                                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                            onDismiss()
+                                        } catch (_: Exception) {}
+                                    },
+                                    onOpenLumaSettings = {
                                         try {
                                             val intent = Intent(context, com.supershade.MainActivity::class.java).apply {
                                                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -570,7 +579,16 @@ fun ShadeRoot(
                                     onOpenDeviceSettings = {
                                         onDismiss()
                                     },
+                                    // Cog = the phone's Settings (as in the system shade);
+                                    // long-press = Luma Shade's own settings.
                                     onOpenSettings = {
+                                        try {
+                                            context.startActivity(Intent(android.provider.Settings.ACTION_SETTINGS)
+                                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                            onDismiss()
+                                        } catch (_: Exception) {}
+                                    },
+                                    onOpenLumaSettings = {
                                         try {
                                             val intent = Intent(context, com.supershade.MainActivity::class.java).apply {
                                                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

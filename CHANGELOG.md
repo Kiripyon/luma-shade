@@ -12,6 +12,8 @@ Releases follow [Semantic Versioning](https://semver.org/).
   away while Quick Settings is expanded and come back when you swipe up, as in Samsung's shade.
 - **Header:** edit, power and settings icons are white; the clock is larger, medium weight,
   pure white with fixed-width digits (crisper on the blurred background).
+- **Settings cog opens the phone's Settings** (as in the system shade). Press and hold it
+  for Luma Shade's own settings.
 
 ## [1.3.1-beta.3] — 2026-12-13
 

@@ -91,6 +91,9 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         extras.containsKey(Notification.EXTRA_MESSAGES) ||
         !conversationTitle.isNullOrBlank()
 
+    @Suppress("DEPRECATION")
+    val customLayout = if (rawTitle.isBlank() && rawText.isBlank())
+        (notification.contentView ?: notification.bigContentView) else null
     // Custom-layout alerts (Clock's "Time's up", alarms, calls) carry no title/text.
     val fallbackTitle = when {
         rawTitle.isNotBlank() || rawText.isNotBlank() -> ""
@@ -131,9 +134,7 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         isOngoing = (notification.flags and Notification.FLAG_ONGOING_EVENT != 0) || !isClearable,
         otpCode = com.supershade.domain.notification.OtpDetector.extractOtp(rawTitle, rawText, rawSubText),
         isVipAlert = com.supershade.domain.notification.OtpDetector.isVipAlert(rawTitle, rawText, rawSubText),
-        @Suppress("DEPRECATION")
-        customView = if (rawTitle.isBlank() && rawText.isBlank())
-            (notification.contentView ?: notification.bigContentView) else null,
+        customView = customLayout,
         isUrgent = notification.fullScreenIntent != null ||
             notification.category == Notification.CATEGORY_CALL ||
             (notification.category == Notification.CATEGORY_ALARM &&

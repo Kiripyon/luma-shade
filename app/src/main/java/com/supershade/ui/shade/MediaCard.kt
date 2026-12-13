@@ -2115,7 +2115,7 @@ fun MediaCard(
                 onToggleCollapse = onToggleCollapse,
             )
         }
-        is ShadeTheme.OneUI -> {
+        is ShadeTheme.OneUI, is ShadeTheme.Glass -> {
             OneUi9MediaCard(
                 media = media,
                 onPlayPause = onPlayPause,

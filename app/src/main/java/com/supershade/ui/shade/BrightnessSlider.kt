@@ -201,6 +201,7 @@ fun BrightnessSlider(
             is ShadeTheme.Cyberpunk -> listOf(primaryColor, secondaryColor)
             is ShadeTheme.Nothing -> listOf(primaryColor, primaryColor.copy(alpha = 0.85f))
             is ShadeTheme.Pixel, is ShadeTheme.PureMaterial -> listOf(primaryColor, primaryColor)
+            is ShadeTheme.Glass -> listOf(Color.White, Color.White)
             is ShadeTheme.OneUI -> listOf(
                 Color(0xFFF57C00),
                 Color(0xFFFF9800),

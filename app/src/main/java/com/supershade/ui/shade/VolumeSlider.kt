@@ -192,6 +192,7 @@ fun VolumeSlider(
             is ShadeTheme.Cyberpunk -> listOf(secondaryColor, primaryColor) // Hot Pink to Electric Cyan
             is ShadeTheme.Nothing -> listOf(primaryColor, primaryColor.copy(alpha = 0.85f))
             is ShadeTheme.Pixel, is ShadeTheme.PureMaterial -> listOf(primaryColor, primaryColor)
+            is ShadeTheme.Glass -> listOf(Color.White, Color.White)
             is ShadeTheme.OneUI -> listOf(
                 Color(0xFF1565C0),
                 Color(0xFF1E88E5),

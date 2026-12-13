@@ -260,15 +260,23 @@ class NotificationRepository(
         // ongoing and are often an *update* of an existing notification (a running timer turning
         // into "Time's up"), so they pop once per key when they become urgent.
         val urgent = shade.isUrgent
+        // Android 16 Live Updates (order tracking, rides, navigation): "promoted ongoing" or a
+        // ProgressStyle template. They're ongoing, but pop up once when they first appear.
+        val n = sbn.notification
+        val template = n.extras.getString(android.app.Notification.EXTRA_TEMPLATE)?.substringAfterLast('$').orEmpty()
+        val promoted = (n.flags and 0x00040000) != 0 /* FLAG_PROMOTED_ONGOING */ ||
+            template.endsWith("ProgressStyle") || n.extras.containsKey("android.progressSegments")
         com.supershade.diagnostics.ShadeDiagnostics.event("notif_posted",
-            "new=$isNew urgent=$urgent ongoing=${shade.isOngoing} actions=${shade.actions.size} summary=${shade.isGroupSummary}")
+            "new=$isNew urgent=$urgent ongoing=${shade.isOngoing} promoted=$promoted template=${template.ifBlank { "none" }} " +
+                "custom=${shade.customView != null} title=${shade.title.isNotBlank()} text=${shade.text.isNotBlank()} " +
+                "actions=${shade.actions.size} summary=${shade.isGroupSummary} channel_hidden=false")
         val isSelf = shade.packageName == com.supershade.BuildConfig.APPLICATION_ID
         if (!isSelf && !shade.isGroupSummary) {
             if (urgent) {
                 if (urgentPopped.add(shade.key)) _newNotifications.tryEmit(shade)
             } else {
                 urgentPopped.remove(shade.key)
-                if (isNew && !shade.isOngoing) _newNotifications.tryEmit(shade)
+                if (isNew && (!shade.isOngoing || promoted)) _newNotifications.tryEmit(shade)
             }
         }
     }

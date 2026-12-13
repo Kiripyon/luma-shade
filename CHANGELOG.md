@@ -5,6 +5,17 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.7] — 2026-12-13
+
+### Changed
+- **Live Updates pop up.** Android 16 order-tracking / ride notifications ("promoted ongoing"
+  or ProgressStyle) now pop up once when they first appear, instead of being skipped like
+  other ongoing notifications.
+
+### Diagnostics
+- Each received notification records its type (template, ongoing/promoted, custom layout,
+  has title/text) — never app names or content — to track down notifications that don't show.
+
 ## [1.3.2-beta.6] — 2026-12-13
 
 ### Changed

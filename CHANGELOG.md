@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.11] — 2026-12-13
+
+### Fixed
+- **Wallet tile** opens your default tap-to-pay app (Google Wallet / Samsung Wallet) instead
+  of the main Settings screen.
+- **Tiles that open a screen close the shade** (Wallet, Internet/Bluetooth/NFC panels,
+  settings shortcuts) — the screen used to open hidden behind the shade.
+
 ## [1.3.1-beta.10] — 2026-12-13
 
 ### Fixed

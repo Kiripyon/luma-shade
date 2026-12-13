@@ -368,6 +368,12 @@ class ShadeViewModel(
         viewModelScope.launch { settings.unhideChannel("$pkg/$channelId") }
     }
 
+    init {
+        // A tile that opens a screen (Wallet, settings panels, …) closes the shade so the
+        // screen isn't hidden behind it.
+        tileToggler.onActivityLaunched = { viewModelScope.launch { close() } }
+    }
+
     fun toggleTile(tile: TileDefinition) {
         viewModelScope.launch { tileToggler.toggle(tile) }
     }

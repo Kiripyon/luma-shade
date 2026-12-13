@@ -35,7 +35,7 @@ class TileToggler(
         val newState = !tile.isActive
 
         // Optimistically update visual state immediately so touch feels instant
-        tileRepo?.setTileActiveOptimistic(tile.id, newState)
+        if (id != "wallet") tileRepo?.setTileActiveOptimistic(tile.id, newState)
 
         try {
             when {
@@ -114,7 +114,7 @@ class TileToggler(
                     } else {
                         val intent = Intent(Intent.ACTION_POWER_USAGE_SUMMARY)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        try { context.startActivity(intent) } catch (_: Exception) { openSettings(tile) }
+                        try { launch(intent) } catch (_: Exception) { openSettings(tile) }
                     }
                     tileRepo?.reload()
                 }
@@ -140,7 +140,7 @@ class TileToggler(
                         try {
                             val panelIntent = Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)
                                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            context.startActivity(panelIntent)
+                            launch(panelIntent)
                         } catch (_: Exception) {
                             openSettings(tile)
                         }
@@ -155,7 +155,7 @@ class TileToggler(
                         try {
                             val panelIntent = Intent(Settings.Panel.ACTION_NFC)
                                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            context.startActivity(panelIntent)
+                            launch(panelIntent)
                         } catch (_: Exception) {
                             openSettings(tile)
                         }
@@ -167,7 +167,7 @@ class TileToggler(
                     try {
                         val panelIntent = Intent(Settings.Panel.ACTION_VOLUME)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        context.startActivity(panelIntent)
+                        launch(panelIntent)
                     } catch (_: Exception) {
                         openSettings(tile)
                     }
@@ -181,7 +181,7 @@ class TileToggler(
                         try {
                             val intent = Intent(android.bluetooth.BluetoothAdapter.ACTION_REQUEST_ENABLE)
                                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            context.startActivity(intent)
+                            launch(intent)
                         } catch (_: Exception) {
                             openSettings(tile)
                         }
@@ -198,7 +198,7 @@ class TileToggler(
                         try {
                             val panelIntent = Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)
                                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            context.startActivity(panelIntent)
+                            launch(panelIntent)
                         } catch (_: Exception) {
                             openSettings(tile)
                         }
@@ -213,7 +213,7 @@ class TileToggler(
                         try {
                             val tetherIntent = Intent("android.settings.TETHER_SETTINGS")
                                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            context.startActivity(tetherIntent)
+                            launch(tetherIntent)
                         } catch (_: Exception) {
                             openSettings(tile)
                         }
@@ -313,6 +313,8 @@ class TileToggler(
                     togglePrivileged(tile)
                 }
 
+                tile.id.equals("wallet", ignoreCase = true) -> openWallet(tile)
+
                 else -> openSettings(tile)
             }
         } finally {
@@ -328,7 +330,7 @@ class TileToggler(
                 data = android.net.Uri.parse("package:${context.packageName}")
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
-            context.startActivity(intent)
+            launch(intent)
         } catch (_: Exception) {
             openSettings(tile)
         }
@@ -437,6 +439,51 @@ class TileToggler(
         }
     }
 
+    /**
+     * Set by the shade: called whenever a tile opens a screen, so the shade closes instead of
+     * covering what was just opened.
+     */
+    @Volatile
+    var onActivityLaunched: (() -> Unit)? = null
+
+    /** Starts an activity from the shade (background-start opt-in) and closes the shade. */
+    private fun launch(intent: Intent) {
+        context.startActivity(
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            com.supershade.util.PendingIntents.launchOptions(),
+        )
+        onActivityLaunched?.invoke()
+    }
+
+    /**
+     * Wallet: open the default tap-to-pay app (Settings → Contactless payments), falling back
+     * to Google Wallet / Samsung Wallet if one is installed.
+     */
+    private fun openWallet(tile: TileDefinition) {
+        val pm = context.packageManager
+        val defaultPkg = runCatching {
+            Settings.Secure.getString(context.contentResolver, "nfc_payment_default_component")
+                ?.let { android.content.ComponentName.unflattenFromString(it)?.packageName }
+        }.getOrNull()
+        val candidates = listOfNotNull(
+            defaultPkg,
+            "com.google.android.apps.walletnfcrel",   // Google Wallet
+            "com.samsung.android.spay",                // Samsung Wallet
+        )
+        for (pkg in candidates) {
+            val intent = pm.getLaunchIntentForPackage(pkg) ?: continue
+            try {
+                launch(intent.addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED))
+                return
+            } catch (_: Exception) {}
+        }
+        try {
+            launch(Intent(Settings.ACTION_NFC_PAYMENT_SETTINGS))
+        } catch (_: Exception) {
+            openSettings(tile)
+        }
+    }
+
     private fun openSettings(tile: TileDefinition) {
         val action = tile.settingsAction ?: when (tile.id.lowercase()) {
             "location" -> Settings.ACTION_LOCATION_SOURCE_SETTINGS
@@ -447,7 +494,7 @@ class TileToggler(
             else -> Settings.ACTION_SETTINGS
         }
         try {
-            context.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            launch(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: Exception) {}
     }
 }

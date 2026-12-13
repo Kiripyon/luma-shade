@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.14] — 2026-12-13
+
+### Changed
+- **One UI notifications look like Samsung's:** separate pill-shaped cards with a gap between
+  them, a large app icon (or round contact photo), bold title with the time beside it, two
+  lines of text, thumbnail and chevron on the right. The app-name header line and the snooze
+  button are gone from the collapsed card (snooze is still on long-press).
+
 ## [1.3.1-beta.13] — 2026-12-13
 
 ### Changed

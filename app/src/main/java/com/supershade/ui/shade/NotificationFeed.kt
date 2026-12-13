@@ -743,7 +743,7 @@ fun NotificationFeed(
             state = feedListState,
             modifier = modifier.fillMaxWidth(),
             contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = if (compact) 4.dp else 6.dp, bottom = 68.dp),
-            verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 4.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else if (LocalShadeTheme.current is ShadeTheme.OneUI) 8.dp else 4.dp),
         ) {
             item(key = "feed_header_row") {
                 Row(
@@ -941,7 +941,7 @@ fun TogetherNotificationFeed(
                         stiffness = Spring.StiffnessMediumLow,
                     )
                 ),
-            verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 4.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else if (LocalShadeTheme.current is ShadeTheme.OneUI) 8.dp else 4.dp),
         ) {
             // Header row
             Row(

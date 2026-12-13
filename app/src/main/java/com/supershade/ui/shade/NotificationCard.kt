@@ -310,6 +310,7 @@ fun NotificationCard(
         val cardAlpha = if (dragProgress > 0.75f) (1f - (dragProgress - 0.75f) * 2.5f).coerceIn(0.4f, 1.0f) else 1.0f
         val cardElevation = (dragProgress * 8f).dp
         val baseThemeShape = when (shadeTheme) {
+            is ShadeTheme.OneUI -> if (!compact) RoundedCornerShape(if (expanded) 30.dp else 38.dp) else shapes.card
             is ShadeTheme.Cyberpunk -> ChamferedCornerShape(10.dp)
             is ShadeTheme.Nothing -> RoundedCornerShape(16.dp)
             is ShadeTheme.Pixel -> RoundedCornerShape(26.dp)
@@ -365,8 +366,9 @@ fun NotificationCard(
                     },
                 ),
         ) {
-            val hPadding = if (compact) 10.dp else 14.dp
-            val vPadding = if (compact) 6.dp else 12.dp
+            val oneUiPill = shadeTheme is ShadeTheme.OneUI && !compact
+            val hPadding = if (compact) 10.dp else if (oneUiPill) 16.dp else 14.dp
+            val vPadding = if (compact) 6.dp else if (oneUiPill) 13.dp else 12.dp
             val iconBoxSize = if (compact) 30.dp else 38.dp
             val iconRadius = if (compact) 8.dp else 12.dp
             val iconImgSize = if (compact) 26.dp else 34.dp
@@ -380,6 +382,25 @@ fun NotificationCard(
             }
 
             Column(modifier = Modifier.padding(horizontal = hPadding, vertical = vPadding)) {
+                if (shadeTheme is ShadeTheme.OneUI && !compact) {
+                    // One UI 8 card: big app icon (or contact photo), bold title with the time
+                    // beside it, two lines of text, thumbnail + chevron on the right.
+                    OneUiNotificationRow(
+                        largeIcon = largeIconBitmap,
+                        appIcon = appIconBitmap,
+                        appName = appName,
+                        title = displayTitle,
+                        text = displayText,
+                        time = postTimeLabel,
+                        picture = if (!expanded) notification.picture?.asImageBitmap() else null,
+                        expanded = expanded,
+                        canExpand = notification.actions.isNotEmpty() || notification.picture != null || displayText.length > 50,
+                        onToggleExpand = {
+                            haptics.lightTap()
+                            expanded = !expanded
+                        },
+                    )
+                } else {
                 // One UI / Multi-Theme notification row: Left icon badge + right content column
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -769,6 +790,8 @@ fun NotificationCard(
                             }
                         }
                     }
+                }
+
                 }
 
                 // Notification progress bar (downloads, installs, etc.)
@@ -1455,5 +1478,118 @@ private fun relativeTime(postTime: Long): String {
         delta < 3_600_000L -> "${delta / 60_000}m ago"
         delta < 86_400_000L -> com.supershade.util.ClockFormat.time(java.util.Date(postTime))
         else -> com.supershade.util.ClockFormat.dayTime(java.util.Date(postTime))
+    }
+}
+
+
+@Composable
+private fun OneUiNotificationRow(
+    largeIcon: androidx.compose.ui.graphics.ImageBitmap?,
+    appIcon: androidx.compose.ui.graphics.ImageBitmap?,
+    appName: String,
+    title: String,
+    text: String,
+    time: String,
+    picture: androidx.compose.ui.graphics.ImageBitmap?,
+    expanded: Boolean,
+    canExpand: Boolean,
+    onToggleExpand: () -> Unit,
+) {
+    val chevronRotation by animateFloatAsState(
+        targetValue = if (expanded) 180f else 0f,
+        animationSpec = spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow),
+        label = "oneUiChevron",
+    )
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        // Icon: contact photo (round) or the app's own icon at full size.
+        Box(Modifier.size(50.dp), contentAlignment = Alignment.Center) {
+            when {
+                largeIcon != null -> {
+                    Image(
+                        bitmap = largeIcon,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.size(50.dp).clip(CircleShape),
+                    )
+                    if (appIcon != null) {
+                        Image(
+                            bitmap = appIcon,
+                            contentDescription = null,
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .size(20.dp)
+                                .clip(CircleShape),
+                        )
+                    }
+                }
+                appIcon != null -> Image(
+                    bitmap = appIcon,
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(50.dp),
+                )
+                else -> Box(
+                    Modifier.size(50.dp).clip(RoundedCornerShape(16.dp))
+                        .background(MaterialTheme.colorScheme.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        appName.take(1).uppercase(),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                }
+            }
+        }
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = title.ifBlank { appName },
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, fontSize = 16.sp),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = if (expanded) 2 else 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = time,
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
+                    maxLines = 1,
+                )
+            }
+            if (text.isNotBlank()) {
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.sp),
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
+                    maxLines = if (expanded) Int.MAX_VALUE else 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        if (picture != null) {
+            Image(
+                bitmap = picture,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)),
+            )
+        }
+        if (canExpand) {
+            IconButton(onClick = onToggleExpand, modifier = Modifier.size(32.dp)) {
+                Icon(
+                    imageVector = Icons.Default.KeyboardArrowDown,
+                    contentDescription = if (expanded) "Collapse notification details" else "Expand notification details",
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.size(24.dp).graphicsLayer { rotationZ = chevronRotation },
+                )
+            }
+        }
     }
 }

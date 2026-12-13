@@ -264,6 +264,8 @@ fun ShadeRoot(
     // The shade stays composed between openings (1.1+), so scroll positions would persist.
     // Every opening should start at the top (tiles + brightness first), like the system shade.
     val togetherScroll = rememberScrollState()
+    // Notifications expand on a downward drag only while the panel is scrolled to the top.
+    val togetherAtTop = remember(togetherScroll) { derivedStateOf { togetherScroll.value == 0 } }
     val qsPageScroll = rememberScrollState()
     LaunchedEffect(Unit) {
         var previous = motion.phase
@@ -798,6 +800,7 @@ fun ShadeRoot(
                                     },
                                     label = "togetherCategoryTransition",
                                 ) { _ ->
+                                    androidx.compose.runtime.CompositionLocalProvider(LocalFeedAtTop provides togetherAtTop) {
                                     TogetherNotificationFeed(
                                         notifications = state.visibleNotifications,
                                         onDismiss = { viewModel.dismissNotification(it) },
@@ -814,6 +817,7 @@ fun ShadeRoot(
                                         compact = state.isNotificationCompact,
                                         onReply = { note, _ -> viewModel.recordReply(note) },
                                     )
+                                    }
                                 }
                             }
                         } else {

@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.3] — 2026-12-13
+
+### Added
+- **Drag down on a notification to expand it** (full preview, actions, picture), and on a
+  collapsed group to show all of its notifications. Works when the list is scrolled to the
+  top, like Android's own shade; otherwise dragging down still scrolls the list.
+
 ## [1.3.1-beta.2] — 2026-12-13
 
 ### Fixed

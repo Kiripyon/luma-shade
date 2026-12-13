@@ -163,13 +163,20 @@ fun NotificationCard(
     }
 
     val swipeState = rememberFluidSwipeState(key = notification.key)
+    // Same rule as the chevron below.
+    val canExpandByDrag = notification.actions.isNotEmpty() || notification.picture != null || displayText.length > 50
 
     FluidSwipeToDismiss(
         state = swipeState,
         onDismissed = { onDismiss() },
         enableStartToEnd = notification.isClearable,
         enableEndToStart = notification.isClearable,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .pullDownToExpand(enabled = canExpandByDrag && !expanded) {
+                haptics.lightTap()
+                expanded = true
+            },
         backgroundContent = {
             val isSwiping = !swipeState.isAtRest
             if (!isSwiping) return@FluidSwipeToDismiss

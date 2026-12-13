@@ -135,7 +135,13 @@ fun GroupedNotificationCard(
     FluidSwipeToDismiss(
         state = swipeState,
         onDismissed = { onDismissGroup() },
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            // Drag down on a collapsed group to show every notification in it.
+            .pullDownToExpand(enabled = !expanded) {
+                haptics.lightTap()
+                expanded = true
+            },
         backgroundContent = {
             val isSwiping = !swipeState.isAtRest
             if (!isSwiping) return@FluidSwipeToDismiss

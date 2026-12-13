@@ -732,7 +732,15 @@ fun NotificationFeed(
             filteredNotifications.filter { it.isClearable && it.key !in pinnedKeys }
         }
 
+        val feedListState = androidx.compose.foundation.lazy.rememberLazyListState()
+        val feedAtTop = androidx.compose.runtime.remember(feedListState) {
+            androidx.compose.runtime.derivedStateOf {
+                feedListState.firstVisibleItemIndex == 0 && feedListState.firstVisibleItemScrollOffset == 0
+            }
+        }
+        androidx.compose.runtime.CompositionLocalProvider(LocalFeedAtTop provides feedAtTop) {
         LazyColumn(
+            state = feedListState,
             modifier = modifier.fillMaxWidth(),
             contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = if (compact) 4.dp else 6.dp, bottom = 68.dp),
             verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 4.dp),
@@ -862,6 +870,7 @@ fun NotificationFeed(
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
+        } // LocalFeedAtTop
     }
 }
 

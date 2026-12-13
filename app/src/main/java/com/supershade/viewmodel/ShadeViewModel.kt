@@ -1013,7 +1013,9 @@ class ShadeViewModel(
         hideOngoing: Boolean = _state.value.hideOngoingNotifications,
         hideSilent: Boolean = _state.value.hideSilentNotifications,
     ): List<com.supershade.domain.notification.model.ShadeNotification> {
+        // Music players appear as the media card, not as a second notification (as on Android).
         val byOngoing = (if (hideOngoing) notifications.filter { !it.isOngoing } else notifications)
+            .filter { !it.isMediaStyle }
             .let { list -> if (hideSilent) list.filter { it.category != ShadeCategory.Silent } else list }
         val byCategory = if (category == ShadeCategory.All) byOngoing
             else byOngoing.filter { it.category == category }

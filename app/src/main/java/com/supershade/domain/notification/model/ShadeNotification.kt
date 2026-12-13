@@ -36,6 +36,8 @@ data class ShadeNotification(
     val customView: android.widget.RemoteViews? = null,
     /** The longer text apps provide for the expanded view (BigTextStyle / InboxStyle). */
     val bigText: String = "",
+    /** A media player's notification (MediaStyle / media session) — shown as the player card. */
+    val isMediaStyle: Boolean = false,
 )
 
 data class NotificationAction(
@@ -137,6 +139,8 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         otpCode = com.supershade.domain.notification.OtpDetector.extractOtp(rawTitle, rawText, rawSubText),
         isVipAlert = com.supershade.domain.notification.OtpDetector.isVipAlert(rawTitle, rawText, rawSubText),
         customView = customLayout,
+        isMediaStyle = extras.containsKey(Notification.EXTRA_MEDIA_SESSION) ||
+            extras.getString(Notification.EXTRA_TEMPLATE)?.endsWith("MediaStyle") == true,
         bigText = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
             ?: extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.joinToString("\n")
             ?: "").trim(),

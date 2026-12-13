@@ -556,32 +556,27 @@ fun OneUi9MediaCard(
     val haptics = LocalSuperHaptics.current ?: remember(context) { SuperHaptics(context) }
 
     val fallbackColor = MaterialTheme.colorScheme.surfaceVariant
+    // Colours from the album art. Black-and-white art has no vibrant swatches: fall back to
+    // the theme colour / white instead (the old fallback passed Color.value.toInt(), a mangled
+    // packed value, which came out as a random — often transparent — accent).
     val dominantColor by produceState(initialValue = fallbackColor, key1 = media.albumArt) {
-        value = if (media.albumArt == null) {
-            fallbackColor
-        } else {
+        value = media.albumArt?.let { art ->
             withContext(Dispatchers.IO) {
-                val palette = Palette.from(media.albumArt).generate()
-                val argb = palette.getDarkVibrantColor(
-                    palette.getVibrantColor(
-                        palette.getMutedColor(fallbackColor.value.toInt())
-                    )
-                )
-                Color(argb)
+                val palette = Palette.from(art).generate()
+                (palette.darkVibrantSwatch ?: palette.vibrantSwatch ?: palette.mutedSwatch
+                    ?: palette.darkMutedSwatch ?: palette.dominantSwatch)?.rgb?.let { Color(it) }
             }
-        }
+        } ?: fallbackColor
     }
 
-    val lightAccent by produceState(initialValue = fallbackColor, key1 = media.albumArt) {
-        value = if (media.albumArt == null) {
-            fallbackColor
-        } else {
+    val lightAccent by produceState<Color?>(initialValue = null, key1 = media.albumArt) {
+        value = media.albumArt?.let { art ->
             withContext(Dispatchers.IO) {
-                val palette = Palette.from(media.albumArt).generate()
-                val argb = palette.getLightVibrantColor(
-                    palette.getVibrantColor(fallbackColor.value.toInt())
-                )
-                Color(argb)
+                val palette = Palette.from(art).generate()
+                (palette.lightVibrantSwatch ?: palette.vibrantSwatch ?: palette.lightMutedSwatch)
+                    ?.rgb?.let { Color(it) }
+                    // Too dark to read as a button/progress colour on the dark card: use white.
+                    ?.takeIf { androidx.core.graphics.ColorUtils.calculateLuminance(it.toArgbCompat()) > 0.25 }
             }
         }
     }
@@ -598,7 +593,7 @@ fun OneUi9MediaCard(
         label = "MediaBg",
     )
     val animatedAccent by animateColorAsState(
-        targetValue = if (lightAccent == fallbackColor) Color.White else lightAccent,
+        targetValue = lightAccent ?: Color.White,
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "MediaAccent",
     )
@@ -2203,3 +2198,8 @@ fun WavySeekTrack(
             androidx.compose.ui.geometry.Offset(px, cy + th / 2f), sw * 1.1f, androidx.compose.ui.graphics.StrokeCap.Round)
     }
 }
+
+
+private fun Color.toArgbCompat(): Int = android.graphics.Color.argb(
+    (alpha * 255).toInt(), (red * 255).toInt(), (green * 255).toInt(), (blue * 255).toInt(),
+)

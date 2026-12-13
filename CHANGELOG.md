@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.14] — 2026-12-13
+
+### Fixed
+- **Media player lost its play button and progress colour** with black-and-white album art:
+  the colour fallback used a mangled value (often transparent). It now falls back to white.
+- **Music players no longer also appear as a notification** in the list (the player card
+  shows them, as on Android) — they used to be hidden only when "Hide Sticky" was on.
+
 ## [1.3.2-beta.13] — 2026-12-13
 
 ### Fixed

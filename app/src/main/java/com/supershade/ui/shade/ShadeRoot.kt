@@ -448,12 +448,29 @@ fun ShadeRoot(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.TopCenter,
                 ) {
+                    // Each backdrop style lets a different amount of the window blur show through
+                    // (it used to be the same ~78% grey for every style, hiding the blur). If the
+                    // system has window blur off (Battery Saver, accessibility), stay readable.
+                    val blurAvailable = remember(motion.phase) {
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && runCatching {
+                            context.getSystemService(android.view.WindowManager::class.java)?.isCrossWindowBlurEnabled == true
+                        }.getOrDefault(false)
+                    }
+                    val panelAlpha = when {
+                        backdropTheme == BackdropTheme.OPAQUE || opacity >= 0.99f -> 1f
+                        !blurAvailable -> opacity.coerceAtLeast(0.85f)
+                        backdropTheme == BackdropTheme.BLURRY -> opacity * 0.42f
+                        backdropTheme == BackdropTheme.LIQUID_GLASS -> opacity * 0.50f
+                        backdropTheme == BackdropTheme.FROSTED_GLASS -> opacity * 0.66f
+                        backdropTheme == BackdropTheme.TRANSPARENT -> opacity * 0.30f
+                        else -> opacity
+                    }
                     val glassBackdrop = when {
-                        opacity >= 0.99f -> {
+                        panelAlpha >= 0.99f -> {
                             if (isAmoled) Color(0xFF000000) else MaterialTheme.colorScheme.surface
                         }
-                        isAmoled -> Color(0xFF05070A).copy(alpha = opacity)
-                        else -> MaterialTheme.colorScheme.surface.copy(alpha = opacity)
+                        isAmoled -> Color(0xFF05070A).copy(alpha = panelAlpha)
+                        else -> MaterialTheme.colorScheme.surface.copy(alpha = panelAlpha)
                     }
                     val isTogether = state.splitGestureMode.isTogether
                     val isCombined = isTogether ||
@@ -887,6 +904,9 @@ fun ShadeRoot(
                                 }
                                 }
                                 }
+                                // With the notifications hidden, keep the last cards clear of the
+                                // bottom handle and navigation bar.
+                                if (hideFeedForQs) Spacer(Modifier.height(96.dp))
                             }
                         } else {
 

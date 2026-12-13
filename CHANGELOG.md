@@ -5,6 +5,19 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.10] — 2026-12-13
+
+### Fixed
+- **Backdrop styles now look different.** The panel was ~78% solid grey for every style, so
+  the window blur barely showed. Blurry, Liquid Glass, Frosted and Transparent now let
+  progressively different amounts of the blur through (Opaque stays solid); if Android has
+  window blur off (e.g. Battery Saver), the panel stays readable.
+- **Screen cast / Modes cards no longer cut off** at the bottom of full Quick Settings, and
+  are slightly smaller.
+
+### Changed
+- **Torch tile uses a torch icon** (on and off versions) instead of a lightning bolt.
+
 ## [1.3.2-beta.9] — 2026-12-13
 
 ### Changed

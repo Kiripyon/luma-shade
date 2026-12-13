@@ -227,7 +227,7 @@ fun OneUIDeviceControlRow(
                 (nm?.currentInterruptionFilter ?: android.app.NotificationManager.INTERRUPTION_FILTER_ALL) !=
                     android.app.NotificationManager.INTERRUPTION_FILTER_ALL
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(6.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -282,18 +282,18 @@ private fun OneUIBigCard(
         shape = RoundedCornerShape(36.dp),
         color = scheme.surfaceContainer.copy(alpha = 0.55f),
         border = getCardBorder(alpha = 0.30f),
-        modifier = modifier.height(72.dp),
+        modifier = modifier.height(62.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                Modifier.size(48.dp).clip(CircleShape)
+                Modifier.size(42.dp).clip(CircleShape)
                     .background(if (active) scheme.primary else scheme.onSurface.copy(alpha = 0.85f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(icon, null, tint = if (active) scheme.onPrimary else scheme.surface, modifier = Modifier.size(24.dp))
+                Icon(icon, null, tint = if (active) scheme.onPrimary else scheme.surface, modifier = Modifier.size(22.dp))
             }
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {

@@ -58,6 +58,8 @@ import androidx.compose.material.icons.filled.DataUsage
 import androidx.compose.material.icons.filled.DesktopWindows
 import androidx.compose.material.icons.filled.DoNotDisturb
 import androidx.compose.material.icons.filled.FlashOn
+import androidx.compose.material.icons.filled.FlashlightOn
+import androidx.compose.material.icons.filled.FlashlightOff
 import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.Hearing
 import androidx.compose.material.icons.filled.LocationOn
@@ -520,7 +522,7 @@ fun tileIcon(id: String, isActive: Boolean, subtitle: String?): ImageVector {
         key.contains("dnd") || key.contains("disturb")   -> Icons.Default.DoNotDisturb
         key.contains("rotation") || key.contains("rotate") -> Icons.Default.ScreenRotation
         key.contains("dark") || key.contains("night") || key.contains("uimode") -> Icons.Default.DarkMode
-        key.contains("flash") || key.contains("torch")   -> Icons.Default.FlashOn
+        key.contains("flash") || key.contains("torch")   -> if (isActive) Icons.Default.FlashlightOn else Icons.Default.FlashlightOff
         key.contains("location") || key.contains("gps")  -> Icons.Default.LocationOn
         key.contains("nfc")                             -> Icons.Default.Nfc
         key.contains("sync")                            -> Icons.Default.Sync

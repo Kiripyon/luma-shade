@@ -773,7 +773,11 @@ class ShadeViewModel(
 
     fun launchNotification(notification: com.supershade.domain.notification.model.ShadeNotification) {
         notificationRepo.recordLaunch(notification)
-        com.supershade.util.PendingIntents.openNotification(context, notification.contentIntent, notification.packageName)
+        // Diagnostics: no package name or content, only whether the open was accepted.
+        com.supershade.diagnostics.ShadeDiagnostics.event("notif_tap",
+            "has_intent=${notification.contentIntent != null}")
+        val ok = com.supershade.util.PendingIntents.openNotification(context, notification.contentIntent, notification.packageName)
+        com.supershade.diagnostics.ShadeDiagnostics.event("notif_open", if (ok) "sent" else "failed")
         close()
     }
 

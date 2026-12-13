@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.6] — 2026-12-13
+
+### Diagnostics
+- Notification taps are recorded in the diagnostics report (whether the open was sent or
+  refused — no app names or notification content), to track down taps not opening apps.
+
 ## [1.3.1-beta.5] — 2026-12-13
 
 ### Changed

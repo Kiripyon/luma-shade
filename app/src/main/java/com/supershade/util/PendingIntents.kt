@@ -50,9 +50,11 @@ object PendingIntents {
             true
         } catch (e: PendingIntent.CanceledException) {
             Log.w(TAG, "$what for ${pendingIntent.creatorPackage} was cancelled", e)
+            com.supershade.diagnostics.ShadeDiagnostics.event("pi_error", "$what cancelled")
             false
         } catch (e: Exception) {
             Log.w(TAG, "$what for ${pendingIntent.creatorPackage} failed", e)
+            com.supershade.diagnostics.ShadeDiagnostics.event("pi_error", "$what ${e.javaClass.simpleName}")
             false
         }
     }

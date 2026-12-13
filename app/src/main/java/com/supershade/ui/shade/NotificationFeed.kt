@@ -317,7 +317,7 @@ fun FeedSectionHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = 2.dp),
+            .padding(horizontal = 18.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -439,9 +439,10 @@ fun FeedSectionHeader(
                         ),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
+                    // Same readable pair as an "on" tile / Clear all (was light-on-light).
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+                        color = MaterialTheme.colorScheme.primary,
                     ) {
                         Text(
                             text = "$totalCount",
@@ -449,7 +450,7 @@ fun FeedSectionHeader(
                                 fontWeight = FontWeight.SemiBold,
                                 fontSize = 11.sp,
                             ),
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            color = MaterialTheme.colorScheme.onPrimary,
                             modifier = Modifier.padding(horizontal = 7.dp, vertical = 1.5.dp),
                         )
                     }

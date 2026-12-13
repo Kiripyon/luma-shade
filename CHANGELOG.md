@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.15] — 2026-12-13
+
+### Fixed
+- **Section headers ("Silent 2", "Pinned") readable:** the count badge was light text on a
+  light pill; it now uses the same colours as Clear all, and the header lines up with the
+  notification count row instead of touching the screen edge.
+
 ## [1.3.2-beta.14] — 2026-12-13
 
 ### Fixed

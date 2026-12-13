@@ -906,7 +906,7 @@ fun ShadeRoot(
                                 }
                                 // With the notifications hidden, keep the last cards clear of the
                                 // bottom handle and navigation bar.
-                                if (hideFeedForQs) Spacer(Modifier.height(96.dp))
+                                if (hideFeedForQs) androidx.compose.foundation.layout.Spacer(Modifier.height(96.dp))
                             }
                         } else {
 

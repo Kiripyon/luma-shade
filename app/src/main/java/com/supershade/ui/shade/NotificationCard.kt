@@ -400,6 +400,7 @@ fun NotificationCard(
                             expanded = !expanded
                         },
                         compact = compact,
+                        customView = notification.customView,
                     )
                 } else {
                 // One UI / Multi-Theme notification row: Left icon badge + right content column
@@ -1496,6 +1497,7 @@ private fun OneUiNotificationRow(
     canExpand: Boolean,
     onToggleExpand: () -> Unit,
     compact: Boolean = false,
+    customView: android.widget.RemoteViews? = null,
 ) {
     val iconSize = if (compact) 42.dp else 50.dp
     val chevronRotation by animateFloatAsState(
@@ -1548,6 +1550,23 @@ private fun OneUiNotificationRow(
                 }
             }
         }
+        if (customView != null) {
+            // The app draws its own content (no title/text): show its layout as-is.
+            Box(Modifier.weight(1f)) {
+                androidx.compose.ui.viewinterop.AndroidView(
+                    factory = { ctx ->
+                        android.widget.FrameLayout(ctx).apply {
+                            runCatching { addView(customView.apply(ctx, this)) }
+                        }
+                    },
+                    update = { frame ->
+                        frame.removeAllViews()
+                        runCatching { frame.addView(customView.apply(frame.context, frame)) }
+                    },
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 160.dp),
+                )
+            }
+        } else
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

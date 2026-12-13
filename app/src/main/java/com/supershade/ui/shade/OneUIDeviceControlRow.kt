@@ -12,6 +12,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -29,7 +30,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.outlined.Cast
 import androidx.compose.material.icons.outlined.Devices
+import androidx.compose.material.icons.outlined.DoNotDisturbOn
 import androidx.compose.material.icons.outlined.Speaker
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -214,6 +217,109 @@ fun OneUIDeviceControlRow(
                 },
             )
         }
+
+        // Full Quick Settings: big cards like One UI's Smart View / Modes. On Samsung they
+        // open Smart View and Modes & Routines; elsewhere Screen cast and Modes.
+        if (isExpanded && !isEditing) {
+            val isSamsung = remember { android.os.Build.MANUFACTURER.equals("samsung", ignoreCase = true) }
+            val dndOn = remember(isExpanded) {
+                val nm = context.getSystemService(android.app.NotificationManager::class.java)
+                (nm?.currentInterruptionFilter ?: android.app.NotificationManager.INTERRUPTION_FILTER_ALL) !=
+                    android.app.NotificationManager.INTERRUPTION_FILTER_ALL
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OneUIBigCard(
+                    icon = Icons.Outlined.Cast,
+                    label = if (isSamsung) "Smart View" else "Screen cast",
+                    subtitle = "Mirror screen",
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        haptics.lightTap()
+                        val launched = isSamsung && launchApp(context, "com.samsung.android.smartmirroring")
+                        if (!launched) startFirst(context, Intent(Settings.ACTION_CAST_SETTINGS))
+                        onDismissShade()
+                    },
+                )
+                OneUIBigCard(
+                    icon = Icons.Outlined.DoNotDisturbOn,
+                    label = "Modes",
+                    subtitle = if (dndOn) "Do Not Disturb on" else null,
+                    active = dndOn,
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        haptics.lightTap()
+                        val launched = isSamsung && launchApp(context, "com.samsung.android.app.routines")
+                        if (!launched) startFirst(
+                            context,
+                            Intent("android.settings.AUTOMATIC_ZEN_RULE_SETTINGS"),
+                            Intent(Settings.ACTION_ZEN_MODE_PRIORITY_SETTINGS),
+                            Intent(Settings.ACTION_SOUND_SETTINGS),
+                        )
+                        onDismissShade()
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun OneUIBigCard(
+    icon: ImageVector,
+    label: String,
+    subtitle: String?,
+    modifier: Modifier = Modifier,
+    active: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(36.dp),
+        color = scheme.surfaceContainer.copy(alpha = 0.55f),
+        border = getCardBorder(alpha = 0.30f),
+        modifier = modifier.height(72.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier.size(48.dp).clip(CircleShape)
+                    .background(if (active) scheme.primary else scheme.onSurface.copy(alpha = 0.85f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(icon, null, tint = if (active) scheme.onPrimary else scheme.surface, modifier = Modifier.size(24.dp))
+            }
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f)) {
+                Text(label, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp),
+                    color = scheme.onSurface, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                if (subtitle != null) {
+                    Text(subtitle, style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp),
+                        color = scheme.onSurfaceVariant, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                }
+            }
+        }
+    }
+}
+
+private fun launchApp(context: Context, pkg: String): Boolean {
+    val intent = context.packageManager.getLaunchIntentForPackage(pkg) ?: return false
+    return runCatching {
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), com.supershade.util.PendingIntents.launchOptions())
+    }.isSuccess
+}
+
+private fun startFirst(context: Context, vararg intents: Intent) {
+    for (i in intents) {
+        if (runCatching {
+                context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), com.supershade.util.PendingIntents.launchOptions())
+            }.isSuccess) return
     }
 }
 

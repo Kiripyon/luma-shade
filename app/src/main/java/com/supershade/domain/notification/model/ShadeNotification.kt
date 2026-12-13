@@ -32,6 +32,8 @@ data class ShadeNotification(
     val isVipAlert: Boolean = false,
     /** Timer/alarm going off, incoming call or full-screen alert: pops up and stays until acted on. */
     val isUrgent: Boolean = false,
+    /** The app's own layout, shown when it gives no title/text (custom-view notifications). */
+    val customView: android.widget.RemoteViews? = null,
 )
 
 data class NotificationAction(
@@ -59,7 +61,16 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
 
     val conversationTitle = extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE)?.toString()
     val progress = extras.getInt(Notification.EXTRA_PROGRESS, 0)
-    val progressMax = extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0)
+    // Android 16 Live Updates (ProgressStyle: delivery / rideshare) have no EXTRA_PROGRESS_MAX;
+    // the bar's length is the sum of its segments (100 when none are given).
+    val progressSegments = runCatching {
+        @Suppress("DEPRECATION")
+        (extras.get("android.progressSegments") as? java.util.ArrayList<*>)?.filterIsInstance<android.os.Bundle>()
+    }.getOrNull()
+    val isProgressStyle = progressSegments != null || extras.containsKey("android.progressPoints") ||
+        extras.getString(Notification.EXTRA_TEMPLATE)?.endsWith("ProgressStyle") == true
+    val progressMax = extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0).takeIf { it > 0 }
+        ?: if (isProgressStyle) (progressSegments?.sumOf { it.getInt("length", 0) }?.takeIf { it > 0 } ?: 100) else 0
     val isProgressIndeterminate = extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false)
 
     // BigPictureStyle image — scale down to cap memory at ~512px wide
@@ -120,6 +131,9 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         isOngoing = (notification.flags and Notification.FLAG_ONGOING_EVENT != 0) || !isClearable,
         otpCode = com.supershade.domain.notification.OtpDetector.extractOtp(rawTitle, rawText, rawSubText),
         isVipAlert = com.supershade.domain.notification.OtpDetector.isVipAlert(rawTitle, rawText, rawSubText),
+        @Suppress("DEPRECATION")
+        customView = if (rawTitle.isBlank() && rawText.isBlank())
+            (notification.contentView ?: notification.bigContentView) else null,
         isUrgent = notification.fullScreenIntent != null ||
             notification.category == Notification.CATEGORY_CALL ||
             (notification.category == Notification.CATEGORY_ALARM &&

@@ -138,7 +138,28 @@ class TileRepository(
         scope.launch { updateActiveStates() }
     }
 
-    private fun updateActiveStates() {
+    /**
+     * Wi-Fi network name. Android only gives apps the SSID with location permission, which
+     * Luma doesn't ask for; with Shizuku, `cmd wifi status` reports it instead.
+     */
+    @Volatile private var shellSsid: String? = null
+
+    private suspend fun refreshShellSsid() {
+        val wm = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? android.net.wifi.WifiManager
+        if (wm?.isWifiEnabled != true || !governor.canRunPrivileged) {
+            shellSsid = null
+            return
+        }
+        shellSsid = try {
+            val out = governor.runShellOutput("cmd", "wifi", "status")
+            // e.g.  Wifi is connected to "Lan Before Time"
+            Regex("connected to \"(.+?)\"").find(out)?.groupValues?.get(1)
+                ?: Regex("SSID: \"(.+?)\"").find(out)?.groupValues?.get(1)
+        } catch (_: Exception) { null }
+    }
+
+    private suspend fun updateActiveStates() {
+        refreshShellSsid()
         _tiles.value = _tiles.value.map { tile ->
             tile.copy(
                 isActive = queryTileActiveState(tile.id),
@@ -266,7 +287,11 @@ class TileRepository(
                     if (wm?.isWifiEnabled != true) return null
                     @Suppress("DEPRECATION")
                     val raw = wm.connectionInfo?.ssid?.trim('"')
-                    if (!raw.isNullOrBlank() && raw != "<unknown ssid>") raw else "Connected"
+                    when {
+                        !raw.isNullOrBlank() && raw != "<unknown ssid>" -> raw
+                        !shellSsid.isNullOrBlank() -> shellSsid
+                        else -> "Connected"
+                    }
                 }
                 key.contains("bt") || key.contains("bluetooth") -> {
                     val bm = context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager

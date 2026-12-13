@@ -5,6 +5,17 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.2] — 2026-12-13
+
+### Added
+- **Wi-Fi card shows the network name** instead of "Connected" (read via Shizuku — no
+  location permission needed).
+- **Full Quick Settings: Screen cast and Modes cards** (Smart View / Modes & Routines on
+  Samsung), like One UI's big cards.
+- **Delivery / rideshare notifications:** Android 16 Live Updates (segmented progress, e.g.
+  Uber Eats order tracking) now show their progress bar, and notifications that only provide
+  their own custom layout are shown with that layout instead of being blank or dropped.
+
 ## [1.3.2-beta.1] — 2026-12-13
 
 ### Changed

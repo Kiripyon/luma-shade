@@ -230,7 +230,7 @@ class NotificationRepository(
         // Notifications with only a custom layout (the Clock app's ringing timer/alarm, many
         // call screens) have no title or text. Keep them when they matter — urgent or with
         // buttons — and give them a readable title; drop only truly empty ones.
-        if (shade.title.isBlank() && shade.text.isBlank() && !shade.isUrgent && shade.actions.isEmpty()) {
+        if (shade.title.isBlank() && shade.text.isBlank() && !shade.isUrgent && shade.actions.isEmpty() && shade.customView == null) {
             com.supershade.diagnostics.ShadeDiagnostics.event("notif_dropped", "empty")
             return
         }

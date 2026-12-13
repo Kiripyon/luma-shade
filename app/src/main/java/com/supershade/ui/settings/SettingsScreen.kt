@@ -68,6 +68,10 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.ScreenLockPortrait
 import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.SwipeDown
 import androidx.compose.material.icons.filled.TouchApp
@@ -104,6 +108,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -240,6 +245,12 @@ fun SettingsScreen(
 
     val shapeScheme = remember(tileShape) { ShadeShapeScheme.fromTileShape(tileShape) }
 
+    // Home grid → one page per category (back returns to the grid).
+    val settingsPage = androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    androidx.activity.compose.BackHandler(enabled = settingsPage.value != null) { settingsPage.value = null }
+    val pageScroll = rememberScrollState()
+    LaunchedEffect(settingsPage.value) { pageScroll.scrollTo(0) }
+
     CompositionLocalProvider(
         LocalBackdropTheme provides backdropTheme,
         LocalCardBorderWidth provides cardBorderWidth,
@@ -248,207 +259,30 @@ fun SettingsScreen(
         Column(
             modifier = modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(pageScroll)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
 
-        // =======================================================================
-        // 1. HERO HEADER CARD
-        // =======================================================================
-        Surface(
-            shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(56.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primaryContainer),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_notification_shade),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(32.dp),
-                        )
-                    }
-
-                    Column(modifier = Modifier.weight(1f)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Text(
-                                text = "Luma Shade",
-                                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
-                            )
-                            Surface(
-                                shape = RoundedCornerShape(50),
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            ) {
-                                Text(
-                                    text = "v$appVersion",
-                                    style = MaterialTheme.typography.labelSmall.copy(
-                                        fontWeight = FontWeight.SemiBold,
-                                        fontSize = 11.sp,
-                                    ),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                                )
-                            }
-                        }
-                        Spacer(Modifier.height(2.dp))
-                        Text(
-                            text = "Intelligent System Shade & Control Center",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-
-                // Live Active Badge
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = when {
-                        !allEssentialGranted -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f)
-                        shadeActive -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
-                        else -> MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.7f)
-                    },
-                    border = BorderStroke(
-                        width = 1.dp,
-                        color = when {
-                            !allEssentialGranted -> MaterialTheme.colorScheme.error.copy(alpha = 0.3f)
-                            shadeActive -> MaterialTheme.colorScheme.primary.copy(alpha = 0.3f)
-                            else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f)
-                        },
-                    ),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(10.dp)
-                                .clip(CircleShape)
-                                .background(
-                                    when {
-                                        !allEssentialGranted -> MaterialTheme.colorScheme.error
-                                        shadeActive -> MaterialTheme.colorScheme.primary
-                                        else -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
-                                    }
-                                ),
-                        )
-                        Text(
-                            text = when {
-                                !allEssentialGranted -> "Setup required — permissions needed to activate"
-                                shadeActive -> "Active • Swipe down from status bar to open"
-                                else -> "Disabled • Native system shade currently active"
-                            },
-                            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
-                            color = when {
-                                !allEssentialGranted -> MaterialTheme.colorScheme.error
-                                shadeActive -> MaterialTheme.colorScheme.primary
-                                else -> MaterialTheme.colorScheme.onSurfaceVariant
-                            },
-                        )
-                    }
-                }
-
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
-
-                // Master Toggle Switch
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable {
-                            if (!allEssentialGranted) {
-                                haptics?.sliderBoundary()
-                                android.widget.Toast.makeText(
-                                    context,
-                                    "Please grant Notification Access and Display Over Other Apps first",
-                                    android.widget.Toast.LENGTH_SHORT,
-                                ).show()
-                            } else {
-                                val next = !(shadeActive && allEssentialGranted)
-                                if (next) haptics?.tileToggleOn() else haptics?.tileToggleOff()
-                                onToggleShade(next)
-                            }
-                        }
-                        .padding(horizontal = 4.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Enable Luma Shade",
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                        )
-                        Text(
-                            text = if (shadeActive) "Running foreground service & gesture interceptor" else "Turn on to replace system shade",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = shadeActive && allEssentialGranted,
-                        onCheckedChange = { enabled ->
-                            if (!allEssentialGranted) {
-                                haptics?.sliderBoundary()
-                                android.widget.Toast.makeText(
-                                    context,
-                                    "Please grant Notification Access and Display Over Other Apps first",
-                                    android.widget.Toast.LENGTH_SHORT,
-                                ).show()
-                            } else {
-                                if (enabled) haptics?.tileToggleOn() else haptics?.tileToggleOff()
-                                onToggleShade(enabled)
-                            }
-                        },
-                        enabled = true,
-                    )
-                }
-            }
-        }
-
-        // =======================================================================
-        // 2. QUICK ACTIONS HUB
-        // =======================================================================
-        Button(
-            onClick = onPreviewShade,
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(52.dp),
-        ) {
-            Icon(
-                imageVector = Icons.Default.TouchApp,
-                contentDescription = null,
-                modifier = Modifier.size(20.dp),
+        val page = settingsPage.value
+        if (page == null) {
+            SettingsHome(
+                appVersion = appVersion,
+                shadeActive = shadeActive,
+                allEssentialGranted = allEssentialGranted,
+                readyCount = activeServiceCount,
+                onToggleShade = onToggleShade,
+                onPreviewShade = onPreviewShade,
+                themeLabel = themeDisplayName(selectedTheme),
+                tilesSummary = "${tileColumns.count} columns · ${tileShape.label}",
+                notificationsSummary = notificationDensity.label.substringBefore(" ("),
+                gesturesSummary = splitGestureMode.label,
+                onOpen = { settingsPage.value = it },
             )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = "Open Shade",
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-            )
+        } else {
+            SettingsSubPageHeader(title = settingsPageTitle(page), onBack = { settingsPage.value = null })
         }
-
+        if (page == "system") {
         // =======================================================================
         // 3. SYSTEM INTEGRATION & PERMISSIONS HUB
         // =======================================================================
@@ -605,6 +439,8 @@ fun SettingsScreen(
             }
         }
 
+        }
+        if (page == "gestures") {
         // =======================================================================
         // 4. GESTURES & CONTROLS
         // =======================================================================
@@ -1186,6 +1022,8 @@ fun SettingsScreen(
             }
         }
 
+        }
+        if (page == "appearance") {
         // =======================================================================
         // 5. APPEARANCE & THEMING
         // =======================================================================
@@ -2522,6 +2360,8 @@ fun SettingsScreen(
             }
         }
 
+        }
+        if (page == "tiles") {
         // =======================================================================
         // 6. QUICK TILES & GRID CUSTOMIZATION
         // =======================================================================
@@ -2822,6 +2662,8 @@ fun SettingsScreen(
                 }
             }
         }
+        }
+        if (page == "notifications") {
         // =======================================================================
         // 6. NOTIFICATIONS
         // =======================================================================
@@ -3385,12 +3227,16 @@ fun SettingsScreen(
             }
         }
 
+        }
+        if (page == "motion") {
         // =======================================================================
         // PERFORMANCE & MOTION
         // =======================================================================
         PerformanceMotionSection()
         DiagnosticsSection()
 
+        }
+        if (page == "about") {
         // =======================================================================
         // 7. ABOUT & UPDATES
         // =======================================================================
@@ -3584,6 +3430,7 @@ fun SettingsScreen(
             }
         }
 
+        }
         Spacer(Modifier.height(16.dp))
     }
 }
@@ -3821,5 +3668,181 @@ private fun ColorPaletteSwatch(
             ),
             color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
         )
+    }
+}
+
+// ===========================================================================
+// HOME + CATEGORY PAGES
+// ===========================================================================
+
+internal fun themeDisplayName(theme: ShadeTheme): String = when (theme) {
+    is ShadeTheme.OneUI -> "One UI"
+    is ShadeTheme.Pixel -> "Pixel"
+    is ShadeTheme.PureMaterial -> "Material"
+    is ShadeTheme.Nothing -> "Nothing"
+    is ShadeTheme.Cyberpunk -> "Cyberpunk"
+    is ShadeTheme.Glass -> "Glass"
+}
+
+internal fun settingsPageTitle(page: String): String = when (page) {
+    "appearance" -> "Look & feel"
+    "tiles" -> "Quick tiles"
+    "notifications" -> "Notifications"
+    "gestures" -> "Gestures"
+    "motion" -> "Motion & performance"
+    "system" -> "Permissions & access"
+    "about" -> "About & updates"
+    else -> "Settings"
+}
+
+private data class SettingsCategory(
+    val page: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    val tint: Color,
+    val summary: String,
+)
+
+@Composable
+private fun SettingsHome(
+    appVersion: String,
+    shadeActive: Boolean,
+    allEssentialGranted: Boolean,
+    readyCount: Int,
+    onToggleShade: (Boolean) -> Unit,
+    onPreviewShade: () -> Unit,
+    themeLabel: String,
+    tilesSummary: String,
+    notificationsSummary: String,
+    gesturesSummary: String,
+    onOpen: (String) -> Unit,
+) {
+    val context = LocalContext.current
+    val haptics = com.supershade.haptics.LocalSuperHaptics.current
+    val scheme = MaterialTheme.colorScheme
+    val running = shadeActive && allEssentialGranted
+
+    fun toggle(next: Boolean) {
+        if (!allEssentialGranted) {
+            haptics?.sliderBoundary()
+            android.widget.Toast.makeText(
+                context, "Grant Notification access and Display over other apps first",
+                android.widget.Toast.LENGTH_SHORT,
+            ).show()
+            onOpen("system")
+        } else {
+            if (next) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+            onToggleShade(next)
+        }
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        // Title row: wordmark + version, master switch on the right.
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text("Luma", style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold))
+                    Text(" Shade", style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Light),
+                        color = scheme.primary)
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(8.dp).clip(CircleShape)
+                        .background(if (running) Color(0xFF34C759) else scheme.outline))
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        if (running) "Running · v$appVersion" else "Off · v$appVersion",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = scheme.onSurfaceVariant,
+                    )
+                }
+            }
+            Switch(checked = running, onCheckedChange = { toggle(it) })
+        }
+
+        // Primary action + setup status side by side.
+        Row(Modifier.fillMaxWidth().height(56.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Button(
+                onClick = onPreviewShade,
+                shape = RoundedCornerShape(28.dp),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+            ) {
+                Icon(Icons.Default.TouchApp, null, Modifier.size(20.dp))
+                Spacer(Modifier.width(8.dp))
+                Text("Open shade", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold))
+            }
+            val ok = readyCount >= 5
+            Surface(
+                onClick = { onOpen("system") },
+                shape = RoundedCornerShape(28.dp),
+                color = if (ok) scheme.secondaryContainer else scheme.errorContainer,
+                modifier = Modifier.fillMaxHeight(),
+            ) {
+                Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        if (ok) Icons.Default.CheckCircle else Icons.Default.Warning, null,
+                        tint = if (ok) scheme.onSecondaryContainer else scheme.onErrorContainer,
+                        modifier = Modifier.size(20.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        "$readyCount/5 ready",
+                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                        color = if (ok) scheme.onSecondaryContainer else scheme.onErrorContainer,
+                    )
+                }
+            }
+        }
+
+        val categories = listOf(
+            SettingsCategory("appearance", Icons.Default.Palette, Color(0xFFFF6B9A), themeLabel),
+            SettingsCategory("tiles", Icons.Default.GridView, Color(0xFF4F8DFF), tilesSummary),
+            SettingsCategory("notifications", Icons.Default.Notifications, Color(0xFFFF9F43), notificationsSummary),
+            SettingsCategory("gestures", Icons.Default.Swipe, Color(0xFF2ED47A), gesturesSummary),
+            SettingsCategory("motion", Icons.Default.Speed, Color(0xFFA66BFF), "Animations, haptics, diagnostics"),
+            SettingsCategory("system", Icons.Default.Security, Color(0xFF1FC8C8), "$readyCount of 5 ready"),
+            SettingsCategory("about", Icons.Default.Info, Color(0xFF9AA0A6), "Version $appVersion"),
+        )
+        categories.chunked(2).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { c -> SettingsCategoryCard(c, Modifier.weight(1f)) { haptics?.lightTap(); onOpen(c.page) } }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsCategoryCard(c: SettingsCategory, modifier: Modifier, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(26.dp),
+        color = scheme.surfaceContainerHigh,
+        modifier = modifier.height(124.dp),
+    ) {
+        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
+            Box(
+                Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(c.tint.copy(alpha = 0.18f)),
+                contentAlignment = Alignment.Center,
+            ) { Icon(c.icon, null, tint = c.tint, modifier = Modifier.size(24.dp)) }
+            Column {
+                Text(settingsPageTitle(c.page), maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
+                Text(c.summary, maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsSubPageHeader(title: String, onBack: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.material3.IconButton(onClick = onBack) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+        }
+        Spacer(Modifier.width(4.dp))
+        Text(title, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.SemiBold))
     }
 }

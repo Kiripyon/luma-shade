@@ -5,6 +5,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.6] — 2026-12-13
+
+### Changed
+- **New settings layout.** The single long scroll is replaced by a compact home screen —
+  Luma Shade wordmark with a running/off status and the master switch, an "Open shade"
+  button beside a permissions status pill, and a two-column grid of category cards (Look &
+  feel, Quick tiles, Notifications, Gestures, Motion & performance, Permissions & access,
+  About & updates) each showing its current setting. Each card opens its own page; back
+  returns to the grid. All existing settings are kept.
+
 ## [1.3.2-beta.5] — 2026-12-13
 
 ### Added

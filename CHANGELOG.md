@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.7] — 2026-12-13
+
+### Fixed
+- **Timer, alarm and incoming-call alerts pop up.** Luma's pop-ups skipped every ongoing
+  notification, so a timer going off (an ongoing update of the running-timer notification)
+  never showed — and with the system shade blocked, Android's own pop-up is hidden too.
+  Urgent alerts (full-screen alerts, calls, ringing alarms) now pop up once each.
+
 ## [1.3.1-beta.6] — 2026-12-13
 
 ### Diagnostics

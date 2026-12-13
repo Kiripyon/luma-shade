@@ -250,13 +250,31 @@ class NotificationRepository(
 
         // Only show a heads-up peek card for genuinely new, non-summary, non-ongoing notifications.
         // Updates to existing notifications or ongoing services shouldn't spam toasts.
-        if (isNew && !shade.isGroupSummary && !shade.isOngoing && shade.packageName != com.supershade.BuildConfig.APPLICATION_ID) {
-            _newNotifications.tryEmit(shade)
+        // Exception: urgent alerts — a timer or alarm going off, an incoming call. These are
+        // ongoing and are often an *update* of an existing notification (a running timer turning
+        // into "Time's up"), so they pop once per key when they become urgent.
+        val n = sbn.notification
+        val urgent = n.fullScreenIntent != null ||
+            n.category == android.app.Notification.CATEGORY_CALL ||
+            (n.category == android.app.Notification.CATEGORY_ALARM &&
+                (n.flags and android.app.Notification.FLAG_INSISTENT) != 0)
+        val isSelf = shade.packageName == com.supershade.BuildConfig.APPLICATION_ID
+        if (!isSelf && !shade.isGroupSummary) {
+            if (urgent) {
+                if (urgentPopped.add(shade.key)) _newNotifications.tryEmit(shade)
+            } else {
+                urgentPopped.remove(shade.key)
+                if (isNew && !shade.isOngoing) _newNotifications.tryEmit(shade)
+            }
         }
     }
 
+    /** Keys of urgent alerts (alarm/timer/call) that have already popped up once. */
+    private val urgentPopped = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
+
     fun onNotificationRemoved(key: String, reason: Int = 0) {
         activeSbns.remove(key)
+        urgentPopped.remove(key)
         if (_voiceRecorderNotification.value?.key == key) {
             _voiceRecorderNotification.value = null
         }

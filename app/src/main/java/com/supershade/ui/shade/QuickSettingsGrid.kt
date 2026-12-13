@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -1070,48 +1071,143 @@ private fun PhotoOneUiGrid(
                 }
             }
         }
+        // Expanded Quick Settings: drag the tile panel (or its handle) down to open every
+        // tile with its name, as on One UI; drag up — or tap the handle — to fold it back.
+        var fullGrid by remember(expanded) { mutableStateOf(false) }
+        val showAll = expanded && fullGrid
+        val handleSlop = with(androidx.compose.ui.platform.LocalDensity.current) { 36.dp.toPx() }
         Surface(shape = RoundedCornerShape(28.dp),
             color = if (expanded) scheme.surfaceContainer.copy(alpha = 0.58f) else Color.Transparent,
-            border = if (expanded) BorderStroke(1.dp, scheme.onSurface.copy(alpha = 0.20f)) else null) {
-            Column(Modifier.fillMaxWidth().padding(vertical = if (expanded) 14.dp else 2.dp),
+            border = if (expanded) BorderStroke(1.dp, scheme.onSurface.copy(alpha = 0.20f)) else null,
+            modifier = Modifier
+                .animateContentSize(spring(dampingRatio = 0.9f, stiffness = 500f))
+                .then(if (!expanded) Modifier else Modifier.pointerInput(Unit) {
+                    awaitEachGesture {
+                        val down = awaitFirstDown(requireUnconsumed = false)
+                        var dy = 0f
+                        var dx = 0f
+                        var claimed = false
+                        while (true) {
+                            val ev = awaitPointerEvent()
+                            val c = ev.changes.firstOrNull { it.id == down.id } ?: break
+                            if (!c.pressed) {
+                                if (claimed) {
+                                    if (dy > handleSlop && !fullGrid) fullGrid = true
+                                    else if (dy < -handleSlop && fullGrid) fullGrid = false
+                                }
+                                break
+                            }
+                            if (c.isConsumed && !claimed) break
+                            val d = c.position - c.previousPosition
+                            dx += d.x; dy += d.y
+                            if (!claimed && kotlin.math.abs(dy) > viewConfiguration.touchSlop &&
+                                kotlin.math.abs(dy) > kotlin.math.abs(dx)) {
+                                // Only take the drag when it changes the grid: down to open it
+                                // out, up to fold it. Otherwise the panel keeps its own gestures.
+                                claimed = (dy > 0 && !fullGrid) || (dy < 0 && fullGrid)
+                                if (!claimed) break
+                            }
+                            if (claimed) c.consume()
+                        }
+                    }
+                })) {
+            Column(Modifier.fillMaxWidth().padding(top = if (expanded) 14.dp else 2.dp, bottom = if (expanded) 6.dp else 2.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                androidx.compose.foundation.pager.HorizontalPager(
-                    state = pagerState,
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.Top,
-                ) { pageIndex ->
-                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        pages[pageIndex].chunked(columns).forEach { row ->
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                if (showAll) {
+                    // Every tile, four per row, with its name underneath.
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        remaining.chunked(4).forEach { row ->
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                                 row.forEach { tile ->
-                                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                                        Box(Modifier.size(if (expanded) 48.dp else 40.dp).clip(CircleShape)
-                                            .background(if (tile.isActive) scheme.primary else scheme.onSurface.copy(alpha = 0.23f))
-                                            .combinedClickable(onClick = { onClick(tile) },
-                                                onLongClick = onLongClick?.let { cb -> { cb(tile) } }, role = Role.Switch)
-                                            .semantics { contentDescription = tile.label; stateDescription = if (tile.isActive) "On" else "Off" },
-                                            contentAlignment = Alignment.Center) {
-                                            Icon(tileIcon(tile.id, tile.isActive, tile.subtitle), null,
-                                                tint = if (tile.isActive) scheme.onPrimary else scheme.onSurface,
-                                                modifier = Modifier.size(23.dp))
+                                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                        OneUiTileCircle(tile, 48.dp, onClick, onLongClick)
+                                        Spacer(Modifier.height(6.dp))
+                                        Text(
+                                            tile.label,
+                                            style = MaterialTheme.typography.labelMedium.copy(fontSize = 12.5.sp, lineHeight = 15.sp),
+                                            color = scheme.onSurface,
+                                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                            maxLines = 2,
+                                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                            modifier = Modifier.padding(horizontal = 2.dp),
+                                        )
+                                        tile.subtitle?.takeIf { it.isNotBlank() }?.let { sub ->
+                                            Text(sub, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                                                color = scheme.onSurfaceVariant, maxLines = 1,
+                                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                                         }
                                     }
                                 }
-                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
+                    }
+                } else {
+                    androidx.compose.foundation.pager.HorizontalPager(
+                        state = pagerState,
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.Top,
+                    ) { pageIndex ->
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            pages[pageIndex].chunked(columns).forEach { row ->
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                    row.forEach { tile ->
+                                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                                            OneUiTileCircle(tile, if (expanded) 48.dp else 40.dp, onClick, onLongClick)
+                                        }
+                                    }
+                                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                                }
+                            }
+                        }
+                    }
+                    if (pages.size > 1) {
+                        Row(Modifier.align(Alignment.CenterHorizontally), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            repeat(pages.size) { i ->
+                                val selected = i == pagerState.currentPage
+                                Box(Modifier.size(if (selected) 16.dp else 6.dp, 6.dp).clip(CircleShape)
+                                    .background(scheme.onSurface.copy(alpha = if (selected) 0.75f else 0.30f)))
                             }
                         }
                     }
                 }
-                if (pages.size > 1) {
-                    Row(Modifier.align(Alignment.CenterHorizontally), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        repeat(pages.size) { i ->
-                            val selected = i == pagerState.currentPage
-                            Box(Modifier.size(if (selected) 16.dp else 6.dp, 6.dp).clip(CircleShape)
-                                .background(scheme.onSurface.copy(alpha = if (selected) 0.75f else 0.30f)))
-                        }
+                if (expanded) {
+                    // Handle: tap to open out / fold the grid.
+                    Box(
+                        Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .clip(RoundedCornerShape(50))
+                            .clickable(onClickLabel = if (fullGrid) "Show fewer tiles" else "Show all tiles") { fullGrid = !fullGrid }
+                            .padding(horizontal = 18.dp, vertical = 8.dp),
+                    ) {
+                        Box(Modifier.size(28.dp, 4.dp).clip(RoundedCornerShape(2.dp))
+                            .background(scheme.onSurface.copy(alpha = 0.45f)))
                     }
                 }
             }
         }
+    }
+}
+
+
+@Composable
+private fun OneUiTileCircle(
+    tile: TileDefinition,
+    size: androidx.compose.ui.unit.Dp,
+    onClick: (TileDefinition) -> Unit,
+    onLongClick: ((TileDefinition) -> Unit)?,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Box(
+        Modifier.size(size).clip(CircleShape)
+            .background(if (tile.isActive) scheme.primary else scheme.onSurface.copy(alpha = 0.23f))
+            .combinedClickable(onClick = { onClick(tile) },
+                onLongClick = onLongClick?.let { cb -> { cb(tile) } }, role = Role.Switch)
+            .semantics { contentDescription = tile.label; stateDescription = if (tile.isActive) "On" else "Off" },
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(tileIcon(tile.id, tile.isActive, tile.subtitle), null,
+            tint = if (tile.isActive) scheme.onPrimary else scheme.onSurface,
+            modifier = Modifier.size(23.dp))
     }
 }

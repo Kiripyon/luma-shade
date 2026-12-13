@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.15] — 2026-12-13
+
+### Added
+- **Open out every tile, One UI style.** In expanded Quick Settings, drag the tile panel (or
+  its handle) down to see all tiles with their names, four per row; drag up or tap the handle
+  to fold it back to two rows.
+
 ## [1.3.1-beta.14] — 2026-12-13
 
 ### Changed

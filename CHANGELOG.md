@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.8] — 2026-12-13
+
+### Fixed
+- **"Block system shade" off: Android's pull-down stayed open over Luma.** Luma ignored the
+  system shade appearing while its own shade was already open (which it now always is after a
+  swipe from the top). After a status-bar swipe Luma now keeps closing Android's pull-down for
+  about 2 seconds (via Shizuku), only after a swipe — heads-up pop-ups are left alone.
+
 ## [1.3.1-beta.7] — 2026-12-13
 
 ### Fixed

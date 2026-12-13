@@ -28,6 +28,8 @@ class ShadeDragTracker(
      * "the user is pulling down", so the shade finishes opening instead of snapping shut.
      */
     private val openOnSystemCancel: Boolean = false,
+    /** Called when the system takes a swipe away from the status-bar strip. */
+    private val onSystemTakeover: (() -> Unit)? = null,
 ) : View.OnTouchListener {
 
     companion object {
@@ -124,11 +126,15 @@ class ShadeDragTracker(
                 com.supershade.diagnostics.ShadeDiagnostics.event("strip_cancel", "${stripName(v)} mode=$mode")
                 val quick = event.eventTime - downEventTime < 600
                 when {
-                    openOnSystemCancel && mode == Mode.DRAG ->
+                    openOnSystemCancel && mode == Mode.DRAG -> {
+                        onSystemTakeover?.invoke()
                         motion.completeOpenAfterSystemTakeover(resolveExpandQs(v))
+                    }
                     // Stolen before our slop was reached: still a pull from the status bar.
-                    openOnSystemCancel && mode == Mode.NONE && quick ->
+                    openOnSystemCancel && mode == Mode.NONE && quick -> {
+                        onSystemTakeover?.invoke()
                         motion.completeOpenAfterSystemTakeover(resolveExpandQs(v))
+                    }
                     mode == Mode.DRAG -> motion.cancelDrag()
                     else -> motion.onPotentialOpenAborted()
                 }

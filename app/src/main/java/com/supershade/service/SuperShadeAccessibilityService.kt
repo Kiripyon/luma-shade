@@ -17,6 +17,7 @@ import com.supershade.shizuku.StatusBarGovernor
 import com.supershade.viewmodel.ShadeViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.combine
@@ -196,6 +197,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             splitGestureMode = { currentSplitGestureMode },
             onBrightnessSwipe = { level -> scope.launch(Dispatchers.IO) { brightnessRepo.set(level) } },
             openOnSystemCancel = true,
+            onSystemTakeover = { chaseSystemShade("takeover") },
         )
         val view = View(this).apply {
             setOnTouchListener(tracker)
@@ -241,6 +243,11 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             // Guard: require isActive + layer >= 3 to avoid false positives from transient UI.
             // Debounce: skip re-triggers within 2 s of a previous open.
             AccessibilityEvent.TYPE_WINDOWS_CHANGED -> {
+                // With the system shade allowed, a swipe from the top opens Luma (on takeover)
+                // AND starts Android's own shade above it: keep closing Android's.
+                if (!isBlockingSystemShade && isSuperShadeActive && recentTopSwipe() && systemShadeVisible()) {
+                    chaseSystemShade("windows_changed")
+                }
                 if (shadeViewModel.state.value.isOpen) return
                 // Debounce: don't re-trigger if we just opened within 2 s
                 val now = System.currentTimeMillis()
@@ -407,6 +414,44 @@ class SuperShadeAccessibilityService : AccessibilityService() {
         }
         shadeViewModel.open(expandQs)
         shadeWindowManager.show(expandQs)
+    }
+
+    private fun recentTopSwipe(): Boolean =
+        (android.os.SystemClock.uptimeMillis() - com.supershade.overlay.ShadeDragTracker.lastTopStripDownMs) in 0..1500
+
+    private fun systemShadeVisible(): Boolean = try {
+        (windows ?: emptyList()).any { w ->
+            w.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_SYSTEM &&
+                w.title?.toString() == "NotificationShade"
+        }
+    } catch (_: Throwable) { false }
+
+    private var chaseJob: kotlinx.coroutines.Job? = null
+
+    /**
+     * Close Android's own pull-down after a swipe from the status bar while it isn't blocked.
+     * The system keeps its shade under the finger until release, so collapse is repeated for a
+     * short window (~2 s) — only after a top swipe, never otherwise (heads-up pop-ups live in
+     * the same system window and must be left alone).
+     */
+    private fun chaseSystemShade(reason: String) {
+        if (isBlockingSystemShade || !isSuperShadeActive) return
+        if (chaseJob?.isActive == true) return
+        com.supershade.diagnostics.ShadeDiagnostics.event("system_shade_chase", reason)
+        chaseJob = scope.launch {
+            var collapses = 0
+            repeat(14) {
+                if (!rikka.shizuku.Shizuku.pingBinder()) {
+                    com.supershade.diagnostics.ShadeDiagnostics.event("system_shade_chase", "no_shizuku")
+                    return@launch
+                }
+                withContext(Dispatchers.IO) { governor.collapse() }
+                collapses++
+                kotlinx.coroutines.delay(150)
+            }
+            com.supershade.diagnostics.ShadeDiagnostics.event("system_shade_chase",
+                "done collapses=$collapses still_visible=${systemShadeVisible()}")
+        }
     }
 
     fun dismissSystemShade(): Boolean {

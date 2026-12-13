@@ -137,13 +137,22 @@ class ShadeService : Service() {
             .onEach { open -> gestureOverlay?.setVisible(!open) }
             .launchIn(scope)
 
-        // Optional Luma pop-up cards for new notifications (off by default — the system's
-        // own heads-up notifications are never suppressed).
-        var popupsEnabled = false
-        settings.notificationPopupsEnabled.onEach { popupsEnabled = it }.launchIn(scope)
+        // Luma pop-up cards for new notifications.
+        // Android hides its own heads-up pop-ups while status-bar expansion is disabled
+        // (SystemUI: "the panel shouldn't allow peek while disabled"), which is exactly what
+        // "Block system shade" does via Shizuku. So whenever that block is in force, Luma's
+        // pop-ups stand in automatically; otherwise they follow the user's switch (default off).
+        var popupsByUser = false
+        var blockingShade = false
+        combine(settings.notificationPopupsEnabled, settings.blockSystemShade, settings.isActive) { user, block, active ->
+            popupsByUser = user
+            blockingShade = block && active
+        }.launchIn(scope)
         notificationRepo.newNotifications
             .onEach { notification ->
-                if (popupsEnabled && !shadeViewModel.state.value.isOpen) {
+                val systemPopupsSuppressed = blockingShade &&
+                    runCatching { rikka.shizuku.Shizuku.pingBinder() }.getOrDefault(false)
+                if ((popupsByUser || systemPopupsSuppressed) && !shadeViewModel.state.value.isOpen) {
                     headsUpOverlay.show(notification)
                 }
             }

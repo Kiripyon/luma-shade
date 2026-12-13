@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.1-beta.2] — 2026-12-13
+
+### Fixed
+- **No notification pop-ups at all.** Android hides its own heads-up pop-ups while the
+  system pull-down is blocked ("Block system shade"), so turning Luma's pop-ups off left
+  none. Luma's pop-ups now turn on automatically whenever the system shade is blocked;
+  the switch only applies when it isn't.
+
 ## [1.3.1-beta.1] — 2026-12-13
 
 ### Fixed

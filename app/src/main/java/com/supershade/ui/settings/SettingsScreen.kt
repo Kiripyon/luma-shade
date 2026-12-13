@@ -3262,7 +3262,10 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Show Luma's own pop-up card for new notifications. Off: your phone's normal notifications are used and Luma Shade only replaces the pull-down menu",
+                            text = if (blockSystemShade)
+                                "Always on while \"Block system shade\" is on — Android hides its own notification pop-ups whenever the system pull-down is blocked, so Luma shows them instead"
+                            else
+                                "Show Luma's own pop-up card for new notifications. Off: your phone's normal pop-ups are used",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

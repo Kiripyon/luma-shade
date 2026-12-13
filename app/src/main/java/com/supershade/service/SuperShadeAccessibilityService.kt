@@ -65,6 +65,18 @@ class SuperShadeAccessibilityService : AccessibilityService() {
 
     private var windowManager: WindowManager? = null
     private var touchCaptureView: View? = null
+    private var touchCaptureParams: WindowManager.LayoutParams? = null
+
+    /** Let touches through the status-bar strip while a pop-up is showing under it. */
+    private fun setStripPassThrough(pass: Boolean) {
+        val v = touchCaptureView ?: return
+        val p = touchCaptureParams ?: return
+        val flags = if (pass) p.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+            else p.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
+        if (flags == p.flags) return
+        p.flags = flags
+        runCatching { (getSystemService(WINDOW_SERVICE) as WindowManager).updateViewLayout(v, p) }
+    }
     @Volatile private var isSuperShadeActive = false
     @Volatile private var isBlockingSystemShade = false
     @Volatile private var currentSplitGestureMode = com.supershade.settings.SplitGestureMode.SEPARATE_70_30
@@ -72,6 +84,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     @Volatile private var lastShadeOpenTimeMs = 0L
 
     override fun onServiceConnected() {
+        PopupVisibility.showing.onEach { setStripPassThrough(it) }.launchIn(scope)
         super.onServiceConnected()
         instance = this
         android.util.Log.i("SuperShadeA11y", "onServiceConnected: initializing settings observer")
@@ -206,6 +219,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
         }
 
         touchCaptureView = view
+        touchCaptureParams = params
         try {
             wm.addView(view, params)
             android.util.Log.i("SuperShadeA11y", "TYPE_ACCESSIBILITY_OVERLAY touch window added successfully at height $statusBarHeightPx px")
@@ -287,6 +301,20 @@ class SuperShadeAccessibilityService : AccessibilityService() {
                 val isHomeOrRecents = cls.contains("Launcher", ignoreCase = true) ||
                     cls.contains("Recents", ignoreCase = true) || cls.contains("Overview", ignoreCase = true) ||
                     cls.contains("Home", ignoreCase = true)
+                // Any other app coming to the front closes the shade (opened from a pop-up,
+                // a notification, an alarm…). Activities only: system UI, keyboards and our
+                // own windows are ignored, as is the app that was in front when it opened.
+                val isActivity = cls.endsWith("Activity") || cls.contains(".activity.", ignoreCase = true) ||
+                    cls.contains("Activity\$")
+                if (motion.phase != com.supershade.overlay.ShadePhase.OPEN) {
+                    if (isActivity && pkg.isNotEmpty() && pkg !in ignoredForegroundPackages()) foregroundPkgAtOpen = pkg
+                } else if (isActivity && pkg.isNotEmpty() && pkg != foregroundPkgAtOpen &&
+                    pkg !in ignoredForegroundPackages() && pkg !in homePackages) {
+                    com.supershade.diagnostics.ShadeDiagnostics.event("app_opened", "closing shade")
+                    foregroundPkgAtOpen = pkg
+                    motion.dismiss(com.supershade.overlay.DismissReason.PROGRAMMATIC)
+                    return
+                }
                 if (motion.phase == com.supershade.overlay.ShadePhase.OPEN && pkg in homePackages && isHomeOrRecents) {
                     val recents = cls.contains("Recents", ignoreCase = true) || cls.contains("Overview", ignoreCase = true)
                     motion.dismiss(
@@ -414,6 +442,17 @@ class SuperShadeAccessibilityService : AccessibilityService() {
         }
         shadeViewModel.open(expandQs)
         shadeWindowManager.show(expandQs)
+    }
+
+    @Volatile private var foregroundPkgAtOpen: String? = null
+    private var imePackages: Set<String>? = null
+
+    private fun ignoredForegroundPackages(): Set<String> {
+        val ime = imePackages ?: runCatching {
+            getSystemService(android.view.inputmethod.InputMethodManager::class.java)
+                ?.inputMethodList?.map { it.packageName }?.toSet()
+        }.getOrNull().orEmpty().also { imePackages = it }
+        return ime + setOf(packageName, "com.android.systemui", "android", "com.android.permissioncontroller")
     }
 
     private fun recentTopSwipe(): Boolean =

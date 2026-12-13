@@ -49,6 +49,8 @@ class ShadeDragTracker(
     private var startY = 0f
     private var lastY = 0f
     private var downEventTime = 0L
+    private var downRawY = 0f
+    private var lastRawY = 0f
     private var lastBrightnessStep = -1
     private var velocityTracker: VelocityTracker? = null
 
@@ -72,12 +74,15 @@ class ShadeDragTracker(
                 mode = if (startX < edge || startX > width - edge) Mode.IGNORED else Mode.NONE
                 android.util.Log.d(TAG, "down x=$startX y=$startY mode=$mode phase=${motion.phase}")
                 downEventTime = event.eventTime
+                downRawY = event.rawY
+                lastRawY = event.rawY
                 // Resume the (hidden) shade's UI now, while the finger is still inside the
                 // touch slop, so the first visible frame has no composition backlog.
                 if (mode == Mode.NONE) motion.onPotentialOpen()
                 return mode != Mode.IGNORED
             }
             MotionEvent.ACTION_MOVE -> {
+                lastRawY = event.rawY
                 velocityTracker?.addMovement(event)
                 when (mode) {
                     Mode.NONE -> {
@@ -130,8 +135,10 @@ class ShadeDragTracker(
                         onSystemTakeover?.invoke()
                         motion.completeOpenAfterSystemTakeover(resolveExpandQs(v))
                     }
-                    // Stolen before our slop was reached: still a pull from the status bar.
-                    openOnSystemCancel && mode == Mode.NONE && quick -> {
+                    // Stolen before our slop was reached: still a pull from the status bar —
+                    // but only if the finger had started moving down. A cancel with no
+                    // movement is something else (e.g. an app opening from a tap on a pop-up).
+                    openOnSystemCancel && mode == Mode.NONE && quick && lastRawY - downRawY > 1f -> {
                         onSystemTakeover?.invoke()
                         motion.completeOpenAfterSystemTakeover(resolveExpandQs(v))
                     }

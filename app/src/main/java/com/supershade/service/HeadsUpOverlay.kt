@@ -146,6 +146,11 @@ import kotlin.math.roundToInt
  * 4. Inline action buttons (quick reply, mark as read, etc.).
  * 5. Dynamic theming matching One UI, Pixel, or Pure Material.
  */
+/** Whether a Luma pop-up is on screen (the status-bar strip lets touches through meanwhile). */
+object PopupVisibility {
+    val showing = kotlinx.coroutines.flow.MutableStateFlow(false)
+}
+
 class HeadsUpOverlay(
     private val context: Context,
     private val notificationRepo: NotificationRepository? = null,
@@ -255,6 +260,7 @@ class HeadsUpOverlay(
             }
             thisView[0] = view
             currentView = view
+            PopupVisibility.showing.value = true
             setFocusable(false, apply = false)
             try {
                 wm.addView(view, params)
@@ -402,6 +408,7 @@ class HeadsUpOverlay(
         currentLifecycleOwner?.destroy()
         currentLifecycleOwner = null
         currentExitSignal = null
+        PopupVisibility.showing.value = false
         setFocusable(false, apply = false)
     }
 

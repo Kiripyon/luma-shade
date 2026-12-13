@@ -5,6 +5,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.4] — 2026-12-13
+
+### Fixed
+- **Opening an app closes the shade.** Any other app coming to the front (from a pop-up, a
+  notification, an alarm…) now closes Luma Shade; before, only going home did.
+- **Pop-ups can be tapped anywhere.** The invisible status-bar strip sat over the top of the
+  pop-up; it now lets touches through while a pop-up is showing.
+- **No phantom opening:** a touch on the status bar that Android cancels without the finger
+  moving down (e.g. an app opening) no longer opens the shade.
+
 ## [1.3.2-beta.3] — 2026-12-13
 
 ### Changed

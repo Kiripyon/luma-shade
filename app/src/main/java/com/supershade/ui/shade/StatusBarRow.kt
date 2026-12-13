@@ -66,6 +66,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -444,20 +445,50 @@ fun StatusBarRow(
     }
 
     if (shadeTheme is ShadeTheme.OneUI) {
+        // One UI header: pure white on the dark shade (Material's onSurface is a grey that
+        // looks soft on the blurred background), a larger medium-weight clock with tabular
+        // digits like Samsung's, and white action icons.
+        val isDarkShade = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+        val headerColor = if (isDarkShade) Color.White else MaterialTheme.colorScheme.onSurface
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically) {
-                Text("$batteryPct%" + if (isCharging) " • Charging" else "", color = MaterialTheme.colorScheme.onSurface,
+                Text("$batteryPct%" + if (isCharging) " • Charging" else "", color = headerColor,
                     style = MaterialTheme.typography.labelSmall)
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(time, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.clickable { launchClock(context) })
-                Text("  $date", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f).clickable { launchCalendar(context) }, maxLines = 1)
-                IconButton(onClick = onOpenEdit, modifier = Modifier.size(36.dp)) { Icon(Icons.Default.Edit, "Edit tiles") }
-                IconButton(onClick = onOpenPowerMenu, modifier = Modifier.size(36.dp)) { Icon(Icons.Default.PowerSettingsNew, "Power") }
-                IconButton(onClick = onOpenSettings, modifier = Modifier.size(36.dp)) { Icon(Icons.Default.Settings, "Settings") }
+                Text(
+                    time,
+                    color = headerColor,
+                    style = androidx.compose.ui.text.TextStyle(
+                        fontSize = 30.sp,
+                        fontWeight = FontWeight.Medium,
+                        letterSpacing = (-0.5).sp,
+                        fontFeatureSettings = "tnum",
+                        platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false),
+                    ),
+                    modifier = Modifier.clickable { launchClock(context) },
+                )
+                Text(
+                    "  $date",
+                    color = headerColor,
+                    style = androidx.compose.ui.text.TextStyle(
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Medium,
+                        platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false),
+                    ),
+                    modifier = Modifier.weight(1f).clickable { launchCalendar(context) },
+                    maxLines = 1,
+                )
+                IconButton(onClick = onOpenEdit, modifier = Modifier.size(40.dp)) {
+                    Icon(Icons.Default.Edit, "Edit tiles", tint = headerColor, modifier = Modifier.size(24.dp))
+                }
+                IconButton(onClick = onOpenPowerMenu, modifier = Modifier.size(40.dp)) {
+                    Icon(Icons.Default.PowerSettingsNew, "Power", tint = headerColor, modifier = Modifier.size(24.dp))
+                }
+                IconButton(onClick = onOpenSettings, modifier = Modifier.size(40.dp)) {
+                    Icon(Icons.Default.Settings, "Settings", tint = headerColor, modifier = Modifier.size(24.dp))
+                }
             }
         }
         return

@@ -766,6 +766,16 @@ fun ShadeRoot(
 
                                 }
 
+                                // One UI: pulling down again turns the panel into the full Quick
+                                // Settings page — notifications fade away (and come back on the way up),
+                                // as in Samsung's own shade.
+                                val hideFeedForQs = state.theme == ShadeTheme.OneUI && isQsExpanded
+                                AnimatedVisibility(
+                                    visible = !hideFeedForQs,
+                                    enter = fadeIn(tween(220, delayMillis = 60)) + expandVertically(spring(1f, 500f), expandFrom = Alignment.Top),
+                                    exit = fadeOut(tween(140)) + shrinkVertically(spring(1f, 600f), shrinkTowards = Alignment.Top),
+                                ) {
+                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 // Category bar + notification feed (inline, not in a nested LazyColumn
                                 // since we're inside verticalScroll — so we expand the list inline)
                                 val showCategoriesTogether = state.showCategoryBar &&
@@ -818,6 +828,8 @@ fun ShadeRoot(
                                         onReply = { note, _ -> viewModel.recordReply(note) },
                                     )
                                     }
+                                }
+                                }
                                 }
                             }
                         } else {

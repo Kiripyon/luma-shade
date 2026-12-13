@@ -1037,6 +1037,8 @@ fun TogetherNotificationFeed(
                             onTogglePin = onTogglePin,
                             compact = compact,
                             onReply = onReply,
+                            // Same side margins as the media card and tile panel.
+                            modifier = Modifier.padding(horizontal = 12.dp),
                         )
                     } else {
                         val notification = group.preview
@@ -1050,6 +1052,7 @@ fun TogetherNotificationFeed(
                             onTogglePin = { onTogglePin(notification.key) },
                             compact = compact,
                             onReply = onReply,
+                            modifier = Modifier.padding(horizontal = 12.dp),
                         )
                     }
                 }

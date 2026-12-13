@@ -310,7 +310,7 @@ fun NotificationCard(
         val cardAlpha = if (dragProgress > 0.75f) (1f - (dragProgress - 0.75f) * 2.5f).coerceIn(0.4f, 1.0f) else 1.0f
         val cardElevation = (dragProgress * 8f).dp
         val baseThemeShape = when (shadeTheme) {
-            is ShadeTheme.OneUI -> if (!compact) RoundedCornerShape(if (expanded) 30.dp else 38.dp) else shapes.card
+            is ShadeTheme.OneUI -> RoundedCornerShape(if (expanded) 30.dp else if (compact) 32.dp else 38.dp)
             is ShadeTheme.Cyberpunk -> ChamferedCornerShape(10.dp)
             is ShadeTheme.Nothing -> RoundedCornerShape(16.dp)
             is ShadeTheme.Pixel -> RoundedCornerShape(26.dp)
@@ -366,9 +366,9 @@ fun NotificationCard(
                     },
                 ),
         ) {
-            val oneUiPill = shadeTheme is ShadeTheme.OneUI && !compact
-            val hPadding = if (compact) 10.dp else if (oneUiPill) 16.dp else 14.dp
-            val vPadding = if (compact) 6.dp else if (oneUiPill) 13.dp else 12.dp
+            val oneUiPill = shadeTheme is ShadeTheme.OneUI
+            val hPadding = if (oneUiPill) 16.dp else if (compact) 10.dp else 14.dp
+            val vPadding = if (oneUiPill) (if (compact) 9.dp else 13.dp) else if (compact) 6.dp else 12.dp
             val iconBoxSize = if (compact) 30.dp else 38.dp
             val iconRadius = if (compact) 8.dp else 12.dp
             val iconImgSize = if (compact) 26.dp else 34.dp
@@ -382,7 +382,7 @@ fun NotificationCard(
             }
 
             Column(modifier = Modifier.padding(horizontal = hPadding, vertical = vPadding)) {
-                if (shadeTheme is ShadeTheme.OneUI && !compact) {
+                if (shadeTheme is ShadeTheme.OneUI) {
                     // One UI 8 card: big app icon (or contact photo), bold title with the time
                     // beside it, two lines of text, thumbnail + chevron on the right.
                     OneUiNotificationRow(
@@ -399,6 +399,7 @@ fun NotificationCard(
                             haptics.lightTap()
                             expanded = !expanded
                         },
+                        compact = compact,
                     )
                 } else {
                 // One UI / Multi-Theme notification row: Left icon badge + right content column
@@ -1494,7 +1495,9 @@ private fun OneUiNotificationRow(
     expanded: Boolean,
     canExpand: Boolean,
     onToggleExpand: () -> Unit,
+    compact: Boolean = false,
 ) {
+    val iconSize = if (compact) 42.dp else 50.dp
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         animationSpec = spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow),
@@ -1506,14 +1509,14 @@ private fun OneUiNotificationRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         // Icon: contact photo (round) or the app's own icon at full size.
-        Box(Modifier.size(50.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
             when {
                 largeIcon != null -> {
                     Image(
                         bitmap = largeIcon,
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(50.dp).clip(CircleShape),
+                        modifier = Modifier.size(iconSize).clip(CircleShape),
                     )
                     if (appIcon != null) {
                         Image(
@@ -1530,10 +1533,10 @@ private fun OneUiNotificationRow(
                     bitmap = appIcon,
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.size(50.dp),
+                    modifier = Modifier.size(iconSize),
                 )
                 else -> Box(
-                    Modifier.size(50.dp).clip(RoundedCornerShape(16.dp))
+                    Modifier.size(iconSize).clip(RoundedCornerShape(16.dp))
                         .background(MaterialTheme.colorScheme.primaryContainer),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1568,7 +1571,7 @@ private fun OneUiNotificationRow(
                     text = text,
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.sp),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
-                    maxLines = if (expanded) Int.MAX_VALUE else 2,
+                    maxLines = if (expanded) Int.MAX_VALUE else if (compact) 1 else 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

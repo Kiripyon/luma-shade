@@ -5,6 +5,21 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.1] — 2026-12-13
+
+### Changed
+- **Quick Settings follows your finger.** The second pull reveals the full Quick Settings
+  page in step with the finger (over the real height difference) while the notifications
+  fade, then springs open or closed on release depending on position and speed. Same on the
+  way up. Previously a 56 dp pull flipped it in one jump.
+- **Notification cards line up** with the media card and tile panel (no longer edge to edge).
+- **Samsung-style cards in compact mode too** (smaller icon, one line of text).
+
+## [1.3.1] — 2026-12-13
+
+Stable release of the 1.3.1 betas (beta.15): status-bar swipe, Samsung-style notifications
+and pop-ups, wavy seek bar, all-tiles view, tile fixes, Wallet, timers, readable Clear all.
+
 ## [1.3.1-beta.15] — 2026-12-13
 
 ### Added

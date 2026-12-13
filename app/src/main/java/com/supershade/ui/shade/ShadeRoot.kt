@@ -103,12 +103,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
@@ -279,37 +281,53 @@ fun ShadeRoot(
         }
     }
 
-    // Two-step Quick Settings (One UI): the first swipe opens the quick panel; a second,
-    // deliberate pull (56 dp, or a downward flick) expands the full tile grid, and pulling
-    // up collapses it before a further swipe closes the shade. At most one change per
-    // gesture, so a single swipe can never flip back and forth.
-    val qsPullThresholdPx = with(androidx.compose.ui.platform.LocalDensity.current) { 56.dp.toPx() }
+    // Two-step Quick Settings. The second pull now follows the finger: qsFrac (0 = quick
+    // panel, 1 = full Quick Settings) tracks the drag 1:1 over the real height difference,
+    // and on release it springs to whichever end the position/velocity points to.
     val qsFlingPx = with(androidx.compose.ui.platform.LocalDensity.current) { 600.dp.toPx() }
+    val qsMinRangePx = with(androidx.compose.ui.platform.LocalDensity.current) { 160.dp.toPx() }
     val qsPull = remember { QsPullTracker() }
-    fun qsPullBy(delta: Float, expanded: Boolean): Boolean {
-        if (qsPull.fired) return true
-        if (!expanded) {
-            if (delta < 0f && qsPull.acc <= 0f) return false
-            qsPull.acc = (qsPull.acc + delta).coerceAtLeast(0f)
-            if (qsPull.acc >= qsPullThresholdPx) {
-                haptics.sheetDetent(); viewModel.setQsExpanded(true); qsPull.fired = true
-            }
-        } else {
-            if (delta > 0f && qsPull.acc >= 0f) return false
-            qsPull.acc = (qsPull.acc + delta).coerceAtMost(0f)
-            if (qsPull.acc <= -qsPullThresholdPx) {
-                haptics.sheetDetent(); viewModel.setQsExpanded(false); qsPull.fired = true
-            }
+    var qsFrac by remember { mutableFloatStateOf(if (state.isQsExpanded) 1f else 0f) }
+    val qsScope = rememberCoroutineScope()
+    var qsAnimJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    val qsRange = remember { QsRange() }
+    fun animateQsTo(target: Float, velocity: Float = 0f) {
+        qsAnimJob?.cancel()
+        qsAnimJob = qsScope.launch {
+            androidx.compose.animation.core.animate(
+                initialValue = qsFrac, targetValue = target,
+                initialVelocity = velocity / qsRange.px(qsMinRangePx),
+                animationSpec = spring(dampingRatio = 0.86f, stiffness = 420f),
+            ) { v, _ -> qsFrac = v.coerceIn(0f, 1f) }
         }
+    }
+    // Expanded/collapsed changed elsewhere (handle tap, shade reset, edit mode): follow it.
+    LaunchedEffect(state.isQsExpanded) {
+        if (!qsPull.dragging) animateQsTo(if (state.isQsExpanded) 1f else 0f)
+    }
+    fun qsPullBy(delta: Float, expanded: Boolean): Boolean {
+        if (!qsPull.dragging) {
+            // Start only in the direction that changes something.
+            if (!expanded && delta <= 0f && qsFrac <= 0f) return false
+            if (expanded && delta >= 0f && qsFrac >= 1f) return false
+            qsPull.dragging = true
+            qsAnimJob?.cancel()
+            if (!expanded) viewModel.setQsExpanded(true)   // lay out the full page, revealed by qsFrac
+        }
+        qsFrac = (qsFrac + delta / qsRange.px(qsMinRangePx)).coerceIn(0f, 1f)
+        qsPull.acc += delta
         return true
     }
     fun qsPullRelease(velocity: Float, expanded: Boolean) {
-        if (!qsPull.fired) {
-            if (!expanded && velocity > qsFlingPx && qsPull.acc > 0f) {
-                haptics.sheetDetent(); viewModel.setQsExpanded(true)
-            } else if (expanded && velocity < -qsFlingPx && qsPull.acc < 0f) {
-                haptics.sheetDetent(); viewModel.setQsExpanded(false)
+        if (qsPull.dragging) {
+            val open = when {
+                velocity > qsFlingPx -> true
+                velocity < -qsFlingPx -> false
+                else -> qsFrac > 0.5f
             }
+            haptics.sheetDetent()
+            viewModel.setQsExpanded(open)
+            animateQsTo(if (open) 1f else 0f, velocity)
         }
         qsPull.reset()
     }
@@ -359,7 +377,7 @@ fun ShadeRoot(
                     motion.endDrag(available.y)
                     return available
                 }
-                val consumedByQs = qsPull.fired || qsPull.acc != 0f
+                val consumedByQs = qsPull.dragging
                 if (isTogether) qsPullRelease(available.y, isQsExpanded) else qsPull.reset()
                 return if (consumedByQs) available else Velocity.Zero
             }
@@ -704,11 +722,12 @@ fun ShadeRoot(
                                                 },
                                             )
                                     ) {
+                                        QsReveal(fraction = if (isEditingTiles) 1f else qsFrac, range = qsRange) {
                                         QuickSettingsGrid(
                                             tiles = state.tiles,
                                             theme = state.theme,
                                             isShizukuConnected = state.isShizukuConnected,
-                                            isExpanded = isQsExpanded,
+                                            isExpanded = isQsExpanded || qsFrac > 0f,
                                             tileShape = state.tileShape,
                                             tileSize = state.tileSize,
                                             tileColumns = state.tileColumns,
@@ -724,6 +743,7 @@ fun ShadeRoot(
                                             deviceControlMode = state.deviceControlMode,
                                             onRestoreDeviceControl = { viewModel.setDeviceControlMode(com.supershade.settings.DeviceControlMode.SHOW_WHEN_EXPANDED) },
                                         )
+                                        }
                                     }
 
                                     // Tactile Sliders Island in Together mode:
@@ -787,13 +807,18 @@ fun ShadeRoot(
                                 // One UI: pulling down again turns the panel into the full Quick
                                 // Settings page — notifications fade away (and come back on the way up),
                                 // as in Samsung's own shade.
-                                val hideFeedForQs = state.theme == ShadeTheme.OneUI && isQsExpanded
+                                val hideFeedForQs = state.theme == ShadeTheme.OneUI && isQsExpanded && qsFrac >= 0.999f
                                 AnimatedVisibility(
                                     visible = !hideFeedForQs,
                                     enter = fadeIn(tween(220, delayMillis = 60)) + expandVertically(spring(1f, 500f), expandFrom = Alignment.Top),
                                     exit = fadeOut(tween(140)) + shrinkVertically(spring(1f, 600f), shrinkTowards = Alignment.Top),
                                 ) {
-                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                                    modifier = Modifier.graphicsLayer {
+                                        if (state.theme == ShadeTheme.OneUI) alpha = (1f - qsFrac * 1.6f).coerceIn(0f, 1f)
+                                    },
+                                ) {
                                 // Category bar + notification feed (inline, not in a nested LazyColumn
                                 // since we're inside verticalScroll — so we expand the list inline)
                                 val showCategoriesTogether = state.showCategoryBar &&
@@ -1326,9 +1351,35 @@ fun ShadeRoot(
 }
 
 
-/** Accumulated pull for the two-step Quick Settings gesture (one change per gesture). */
+/** State of a Quick Settings pull in progress. */
 private class QsPullTracker {
     var acc = 0f
-    var fired = false
-    fun reset() { acc = 0f; fired = false }
+    var dragging = false
+    fun reset() { acc = 0f; dragging = false }
+}
+
+/** Height difference between the quick panel and full Quick Settings, measured in layout. */
+private class QsRange {
+    var collapsedPx = 0
+    var expandedPx = 0
+    fun px(min: Float): Float = (expandedPx - collapsedPx).toFloat().coerceAtLeast(min)
+}
+
+/**
+ * Shows [content] at a height between the quick panel's and its own full height, by
+ * [fraction] — the full page is revealed as the finger pulls down.
+ */
+@Composable
+private fun QsReveal(fraction: Float, range: QsRange, content: @Composable () -> Unit) {
+    androidx.compose.ui.layout.Layout(
+        content = content,
+        modifier = Modifier.clipToBounds(),
+    ) { measurables, constraints ->
+        val p = measurables.first().measure(constraints.copy(minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity))
+        if (fraction <= 0f) range.collapsedPx = p.height
+        if (fraction >= 1f || range.expandedPx < p.height) range.expandedPx = p.height
+        val collapsed = if (range.collapsedPx in 1 until p.height) range.collapsedPx else p.height
+        val h = (collapsed + (p.height - collapsed) * fraction).toInt().coerceIn(0, p.height)
+        layout(p.width, h) { p.place(0, 0) }
+    }
 }

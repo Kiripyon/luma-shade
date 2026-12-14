@@ -228,6 +228,8 @@ fun SettingsScreen(
     onTileColumnsChange: (TileGridColumns) -> Unit = {},
     showWideCards: Boolean = true,
     onShowWideCardsChange: (Boolean) -> Unit = {},
+    showTapsWhileRecording: Boolean = false,
+    onShowTapsWhileRecordingChange: (Boolean) -> Unit = {},
     splitGestureMode: SplitGestureMode = SplitGestureMode.SEPARATE_70_30,
     onSplitGestureModeChange: (SplitGestureMode) -> Unit = {},
     showPanelSwitcherPill: Boolean = false,
@@ -2605,6 +2607,40 @@ fun SettingsScreen(
                             if (enabled) haptics?.tileToggleOn() else haptics?.tileToggleOff()
                             onShowWideCardsChange(enabled)
                         },
+                    )
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+
+                // Screen Record tile: show taps in recordings
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable(enabled = shizukuOk) { onShowTapsWhileRecordingChange(!showTapsWhileRecording) }
+                        .padding(horizontal = 4.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Show Taps While Recording",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        )
+                        Text(
+                            text = if (shizukuOk) {
+                                "When you record with the Screen Record tile, show a dot wherever you touch. Turned back off when recording stops."
+                            } else {
+                                "Needs Shizuku. Shows a dot wherever you touch while the Screen Record tile is recording."
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = showTapsWhileRecording && shizukuOk,
+                        enabled = shizukuOk,
+                        onCheckedChange = { onShowTapsWhileRecordingChange(it) },
                     )
                 }
 

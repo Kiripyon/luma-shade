@@ -62,6 +62,7 @@ class TileRepository(
     @Volatile private var torchEnabled = false
 
     init {
+        com.supershade.recording.ScreenRecordService.onStateChanged = { refreshActiveStates() }
         // Track torch state without polling so the flashlight tile stays accurate
         try {
             val cm = context.getSystemService(CameraManager::class.java)
@@ -387,6 +388,7 @@ class TileRepository(
         // Exact ids first (loose "contains" checks mixed up Data Saver/Mobile Data,
         // Protect Battery/Battery Saver, and missed Extra Dim and Night Light).
         when (canonicalTileId(id)) {
+            "screenrecord" -> return com.supershade.recording.ScreenRecordService.isRecording.value
             "night" -> return Settings.Secure.getInt(context.contentResolver, "night_display_activated", 0) == 1
             "extra_dim" -> return Settings.Secure.getInt(context.contentResolver, "reduce_bright_colors_activated", 0) == 1
             "datasaver" -> return try {
@@ -394,7 +396,7 @@ class TileRepository(
                 cm?.restrictBackgroundStatus == android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED
             } catch (_: Exception) { false }
             "protect_battery", "powershare", "alarm", "controls", "quick_share", "link_to_windows",
-            "qr_code_scanner", "notes", "cameratoggle", "mictoggle", "sensors_off", "screenrecord",
+            "qr_code_scanner", "notes", "cameratoggle", "mictoggle", "sensors_off",
             "wallet", "work", "onehanded", "modes", "smart_view", "secure_folder", "kids_mode",
             "voicenote", "smartthings", "hearing_devices", "font_scaling" -> return false
         }

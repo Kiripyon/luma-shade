@@ -7,6 +7,17 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ## [1.3.3-beta.4] — 2026-12-14
 
+### Added
+- **Screen Record tile works on every phone.** Luma now records the screen itself (Android's own
+  recorder can only be started from its own Quick Settings). Tap the tile and choose
+  **Record with Audio** (microphone) or **Record without Audio**; Android then asks for consent as
+  usual. A notification with a Stop button shows while recording, and tapping the tile again stops
+  it. Videos are saved to Movies/Luma Shade.
+- **Show Taps While Recording** (Settings → Quick Settings, needs Shizuku): shows a dot wherever you
+  touch during a recording, then puts Android's setting back.
+- New permissions, used only by the recorder: microphone (asked the first time you pick
+  "Record with Audio") and the screen-capture / microphone foreground-service types.
+
 ### Fixed
 - **Backdrop blur shows when the shade is open.** The blur strength was updated but Android only
   applies it with the next drawn frame, and a settled shade doesn't redraw, so the blur only

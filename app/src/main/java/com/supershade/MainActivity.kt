@@ -120,6 +120,7 @@ class MainActivity : ComponentActivity() {
             val hideSilentNotifications by settings.hideSilentNotifications.collectAsState(initial = false)
             val hideStatusBarWhenOpen by settings.hideStatusBarWhenOpen.collectAsState(initial = true)
             val showOtpCodes by settings.showOtpCodes.collectAsState(initial = false)
+            val showTapsWhileRecording by settings.showTapsWhileRecording.collectAsState(initial = false)
             val adaptiveScores by adaptiveLoop.scores.collectAsState()
             val autoSilencedApps = remember(adaptiveScores) { adaptiveLoop.autoSilencedApps() }
             val ambientMediaWidgetEnabled by settings.ambientMediaWidgetEnabled.collectAsState(initial = false)
@@ -406,6 +407,8 @@ class MainActivity : ComponentActivity() {
                             superHaptics.sliderTick()
                             scope.launch { settings.setTileColumns(cols) }
                         },
+                        showTapsWhileRecording = showTapsWhileRecording,
+                        onShowTapsWhileRecordingChange = { show -> scope.launch { settings.setShowTapsWhileRecording(show) } },
                         showWideCards = showWideCards,
                         onShowWideCardsChange = { show ->
                             if (show) superHaptics.tileToggleOn() else superHaptics.tileToggleOff()

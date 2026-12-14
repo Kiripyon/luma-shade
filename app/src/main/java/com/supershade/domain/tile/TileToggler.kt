@@ -529,14 +529,12 @@ class TileToggler(
                 )
             }
             "screenrecord" -> {
-                // Android's recorder lives inside the system UI and can't be started by other
-                // apps; Samsung ships a separate recorder app.
-                if (!launchFirstApp("com.samsung.android.app.screenrecorder")) {
-                    android.widget.Toast.makeText(
-                        context,
-                        "Android only lets its own Quick Settings start screen recording",
-                        android.widget.Toast.LENGTH_LONG,
-                    ).show()
+                // Android's own recorder can only be started from its own Quick Settings, so
+                // Luma records itself. Tapping again while recording stops it.
+                if (com.supershade.recording.ScreenRecordService.isRecording.value) {
+                    com.supershade.recording.ScreenRecordService.stop(context)
+                } else {
+                    launch(com.supershade.recording.ScreenRecordActivity.intent(context))
                 }
             }
             "protect_battery", "powershare" -> launchFirst(Intent(Intent.ACTION_POWER_USAGE_SUMMARY), Intent(Settings.ACTION_SETTINGS))

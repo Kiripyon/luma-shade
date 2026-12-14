@@ -172,6 +172,9 @@ class TileRepository(
 
     private suspend fun updateActiveStates() {
         refreshShellSsid()
+        if (_tiles.value.any { canonicalTileId(it.id) == "cameratoggle" || canonicalTileId(it.id) == "mictoggle" }) {
+            SensorPrivacyState.refreshIfStale(governor)
+        }
         _tiles.value = _tiles.value.map { tile ->
             tile.copy(
                 isActive = queryTileActiveState(tile.id),
@@ -389,6 +392,9 @@ class TileRepository(
         // Protect Battery/Battery Saver, and missed Extra Dim and Night Light).
         when (canonicalTileId(id)) {
             "screenrecord" -> return com.supershade.recording.ScreenRecordService.isRecording.value
+            // Active = access allowed (like Android's own tiles); unknown without Shizuku.
+            "cameratoggle" -> return SensorPrivacyState.isAccessAllowed(SensorPrivacyState.CAMERA) ?: false
+            "mictoggle" -> return SensorPrivacyState.isAccessAllowed(SensorPrivacyState.MICROPHONE) ?: false
             "night" -> return Settings.Secure.getInt(context.contentResolver, "night_display_activated", 0) == 1
             "extra_dim" -> return Settings.Secure.getInt(context.contentResolver, "reduce_bright_colors_activated", 0) == 1
             "datasaver" -> return try {
@@ -396,7 +402,7 @@ class TileRepository(
                 cm?.restrictBackgroundStatus == android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED
             } catch (_: Exception) { false }
             "protect_battery", "powershare", "alarm", "controls", "quick_share", "link_to_windows",
-            "qr_code_scanner", "notes", "cameratoggle", "mictoggle", "sensors_off",
+            "qr_code_scanner", "notes", "sensors_off",
             "wallet", "work", "onehanded", "modes", "smart_view", "secure_folder", "kids_mode",
             "voicenote", "smartthings", "hearing_devices", "font_scaling" -> return false
         }

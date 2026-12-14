@@ -13,7 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private val STATEFUL_EXACT = setOf("night", "extra_dim", "datasaver", "wifi")
+private val STATEFUL_EXACT = setOf("night", "extra_dim", "datasaver", "wifi", "cameratoggle", "mictoggle")
 
 class TileToggler(
     private val context: Context,
@@ -521,8 +521,15 @@ class TileToggler(
                 launchFirst(Intent("android.intent.action.CREATE_NOTE")) ||
                     launchFirstApp("com.samsung.android.app.notes", "com.google.android.keep")
             }
-            "cameratoggle", "mictoggle", "sensors_off" -> {
-                // Camera/mic access are system-only switches; open the privacy screen that has them.
+            "cameratoggle", "mictoggle" -> {
+                // With Shizuku, flip Android's Camera/Mic access switch directly; otherwise (or
+                // if this phone doesn't allow it) open the privacy settings.
+                val sensor = if (cid == "cameratoggle") SensorPrivacyState.CAMERA else SensorPrivacyState.MICROPHONE
+                if (!(priv && SensorPrivacyState.setAccessAllowed(governor, sensor, newState))) {
+                    launchFirst(Intent(Settings.ACTION_PRIVACY_SETTINGS), Intent(Settings.ACTION_SECURITY_SETTINGS))
+                }
+            }
+            "sensors_off" -> {
                 launchFirst(
                     Intent(if (cid == "sensors_off") Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS else Settings.ACTION_PRIVACY_SETTINGS),
                     Intent(Settings.ACTION_SECURITY_SETTINGS),

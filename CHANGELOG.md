@@ -7,6 +7,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- **Camera access and Mic access tiles** switch directly with Shizuku (lit = access allowed, like
+  Android's own tiles). If the phone doesn't allow it, or without Shizuku, they open privacy
+  settings as before.
+
 ### Fixed
 - **Sync tile** now turns account auto-sync on and off. It was missing Android's sync
   permissions (normal ones, granted at install), so it always opened Settings instead.

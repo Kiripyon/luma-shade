@@ -517,12 +517,18 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     private fun chaseSystemShade(reason: String) {
         // The block only works through Shizuku; without it Android's shade still comes down.
         val reallyBlocked = isBlockingSystemShade && runCatching { rikka.shizuku.Shizuku.pingBinder() }.getOrDefault(false)
-        if (reallyBlocked || !isSuperShadeActive) return
+        if (!isSuperShadeActive) return
+        // Even when expansion is blocked, Android still grabs the swipe and leaves part of its
+        // pull-down on top of Luma (seen on a Pixel 11 Pro Fold: the shade's backdrop blur wasn't
+        // drawn, and Back didn't reach Luma, until the panel was touched). So always collapse it
+        // after a takeover; a few tries are enough when it can't actually expand.
+        if (reallyBlocked && reason != "takeover") return
         if (chaseJob?.isActive == true) return
-        com.supershade.diagnostics.ShadeDiagnostics.event("system_shade_chase", reason)
+        com.supershade.diagnostics.ShadeDiagnostics.event("system_shade_chase", "$reason blocked=$reallyBlocked")
+        val tries = if (reallyBlocked) 4 else 14
         chaseJob = scope.launch {
             var collapses = 0
-            repeat(14) {
+            repeat(tries) {
                 if (rikka.shizuku.Shizuku.pingBinder()) {
                     withContext(Dispatchers.IO) { governor.collapse() }
                 } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

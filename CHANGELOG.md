@@ -5,6 +5,15 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.3-beta.8] — 2026-12-14
+
+### Fixed
+- **Backdrop blur with Block system shade on (found it!).** When Android grabs the status-bar swipe,
+  part of its own pull-down stayed on top of Luma, because Luma skipped closing it while the
+  system shade was "blocked". On a Pixel that stopped the blur being drawn until the panel was
+  touched. Luma now closes Android's pull-down after every takeover (a few quick tries when it's
+  blocked).
+
 ## [1.3.3-beta.7] — 2026-12-14
 
 ### Fixed

@@ -8,10 +8,10 @@ Releases follow [Semantic Versioning](https://semver.org/).
 ## [1.3.3-beta.6] — 2026-12-14
 
 ### Fixed
-- **Backdrop blur arrives with the shade.** On a real phone each window blur change took about a
-  second to show, so the shade opened sharp and only blurred a second later (or not at all if
-  closed quickly), which made every style except Opaque look the same. The blur is now applied
-  once, at full strength, as soon as the shade starts opening, instead of in steps as the panel moves.
+- **Backdrop blur shows as soon as the shade is open.** The blur was set while the shade's window
+  was still appearing, and Android didn't apply it: the shade stayed sharp until the panel was
+  nudged, so every style except Opaque looked the same. Luma now re-applies the blur each time
+  the shade settles open.
 
 ## [1.3.3-beta.5] — 2026-12-14
 

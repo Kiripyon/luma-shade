@@ -92,11 +92,15 @@ class ShadeLifecycleTest {
             val opened = waitFor(3000) { isWindowVisible(shade) }
             Thread.sleep(800)
             val stillOpen = isWindowVisible(shade)
+            android.util.Log.i("LumaDiag", "test: focus_before_back=" + focusedWindow())
+            if (opened && stillOpen) device.pressBack()
+            val closed = waitFor(3000) { !isWindowVisible(shade) }
+            // Stop recording only after Back, so the report shows how Back was handled.
             sh("am broadcast -a com.lumashade.personal.debug.DIAG_STOP -p ${ShadeDevice.PKG}")
             Thread.sleep(800)
             assertTrue("status-bar swipe did not open the shade", opened)
             assertTrue("shade opened from the status bar but closed again by itself", stillOpen)
-            device.pressBack()
+            assertTrue("after status-bar swipe: Back did not close the shade", closed)
             assertHidden("after status-bar swipe")
         } finally {
             sh("settings put secure enabled_accessibility_services ''")

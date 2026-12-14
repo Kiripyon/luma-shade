@@ -378,6 +378,19 @@ class SuperShadeAccessibilityService : AccessibilityService() {
         }
     }
 
+    /**
+     * Whether Android currently routes keys to the shade window. Asks the window manager (via
+     * the interactive-windows list) instead of the view's cached focus flag, which lags behind:
+     * after a status-bar swipe Android's own pull-down can keep focus for a moment after it
+     * has collapsed, and Back then went to it while the shade stayed open.
+     */
+    private fun shadeHoldsSystemFocus(): Boolean {
+        val focused = runCatching { windows.firstOrNull { it.isFocused } }.getOrNull()
+            ?: return shadeWindowManager.hasInputFocus()
+        val title = focused.title?.toString() ?: return shadeWindowManager.hasInputFocus()
+        return title == "LumaShade"
+    }
+
     override fun onKeyEvent(event: KeyEvent?): Boolean {
         if (!isSuperShadeActive || event == null) return super.onKeyEvent(event)
         val keyCode = event.keyCode
@@ -398,11 +411,19 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             // Back while the shade is showing but doesn't have focus (e.g. Android's own
             // pull-down briefly took it after a status-bar swipe): close the shade here. When
             // the shade has focus it handles Back itself (closing edit mode etc. first).
-            if (keyCode == KeyEvent.KEYCODE_BACK && !shadeWindowManager.hasInputFocus()) {
-                if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
-                    motion.dismiss(com.supershade.overlay.DismissReason.BACK)
+            if (keyCode == KeyEvent.KEYCODE_BACK) {
+                val shadeFocused = shadeHoldsSystemFocus()
+                if (event.action == KeyEvent.ACTION_UP) {
+                    com.supershade.diagnostics.ShadeDiagnostics.event(
+                        "a11y_back", "shade_focused=$shadeFocused canceled=${event.isCanceled}",
+                    )
                 }
-                return true
+                if (!shadeFocused) {
+                    if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
+                        motion.dismiss(com.supershade.overlay.DismissReason.BACK)
+                    }
+                    return true
+                }
             }
         }
 

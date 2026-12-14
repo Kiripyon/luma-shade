@@ -12,8 +12,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
   style (Frosted, Liquid, Blurry…) to whichever one matched the new value.
 - **Glass theme in Separate panel mode:** the Quick Settings page now uses the Glass Control
   Center too (it only applied in Together mode, so it looked as if the setting hadn't stuck).
-- **Back closes the shade** after a status-bar swipe, even while Android's own pull-down is
-  still holding on to input focus for a moment (first Back used to be swallowed).
+- **Back handling** checks which window really has focus, and diagnostics now record Back presses.
+
+### Known limitation
+- **Without Shizuku** (or with Block system shade off), if Android's own pull-down grabs the
+  status-bar swipe, it can keep input focus after Luma closes it, so the first Back press may do
+  nothing and a second one closes the shade. With Shizuku and Block system shade on this doesn't happen.
 
 ## [1.3.3-beta.2] — 2026-12-14
 

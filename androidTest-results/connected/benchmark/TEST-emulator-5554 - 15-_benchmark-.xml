@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.supershade.benchmark.ShadeLifecycleTest" tests="8" failures="1" errors="0" skipped="0" time="79.607" timestamp="2026-12-14T03:25:42" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":benchmark" />
+  </properties>
+  <testcase name="dragOpensAndSwipeUpCloses" classname="com.supershade.benchmark.ShadeLifecycleTest" time="11.657" />
+  <testcase name="recoversAfterOverlayPermissionRevoked" classname="com.supershade.benchmark.ShadeLifecycleTest" time="8.675" />
+  <testcase name="doesNotOpenOverKeyguard" classname="com.supershade.benchmark.ShadeLifecycleTest" time="7.478" />
+  <testcase name="rapidOpenCloseEndsHidden" classname="com.supershade.benchmark.ShadeLifecycleTest" time="21.953" />
+  <testcase name="hiddenShadeDoesNotTakeTouches" classname="com.supershade.benchmark.ShadeLifecycleTest" time="5.978" />
+  <testcase name="homeCloses" classname="com.supershade.benchmark.ShadeLifecycleTest" time="4.042" />
+  <testcase name="statusBarSwipeOpensWithAccessibilityService" classname="com.supershade.benchmark.ShadeLifecycleTest" time="13.373">
+    <failure>java.lang.AssertionError: accessibility strip window never appeared (a11y:      Bound services:{} |      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}} | [com.google.android.apps.wellbeing][com.google.android.googlequicksearchbox][com.lumashade.personal][com.google.android.inputmethod.latin][com.google.android.apps.messaging][com.google.android.tts][com.google.android.apps.nexuslauncher][com.google.android.googlequicksearchbox][com.google.android.as]}])
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.supershade.benchmark.ShadeLifecycleTest.statusBarSwipeOpensWithAccessibilityService(ShadeLifecycleTest.kt:79)
+</failure>
+  </testcase>
+  <testcase name="backCloses" classname="com.supershade.benchmark.ShadeLifecycleTest" time="4.85" />
+</testsuite>

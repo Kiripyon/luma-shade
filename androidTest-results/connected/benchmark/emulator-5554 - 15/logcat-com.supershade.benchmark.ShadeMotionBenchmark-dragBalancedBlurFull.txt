@@ -1,0 +1,70 @@
+12-14 01:01:17.047  3512  3575 I TestRunner: started: dragBalancedBlurFull(com.supershade.benchmark.ShadeMotionBenchmark)
+12-14 01:01:17.047   558   579 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-14 01:01:17.048   558   579 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/base.apk' with 1 weak references
+12-14 01:01:17.049  3512  3575 I GrantPermissionCallable: Permission: android.permission.READ_EXTERNAL_STORAGE is already granted!
+12-14 01:01:17.050  3512  3575 I GrantPermissionCallable: Permission: android.permission.WRITE_EXTERNAL_STORAGE is already granted!
+12-14 01:01:17.052  3512  3575 D UiDevice: Turning on screen.
+12-14 01:01:17.054  1397  3597 W MediaProvider: isAppCloneUserPair for user 0: false
+12-14 01:01:17.063  1221  6325 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 240 [CONTEXT service_id=218 ]
+12-14 01:01:17.067  1221  6325 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 7 uptime_millis: 7 exec_start_elapsed_seconds: 240 [CONTEXT service_id=218 ]
+12-14 01:01:17.080   558  1599 I ArtService: Job is not running
+12-14 01:01:17.103  3512  3575 D Benchmark: Killing process com.lumashade.personal
+12-14 01:01:17.103  3512  3575 D UiDevice: Executing shell command: am force-stop com.lumashade.personal
+12-14 01:01:17.117  3512  3575 D Benchmark: Clearing ART profiles for com.lumashade.personal
+12-14 01:01:17.117  3512  3575 D Benchmark: Resetting profiles for com.lumashade.personal
+12-14 01:01:17.118   558   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 01:01:17.118   558   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 01:01:17.118   558   832 D InetDiagMessage: Destroyed live tcp sockets for uids={10209} in 0ms
+12-14 01:01:17.120   558   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 01:01:17.121  1074  1074 D CarrierSvcBindHelper: onHandleForceStop: [com.lumashade.personal]
+12-14 01:01:17.122  1074  1074 D CarrierSvcBindHelper: No carrier app for: 0
+12-14 01:01:17.124  1397  4439 W MediaProvider: isAppCloneUserPair for user 0: false
+12-14 01:01:17.124   558   558 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10209, packageName = null, attributionTag = null, token = android.os.Binder@116228e, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-14 01:01:17.124   558   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 01:01:17.124   558   832 D InetDiagMessage: Destroyed live tcp sockets for uids={20209} in 5ms
+12-14 01:01:17.146   447   447 I adbd    : Remote process closed the socket (on MSG_PEEK)
+12-14 01:01:17.147   558  1000 W InputManager-JNI: Input channel object '6edabfb LumaShadeStatusBarBlocker (client)' was disposed without first being removed with the input manager!
+12-14 01:01:17.148   558  1000 W InputManager-JNI: Input channel object '8e9137e LumaShade (client)' was disposed without first being removed with the input manager!
+12-14 01:01:17.149   558  1000 W InputManager-JNI: Input channel object '7ca5ace LumaShadeGestureStrip (client)' was disposed without first being removed with the input manager!
+12-14 01:01:17.150  6424  6426 I artd    : Dex parent of /data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/base.apk is not writable: Permission denied
+12-14 01:01:17.151  6424  6426 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~NeCUUlGN9iLhzbMVRxmnkw==@com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==@base.apk@classes.dex)
+12-14 01:01:17.151  6424  6426 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~NeCUUlGN9iLhzbMVRxmnkw==@com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==@base.apk@classes.dex with executable: 0
+12-14 01:01:17.151  6424  6426 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~NeCUUlGN9iLhzbMVRxmnkw==@com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~NeCUUlGN9iLhzbMVRxmnkw==@com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==@base.apk@classes.vdex does not exist.
+12-14 01:01:17.151  6424  6426 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/oat/x86_64/base.odex)
+12-14 01:01:17.151  6424  6426 I artd    : Loading /data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/oat/x86_64/base.odex with executable: 0
+12-14 01:01:17.152  6424  6426 I artd    : Successfully loaded /data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/oat/x86_64/base.odex with executable: 0
+12-14 01:01:17.152  6424  6426 I artd    : /data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/oat/x86_64/base.odex is kOatUpToDate with filter speed-profile
+12-14 01:01:17.152  6424  6426 I artd    : Should recompile: targetFilterIsWorse (current: speed-profile, target: verify)
+12-14 01:01:17.161   364   364 D Zygote  : Forked child process 6509
+12-14 01:01:17.161  6424  6426 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10:11:12:13 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/base.apk --oat-fd=8 --oat-location=/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA== --input-vdex-fd=13 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-14 01:01:17.161  6424  6426 I artd    : Opened FDs: 7:/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/base.apk 8:/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/oat/x86_64/base.odex.DAPvzd.tmp 9:/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/oat/x86_64/base.vdex.JmsVYu.tmp 10:/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/oat/x86_64/base.odex.swap.MFXhF4.tmp 11:/system_ext/framework/androidx.window.sidecar.jar 12:/system_ext/framework/androidx.window.extensions.jar 13:/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/oat/x86_64/base.vdex
+12-14 01:01:17.174   364   364 I Zygote  : Process 6364 exited due to signal 9 (Killed)
+12-14 01:01:17.177  1221  5964 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService started execution. cause:9 exec_start_elapsed_seconds: 240 [CONTEXT service_id=218 ]
+12-14 01:01:17.179  1221  5964 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.ipa.base.IpaGcmTaskService finished executing. cause:9 result: 1 elapsed_millis: 13 uptime_millis: 13 exec_start_elapsed_seconds: 240 [CONTEXT service_id=218 ]
+12-14 01:01:17.198   558   600 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_6364
+12-14 01:01:17.205   429   429 E BpTransactionCompletedListener: Failed to transact (-32)
+12-14 01:01:17.211  6509  6509 I ashade.personal: Using CollectorTypeCMC GC.
+12-14 01:01:17.212  6509  6509 W ashade.personal: Unexpected CPU variant for x86: x86_64.
+12-14 01:01:17.212  6509  6509 W ashade.personal: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-14 01:01:17.221   447   461 I adbd    : jdwp connection from 6509
+12-14 01:01:17.227  6509  6509 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-14 01:01:17.229  6510  6510 W dex2oat64: Obsolete flag --compact-dex-level ignored
+12-14 01:01:17.229  6510  6510 W dex2oat64: Unexpected CPU variant for x86: x86_64.
+12-14 01:01:17.229  6510  6510 W dex2oat64: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-14 01:01:17.230  6510  6510 W dex2oat64: Mismatch between dex2oat instruction set features to use (ISA: X86_64 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86_64 Feature string: ssse3,sse4.1,sse4.2,-avx,-avx2,popcnt) for the command line:
+12-14 01:01:17.230  6510  6510 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/base.apk --oat-fd=8 --oat-location=/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA== --input-vdex-fd=13 --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-14 01:01:17.230  6510  6510 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA== --input-vdex-fd=13 --compiler-filter=verify --compilation-reason=cmdline --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-name:com.lumashade.personal,app-version-name:1.1.0,app-version-code:63,art-version:350820300
+12-14 01:01:17.238  6510  6510 I dex2oat64: Using CollectorTypeCMC GC.
+12-14 01:01:17.244  6509  6509 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-14 01:01:17.244  6509  6509 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-14 01:01:17.250  6509  6509 D nativeloader: Configuring clns-7 for other apk /data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/lib/x86_64:/data/app/~~NeCUUlGN9iLhzbMVRxmnkw==/com.lumashade.personal-DiDUXJ-ddi0VQ8EUp2alkA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.lumashade.personal
+12-14 01:01:17.252  6509  6509 V GraphicsEnvironment: Currently set values for:
+12-14 01:01:17.252  6509  6509 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-14 01:01:17.252  6509  6509 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-14 01:01:17.253  6509  6509 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-14 01:01:17.253  6509  6509 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-14 01:01:17.255   358   403 I netd    : tetherGetStats() -> {[]} <0.26ms>
+12-14 01:01:17.260  6509  6509 W ashade.personal: Unsupported class loader
+12-14 01:01:17.285  6509  6509 W ashade.personal: Unsupported class loader
+12-14 01:01:17.287  6509  6509 W ashade.personal: Unsupported class loader
+

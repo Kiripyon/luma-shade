@@ -211,8 +211,16 @@ class NotificationRepository(
         com.supershade.service.NotificationCollector.instance?.refreshNotifications()
     }
 
+    /**
+     * Non-dismissable notifications (foreground services, "displaying over other apps") the
+     * user swiped away: Android won't let us clear them, so Luma hides them — including their
+     * updates — until the app itself removes them.
+     */
+    private val hiddenUnclearable = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
+
     fun onNotificationPosted(sbn: StatusBarNotification) {
         activeSbns[sbn.key] = sbn
+        if (sbn.key in hiddenUnclearable) return
 
         // Apps like Samsung Voice Recorder post an ongoing MediaStyle service notification
         // while also registering a MediaSession. Suppress them from the notification feed;
@@ -288,6 +296,8 @@ class NotificationRepository(
 
     fun onNotificationRemoved(key: String, reason: Int = 0) {
         activeSbns.remove(key)
+        // Removed by the app/system (not by our own swipe): forget the local hide.
+        if (reason != android.service.notification.NotificationListenerService.REASON_CANCEL) hiddenUnclearable.remove(key)
         urgentPopped.remove(key)
         if (_voiceRecorderNotification.value?.key == key) {
             _voiceRecorderNotification.value = null
@@ -318,14 +328,19 @@ class NotificationRepository(
         if (target != null) {
             if (target.isClearable) {
                 _lastDismissed.value = target
+                val elapsed = System.currentTimeMillis() - target.postTime
+                val isFast = elapsed in 0..4000L
+                adaptiveLoop?.recordInteraction(
+                    target.packageName,
+                    target.channelId,
+                    if (isFast) NotificationInteractionType.FAST_DISMISS else NotificationInteractionType.DISMISS,
+                )
+            } else {
+                // Can't be cleared: hide it in Luma (and don't count it towards auto-quieting).
+                hiddenUnclearable.add(key)
+                onNotificationRemoved(key, android.service.notification.NotificationListenerService.REASON_CANCEL)
+                return
             }
-            val elapsed = System.currentTimeMillis() - target.postTime
-            val isFast = elapsed in 0..4000L
-            adaptiveLoop?.recordInteraction(
-                target.packageName,
-                target.channelId,
-                if (isFast) NotificationInteractionType.FAST_DISMISS else NotificationInteractionType.DISMISS,
-            )
         }
         val cancel = canceller
         if (cancel == null) {

@@ -178,8 +178,9 @@ fun NotificationCard(
     FluidSwipeToDismiss(
         state = swipeState,
         onDismissed = { onDismiss() },
-        enableStartToEnd = notification.isClearable,
-        enableEndToStart = notification.isClearable,
+        // Every card can be swiped away; non-dismissable ones are hidden in Luma instead.
+        enableStartToEnd = true,
+        enableEndToStart = true,
         modifier = modifier
             .fillMaxWidth()
             .pullDownToExpand(enabled = canExpandByDrag && !expanded) {

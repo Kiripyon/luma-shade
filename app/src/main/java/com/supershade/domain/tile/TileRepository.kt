@@ -79,6 +79,7 @@ class TileRepository(
         try {
             val filter = android.content.IntentFilter().apply {
                 addAction(WifiManager.WIFI_STATE_CHANGED_ACTION)
+                addAction(WifiManager.NETWORK_STATE_CHANGED_ACTION)
                 addAction(android.bluetooth.BluetoothAdapter.ACTION_STATE_CHANGED)
                 addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
                 addAction(android.content.Intent.ACTION_AIRPLANE_MODE_CHANGED)
@@ -90,6 +91,8 @@ class TileRepository(
             }
             val receiver = object : android.content.BroadcastReceiver() {
                 override fun onReceive(c: Context?, intent: android.content.Intent?) {
+                    val a = intent?.action
+                    if (a == WifiManager.WIFI_STATE_CHANGED_ACTION || a == WifiManager.NETWORK_STATE_CHANGED_ACTION) ssidDirty = true
                     scope.launch { updateActiveStates() }
                 }
             }
@@ -143,8 +146,16 @@ class TileRepository(
      * Luma doesn't ask for; with Shizuku, `cmd wifi status` reports it instead.
      */
     @Volatile private var shellSsid: String? = null
+    @Volatile private var shellSsidAt = 0L
+    @Volatile private var ssidDirty = true
 
+    // Runs a Shizuku process, so only when the Wi-Fi connection changed or every 30 s at most —
+    // tile refreshes also fire on every volume change.
     private suspend fun refreshShellSsid() {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (!ssidDirty && now - shellSsidAt < 30_000L) return
+        ssidDirty = false
+        shellSsidAt = now
         val wm = context.applicationContext.getSystemService(Context.WIFI_SERVICE) as? android.net.wifi.WifiManager
         if (wm?.isWifiEnabled != true || !governor.canRunPrivileged) {
             shellSsid = null

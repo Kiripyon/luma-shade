@@ -5,6 +5,23 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.3-beta.1] — 2026-12-14
+
+### Added
+- **Swipe away any notification.** Non-dismissable ones (foreground services, "displaying
+  over other apps") are hidden in Luma — including their updates — until the app removes
+  them. Hiding them doesn't count towards auto-quieting.
+
+### Fixed
+- **Battery:** the Wi-Fi name lookup (a Shizuku process) ran on every tile refresh, including
+  every volume change. It now runs only when the Wi-Fi connection changes, or every 30 s at most.
+
+## [1.3.2] — 2026-12-14
+
+Stable release of 1.3.2-beta.17: finger-following Quick Settings, Samsung-style notification
+cards, Glass theme, new settings layout, Hide Silent / Show One-Time Codes / Hide Status Bar
+options, Live Updates, opening an app closes the shade, pop-up and alarm fixes, media colour fix.
+
 ## [1.3.2-beta.17] — 2026-12-14
 
 ### Added

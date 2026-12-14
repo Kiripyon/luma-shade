@@ -60,6 +60,11 @@ class ShadeLifecycleTest {
     @Test
     fun statusBarSwipeOpensWithAccessibilityService() {
         val svc = "${ShadeDevice.PKG}/com.supershade.service.SuperShadeAccessibilityService"
+        // Android 13+ won't run the accessibility service of an app installed outside an app
+        // store until "restricted settings" are allowed for it (the user does this in App info).
+        sh("appops set ${ShadeDevice.PKG} ACCESS_RESTRICTED_SETTINGS allow")
+        // Toggle off → on so AccessibilityManagerService re-reads the list and binds.
+        sh("settings put secure accessibility_enabled 0")
         sh("settings put secure enabled_accessibility_services $svc")
         sh("settings put secure accessibility_enabled 1")
         // Wait for the service to bind and add its top-edge strip window.

@@ -5,7 +5,12 @@ set -u
 SUITE="${1:-all}"
 FAIL=0
 P=com.supershade.benchmark
-run() { ./gradlew --no-daemon "$1" "-Pandroid.testInstrumentationRunnerArguments.class=$2" || FAIL=1; }
+run() {
+  ./gradlew --no-daemon "$1" "-Pandroid.testInstrumentationRunnerArguments.class=$2" || FAIL=1
+  # Record free space on the runner and in the emulator after each suite.
+  df -h . | tail -1
+  adb shell df -h /data | tail -1 || true
+}
 
 adb shell settings put global window_animation_scale 1
 adb shell settings put global animator_duration_scale 1

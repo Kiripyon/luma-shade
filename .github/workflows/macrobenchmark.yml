@@ -24,6 +24,19 @@ jobs:
       matrix:
         suite: ${{ fromJSON(inputs.suites) }}
     steps:
+      # The emulator image, SDK, Gradle caches and benchmark traces need more room than the
+      # runner's default ~14 GB free; running out made trace pulls fail ("Writing local file
+      # failed") and took the emulator offline mid-run.
+      - name: Free disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /usr/local/lib/node_modules /usr/share/swift /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/powershell /usr/local/share/chromium /usr/local/lib/heroku || true
+          sudo docker image prune --all --force >/dev/null 2>&1 || true
+          sudo apt-get clean || true
+          df -h /
+
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
@@ -57,11 +70,13 @@ jobs:
           profile: Nexus 4
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disk-size: 6000M
           script: bash scripts/ci/run_macro.sh "${{ matrix.suite }}"
 
       - name: Summarise
         if: always()
         run: |
+          df -h / || true
           mkdir -p macro-out
           cp -r benchmark/build/outputs/connected_android_test_additional_output macro-out/ 2>/dev/null || true
           cp -r benchmark/build/outputs/androidTest-results macro-out/ 2>/dev/null || true

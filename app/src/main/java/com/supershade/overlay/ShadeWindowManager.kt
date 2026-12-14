@@ -414,6 +414,14 @@ class ShadeWindowManager(
         }
         params.blurBehindRadius = radius
         relayout()
+        // Android applies window attribute changes (like the blur radius) together with the
+        // window's next drawn frame. Once the panel has settled nothing redraws, so the new
+        // blur only showed up when something else drew (a notification arriving, a slow drag).
+        // Draw one frame now, and one on the next vsync in case the relayout lands after it.
+        overlayView?.let { v ->
+            v.invalidate()
+            v.postInvalidateOnAnimation()
+        }
         if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
             com.supershade.diagnostics.ShadeDiagnostics.event("blur", "radius=$radius")
         }

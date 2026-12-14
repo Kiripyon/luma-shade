@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.3-beta.4] — 2026-12-14
+
+### Fixed
+- **Backdrop blur shows when the shade is open.** The blur strength was updated but Android only
+  applies it with the next drawn frame, and a settled shade doesn't redraw, so the blur only
+  appeared while dragging it closed or when a notification arrived. Luma now redraws once after
+  each blur change.
+
 ## [1.3.3-beta.3] — 2026-12-14
 
 ### Fixed

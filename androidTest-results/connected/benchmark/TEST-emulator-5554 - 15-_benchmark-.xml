@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.supershade.benchmark.ShadeBlurProbeTest" tests="1" failures="0" errors="0" skipped="0" time="61.409" timestamp="2026-12-14T12:14:57" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":benchmark" />
+  </properties>
+  <testcase name="blurBeforeAndAfterNudge" classname="com.supershade.benchmark.ShadeBlurProbeTest" time="60.491" />
+</testsuite>

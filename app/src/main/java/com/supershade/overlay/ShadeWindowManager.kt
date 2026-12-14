@@ -107,7 +107,14 @@ class ShadeWindowManager(
             hadFocusSinceShow = true
         } else if (hadFocusSinceShow && motion.phase == ShadePhase.OPEN) {
             // Another window (system shade, keyguard, a system dialog) took input focus.
-            motion.dismiss(DismissReason.FOCUS_LOST)
+            // Right after a swipe from the status bar that's Android's own pull-down coming down
+            // (when it isn't blocked) — it gets closed for us, so stay open.
+            val sinceTopSwipe = android.os.SystemClock.uptimeMillis() - ShadeDragTracker.lastTopStripDownMs
+            if (sinceTopSwipe in 0..2500) {
+                com.supershade.diagnostics.ShadeDiagnostics.event("focus_lost_ignored", "system shade after top swipe")
+            } else {
+                motion.dismiss(DismissReason.FOCUS_LOST)
+            }
         }
     }
 

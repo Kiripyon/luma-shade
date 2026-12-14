@@ -5,6 +5,20 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.3-beta.2] — 2026-12-14
+
+### Fixed
+- **Without Shizuku (or with "Block system shade" off), a swipe from the top opened Luma and
+  then immediately closed it again:** Android's own pull-down came down on top and took focus,
+  which Luma treated as "the user left". Focus loss right after a status-bar swipe is now
+  ignored, and Android's pull-down is closed via the accessibility service when Shizuku isn't
+  available. Found by the emulator test, now that it can run the accessibility service.
+
+### CI
+- Benchmarks run again: one test at a time with trace cleanup and a larger emulator disk (the
+  traces filled the emulator's storage and took it offline). The status-bar swipe test keeps
+  accessibility services running (UiAutomation was suppressing them).
+
 ## [1.3.3-beta.1] — 2026-12-14
 
 ### Added

@@ -485,17 +485,23 @@ class SuperShadeAccessibilityService : AccessibilityService() {
      * the same system window and must be left alone).
      */
     private fun chaseSystemShade(reason: String) {
-        if (isBlockingSystemShade || !isSuperShadeActive) return
+        // The block only works through Shizuku; without it Android's shade still comes down.
+        val reallyBlocked = isBlockingSystemShade && runCatching { rikka.shizuku.Shizuku.pingBinder() }.getOrDefault(false)
+        if (reallyBlocked || !isSuperShadeActive) return
         if (chaseJob?.isActive == true) return
         com.supershade.diagnostics.ShadeDiagnostics.event("system_shade_chase", reason)
         chaseJob = scope.launch {
             var collapses = 0
             repeat(14) {
-                if (!rikka.shizuku.Shizuku.pingBinder()) {
-                    com.supershade.diagnostics.ShadeDiagnostics.event("system_shade_chase", "no_shizuku")
+                if (rikka.shizuku.Shizuku.pingBinder()) {
+                    withContext(Dispatchers.IO) { governor.collapse() }
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    // Without Shizuku: the accessibility action that closes the notification
+                    // shade (collapses the panel; it isn't a Back press).
+                    performGlobalAction(GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE)
+                } else {
                     return@launch
                 }
-                withContext(Dispatchers.IO) { governor.collapse() }
                 collapses++
                 kotlinx.coroutines.delay(150)
             }

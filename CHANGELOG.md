@@ -7,6 +7,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ## [1.3.3-beta.8] — 2026-12-14
 
+### Changed
+- **Glass theme is crisper.** Every glass piece now has a thin bright rim (strongest at the
+  top-left) instead of a faint outline; single switches are round buttons and the brightness
+  slider a full capsule with a clean white fill; the blurry colour blobs behind the modules and
+  the album-colour smear on the media player are gone (colour now comes from the real blurred
+  background); titles are bolder and secondary text brighter.
+
 ### Fixed
 - **Backdrop blur with Block system shade on (found it!).** When Android grabs the status-bar swipe,
   part of its own pull-down stayed on top of Luma, because Luma skipped closing it while the

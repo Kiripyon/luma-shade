@@ -62,16 +62,30 @@ import com.supershade.domain.tile.canonicalTileId
 import com.supershade.haptics.LocalSuperHaptics
 
 /**
- * "Glass" theme: a Control Center-style block — frosted rounded modules, a connectivity
- * square, a square media player, a tall brightness slider and rounded-square tiles.
+ * "Glass" theme: a Control Center-style block — frosted modules with a thin specular rim,
+ * a connectivity square, a square media player, a capsule brightness slider and round tiles.
  * Inspired by iOS's layout, drawn with Android's own icons.
  */
 
 /** Frosted module colours: translucent white over the blurred shade background. */
 internal object Glass {
-    val module = Color.White.copy(alpha = 0.16f)
+    val module = Color.White.copy(alpha = 0.20f)
     val moduleBorder = Color.White.copy(alpha = 0.10f)
-    val bubbleOff = Color.White.copy(alpha = 0.22f)
+    val bubbleOff = Color.White.copy(alpha = 0.24f)
+
+    /**
+     * Thin specular rim: bright at the top-left, almost gone through the middle, a soft
+     * catch-light at the bottom-right. This edge is most of what makes the glass look crisp.
+     */
+    val rim = androidx.compose.ui.graphics.Brush.linearGradient(
+        listOf(
+            Color.White.copy(alpha = 0.62f),
+            Color.White.copy(alpha = 0.14f),
+            Color.White.copy(alpha = 0.05f),
+            Color.White.copy(alpha = 0.30f),
+        ),
+    )
+    val capsule = RoundedCornerShape(percent = 50)
     val onOff = Color.White
     val activeLight = Color.White
     val onActiveLight = Color(0xFF1C1C1E)
@@ -103,7 +117,7 @@ internal object Glass {
 }
 
 private fun Modifier.glassModule(shape: androidx.compose.ui.graphics.Shape = Glass.shape) =
-    this.clip(shape).background(Glass.module).border(0.5.dp, Glass.moduleBorder, shape)
+    this.clip(shape).background(Glass.module).border(1.dp, Glass.rim, shape)
 
 @Composable
 fun GlassControlCenter(
@@ -134,23 +148,6 @@ fun GlassControlCenter(
     Column(
         modifier
             .fillMaxWidth()
-            .drawBehind {
-                // Soft colour wash behind the modules (Control Center sits on a vivid,
-                // blurred wallpaper; the shade's own backdrop is neutral).
-                val w = size.width; val h = size.height
-                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(
-                    listOf(Glass.blue.copy(alpha = 0.55f), Color.Transparent),
-                    center = androidx.compose.ui.geometry.Offset(w * 0.15f, h * 0.15f), radius = w * 0.75f),
-                    radius = w * 0.75f, center = androidx.compose.ui.geometry.Offset(w * 0.15f, h * 0.15f))
-                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(
-                    listOf(Glass.pink.copy(alpha = 0.45f), Color.Transparent),
-                    center = androidx.compose.ui.geometry.Offset(w * 0.9f, h * 0.3f), radius = w * 0.7f),
-                    radius = w * 0.7f, center = androidx.compose.ui.geometry.Offset(w * 0.9f, h * 0.3f))
-                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(
-                    listOf(Glass.purple.copy(alpha = 0.45f), Color.Transparent),
-                    center = androidx.compose.ui.geometry.Offset(w * 0.5f, h * 0.85f), radius = w * 0.8f),
-                    radius = w * 0.8f, center = androidx.compose.ui.geometry.Offset(w * 0.5f, h * 0.85f))
-            }
             .padding(horizontal = 16.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(gap),
     ) {
@@ -204,7 +201,7 @@ private fun GlassBubble(
     activeColor: Color,
     onClick: (TileDefinition) -> Unit,
     onLongClick: (TileDefinition) -> Unit,
-    size: Dp = 56.dp,
+    size: Dp = 60.dp,
 ) {
     if (tile == null) {
         Spacer(Modifier.size(size))
@@ -217,6 +214,7 @@ private fun GlassBubble(
             .size(size)
             .clip(CircleShape)
             .background(bg)
+            .border(1.dp, Glass.rim, CircleShape)
             .combinedClickable(
                 onClick = { haptics?.lightTap(); onClick(tile) },
                 onLongClick = { haptics?.sheetDetent(); onLongClick(tile) },
@@ -249,9 +247,9 @@ private fun GlassSquareTile(
     Box(
         modifier
             .aspectRatio(if (tall) 0.48f else 1f)
-            .clip(RoundedCornerShape(22.dp))
+            .clip(if (tall) Glass.capsule else CircleShape)
             .background(bg)
-            .border(0.5.dp, Glass.moduleBorder, RoundedCornerShape(22.dp))
+            .border(1.dp, Glass.rim, if (tall) Glass.capsule else CircleShape)
             .combinedClickable(
                 onClick = { haptics?.lightTap(); onClick(tile) },
                 onLongClick = { haptics?.sheetDetent(); onLongClick(tile) },
@@ -260,7 +258,7 @@ private fun GlassSquareTile(
             .semantics { contentDescription = tile.label; stateDescription = if (tile.isActive) "On" else "Off" },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(tileIcon(tile.id, tile.isActive, tile.subtitle), null, tint = fg, modifier = Modifier.size(26.dp))
+        Icon(tileIcon(tile.id, tile.isActive, tile.subtitle), null, tint = fg, modifier = Modifier.size(if (tall) 28.dp else 25.dp))
     }
 }
 
@@ -276,8 +274,8 @@ private fun GlassFocusPill(
         Modifier
             .fillMaxWidth()
             .height(64.dp)
-            .glassModule(RoundedCornerShape(32.dp))
-            .background(if (active) Glass.indigo.copy(alpha = 0.55f) else Color.Transparent)
+            .glassModule(Glass.capsule)
+            .background(if (active) Glass.indigo.copy(alpha = 0.85f) else Color.Transparent)
             .then(
                 if (tile != null) Modifier.combinedClickable(
                     onClick = { haptics?.lightTap(); onClick(tile) },
@@ -295,9 +293,9 @@ private fun GlassFocusPill(
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text("Do Not Disturb", color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp))
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 15.sp))
             if (active) {
-                Text("On", color = Color.White.copy(alpha = 0.7f),
+                Text("On", color = Color.White.copy(alpha = 0.8f),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp))
             }
         }
@@ -314,9 +312,9 @@ private fun GlassBrightness(brightness: Int, onChange: (Int) -> Unit, modifier: 
     Box(
         modifier
             .aspectRatio(0.48f)
-            .clip(RoundedCornerShape(22.dp))
+            .clip(Glass.capsule)
             .background(Glass.module)
-            .border(0.5.dp, Glass.moduleBorder, RoundedCornerShape(22.dp))
+            .border(1.dp, Glass.rim, Glass.capsule)
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
@@ -340,11 +338,11 @@ private fun GlassBrightness(brightness: Int, onChange: (Int) -> Unit, modifier: 
             .semantics { contentDescription = "Brightness"; stateDescription = "${(frac * 100).toInt()}%" },
         contentAlignment = Alignment.BottomCenter,
     ) {
-        Box(Modifier.fillMaxWidth().fillMaxHeight(frac.coerceAtLeast(0.001f)).background(Color.White))
+        Box(Modifier.fillMaxWidth().fillMaxHeight(frac.coerceAtLeast(0.001f)).background(Color.White.copy(alpha = 0.96f)))
         Icon(
             Icons.Default.WbSunny, null,
-            tint = if (frac > 0.12f) Color(0xFF8E8E93) else Color.White,
-            modifier = Modifier.padding(bottom = 14.dp).size(24.dp),
+            tint = if (frac > 0.12f) Glass.orange else Color.White,
+            modifier = Modifier.padding(bottom = 18.dp).size(26.dp),
         )
     }
 }
@@ -358,27 +356,15 @@ private fun GlassMedia(
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalSuperHaptics.current
-    // Tint the module with the album art's average colour.
-    val artTint = remember(media?.albumArt) {
-        media?.albumArt?.let { bmp ->
-            runCatching {
-                val px = android.graphics.Bitmap.createScaledBitmap(bmp, 1, 1, true).getPixel(0, 0)
-                Color(px)
-            }.getOrNull()
-        }
-    }
-    val tintBrush = androidx.compose.ui.graphics.Brush.linearGradient(
-        listOf((artTint ?: Glass.pink).copy(alpha = 0.75f), (artTint ?: Glass.purple).copy(alpha = 0.35f)),
-    )
     Column(
-        modifier.glassModule().background(tintBrush).padding(14.dp),
+        modifier.glassModule().padding(14.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val art = remember(media?.albumArt) { media?.albumArt?.asImageBitmap() }
             if (art != null) {
                 Image(art, null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)))
+                    modifier = Modifier.size(50.dp).clip(RoundedCornerShape(12.dp)).border(1.dp, Glass.rim, RoundedCornerShape(12.dp)))
             } else {
                 Box(Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)).background(Glass.bubbleOff),
                     contentAlignment = Alignment.Center) {
@@ -390,11 +376,11 @@ private fun GlassMedia(
             Text(
                 media?.title?.ifBlank { null } ?: "Not Playing",
                 color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp),
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 15.sp),
             )
             if (!media?.artist.isNullOrBlank()) {
-                Text(media!!.artist, color = Color.White.copy(alpha = 0.65f), maxLines = 1,
-                    overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp))
+                Text(media!!.artist, color = Color.White.copy(alpha = 0.8f), maxLines = 1,
+                    overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium, fontSize = 13.sp))
             }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,

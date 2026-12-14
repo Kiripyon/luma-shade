@@ -1,0 +1,11 @@
+WARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+ShadeMotionBenchmark_broadcastOpenBackBalancedWarm
+frameCount           [min   2.0](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter004_2026-12-14-03-45-30.perfetto-trace),   [median  15.0](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter004_2026-12-14-03-45-30.perfetto-trace),   [max  19.0](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter001_2026-12-14-03-44-43.perfetto-trace)
+frameDurationCpuMs   P50   82.8,   P90  114.8,   P95  130.5,   P99  145.6
+frameOverrunMs       P50  101.7,   P90  149.4,   P95  160.9,   P99  218.0
+Traces: Iteration [0](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter000_2026-12-14-03-44-27.perfetto-trace) [1](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter001_2026-12-14-03-44-43.perfetto-trace) [2](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter002_2026-12-14-03-44-58.perfetto-trace) [3](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter003_2026-12-14-03-45-15.perfetto-trace) [4](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter004_2026-12-14-03-45-30.perfetto-trace) [5](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter005_2026-12-14-03-45-45.perfetto-trace) [6](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter006_2026-12-14-03-45-59.perfetto-trace) [7](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter007_2026-12-14-03-46-15.perfetto-trace)

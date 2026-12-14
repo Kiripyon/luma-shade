@@ -1,0 +1,76 @@
+INSTRUMENTATION_STATUS: class=com.supershade.benchmark.ShadeMotionBenchmark
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.supershade.benchmark.ShadeMotionBenchmark:
+INSTRUMENTATION_STATUS: test=dragBalancedCold
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-14-03-34-38.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-14-03-34-38.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-14-03-34-59.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-14-03-34-59.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-14-03-35-20.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-14-03-35-20.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-14-03-35-42.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-14-03-35-42.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-14-03-36-04.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-14-03-36-04.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-14-03-36-26.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-14-03-36-26.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-14-03-36-47.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-14-03-36-47.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-14-03-37-09.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-14-03-37-09.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: EMULATOR_frame_count_median=180.5
+INSTRUMENTATION_STATUS: EMULATOR_frame_count_min=177.0
+INSTRUMENTATION_STATUS: EMULATOR_frame_count_stddev=2.390457218668787
+INSTRUMENTATION_STATUS: EMULATOR_frame_duration_cpu_millis_p50=51.027947499999996
+INSTRUMENTATION_STATUS: EMULATOR_frame_duration_cpu_millis_p90=99.79916239999999
+INSTRUMENTATION_STATUS: EMULATOR_frame_duration_cpu_millis_p95=118.72679219999995
+INSTRUMENTATION_STATUS: EMULATOR_frame_duration_cpu_millis_p99=156.34346121999985
+INSTRUMENTATION_STATUS: EMULATOR_frame_overrun_millis_p50=48.97598
+INSTRUMENTATION_STATUS: EMULATOR_frame_overrun_millis_p90=126.29282430000004
+INSTRUMENTATION_STATUS: EMULATOR_frame_overrun_millis_p95=156.73905349999993
+INSTRUMENTATION_STATUS: EMULATOR_frame_overrun_millis_p99=251.24300282999945
+INSTRUMENTATION_STATUS: android.studio.display.benchmark=WARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+ShadeMotionBenchmark_dragBalancedCold
+frameCount           min 177.0,   median 180.5,   max 185.0
+frameDurationCpuMs   P50   51.0,   P90   99.8,   P95  118.7,   P99  156.3
+frameOverrunMs       P50   49.0,   P90  126.3,   P95  156.7,   P99  251.2
+
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark=WARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+ShadeMotionBenchmark_dragBalancedCold
+frameCount           [min 177.0](file://ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-14-03-37-09.perfetto-trace),   [median 180.5](file://ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-14-03-36-04.perfetto-trace),   [max 185.0](file://ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-14-03-36-26.perfetto-trace)
+frameDurationCpuMs   P50   51.0,   P90   99.8,   P95  118.7,   P99  156.3
+frameOverrunMs       P50   49.0,   P90  126.3,   P95  156.7,   P99  251.2
+Traces: Iteration [0](file://ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-14-03-34-38.perfetto-trace) [1](file://ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-14-03-34-59.perfetto-trace) [2](file://ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-14-03-35-20.perfetto-trace) [3](file://ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-14-03-35-42.perfetto-trace) [4](file://ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-14-03-36-04.perfetto-trace) [5](file://ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-14-03-36-26.perfetto-trace) [6](file://ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-14-03-36-47.perfetto-trace) [7](file://ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-14-03-37-09.perfetto-trace)
+
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark.outputDirPath=/sdcard/Android/media/com.supershade.benchmark/additional_test_output
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.supershade.benchmark.ShadeMotionBenchmark
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=dragBalancedCold
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 177.587
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+

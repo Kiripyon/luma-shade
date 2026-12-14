@@ -1,0 +1,1279 @@
+12-14 04:35:31.625  3583  3630 I TestRunner: started: statusBarSwipeOpensWithAccessibilityService(com.supershade.benchmark.ShadeLifecycleTest)
+12-14 04:35:31.626  3583  3630 D UiDevice: Executing shell command: appops set com.lumashade.personal SYSTEM_ALERT_WINDOW allow
+12-14 04:35:31.627  1089  2217 D SliceBroadcastRelay: Unregistering uri broadcast relay: content://com.android.settings.slices/action/zen_mode_toggle
+12-14 04:35:31.629  1089  2217 D SliceBuilder: Creating slice for: com.android.settings.network.AirplaneModePreferenceController
+12-14 04:35:31.632  1089  3073 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:35:31.632  1380  1380 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.semanticlocationhistory.settings.SettingsSyncOneOffService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-14 04:35:31.632  1380  1380 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.semanticlocationhistory.settings.SettingsSyncOneOffService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-14 04:35:31.640  1089  3073 D SettingsSliceProvider: Built slice (content://android.settings.slices/action/battery_saver) in: 8
+12-14 04:35:31.642   560   984 I RemoteProvisionSysSvc: getRegistration(android.hardware.security.keymint.IRemotelyProvisionedComponent/default)
+12-14 04:35:31.643  3583  3630 D UiDevice: Executing shell command: cmd notification allow_listener com.lumashade.personal/com.supershade.service.NotificationCollector
+12-14 04:35:31.654   360  4612 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:35:31.655   360  4613 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:31.655   360  4613 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:31.656   360  4613 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:31.656   360  4613 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:31.656   360  4613 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:31.657  2698  2963 D WM-NetworkStateTracker: Network capabilities changed: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 2Mbps, Tx Link speed: 2Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: -1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 UnderlyingNetworks: Null]
+12-14 04:35:31.660  2698  2963 D WM-NetworkStateTracker: Network capabilities changed: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 6Mbps, Tx Link speed: 6Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: -1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 UnderlyingNetworks: Null]
+12-14 04:35:31.672  1380  3323 I LocationHistory: [SettingsSyncOneOffTask] Synced ODLH settings for all accounts. [CONTEXT service_id=314 ]
+12-14 04:35:31.677  1089  4589 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-14 04:35:31.677  1089  4589 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][Checking for internet access...][Level:4][Connected][Primary][Saved]
+12-14 04:35:31.677  1089  4589 V WifiPickerTracker: MergedCarrierEntry: null
+12-14 04:35:31.686   360  4614 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:35:31.686   360  4615 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:31.686   360  4615 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:31.686   360  4615 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:31.686   360  4615 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:31.686   360  4615 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:31.691  1089  4589 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-14 04:35:31.691  1089  4589 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][Checking for internet access...][Level:4][Connected][Primary][Saved]
+12-14 04:35:31.691  1089  4589 V WifiPickerTracker: MergedCarrierEntry: null
+12-14 04:35:31.692  2698  2963 D WM-NetworkStateTracker: Network capabilities changed: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: -1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 UnderlyingNetworks: Null]
+12-14 04:35:31.703   560   560 I RegistrationProxy: onServiceConnected: com.android.rkpdapp.service.RemoteProvisioningService
+12-14 04:35:31.706  3583  3630 D UiDevice: Executing shell command: pm grant com.lumashade.personal android.permission.POST_NOTIFICATIONS
+12-14 04:35:31.706   560  1573 D FileUtils: Rounded bytes from 4110737408 to 8000000000
+12-14 04:35:31.713  1089  4589 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-14 04:35:31.713  1089  4589 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][Checking for internet access...][Level:4][Connected][Primary][Saved]
+12-14 04:35:31.713  1089  4589 V WifiPickerTracker: MergedCarrierEntry: null
+12-14 04:35:31.714  1089  4589 V WifiPickerTracker: Received broadcast: android.net.wifi.WIFI_STATE_CHANGED
+12-14 04:35:31.714  1089  4589 I WifiPickerTracker: Scanning started
+12-14 04:35:31.714  1089  1151 D SliceBroadcastRelay: Unregistering uri broadcast relay: content://android.settings.slices/action/bluetooth
+12-14 04:35:31.718  3583  3630 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-14 04:35:31.724  1176  4570 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.semanticlocationhistory.settings.SettingsSyncOneOffService started execution. cause:5 exec_start_elapsed_seconds: 117 [CONTEXT service_id=218 ]
+12-14 04:35:31.730  1519  2427 I A       : (REDACTED) Download file group for language pack: %s
+12-14 04:35:31.730  1519  2427 W A       : (REDACTED) Locale %s is not compatible, please check manifest exists
+12-14 04:35:31.730  1519  2427 I A       : getLocaleToModelSpecsMap
+12-14 04:35:31.730  1519  2427 I A       : Proto config empty. Exit merge.
+12-14 04:35:31.731  1519  2427 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
+12-14 04:35:31.735   360  4620 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:35:31.735   360  4621 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:31.735   360  4621 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:31.735   360  4621 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:31.735   360  4621 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:31.735   360  4621 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:31.739  1519  2427 I A       : getLocaleToModelSpecsMap
+12-14 04:35:31.739  1519  2427 I A       : Proto config empty. Exit merge.
+12-14 04:35:31.740  1519  2427 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
+12-14 04:35:31.741  1089  4589 E WifiScanner: listener does not exist
+12-14 04:35:31.745   360  4622 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:35:31.746   360  4623 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:31.746   360  4623 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:31.746   360  4623 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:31.746   360  4623 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:31.746   360  4623 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:31.746  1089  4589 V WifiPickerTracker: Issuing scan request from WifiScanner
+12-14 04:35:31.751  1089  4589 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-14 04:35:31.751  1089  4589 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][Checking for internet access...][Level:4][Connected][Primary][Saved]
+12-14 04:35:31.751  1089  4589 V WifiPickerTracker: MergedCarrierEntry: null
+12-14 04:35:31.755   560   984 I RegistrationProxy: IGetRegistrationCallback.onSuccess
+12-14 04:35:31.756  1089  4589 V WifiPickerTracker: Received broadcast: android.net.wifi.STATE_CHANGE
+12-14 04:35:31.759  1089  1151 D WifiSlice: calling uid name : com.google.android.settings.intelligence
+12-14 04:35:31.760  1089  1151 W SatelliteRepository: SatelliteManager is null
+12-14 04:35:31.761  1089  1151 W SatelliteRepository: SatelliteManager is null
+12-14 04:35:31.761  1089  4589 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-14 04:35:31.762  1519  1939 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-14 04:35:31.766  1519  1939 I A       : #getInstalledPackages
+12-14 04:35:31.767  1176  4570 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.semanticlocationhistory.settings.SettingsSyncOneOffService finished executing. cause:5 result: 1 elapsed_millis: 145 uptime_millis: 145 exec_start_elapsed_seconds: 117 [CONTEXT service_id=218 ]
+12-14 04:35:31.778   560  1937 I RemoteProvisionSysSvc: Fetching key 10143 for client 97853213
+12-14 04:35:31.778   560  1937 I RegistrationProxy: getKeyAsync operation started with callback 145180050
+12-14 04:35:31.779  1089  4589 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][Checking for internet access...][Level:4][Connected][Primary][Saved]
+12-14 04:35:31.779  1089  4589 V WifiPickerTracker: MergedCarrierEntry: null
+12-14 04:35:31.783  1089  1151 D SliceBuilder: Creating slice for: com.android.settings.notification.MediaVolumePreferenceController
+12-14 04:35:31.784  1089  1151 D MediaVolumePreCtrl: The slice doesn't support end item
+12-14 04:35:31.785  1089  1151 D SliceBuilder: Creating slice for: com.android.settings.notification.CallVolumePreferenceController
+12-14 04:35:31.788  2698  2779 I RkpdRegistrationBinder: Key requested for : android.hardware.security.keymint.IRemotelyProvisionedComponent/default, clientUid: 1017, keyId: 10143, callback: 226729529
+12-14 04:35:31.792  1380  1380 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.semanticlocationhistory.settings.SettingsSyncOneOffService.ACTION_TASK_READY dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalBoundBrokerService }
+12-14 04:35:31.793  3583  3630 D UiDevice: Executing shell command: wm dismiss-keyguard
+12-14 04:35:31.801  2698  2779 I RkpdRegistrationBinder: No key assigned, looking for an available key with expiry of 2026-12-17T04:35:31.801566Z
+12-14 04:35:31.803  2698  2779 I RkpdRegistrationBinder: No key assigned, looking for an available key with expiry of 2026-12-14T05:35:31.788235Z
+12-14 04:35:31.804  2698  2779 I RkpdRegistrationBinder: No keys are available, kicking off provisioning
+12-14 04:35:31.806  1089  1151 D VolumeSliceHelper: Unregistering uri broadcast relay: content://com.android.settings.slices/action/media_volume
+12-14 04:35:31.806  1089  1101 D VolumeSliceHelper: Unregistering uri broadcast relay: content://com.android.settings.slices/action/call_volume
+12-14 04:35:31.807  1089  2217 D SliceBuilder: Creating slice for: com.android.settings.notification.NotificationVolumePreferenceController
+12-14 04:35:31.809  1089  1151 D SliceBuilder: Creating slice for: com.android.settings.notification.SeparateRingVolumePreferenceController
+12-14 04:35:31.810  1089  1101 D VolumeSliceHelper: Unregistering uri broadcast relay: content://com.android.settings.slices/action/notification_volume
+12-14 04:35:31.812  1089  1101 D VolumeSliceHelper: Unregistering uri broadcast relay: content://com.android.settings.slices/action/separate_ring_volume
+12-14 04:35:31.812  1089  1101 D SliceBroadcastRelay: Unregistering uri broadcast relay: content://com.android.settings.slices/action/volume_slices
+12-14 04:35:31.813  1089  1101 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:35:31.820  1089  2167 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:35:31.820  1089  2167 D VolumeSliceHelper: Registering uri for broadcast relay: content://com.android.settings.slices/action/alarm_volume
+12-14 04:35:31.820  1089  2167 D SliceBroadcastRelay: Registering Uri for broadcast relay: content://com.android.settings.slices/action/volume_slices
+12-14 04:35:31.820  1089  1151 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:35:31.823  1089  1151 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:35:31.824  1089  1151 D SliceBuilder: Creating slice for: com.android.settings.fuelgauge.batterysaver.BatterySaverButtonPreferenceController
+12-14 04:35:31.824   560  1573 I RegistrationProxy: Provisioning required before keys are available for android.security.rkp.service.RegistrationProxy$2@8a74592
+12-14 04:35:31.825  1089  3073 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:35:31.825  1089  3073 D VolumeSliceHelper: Registering uri for broadcast relay: content://com.android.settings.slices/action/alarm_volume
+12-14 04:35:31.830  1089  1151 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:35:31.834  1519  1738 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
+12-14 04:35:31.834  1519  1738 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-14 04:35:31.835  1519  1771 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download pending. Version: %d
+12-14 04:35:31.835  1519  1770 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download pending. Version: %d
+12-14 04:35:31.840  1089  3073 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/alarm_volume) in: 15
+12-14 04:35:31.841  1089  3073 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: RKPD failed to provision keys
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: com.android.rkpdapp.RkpdException: No network detected.
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at com.android.rkpdapp.interfaces.ServerInterface.fetchGeek(ServerInterface.java:242)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at com.android.rkpdapp.interfaces.ServerInterface.fetchGeekAndUpdate(ServerInterface.java:317)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at com.android.rkpdapp.service.RegistrationBinder.fetchGeekAndProvisionKeys(RegistrationBinder.java:144)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at com.android.rkpdapp.service.RegistrationBinder.getKeyWorker(RegistrationBinder.java:117)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at com.android.rkpdapp.service.RegistrationBinder.getKeyThreadWorker(RegistrationBinder.java:235)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at com.android.rkpdapp.service.RegistrationBinder.lambda$getKey$3(RegistrationBinder.java:223)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at com.android.rkpdapp.service.RegistrationBinder.$r8$lambda$3tjqw_fbETEHa8OE8G7aQdQksF8(RegistrationBinder.java:0)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at com.android.rkpdapp.service.RegistrationBinder$$ExternalSyntheticLambda12.run(R8$$SyntheticClass:0)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 04:35:31.841  2698  2779 E RkpdRegistrationBinder: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:35:31.842  3583  3630 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.ACTIVATE -p com.lumashade.personal
+12-14 04:35:31.843  1089  1089 D SettingsSliceProvider: Stopping background worker for: content://android.settings.slices/action/wifi
+12-14 04:35:31.844   560   560 E RemoteProvisionSysSvc: RKP error fetching key for client 97853213: ERROR_PENDING_INTERNET_CONNECTIVITY: No network detected.
+12-14 04:35:31.846  1089  2167 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/alarm_volume) in: 26
+12-14 04:35:31.846  1089  2167 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:35:31.846  1089  3073 W SliceData: Highlight menu key res is empty: com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController
+12-14 04:35:31.847  1089  3073 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/os_firmware_version) in: 7
+12-14 04:35:31.847  1089  3073 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:35:31.847  1089  2167 W SliceData: Highlight menu key res is empty: com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController
+12-14 04:35:31.848  1089  3073 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/gesture_double_tap_power) in: 1
+12-14 04:35:31.848  1089  3073 D SettingsSliceProvider: content://com.android.settings.slices/action/gesture_double_tap_power loaded from cache
+12-14 04:35:31.848  1089  3073 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:35:31.848  1089  3073 D VolumeSliceHelper: Registering uri for broadcast relay: content://com.android.settings.slices/action/media_volume
+12-14 04:35:31.850  1089  3073 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/media_volume) in: 2
+12-14 04:35:31.850  1089  3073 D SettingsSliceProvider: content://com.android.settings.slices/action/media_volume loaded from cache
+12-14 04:35:31.850  1089  2167 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/os_firmware_version) in: 4
+12-14 04:35:31.858  1089  1089 V WifiPickerTracker: onStop
+12-14 04:35:31.858  1089  1089 D SettingsSliceProvider: Stopping background worker for: content://com.android.settings.slices/action/media_volume
+12-14 04:35:31.858   176   176 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 148: Using TAG_CERTIFICATE_NOT_BEFORE: 0
+12-14 04:35:31.858   176   176 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 154: Using TAG_CERTIFICATE_NOT_AFTER: 2461449600000
+12-14 04:35:31.858   176   176 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 159: Got certificate date params:  NotBefore = 0, NotAfter = 2461449600000
+12-14 04:35:31.858  1089  4589 I WifiPickerTracker: Scanning stopped
+12-14 04:35:31.858   176   176 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 273: Setting notBefore to 0
+12-14 04:35:31.858   176   176 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 282: Setting notAfter to 2461449600
+12-14 04:35:31.864  1089  1089 D SettingsSliceProvider: Starting background worker for: content://com.android.settings.slices/action/media_volume
+12-14 04:35:31.926   560  1573 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.ACTIVATE flg=0x400000 pkg=com.lumashade.personal }
+12-14 04:35:31.943  1176  4571 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService started execution. cause:5 exec_start_elapsed_seconds: 117 [CONTEXT service_id=218 ]
+12-14 04:35:31.958  3647  3647 I LumaDiag: activated
+12-14 04:35:31.958   560   580 I ActivityManager: Broadcast completed: result=0
+12-14 04:35:31.959  1380  3328 I GCM-GMS : Registering GMS 745476177629
+12-14 04:35:31.972  3583  3630 D UiDevice: Executing shell command: dumpsys activity services com.lumashade.personal
+12-14 04:35:31.980  1380  3328 W GCM-GMS : Failed to get registration: java.io.IOException: AUTHENTICATION_FAILED
+12-14 04:35:31.991  1176  4570 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.gcm.gmsproc.GcmInGmsTaskService finished executing. cause:5 result: 3 elapsed_millis: 49 uptime_millis: 49 exec_start_elapsed_seconds: 117 [CONTEXT service_id=218 ]
+12-14 04:35:32.001  3583  3630 D UiDevice: Executing shell command: cmd statusbar collapse
+12-14 04:35:32.105  2252  2373 I id.gms.unstable: IncrementDisableThreadFlip blocked for 18.745ms
+12-14 04:35:32.118  1176  3625 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-14 04:35:32.135   360  4650 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-14 04:35:32.137   360  4651 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:32.137   360  4651 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:32.137   360  4651 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.137   360  4651 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.137   360  4651 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:32.138   360  4652 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-14 04:35:32.138   360  4653 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:32.138   360  4653 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:32.138   360  4653 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.139   360  4653 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.139   360  4653 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:32.155  1176  3625 W GLSUser : [AppCertManager] Exception while requesting key:
+12-14 04:35:32.155  1176  3625 W GLSUser : java.util.concurrent.ExecutionException: bpcw: Failed to process request
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at etvr.s(:com.google.android.gms@242335041@24.23.35 (190800-646585959):21)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at etvr.get(:com.google.android.gms@242335041@24.23.35 (190800-646585959):10)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at yfw.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):477)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at yfu.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):31)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at yfp.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at yfs.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):58)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at uou.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):56)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:35:32.155  1176  3625 W GLSUser : Caused by: bpcw: Failed to process request
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at bpgb.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):19)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at bpgp.onFailed(:com.google.android.gms@242335041@24.23.35 (190800-646585959):13)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at m.mw.onFailed(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):3)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at m.lw.run(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):9)
+12-14 04:35:32.155  1176  3625 W GLSUser : 	... 6 more
+12-14 04:35:32.155  1176  3625 W GLSUser : Caused by: m.mg: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-14 04:35:32.155  1176  3625 W GLSUser : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):4)
+12-14 04:35:32.176  1380  1909 I Icing   : Indexing com.google.android.settings.intelligence-internal.3p:Thing from com.google.android.settings.intelligence
+12-14 04:35:32.196  1176  3629 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AuthCronService finished executing. cause:4 result: 3 elapsed_millis: 985 uptime_millis: 985 exec_start_elapsed_seconds: 116 [CONTEXT service_id=218 ]
+12-14 04:35:32.237  1380  1909 I Icing   : Indexing done com.google.android.settings.intelligence-internal.3p:Thing
+12-14 04:35:32.247  1424  2221 I IPCThreadState: oneway function results for code 2 on binder at 0x7bb033f9ee80 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-14 04:35:32.264   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:32.265   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:32.267   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:32.270  1176  1176 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.phenotype.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-14 04:35:32.270  1176  1176 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.phenotype.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-14 04:35:32.330  1176  3629 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 117 [CONTEXT service_id=218 ]
+12-14 04:35:32.355  1176  4571 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService started execution. cause:5 exec_start_elapsed_seconds: 117 [CONTEXT service_id=218 ]
+12-14 04:35:32.407  1176  4570 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 1 elapsed_millis: 256 uptime_millis: 256 exec_start_elapsed_seconds: 117 [CONTEXT service_id=218 ]
+12-14 04:35:32.459  1176  4570 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService started execution. cause:5 exec_start_elapsed_seconds: 118 [CONTEXT service_id=218 ]
+12-14 04:35:32.474   360  4655 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-14 04:35:32.474  1380  3328 I ChimeraConfigurator: Starting update, reason: 1 urgentFeatures:
+12-14 04:35:32.475   360  4656 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:32.475   360  4656 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:32.475   360  4656 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.476   360  4656 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.476   360  4656 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:32.477   360  4657 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-14 04:35:32.477   360  4658 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:32.478   360  4658 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:32.478   360  4658 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.478   360  4658 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.478   360  4658 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:32.479  1176  3629 W CCTUploader: Clearcut transport failed to make network request after 8 milliseconds.
+12-14 04:35:32.479  1176  3629 W CCTUploader: java.io.IOException: bpcw: Failed to process request
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at alfp.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):106)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at algl.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):367)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at com.google.android.gms.clearcut.uploader.QosUploaderChimeraService.g(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1469)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at com.google.android.gms.clearcut.uploader.QosUploaderChimeraService.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):24)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at bpjj.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):97)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:35:32.479  1176  3629 W CCTUploader: Caused by: bpcw: Failed to process request
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at bpgb.b(:com.google.android.gms@242335041@24.23.35 (190800-646585959):19)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at bpgp.onFailed(:com.google.android.gms@242335041@24.23.35 (190800-646585959):13)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at m.mw.onFailed(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):3)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at m.lw.run(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):9)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at etxk.execute(:com.google.android.gms@242335041@24.23.35 (190800-646585959):1)
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at org.chromium.net.impl.CronetUrlRequest.onNativeAdapterDestroyed(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):18)
+12-14 04:35:32.479  1176  3629 W CCTUploader: Caused by: m.mg: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-14 04:35:32.479  1176  3629 W CCTUploader: 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@242335041@24.23.35 (190800-0):4)
+12-14 04:35:32.491  1380  3328 I GmsDebugLogger: [52]
+12-14 04:35:32.503  1380  3328 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43201] seconds from now (1797222932502) [CONTEXT service_id=264 ]
+12-14 04:35:32.503  1176  1184 W .gms.persistent: Missing inline cache for void aktq.g()
+12-14 04:35:32.509  1380  3328 I ChimeraConfigService: Scheduling checkin every 43201 seconds, with flex of 21600 seconds [CONTEXT service_id=264 ]
+12-14 04:35:32.515  1176  4570 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.clearcut.uploader.QosUploaderService finished executing. cause:5 result: 2 elapsed_millis: 174 uptime_millis: 174 exec_start_elapsed_seconds: 117 [CONTEXT service_id=218 ]
+12-14 04:35:32.518  1176  4570 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.chimera.container.ConfigService finished executing. cause:5 result: 2 elapsed_millis: 64 uptime_millis: 64 exec_start_elapsed_seconds: 118 [CONTEXT service_id=218 ]
+12-14 04:35:32.592  1519  1939 I A       : Running throttled refresh
+12-14 04:35:32.593  1519  1738 I A       : Running throttled refresh
+12-14 04:35:32.593  1519  1738 I A       : Running throttled refresh
+12-14 04:35:32.594  1519  1939 I SettingsDataLayer.ML: (REDACTED) #shouldMigrate(): allowMobileLocaleSettingsDataMigration = %b,
+12-14 04:35:32.598  1519  1769 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_LIGHTWEIGHT_TOKENS, configuration: GddAgsaApaLightweightTokens
+12-14 04:35:32.599  1519  1771 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_BISTO, configuration: GddAgsaApaBisto
+12-14 04:35:32.599  1519  1768 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HOTWORD_MODEL, configuration: GddAgsaApaHotword
+12-14 04:35:32.600  1519  1939 I A       : Running throttled refresh
+12-14 04:35:32.601  1519  1939 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-14 04:35:32.602  1519  1939 I A       : Running throttled refresh
+12-14 04:35:32.602  1519  1939 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-14 04:35:32.602  1519  1738 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-14 04:35:32.605  1519  1771 I AppStateUtil: (REDACTED) getting App Capabilities %s
+12-14 04:35:32.605  1519  1771 I AppStateUtil: (REDACTED) getting App Capabilities %s
+12-14 04:35:32.606  1519  1771 I DPContextParams: Building Device Properties.
+12-14 04:35:32.607  1519  1771 I DPContextParams: Building Device Properties.
+12-14 04:35:32.607  1519  1771 I AppStateUtil: (REDACTED) getting App Capabilities %s
+12-14 04:35:32.609  1519  1770 I DPContextParams: Building Device Properties.
+12-14 04:35:32.617  1519  1768 I A       : (REDACTED) Setting isLegacySQLite mode to %s.
+12-14 04:35:32.623   427   455 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address
+12-14 04:35:32.623   427   455 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address
+12-14 04:35:32.623   427  1510 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address
+12-14 04:35:32.623   427   455 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address
+12-14 04:35:32.624   427  1510 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address
+12-14 04:35:32.624   427  1510 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address
+12-14 04:35:32.625   560   984 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:32.629  1519  1771 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HEAD_SUGGEST, configuration: GddAgsaApaHeadSuggest
+12-14 04:35:32.629  1519  1771 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_AIP_TOAST_QUALITY, configuration: GddAipToastQuality
+12-14 04:35:32.630  1519  1939 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-14 04:35:32.634   560  1573 D WifiNl80211Manager: Scan result ready event
+12-14 04:35:32.634   560  1573 D WifiNative: Scan result ready event
+12-14 04:35:32.635   427  1510 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address
+12-14 04:35:32.635   427  1510 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address
+12-14 04:35:32.635   427  1510 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address
+12-14 04:35:32.637   910  1047 D EGL_emulation: app_time_stats: avg=3165.97ms min=12.01ms max=27960.74ms count=9
+12-14 04:35:32.639   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:32.640   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:32.640   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:32.641   560   823 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-14 04:35:32.643  1519  2427 I A       : The GellerConfig is not present, returning null.
+12-14 04:35:32.643  1519  2427 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-14 04:35:32.645  1519  2427 I A       : The GellerConfig is not present, returning null.
+12-14 04:35:32.645  1519  2427 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-14 04:35:32.649  1519  1771 W A       : (REDACTED) Corpus: %s is disabled
+12-14 04:35:32.651  1519  2429 I A       : The GellerConfig is not present, returning null.
+12-14 04:35:32.651  1519  2429 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-14 04:35:32.651  1519  2429 I A       : The GellerConfig is not present, returning null.
+12-14 04:35:32.651  1519  2429 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-14 04:35:32.652  1519  2482 I A       : (REDACTED) No previous syncToken for corpus %s found.
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: Failed to create JWT helper. This is unexpected
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: java.lang.NoSuchMethodException: com.google.i.a.l.getScopes []
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at java.lang.Class.getMethod(Class.java:2950)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at java.lang.Class.getMethod(Class.java:2450)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at io.grpc.a.b.<init>(PG:15)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at io.grpc.a.d.<clinit>(PG:27)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at com.google.android.libraries.geller.h.bk.d(PG:99)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at com.google.android.libraries.geller.h.be.a(PG:32)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at com.google.apps.tiktok.tracing.ew.a(PG:18)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at com.google.common.util.concurrent.ac.apply(PG:14)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at com.google.common.util.concurrent.h.e(PG:3)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at com.google.common.util.concurrent.j.run(PG:42)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at com.google.android.libraries.k.x.run(PG:3)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at com.google.common.n.c.c.run(PG:50)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at com.google.android.libraries.k.e.run(PG:8)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:35:32.652  1519  1768 W io.grpc.a.d: 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-14 04:35:32.653  1519  1741 I A       : (REDACTED) No previous syncToken for corpus %s found.
+12-14 04:35:32.653  1519  2428 I A       : (REDACTED) No previous syncToken for corpus %s found.
+12-14 04:35:32.653  1519  2427 I A       : (REDACTED) No previous syncToken for corpus %s found.
+12-14 04:35:32.658   360  4667 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:35:32.658   360  4668 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:35:32.659   360  4669 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:35:32.659   360  4670 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:32.659   360  4670 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:32.659   360  4670 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.659   360  4671 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:32.659   360  4671 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-14 04:35:32.659   360  4670 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.659   360  4671 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:32.659   360  4671 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.659   360  4671 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.659   360  4671 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:32.660   360  4670 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:32.660   360  4672 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:32.660   360  4672 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:32.661  1519  4664 W io.grpc.f.gq: [{0}] Failed to resolve name. status={1}
+12-14 04:35:32.661   360  4672 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.661   360  4672 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.661   360  4672 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:32.662  1519  4663 W io.grpc.f.gq: [{0}] Failed to resolve name. status={1}
+12-14 04:35:32.663  1519  4665 W io.grpc.f.gq: [{0}] Failed to resolve name. status={1}
+12-14 04:35:32.663  1519  4666 W io.grpc.f.gq: [{0}] Failed to resolve name. status={1}
+12-14 04:35:32.665  1519  1771 E MDD     : GddFileGroupPopulator: GDD Sync failed for corpus: GDD_APA_BISTO, configuration: GddAgsaApaBisto
+12-14 04:35:32.666  1519  1768 E MDD     : GddFileGroupPopulator: GDD Sync failed for corpus: GDD_APA_HEAD_SUGGEST, configuration: GddAgsaApaHeadSuggest
+12-14 04:35:32.666  1519  1768 E MDD     : GddFileGroupPopulator: GDD Sync failed for corpus: GDD_APA_HOTWORD_MODEL, configuration: GddAgsaApaHotword
+12-14 04:35:32.666  1519  1770 E MDD     : GddFileGroupPopulator: GDD Sync failed for corpus: GDD_APA_LIGHTWEIGHT_TOKENS, configuration: GddAgsaApaLightweightTokens
+12-14 04:35:32.667  1519  1939 I A       : (REDACTED) NGA Sync: MDD Task: %s done.
+12-14 04:35:32.667  1519  1939 I A       : (REDACTED) NGA Sync: isNgaSyncEnabled: %s; enableFileGroupPopulator: %s; requiresMddAssets: %s
+12-14 04:35:32.804   360  4679 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-14 04:35:32.804   360  4680 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:32.804   360  4680 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:32.804   360  4680 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.805   360  4680 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:32.805   360  4680 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:32.805  1380  3527 W gclk    : [{0}] Failed to resolve name. status={1}
+12-14 04:35:33.127  3583  3630 D UiDevice: Pressing home button.
+12-14 04:35:33.158   910   910 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-14 04:35:33.159   560   581 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10177, packageName = null, attributionTag = null, token = android.os.Binder@d459c01, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-14 04:35:33.163   910  1991 D KeyguardService: setOccluded(false)
+12-14 04:35:33.163   910  1991 D KeyguardViewMediator: setOccluded(false)
+12-14 04:35:33.163   910   910 D KeyguardViewMediator: handleSetOccluded(false)
+12-14 04:35:33.163   910   910 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-14 04:35:33.163  1200  1200 W SplitSelectStateCtor: Missing session instanceIds
+12-14 04:35:33.163  1200  1200 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-14 04:35:33.164  1200  1200 D OverviewCommandHelper: clearing pending commands - size: 0
+12-14 04:35:33.164  1200  1200 D StatsLog: LAUNCHER_ONRESUME
+12-14 04:35:33.165   560  1481 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-14 04:35:33.166  1200  2034 D OneSearchSuggestProvider: 	... 8 more
+12-14 04:35:33.167  1200  2034 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-14 04:35:33.172  1200  1245 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-14 04:35:33.174  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:33.174  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:33.174  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:33.174  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:33.174  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:33.174  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:33.175  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:33.180  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-14 04:35:33.180  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:33.180  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:33.180  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:33.180  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:35:33.181   360  4682 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:35:33.182  1200  1612 D EGL_emulation: app_time_stats: avg=39.71ms min=7.90ms max=732.36ms count=38
+12-14 04:35:33.183   360  4683 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:33.183   360  4683 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:33.183   360  4683 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:33.183   360  4683 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:33.183   360  4683 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:33.183   360  4684 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:35:33.184   360  4685 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:33.184   360  4685 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:33.184   360  4685 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:33.184   360  4685 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:33.184   360  4685 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:33.185  1519  1738 W A       : CompleteServer request has failed and can't show offline suggestions.
+12-14 04:35:33.185  1519  1738 W A       : com.google.frameworks.client.data.android.ac: Http networking stack error
+12-14 04:35:33.185  1519  1738 W A       : 	at com.google.frameworks.client.data.android.x.run(PG:36)
+12-14 04:35:33.185  1519  1738 W A       : 	at com.google.android.libraries.k.x.run(PG:3)
+12-14 04:35:33.185  1519  1738 W A       : 	at com.google.common.n.c.c.run(PG:50)
+12-14 04:35:33.185  1519  1738 W A       : 	at com.google.android.libraries.k.e.run(PG:8)
+12-14 04:35:33.185  1519  1738 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:35:33.185  1519  1738 W A       : 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-14 04:35:33.185  1519  1738 W A       : Caused by: org.chromium.net.impl.ct: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-14 04:35:33.185  1519  1738 W A       : 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:80)
+12-14 04:35:33.185  1519  1738 W A       : #getSuggestions failed
+12-14 04:35:33.185  1519  1738 W A       : com.google.frameworks.client.data.android.ac: Http networking stack error
+12-14 04:35:33.185  1519  1738 W A       : 	at com.google.frameworks.client.data.android.x.run(PG:36)
+12-14 04:35:33.185  1519  1738 W A       : 	at com.google.android.libraries.k.x.run(PG:3)
+12-14 04:35:33.185  1519  1738 W A       : 	at com.google.common.n.c.c.run(PG:50)
+12-14 04:35:33.185  1519  1738 W A       : 	at com.google.android.libraries.k.e.run(PG:8)
+12-14 04:35:33.185  1519  1738 W A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:35:33.185  1519  1738 W A       : 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-14 04:35:33.185  1519  1738 W A       : Caused by: org.chromium.net.impl.ct: Exception in CronetUrlRequest: net::ERR_NAME_NOT_RESOLVED, ErrorCode=1, InternalErrorCode=-105, Retryable=false
+12-14 04:35:33.185  1519  1738 W A       : 	at org.chromium.net.impl.CronetUrlRequest.onError(PG:80)
+12-14 04:35:33.187  1200  4188 E OneSearchSuggestProvider: Unable to get suggestions from AGA
+12-14 04:35:33.187  1200  4188 E OneSearchSuggestProvider: io.grpc.StatusRuntimeException: UNKNOWN
+12-14 04:35:33.187  1200  4188 E OneSearchSuggestProvider: 	at k3.e.a(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:77)
+12-14 04:35:33.187  1200  4188 E OneSearchSuggestProvider: 	at i3.l.b(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:43)
+12-14 04:35:33.187  1200  4188 E OneSearchSuggestProvider: 	at i3.l.a(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:27)
+12-14 04:35:33.187  1200  4188 E OneSearchSuggestProvider: 	at i3.z.run(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:7)
+12-14 04:35:33.187  1200  4188 E OneSearchSuggestProvider: 	at i3.m2.run(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:19)
+12-14 04:35:33.187  1200  4188 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 04:35:33.187  1200  4188 E OneSearchSuggestProvider: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 04:35:33.187  1200  4188 E OneSearchSuggestProvider: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:35:33.194  1200  1200 D SearchTargetUtil: query= size=0
+12-14 04:35:33.237  1380  3328 I Icing   : Indexing com.google.android.settings.intelligence-internal.3p:Thing from com.google.android.settings.intelligence
+12-14 04:35:33.237  1380  3328 I Icing   : Indexing done com.google.android.settings.intelligence-internal.3p:Thing
+12-14 04:35:33.267   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:33.268   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:33.268   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:33.592   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:33.593   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:33.593   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 0ms
+12-14 04:35:33.813   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:33.813   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:33.813   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={10130} in 1ms
+12-14 04:35:33.813   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:33.814   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:33.814   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={20130} in 1ms
+12-14 04:35:34.054   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:34.054   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:34.055   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:34.055   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:34.055   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:34.059   560   830 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.059  2698  2963 D WM-NetworkStateTracker: Network capabilities changed: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 6Mbps, Tx Link speed: 6Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: -1, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: -1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 UnderlyingNetworks: Null]
+12-14 04:35:34.059   560   830 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.059   560   830 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.059   560   830 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.061  3403  3440 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=55 ]
+12-14 04:35:34.061  3403  3463 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[9114adc5-cb0d]>Handler" thread_id=62 ]
+12-14 04:35:34.062  1176  2199 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-14 04:35:34.062  1176  2199 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-14 04:35:34.062  3403  3463 I BugleRcsEngine: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist() [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=62 ]
+12-14 04:35:34.216  3583  3630 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal --es preset balanced --ez preload true
+12-14 04:35:34.225   560  1949 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.SET_MOTION flg=0x400000 pkg=com.lumashade.personal (has extras) }
+12-14 04:35:34.231  3647  3647 I LumaDiag: motion settings applied
+12-14 04:35:34.232   560   580 I ActivityManager: Broadcast completed: result=0
+12-14 04:35:34.269   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:34.269   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:34.269   560  1573 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:34.347  1200  1612 D EGL_emulation: app_time_stats: avg=582.18ms min=447.67ms max=716.69ms count=2
+12-14 04:35:34.836  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:34.884   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.884   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.885   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.890  1519  1768 I A       : NGA disabled due to not being eligible.
+12-14 04:35:34.893   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.893   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.893   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.893   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.911   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.911   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.911   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.912   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.912   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.912  3583  4696 V UiAutomation: Init UiAutomation@567b270[id=2, displayId=0, flags=1]
+12-14 04:35:34.913  3583  3630 D UiDevice: Executing shell command: appops set com.lumashade.personal ACCESS_RESTRICTED_SETTINGS allow
+12-14 04:35:34.914  3583  3630 D UiDevice: Setting accessibility service flags: 65618
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.923   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:34.967  3583  3630 D UiDevice: Executing shell command: settings put secure accessibility_enabled 0
+12-14 04:35:34.975  1412  2026 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 04:35:34.977  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:34.977  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:34.977  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:34.977  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:34.977  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:34.977  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:34.977  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:34.977  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:34.977  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:34.977  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:34.977  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:34.977  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:34.978  1519  1768 I A       : NGA disabled due to not being eligible.
+12-14 04:35:34.979  1412  2026 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 04:35:34.979  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:34.989   910   910 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 04:35:34.989  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:34.989  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:34.989  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:34.989  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:34.989  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:34.990  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:34.990  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:34.998  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:34.999  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:34.999  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:34.999  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:34.999  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.000  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.006  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:35.006   910   910 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 04:35:35.006  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:35.009  1412  2026 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 04:35:35.009  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.009  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.009  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.009  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.014  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.014  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.014  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.014  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.014  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.014  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.014  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.014  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.014  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:35.014  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:35.015  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-14 04:35:35.016  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.016  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.016  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.016  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:35:35.016  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-14 04:35:35.016  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.016  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.016  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.016  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:35:35.022   910   910 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 04:35:35.024  1412  2026 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 04:35:35.024  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.024  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.024  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.024  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.024  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.024  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.024  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.024  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.024  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.024  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.024  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.024  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.025  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:35.025  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:35.028  3583  3630 D UiDevice: Executing shell command: settings put secure enabled_accessibility_services com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService
+12-14 04:35:35.036   910   910 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 04:35:35.037  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-14 04:35:35.037  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.037  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.037  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.037  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:35:35.051  1412  2026 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_accessibility_services
+12-14 04:35:35.052  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.052  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.052  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.052  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.052  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.052  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.052  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.052  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.052  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.052  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.052  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.052  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.052  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:35.052  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:35.059   910   910 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 04:35:35.061  3583  3630 D UiDevice: Executing shell command: settings put secure accessibility_enabled 1
+12-14 04:35:35.062  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-14 04:35:35.062  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.062  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.062  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.062  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:35:35.065   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.065   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.065   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.065   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.065  1412  2026 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 04:35:35.076   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.076   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.076  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.079   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.079   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.079   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.079   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.079   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.079   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.080  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.080  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.080  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.080  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.080  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.080  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.080  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.080  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.080  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.080  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.080  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.081   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.081   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.081   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.081   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.084   360   360 I netd    : tetherGetStats() -> {[]} <7.33ms>
+12-14 04:35:35.088  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-14 04:35:35.088  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.088  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.088  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.088  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:35:35.088  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:35.089   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.089   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:35.111  3647  3647 I SuperShadeA11y: onServiceConnected: initializing settings observer
+12-14 04:35:35.111  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:35.121  3583  3604 I shade.benchmark: Background concurrent mark compact GC freed 928KB AllocSpace bytes, 24(1064KB) LOS objects, 49% free, 2069KB/4139KB, paused 57us,14.659ms total 32.198ms
+12-14 04:35:35.142  1412  2026 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 04:35:35.142   910   910 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 04:35:35.155  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:35.157  1412  2026 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 04:35:35.160  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.160  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.160  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.160  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.160  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.160  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.160  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.160  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.160  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.160  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.160  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.165  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.165  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.165  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.165  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.165  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.165  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.165  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.165  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:35.165  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:35.165  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:35.165  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.165  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:35.165  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:35.165  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:35.166  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:35.166  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:35.166  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:35.166   910   910 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 04:35:35.167   910   910 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.168  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.168  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: No text view can be set up
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.168  1200  1200 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:35:35.168  1200  1200 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:35:35.170  3647  3647 I SuperShadeA11y: TYPE_ACCESSIBILITY_OVERLAY touch window added successfully at height 88 px
+12-14 04:35:35.255  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:35.270   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:35.270   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:35.270   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:35.271  3583  3630 D UiDevice: Executing shell command: dumpsys accessibility
+12-14 04:35:35.283  3583  3630 I LumaDiag: a11y: ACCESSIBILITY MANAGER (dumpsys accessibility)
+12-14 04:35:35.283  3583  3630 I LumaDiag: a11y:
+12-14 04:35:35.283  3583  3630 I LumaDiag: a11y: currentUserId=0
+12-14 04:35:35.283  3583  3630 I LumaDiag: a11y: hasMagnificationConnection=false
+12-14 04:35:35.283  3583  3630 I LumaDiag: a11y: Magnifier on display#0
+12-14 04:35:35.283  3583  3630 I LumaDiag: a11y:     MagnificationConfig[mode: 1, activated: false, scale: 1.0, centerX: 0.0, centerY: 0.0]
+12-14 04:35:35.283  3583  3630 I LumaDiag: a11y:     Magnification region=SkRegion((0,0,768,1280))
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:     IdOfLastServiceToMagnify=-1
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:     SupportWindowMagnification=true
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:     WindowMagnificationConnectionState=DISCONNECTED
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: User state[
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      attributes:{id=0, touchExplorationEnabled=false, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, requestTwoFingerPassthrough=false, sendMotionEventsEnabledfalse, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeout=0, interactiveUiTimeout=0, installedServiceCount=4, magnificationModes={0=1}, magnificationCapabilities=3, audioDescriptionByDefaultEnabled=false, magnificationFollowTypingEnabled=true, alwaysOnMagnificationEnabled=true}
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      shortcut key:{}
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      button:{}
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      button target:{null}
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      qs shortcut targets:{}
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      a11y tiles in QS panel:{}
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      Bound services:{Service[label=Luma Shade, feedbackType[FEEDBACK_GENERIC], capabilities=8, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}}
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      Binding services:{}
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      Crashed services:{}
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      Client list info:{
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:           Client list callbacks: 9
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:           Client list killed: false
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:           Client list broadcasts count: -1
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:           Registered clients:{
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: [com.lumashade.personal][com.google.android.apps.wellbeing][com.google.android.googlequicksearchbox][com.google.android.inputmethod.latin][com.google.android.apps.messaging][com.google.android.apps.nexuslauncher][com.google.android.as][com.google.android.tts][com.google.android.googlequicksearchbox]}]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: Ui Automation[eventTypes=TYPES_ALL_MASK, notificationTimeout=0]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: Global Info [ Top focused display Id = 0
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      Active Window Id = 22
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      Top Focused Window Id = 22
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:      Accessibility Focused Window Id = -1 ]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: Display[0] :
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=LumaShadeA11yGestureStrip, displayId=0, id=24, taskId=-1, type=TYPE_ACCESSIBILITY_OVERLAY, layer=3, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), focused=false, active=false, pictureInPicture=false, transitionTime=120823, hasParent=false, isAnchored=false, hasChildren=false]]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: WindowInfo[WindowInfo[title=LumaShadeA11yGestureStrip, displayId=0, taskId=-1, type=2032, layer=0, token=android.os.BinderProxy@bfe7edc, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), parent=null, focused=false, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: ,
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=null, displayId=0, id=21, taskId=-1, type=TYPE_SYSTEM, layer=2, region=SkRegion((0,0,768,48)), bounds=Rect(0, 0 - 768, 48), focused=false, active=false, pictureInPicture=false, transitionTime=120575, hasParent=false, isAnchored=false, hasChildren=false]]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: WindowInfo[WindowInfo[title=null, displayId=0, taskId=-1, type=2000, layer=1, token=android.os.BinderProxy@6c1bc71, region=SkRegion((0,0,768,48)), bounds=Rect(0, 0 - 768, 48), parent=null, focused=false, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: ,
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=null, displayId=0, id=16, taskId=-1, type=TYPE_SYSTEM, layer=1, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), focused=false, active=false, pictureInPicture=false, transitionTime=120573, hasParent=false, isAnchored=false, hasChildren=false]]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: WindowInfo[WindowInfo[title=null, displayId=0, taskId=-1, type=2038, layer=2, token=android.os.BinderProxy@852c491, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), parent=null, focused=false, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: ,
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=Home, displayId=0, id=22, taskId=7, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,768,1280)), bounds=Rect(0, 0 - 768, 1280), focused=true, active=true, pictureInPicture=false, transitionTime=120593, hasParent=false, isAnchored=false, hasChildren=false]]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: WindowInfo[WindowInfo[title=Home, displayId=0, taskId=7, type=1, layer=3, token=android.os.BinderProxy@4e0eb13, region=SkRegion((0,0,768,1280)), bounds=Rect(0, 0 - 768, 1280), parent=null, focused=true, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: Window attributes:[{12=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 13=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 14=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 15=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 16=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 17=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 18=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 19=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation bar Edge PanelmLocales=[en_US]}, 20=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 21=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 22=AccessibilityWindowAttributes{mAccessibilityWindowTitle=HomemLocales=[en_US]}, 23=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation barmLocales=[en_US]}, 24=AccessibilityWindowAttributes{mAccessibilityWindowTitle=LumaShadeA11yGestureStripmLocales=[en_US]}}]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: A11yInputFilter Info :
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: Enabled features of Display [0] = [KeyboardInterceptor]
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y: Global client list info:{
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:     Client list callbacks: 7
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:     Client list killed: false
+12-14 04:35:35.284  3583  3630 I LumaDiag: a11y:     Client list broadcasts count: -1
+12-14 04:35:35.285  3583  3630 I LumaDiag: a11y:     Registered clients:{
+12-14 04:35:35.285  3583  3630 I LumaDiag: a11y: [com.google.android.settings.intelligence][com.google.android.documentsui][com.google.android.googlesdksetup][com.android.systemui][com.android.settings, com.android.localtransport, com.android.emulator.multidisplay, com.android.inputdevices, android, com.android.server.telecom, com.android.DeviceAsWebcam, com.android.dynsystem, com.android.location.fused, com.android.keychain, com.android.providers.settings][com.android.settings, com.android.localtransport, com.android.emulator.multidisplay, com.android.inputdevices, android, com.android.server.telecom, com.android.DeviceAsWebcam, com.android.dynsystem, com.android.location.fused, com.android.keychain, com.android.providers.settings][com.google.android.permissioncontroller]
+12-14 04:35:35.285  3583  3630 I LumaDiag: a11y:
+12-14 04:35:35.285  3583  3630 I LumaDiag: a11y: Proxy manager state:
+12-14 04:35:35.285  3583  3630 I LumaDiag: a11y:     Number of proxy connections: 0
+12-14 04:35:35.285  3583  3630 I LumaDiag: a11y:     Registered proxy connections:
+12-14 04:35:35.285  3583  3630 I LumaDiag: a11y: Accessibility Display Listener:
+12-14 04:35:35.285  3583  3630 I LumaDiag: a11y:     SystemUI uid: 10180
+12-14 04:35:35.285  3583  3630 I LumaDiag: a11y:     1 valid display: 0
+12-14 04:35:35.285  3583  3630 I LumaDiag: a11y:
+12-14 04:35:35.285  3583  3630 D UiDevice: Executing shell command: appops get com.lumashade.personal
+12-14 04:35:35.296  3583  3630 I LumaDiag: a11y appops: Uid mode: COARSE_LOCATION: ignore;FINE_LOCATION: ignore;READ_CONTACTS: ignore;WRITE_CONTACTS: ignore;READ_CALL_LOG: ignore;WRITE_CALL_LOG: ignore;READ_CALENDAR: ignore;WRITE_CALENDAR: ignore;CALL_PHONE: ignore;READ_SMS: ignore;RECEIVE_SMS: ignore;RECEIVE_MMS: ignore;RECEIVE_WAP_PUSH: ignore;SEND_SMS: ignore;CAMERA: ignore;RECORD_AUDIO: ignore;READ_PHONE_STATE: ignore;ADD_VOICEMAIL: ignore;USE_SIP: ignore;PROCESS_OUTGOING_CALLS: ignore;BODY_SENSORS: ignore;READ_CELL_BROADCASTS: ignore;READ_EXTERNAL_STORAGE: ignore;WRITE_EXTERNAL_STORAGE: ignore;GET_ACCOUNTS: ignore;READ_PHONE_NUMBERS: ignore;ANSWER_PHONE_CALLS: ignore;ACCEPT_HANDOVER: ignore;BLUETOOTH_SCAN: ignore;ACTIVITY_RECOGNITION: ignore;READ_MEDIA_AUDIO: ignore;READ_MEDIA_VIDEO: ignore;READ_MEDIA_IMAGES: ignore;ACCESS_MEDIA_LOCATION: ignore;BLUETOOTH_CONNECT: ignore;UWB_RANGING: ignore;BLUETOOTH_ADVERTISE: ignore;NEARBY_WIFI_DEVICES: ignore;READ_MEDIA_VISUAL_USER_SELECTED: ignore;VIBRATE: allow; time=+9s311ms ago; duration=+102ms;SYSTEM_ALERT_WINDOW: allow; time=+40s511ms ago (running);BIND_ACCESSIBILITY_SERVICE: allow; time=+38s11ms ago;START_FOREGROUND: allow; time=+55s555ms ago (running);ACCESS_ACCESSIBILITY: allow; time=+97ms ago;ACCESS_RESTRICTED_SETTINGS: allow; time=+242ms ago;CREATE_ACCESSIBILITY_OVERLAY: allow; time=+127ms ago (running);RECEIVE_SENSITIVE_NOTIFICATIONS: ignore; rejectTime=+3s608ms ago;
+12-14 04:35:35.305  3583  3630 I LumaDiag: test: strip_window_present=true a11y=     Bound services:{Service[label=Luma Shade, feedbackType[FEEDBACK_GENERIC], capabilities=8, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]} |      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}} | [com.lumashade.personal][com.google.android.apps.wellbeing][com.google.android.googlequicksearchbox][com.google.android.inputmethod.latin][com.google.android.apps.messaging][com.google.android.apps.nexuslauncher][com.google.android.as][com.google.android.tts][com.google.android.googlequicksearchbox]}] | A11yWindow[AccessibilityWindowInfo[title=LumaShadeA11yGestureStrip, displayId=0, id=24, taskId=-1, type=TYPE_ACCESSIBILITY_OVERLAY, layer=3, region=SkRegion((0,0,768,88)), bounds=Rect(
+12-14 04:35:35.305  3583  3630 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.DIAG_START -p com.lumashade.personal
+12-14 04:35:35.313   560   985 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.DIAG_START flg=0x400000 pkg=com.lumashade.personal }
+12-14 04:35:35.328   560   580 I ActivityManager: Broadcast completed: result=0
+12-14 04:35:35.830  3583  3630 D UiDevice: Swiping from (384, 8) to (384, 768) in 40 steps.
+12-14 04:35:35.908   432   432 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-14 04:35:35.908   432   432 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-14 04:35:35.908   432   432 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-14 04:35:35.908   432   432 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-14 04:35:35.908   432   432 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-14 04:35:35.918   560   679 I ImeTracker: com.lumashade.personal:a6e61ad2: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-14 04:35:35.918   560   679 I ImeTracker: com.lumashade.personal:a6e61ad2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 04:35:35.919  1337  1337 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-14 04:35:35.920  1337  1337 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-14 04:35:35.920  1337  1337 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-14 04:35:35.921  1337  1337 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-14 04:35:35.921  1337  1337 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-14 04:35:35.940  1200  1612 D EGL_emulation: app_time_stats: avg=38.33ms min=6.15ms max=784.48ms count=39
+12-14 04:35:36.168  1200  1612 D EGL_emulation: app_time_stats: avg=5273.00ms min=4.74ms max=31435.85ms count=6
+12-14 04:35:36.179   408   417 I RanchuHwc: logCompositionFallbackIfChanged: layer 76 CompositionType fallback from 2 to 1
+12-14 04:35:36.179   408   417 I RanchuHwc: logCompositionFallbackIfChanged: layer 75 CompositionType fallback from 2 to 1
+12-14 04:35:36.232   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:36.233   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:36.233   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={10176} in 1ms
+12-14 04:35:36.233   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:36.234   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:36.234   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={20176} in 1ms
+12-14 04:35:36.295   910   910 D ZenModeController: Added callback class com.android.systemui.qs.tiles.DndTile$3
+12-14 04:35:36.295   910   910 D ZenModeController: Removed callback class com.android.systemui.qs.tiles.DndTile$3
+12-14 04:35:36.316   432   432 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-14 04:35:36.326   560  1573 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:36.326   560  1573 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:36.326   560  1573 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:36.562   910  1047 D EGL_emulation: app_time_stats: avg=3924.66ms min=3924.66ms max=3924.66ms count=1
+12-14 04:35:36.864   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:36.864   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:36.864   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={10206} in 0ms
+12-14 04:35:36.865   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:36.865   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:36.865   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={20206} in 1ms
+12-14 04:35:36.954  3647  3709 D EGL_emulation: app_time_stats: avg=101.45ms min=24.40ms max=281.41ms count=9
+12-14 04:35:37.070   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:37.070   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:37.070   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:37.070   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:37.070   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:37.134  1200  1612 D EGL_emulation: app_time_stats: avg=91.50ms min=13.90ms max=482.24ms count=11
+12-14 04:35:37.302   910   925 I ndroid.systemui: Background concurrent mark compact GC freed 16MB AllocSpace bytes, 16(512KB) LOS objects, 49% free, 18MB/37MB, paused 29.003ms,2.163ms total 551.055ms
+12-14 04:35:37.366   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:37.366   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:37.366   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:37.382   910  1047 D EGL_emulation: app_time_stats: avg=128.07ms min=32.28ms max=523.16ms count=7
+12-14 04:35:37.388   910   910 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-14 04:35:37.491   910   910 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@95f8997
+12-14 04:35:37.491   910   910 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@b63c784
+12-14 04:35:37.491   910   910 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@45e5b6d
+12-14 04:35:37.491   910   910 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@f5653a2
+12-14 04:35:37.534   910   910 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-14 04:35:37.534   910   910 D DLObserver: onDockEvent mDockState = 0
+12-14 04:35:37.538   910   910 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-14 04:35:37.538   910   910 D DLObserver: onDockEvent mDockState = 0
+12-14 04:35:37.538   910   910 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-14 04:35:37.538   910   910 D DLObserver: onDockEvent mDockState = 0
+12-14 04:35:37.538   910   910 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-14 04:35:37.538   910   910 D DLObserver: onDockEvent mDockState = 0
+12-14 04:35:37.538   910   910 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@7e36a61
+12-14 04:35:37.538   910   910 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@e440986
+12-14 04:35:37.709   910   910 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-14 04:35:37.709   910   910 D DLObserver: onDockEvent mDockState = 0
+12-14 04:35:37.709   910   910 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-14 04:35:37.709   910   910 D DLObserver: onDockEvent mDockState = 0
+12-14 04:35:37.882   360   360 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-14 04:35:38.028   910  1043 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+12-14 04:35:38.029   910  1043 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+12-14 04:35:38.029   910  1043 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-14 04:35:38.030   910  1043 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-14 04:35:38.099   910  1043 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+12-14 04:35:38.162   910  1043 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-14 04:35:38.318  1200  1612 D EGL_emulation: app_time_stats: avg=474.13ms min=2.79ms max=1846.79ms count=4
+12-14 04:35:38.373   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:38.373   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:38.376   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:38.423   910  1047 D EGL_emulation: app_time_stats: avg=61.72ms min=12.62ms max=169.88ms count=12
+12-14 04:35:38.626  1176  1176 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.phenotype.service.START pkg=com.google.android.gms }
+12-14 04:35:38.774  1200  1612 D EGL_emulation: app_time_stats: avg=293.08ms min=7.44ms max=1334.72ms count=5
+12-14 04:35:38.837   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:38.838   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:38.842   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={10130} in 5ms
+12-14 04:35:39.342  1380  1380 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-14 04:35:39.429   910  1047 D EGL_emulation: app_time_stats: avg=69.13ms min=10.99ms max=207.79ms count=12
+12-14 04:35:39.433   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:39.434   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:39.434   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:39.494   360  4752 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-14 04:35:39.494   360  4753 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:39.494   360  4753 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:39.494   360  4753 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:39.494   360  4753 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:39.494   360  4753 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:39.495  1176  2863 W gclk    : [{0}] Failed to resolve name. status={1}
+12-14 04:35:39.832   360  4755 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-14 04:35:39.861   360  4756 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:35:39.861   360  4756 I resolv  : res_stats_usable_server: too many resolution errors, ignoring server
+12-14 04:35:39.861   360  4756 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:39.861   360  4756 I resolv  : res_nsend: used send_dg 0 terrno: 101
+12-14 04:35:39.861   360  4756 I resolv  : doQuery: rcode=0, ancount=0, return value=-111
+12-14 04:35:39.862  1380  3527 W gclk    : [{0}] Failed to resolve name. status={1}
+12-14 04:35:40.074   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:40.075   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:40.075   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:40.075   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:40.075   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:40.404  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:40.440   910  1047 D EGL_emulation: app_time_stats: avg=61.57ms min=14.84ms max=414.52ms count=14
+12-14 04:35:40.442   560   984 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:40.443   560   984 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:40.443   560   984 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:40.767  1200  1612 D EGL_emulation: app_time_stats: avg=791.01ms min=40.57ms max=2250.66ms count=3
+12-14 04:35:40.906  1200  1612 D EGL_emulation: app_time_stats: avg=201.80ms min=8.03ms max=1322.77ms count=9
+12-14 04:35:41.154   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:41.154   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:41.154   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={10176} in 1ms
+12-14 04:35:41.201   910   910 D ZenModeController: Added callback class com.android.systemui.qs.tiles.DndTile$3
+12-14 04:35:41.236  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:41.273  3583  3630 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.DIAG_STOP -p com.lumashade.personal
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42192, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 88, 42214, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 88, 42214, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42214, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 72, 42236, 66771515, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 66, 42258, 66804628, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 80, 42295, 55123809, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 88, 42317, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 88, 42317, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42317, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 80, 42339, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42339, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 80, 42376, 50465329, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 88, 42398, 183464310, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 88, 42398, 183464310, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 88, 42420, 184938676, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 88, 42420, 184938676, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 72, 42456, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42456, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 88, 42591, 65630122, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 88, 42591, 65630122, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 80, 42613, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42613, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 72, 42635, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42635, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 80, 42671, 53048873, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 74, 42693, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 74, 42693, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42693, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 74, 42715, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 74, 42715, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42715, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 74, 42745, 100154769, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 74, 42745, 100154769, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 72, 42774, 100188607, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 74, 42796, 84102404, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 74, 42796, 84102404, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 74, 42825, 83454525, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 74, 42825, 83454525, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 72, 42847, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42847, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 66, 42876, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42876, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 74, 42891, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 74, 42891, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 42891, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 88, 42921, 93992732, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 88, 42921, 93992732, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.287   910   910 W FrameTracker: Missed App frame:UNKNOWN: 72, 42943, 133650790, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:41.288   910   979 V PerfettoTrigger: Not triggering com.android.telemetry.interaction-jank-monitor-0 - not enough time since last trigger
+12-14 04:35:41.293   560  1949 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.DIAG_STOP flg=0x400000 pkg=com.lumashade.personal }
+12-14 04:35:41.304  3647  3672 W ashade.personal: Missing inline cache for java.lang.String com.supershade.diagnostics.ShadeDiagnostics.buildReport(android.content.Context, java.lang.String)
+12-14 04:35:41.304  3647  3672 W ashade.personal: Missing inline cache for java.lang.String com.supershade.diagnostics.ShadeDiagnostics.buildReport(android.content.Context, java.lang.String)
+12-14 04:35:41.326  3647  3647 I LumaDiag: # Luma Shade performance report
+12-14 04:35:41.327  3647  3647 I LumaDiag: format=1
+12-14 04:35:41.334  3647  3647 I LumaDiag: app_version=1.1.0 (63)
+12-14 04:35:41.334  3647  3647 I LumaDiag: device=Google sdk_gphone64_x86_64
+12-14 04:35:41.334  3647  3647 I LumaDiag: android=15 (API 35)
+12-14 04:35:41.334  3647  3647 I LumaDiag: recording_seconds=6.0
+12-14 04:35:41.334  3647  3647 I LumaDiag: motion_profile=preset=balanced customised=true duration=1.0 blur=0.75 preload=true high_refresh=true reduced_motion=false
+12-14 04:35:41.334  3647  3647 I LumaDiag:
+12-14 04:35:41.334  3647  3647 I LumaDiag: ## Gesture capture status [MEASURED (app)]
+12-14 04:35:41.334  3647  3647 I LumaDiag: a11y_service_running=true
+12-14 04:35:41.334  3647  3647 I LumaDiag: a11y_service_enabled_in_settings=true
+12-14 04:35:41.334  3647  3647 I LumaDiag: a11y_service=connected
+12-14 04:35:41.334  3647  3647 I LumaDiag: a11y_strip=attached top=0px height=88px (status bar should start at 0)
+12-14 04:35:41.334  3647  3647 I LumaDiag: a11y_strip_visible=false
+12-14 04:35:41.334  3647  3647 I LumaDiag: below_bar_strip=attached top=0px height=88px
+12-14 04:35:41.334  3647  3647 I LumaDiag:
+12-14 04:35:41.334  3647  3647 I LumaDiag: ## Display / foldable configuration [MEASURED (app)]
+12-14 04:35:41.334  3647  3647 I LumaDiag: config: 384x640dp sw=384dp density=320 orientation=1
+12-14 04:35:41.334  3647  3647 I LumaDiag: display 0: 768x1280 current=60Hz available=[60] state=2 rotation=0
+12-14 04:35:41.334  3647  3647 I LumaDiag:
+12-14 04:35:41.334  3647  3647 I LumaDiag: ## Frames [vsync -> frame submitted to compositor; MEASURED (app) timestamps]
+12-14 04:35:41.334  3647  3647 I LumaDiag: note: excludes GPU completion and display scan-out; deadline = one refresh period after vsync
+12-14 04:35:41.334  3647  3647 I LumaDiag: all_frames: n=10 median=245.0 p90=529.2 p95=548.0 p99=548.0 max=548.0 (ms)
+12-14 04:35:41.334  3647  3647 I LumaDiag: all_frames missed_deadline_estimate=10 (100.0%) [ESTIMATE]
+12-14 04:35:41.334  3647  3647 I LumaDiag: frames_during_motion: n=10 median=245.0 p90=529.2 p95=548.0 p99=548.0 max=548.0 (ms)
+12-14 04:35:41.334  3647  3647 I LumaDiag: frames_during_motion missed_deadline_estimate=10 (100.0%) [ESTIMATE]
+12-14 04:35:41.334  3647  3647 I LumaDiag: frames_during_motion skipped_vsyncs_estimate=23 [ESTIMATE]
+12-14 04:35:41.334  3647  3647 I LumaDiag: frames_static: n=0 (ms)
+12-14 04:35:41.334  3647  3647 I LumaDiag: frames_recorded=10 (cap 30000)
+12-14 04:35:41.334  3647  3647 I LumaDiag:
+12-14 04:35:41.334  3647  3647 I LumaDiag: ## Gesture & overlay latency [MEASURED (app), ms]
+12-14 04:35:41.334  3647  3647 I LumaDiag: touch_down_to_drag_recognised: n=1 median=33.0 p90=33.0 p95=33.0 p99=33.0 max=33.0
+12-14 04:35:41.334  3647  3647 I LumaDiag: drag_input_event_to_first_frame_submitted: n=1 median=61.9 p90=61.9 p95=61.9 p99=61.9 max=61.9
+12-14 04:35:41.334  3647  3647 I LumaDiag: overlay_visible_to_first_frame_submitted: n=1 median=46.6 p90=46.6 p95=46.6 p99=46.6 max=46.6
+12-14 04:35:41.334  3647  3647 I LumaDiag: dismiss_request_to_overlay_hidden: n=0
+12-14 04:35:41.334  3647  3647 I LumaDiag: note: input event times are kernel timestamps of the touch event; touch-sensor and display latency are not included
+12-14 04:35:41.334  3647  3647 I LumaDiag:
+12-14 04:35:41.334  3647  3647 I LumaDiag: ## Memory [MEASURED (app)]
+12-14 04:35:41.334  3647  3647 I LumaDiag: at_start: pss=35.0MB java_heap_used=7.3MB native_heap=18.5MB low_ram_device=false
+12-14 04:35:41.334  3647  3647 I LumaDiag: at_stop: pss=36.7MB java_heap_used=8.9MB native_heap=18.7MB low_ram_device=false
+12-14 04:35:41.334  3647  3647 I LumaDiag:
+12-14 04:35:41.334  3647  3647 I LumaDiag: ## System frame metrics [MEASURED (system): dumpsys gfxinfo via Shizuku]
+12-14 04:35:41.334  3647  3647 I LumaDiag: unavailable (Shizuku not connected)
+12-14 04:35:41.334  3647  3647 I LumaDiag:
+12-14 04:35:41.334  3647  3647 I LumaDiag: ## Events (overlay lifecycle, dismissal sources, refresh rate, errors)
+12-14 04:35:41.334  3647  3647 I LumaDiag: +13ms recording started
+12-14 04:35:41.334  3647  3647 I LumaDiag: +13ms system_metrics unavailable (no Shizuku)
+12-14 04:35:41.334  3647  3647 I LumaDiag: +542ms strip_down LumaShadeA11yGestureStrip y=8 phase=HIDDEN
+12-14 04:35:41.334  3647  3647 I LumaDiag: +542ms overlay prewarm
+12-14 04:35:41.334  3647  3647 I LumaDiag: +562ms phase DRAGGING
+12-14 04:35:41.334  3647  3647 I LumaDiag: +563ms overlay visible
+12-14 04:35:41.334  3647  3647 I LumaDiag: +563ms refresh_rate requested=60 actual_at_show=60
+12-14 04:35:41.334  3647  3647 I LumaDiag: +607ms strip_cancel LumaShadeA11yGestureStrip mode=DRAG
+12-14 04:35:41.334  3647  3647 I LumaDiag: +607ms system_shade_chase takeover
+12-14 04:35:41.334  3647  3647 I LumaDiag: +609ms system_takeover completing open dragging=true phase=DRAGGING
+12-14 04:35:41.334  3647  3647 I LumaDiag: +609ms phase OPENING
+12-14 04:35:41.334  3647  3647 I LumaDiag: +715ms blur radius=37
+12-14 04:35:41.334  3647  3647 I LumaDiag: +783ms blur radius=56
+12-14 04:35:41.334  3647  3647 I LumaDiag: +1443ms phase OPEN
+12-14 04:35:41.334  3647  3647 I LumaDiag: +1839ms display changed 0 768x1280 60Hz state=2
+12-14 04:35:41.334  3647  3647 I LumaDiag: +3318ms system_shade_chase done collapses=14 still_visible=false
+12-14 04:35:41.334  3647  3647 I LumaDiag: +5983ms recording stopped
+12-14 04:35:41.334  3647  3647 I LumaDiag:
+12-14 04:35:41.334  3647  3647 I LumaDiag: END_OF_REPORT
+12-14 04:35:41.338   560   580 I ActivityManager: Broadcast completed: result=0
+12-14 04:35:41.444   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:41.444   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:41.444   560  1949 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:41.650   360   360 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-14 04:35:41.758   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:41.758   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:41.758   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={10206} in 1ms
+12-14 04:35:42.144  3583  3630 D UiDevice: Pressing back button.
+12-14 04:35:42.198   910  1047 D EGL_emulation: app_time_stats: avg=66.91ms min=11.53ms max=968.14ms count=25
+12-14 04:35:42.204  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:42.223  1200  1612 D EGL_emulation: app_time_stats: avg=138.75ms min=2.04ms max=1117.74ms count=10
+12-14 04:35:42.255   560   679 I ImeTracker: com.lumashade.personal:3ff82505: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+12-14 04:35:42.257   560   679 I ImeTracker: com.lumashade.personal:3ff82505: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 04:35:42.267  1337  1337 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-14 04:35:42.267  1337  1337 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-14 04:35:42.267  1337  1337 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-14 04:35:42.267  1337  1337 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-14 04:35:42.268  1337  1337 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-14 04:35:42.367  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:42.405  1337  1341 I putmethod.latin: JIT allocated 54KB for compiled code of boolean fjt.a(kwp, java.lang.Object[])
+12-14 04:35:42.407  1337  1341 I putmethod.latin: Compiler allocated 4802KB to compile boolean fjt.a(kwp, java.lang.Object[])
+12-14 04:35:42.410   432   432 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-14 04:35:42.457   560   984 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:42.526  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:42.526   560   984 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:42.554   560  1573 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:42.631   560  1573 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:42.726  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:42.861   910  1047 D EGL_emulation: app_time_stats: avg=3086.60ms min=13.00ms max=6160.20ms count=2
+12-14 04:35:42.896   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:42.897   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:42.899   408   417 I RanchuHwc: logCompositionFallbackIfChanged: layer 78 CompositionType fallback from 2 to 1
+12-14 04:35:42.899   408   417 I RanchuHwc: logCompositionFallbackIfChanged: layer 79 CompositionType fallback from 2 to 1
+12-14 04:35:42.899   408   417 I RanchuHwc: logCompositionFallbackIfChanged: layer 80 CompositionType fallback from 2 to 1
+12-14 04:35:42.899   408   417 I RanchuHwc: logCompositionFallbackIfChanged: layer 81 CompositionType fallback from 2 to 1
+12-14 04:35:42.923   910   910 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.systemui.back.domain.interactor.BackActionInteractor$callback$2@a9d0072
+12-14 04:35:42.940   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={10139} in 44ms
+12-14 04:35:42.941   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 04:35:42.941   560   830 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 04:35:42.941   560   830 D InetDiagMessage: Destroyed live tcp sockets for uids={20139} in 1ms
+12-14 04:35:42.980   560   572 I system_server: Background concurrent mark compact GC freed 24MB AllocSpace bytes, 32(688KB) LOS objects, 45% free, 28MB/52MB, paused 933us,5.848ms total 396.208ms
+12-14 04:35:42.980   360   360 I netd    : tetherGetStats() -> {[]} <0.43ms>
+12-14 04:35:42.984   560   574 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~qhk0VQbYzI4xuPwx5Gz8PQ==/com.lumashade.personal-YdzyEgfSOsbmA6G_81nAXQ==/base.apk' with 1 weak references
+12-14 04:35:43.058   910   910 D ZenModeController: Removed callback class com.android.systemui.qs.tiles.DndTile$3
+12-14 04:35:43.068   910   910 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@95f8997
+12-14 04:35:43.069   910   910 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@b63c784
+12-14 04:35:43.070   910   910 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@45e5b6d
+12-14 04:35:43.070   910   910 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@f5653a2
+12-14 04:35:43.071   910   910 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@7e36a61
+12-14 04:35:43.074   910   910 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@e440986
+12-14 04:35:43.082   910   910 W FrameTracker: Missed App frame:UNKNOWN: 24, 43869, 33522921, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.082   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 24, 43869, 33522921, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.082   910   910 W FrameTracker: Missed App frame:UNKNOWN: 74, 43891, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 74, 43891, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 43891, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed App frame:UNKNOWN: 72, 43920, 66822170, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43949, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 43949, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed App frame:UNKNOWN: 88, 43971, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 88, 43971, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 43971, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed App frame:UNKNOWN: 74, 44000, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 74, 44000, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 44000, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed App frame:UNKNOWN: 74, 44037, 125461759, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 74, 44037, 125461759, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed App frame:UNKNOWN: 76, 44087, 121394287, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 76, 44087, 121394287, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed App frame:UNKNOWN: 76, 44116, 145459078, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 76, 44116, 145459078, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed App frame:UNKNOWN: 76, 44153, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 76, 44153, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 44153, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed App frame:UNKNOWN: 76, 44182, 272909122, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 76, 44182, 272909122, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 68, 44219, 0, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missing HWUI jank callback for vsyncId: 44219, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed App frame:UNKNOWN: 76, 44327, 182187768, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.083   910   910 W FrameTracker: Missed SF frame:UNKNOWN: 76, 44327, 182187768, CUJ=J<NOTIFICATION_SHADE_EXPAND_COLLAPSE::Collapse>
+12-14 04:35:43.084  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:43.098   910   979 V PerfettoTrigger: Not triggering com.android.telemetry.interaction-jank-monitor-0 - not enough time since last trigger
+12-14 04:35:43.098   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:43.114   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:43.114   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:43.114   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:43.115   560   823 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:43.115   910  1043 D ControlsListingControllerImpl: Unsubscribing callback
+12-14 04:35:43.115   910  1043 D ControlsListingControllerImpl: Unsubscribing callback
+12-14 04:35:43.115   910  1043 D ControlsListingControllerImpl: Unsubscribing callback
+12-14 04:35:43.181  1200  1612 D EGL_emulation: app_time_stats: avg=60.87ms min=2.29ms max=1584.88ms count=33
+12-14 04:35:43.242  1200  1612 D EGL_emulation: app_time_stats: avg=44.92ms min=0.79ms max=185.02ms count=18
+12-14 04:35:43.272  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:43.422  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:43.547  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:43.564   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:43.564   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:43.565   560   985 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:43.689  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:43.837  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:43.959  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:44.074  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:44.190  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:44.309  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:44.425  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:44.548  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:44.565   560   995 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:44.566   560   995 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:44.567   560   995 W BestClock: java.time.DateTimeException: Missing network time fix
+12-14 04:35:44.668  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:44.791  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:44.906  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:44.974   560   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:44.980   560   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.008   560   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.022  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:45.024   560   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.050   560   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.066   560   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.127   560   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.138  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:45.156   560   591 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.181  1200  1612 D EGL_emulation: app_time_stats: avg=81.43ms min=4.36ms max=1366.41ms count=20
+12-14 04:35:45.266  3583  3630 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:35:45.354  3583  3630 D UiDevice: Executing shell command: settings put secure enabled_accessibility_services ''
+12-14 04:35:45.372  1412  1844 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_accessibility_services
+12-14 04:35:45.373  3583  3630 D UiDevice: Executing shell command: settings put secure accessibility_enabled 0
+12-14 04:35:45.374  3647  3647 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@6c7d726
+12-14 04:35:45.375   560   560 W InputManager-JNI: Input channel object '2b3be5 LumaShadeA11yGestureStrip (client)' was disposed without first being removed with the input manager!
+12-14 04:35:45.375  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:45.375  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:45.375  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:45.375  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.376  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.376  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:45.376  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:45.376  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:45.376  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:45.376  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.390   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.390   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.390   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.390   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.390   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.390   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.396   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.396   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.397   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.397   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.397   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.397   560   560 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:35:45.415  1412  1844 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 04:35:45.417  3647  3709 D EGL_emulation: app_time_stats: avg=8462.71ms min=8462.71ms max=8462.71ms count=1
+12-14 04:35:45.426  1412  1844 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 04:35:45.453  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.453  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:45.453  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:45.453  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:45.453  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:45.453  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:45.453  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.453  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.453  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:45.453  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:45.454  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:45.454  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:45.454  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.454  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.454  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:45.454  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:45.455  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:45.455  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:45.455  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.455  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.455  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:45.455  1412  1713 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:35:45.455  1412  1713 I AiAiEcho: EchoTargets:
+12-14 04:35:45.455  1412  1713 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:35:45.455  1412  1713 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.455  1412  1713 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:35:45.455  1412  1713 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:35:45.455  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:45.455  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:45.455  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:45.455  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 04:35:45.455  1412  1713 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:35:45.456   360   360 I netd    : tetherGetStats() -> {[]} <0.46ms>
+12-14 04:35:45.460  3583  3630 E TestRunner: failed: statusBarSwipeOpensWithAccessibilityService(com.supershade.benchmark.ShadeLifecycleTest)
+12-14 04:35:45.469  3583  3630 E TestRunner: ----- begin exception -----
+12-14 04:35:45.469  3583  3630 E TestRunner: java.lang.AssertionError: after status-bar swipe: shade window still visible
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.Assert.fail(Assert.java:89)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.Assert.assertTrue(Assert.java:42)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at com.supershade.benchmark.ShadeLifecycleTest.assertHidden(ShadeLifecycleTest.kt:41)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at com.supershade.benchmark.ShadeLifecycleTest.statusBarSwipeOpensWithAccessibilityService(ShadeLifecycleTest.kt:100)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-14 04:35:45.469  3583  3630 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-14 04:35:45.469  3583  3630 E TestRunner: ----- end exception -----
+12-14 04:35:45.472  3583  3630 I TestRunner: finished: statusBarSwipeOpensWithAccessibilityService(com.supershade.benchmark.ShadeLifecycleTest)

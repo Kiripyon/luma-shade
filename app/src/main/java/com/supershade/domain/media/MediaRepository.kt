@@ -97,6 +97,22 @@ class MediaRepository(private val context: Context) {
 
     private fun updateFromActive() = updateFromController(activeController)
 
+    private fun firstNonBlank(vararg values: String?): String =
+        values.firstOrNull { !it.isNullOrBlank() }?.trim().orEmpty()
+
+    /** Title and subtitle of the app's own media notification (the session's notification). */
+    private fun mediaNotificationText(pkg: String?): Pair<String?, String?>? {
+        if (pkg.isNullOrBlank()) return null
+        val nls = com.supershade.service.NotificationCollector.instance ?: return null
+        val sbn = runCatching { nls.activeNotifications }.getOrNull()
+            ?.filter { it.packageName == pkg }
+            ?.firstOrNull { it.notification.extras.containsKey(android.app.Notification.EXTRA_MEDIA_SESSION) }
+            ?: return null
+        val ex = sbn.notification.extras
+        return ex.getCharSequence(android.app.Notification.EXTRA_TITLE)?.toString() to
+            ex.getCharSequence(android.app.Notification.EXTRA_TEXT)?.toString()
+    }
+
     private fun updateFromController(controller: MediaController?) {
         val meta = controller?.metadata
         val newArt = meta?.getBitmap(MediaMetadata.METADATA_KEY_ART)
@@ -113,10 +129,27 @@ class MediaRepository(private val context: Context) {
         } else null
         val finalArt = newArt ?: uriArt
 
+        // Some apps (YouTube and its forks among them) leave the plain title empty and put the
+        // name in the display title, the session description, or only in their media
+        // notification. Try each before giving up.
+        val notif = if (meta != null) mediaNotificationText(controller.packageName) else null
+        val title = firstNonBlank(
+            meta?.getString(MediaMetadata.METADATA_KEY_TITLE),
+            meta?.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE),
+            meta?.description?.title?.toString(),
+            notif?.first,
+        )
+        val artist = firstNonBlank(
+            meta?.getString(MediaMetadata.METADATA_KEY_ARTIST),
+            meta?.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST),
+            meta?.getString(MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE),
+            meta?.description?.subtitle?.toString(),
+            notif?.second,
+        )
+
         _media.value = if (meta == null) null else MediaState(
-            title = meta.getString(MediaMetadata.METADATA_KEY_TITLE) ?: "",
-            artist = meta.getString(MediaMetadata.METADATA_KEY_ARTIST)
-                ?: meta.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST) ?: "",
+            title = title,
+            artist = artist,
             album = meta.getString(MediaMetadata.METADATA_KEY_ALBUM) ?: "",
             albumArt = finalArt,
             isPlaying = controller.playbackState?.state == PlaybackState.STATE_PLAYING,

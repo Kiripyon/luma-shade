@@ -7,6 +7,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ## [1.3.3-beta.9] — 2026-12-15
 
+### Fixed
+- **Media title for YouTube (and similar apps).** When an app leaves the standard title empty,
+  Luma now falls back to its display title, its session description, and finally its own media
+  notification, instead of showing "Unknown Title". Same for the artist/channel line.
+
 ### Added
 - **Diagnostics report: "Window blur" section.** Shows the backdrop style, whether Luma and
   Android think window blur is on, Battery Saver, heat level and (with Shizuku) Android's blur

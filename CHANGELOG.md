@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.3-beta.7] — 2026-12-14
+
+### Fixed
+- **Backdrop blur, take three.** Android can switch window blur off and on at runtime, and Luma
+  only checked once, when the shade opened. If blur was briefly off at that moment the shade
+  stayed sharp until the panel was nudged. Luma now follows Android's blur on/off listener and
+  updates the shade (and its panel transparency) the moment blur is available.
+
 ## [1.3.3-beta.6] — 2026-12-14
 
 ### Fixed

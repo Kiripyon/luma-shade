@@ -120,6 +120,14 @@ class ShadeWindowManager(
 
     init {
         motion.host = this
+        CrossWindowBlur.start(context)
+        // Follow Android switching window blur off/on, instead of only checking when opening.
+        scope.launch {
+            CrossWindowBlur.enabled.collect {
+                appliedBlurRadius = -1
+                updateBlur()
+            }
+        }
         scope.launch {
             viewModel.state
                 .map { it.backdropTheme to it.backdropOpacity }
@@ -389,7 +397,7 @@ class ShadeWindowManager(
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return 0
         if (backdropOpacity >= 0.99f || backdrop == BackdropTheme.OPAQUE) return 0
         if (profile.blurIntensity <= 0.01f) return 0
-        if (!windowManager.isCrossWindowBlurEnabled) return 0
+        if (!CrossWindowBlur.enabled.value) return 0
         val density = context.resources.displayMetrics.density
         val radius = when (backdrop) {
             BackdropTheme.TRANSPARENT -> (16 * density).toInt().coerceIn(35, 60)

@@ -101,6 +101,7 @@ import com.supershade.viewmodel.ShadePanel
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableFloatStateOf
@@ -451,11 +452,7 @@ fun ShadeRoot(
                     // Each backdrop style lets a different amount of the window blur show through
                     // (it used to be the same ~78% grey for every style, hiding the blur). If the
                     // system has window blur off (Battery Saver, accessibility), stay readable.
-                    val blurAvailable = remember(motion.phase) {
-                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && runCatching {
-                            context.getSystemService(android.view.WindowManager::class.java)?.isCrossWindowBlurEnabled == true
-                        }.getOrDefault(false)
-                    }
+                    val blurAvailable by com.supershade.overlay.CrossWindowBlur.enabled.collectAsState()
                     val panelAlpha = when {
                         backdropTheme == BackdropTheme.OPAQUE || opacity >= 0.99f -> 1f
                         !blurAvailable -> opacity.coerceAtLeast(0.88f)

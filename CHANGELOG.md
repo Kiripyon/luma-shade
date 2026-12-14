@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.3-beta.3] — 2026-12-14
+
+### Fixed
+- **Glass theme in Separate panel mode:** the Quick Settings page now uses the Glass Control
+  Center too (it only applied in Together mode, so it looked as if the setting hadn't stuck).
+- **Back closes the shade** even when it lost focus (e.g. after Android's own pull-down
+  briefly came down), via the accessibility service.
+
 ## [1.3.3-beta.2] — 2026-12-14
 
 ### Fixed

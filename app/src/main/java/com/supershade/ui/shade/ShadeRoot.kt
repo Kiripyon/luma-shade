@@ -1034,7 +1034,21 @@ fun ShadeRoot(
                                         .verticalScroll(qsPageScroll),
                                     verticalArrangement = Arrangement.spacedBy(4.dp),
                                 ) {
-                                    if (state.theme == ShadeTheme.Pixel) {
+                                    if (state.theme == ShadeTheme.Glass && !isEditingTiles) {
+                                        // Glass in Separate mode: the same Control Center modules.
+                                        GlassControlCenter(
+                                            tiles = state.tiles,
+                                            media = state.media,
+                                            brightness = state.brightness,
+                                            onBrightnessChange = { viewModel.setBrightness(it) },
+                                            onTileClick = handleTileClick,
+                                            onTileLongClick = { viewModel.openTileDetail(it) },
+                                            onPlayPause = { viewModel.mediaPlayPause() },
+                                            onNext = { viewModel.mediaSkipNext() },
+                                            onPrevious = { viewModel.mediaSkipPrevious() },
+                                        )
+                                        androidx.compose.foundation.layout.Spacer(Modifier.height(96.dp))
+                                    } else if (state.theme == ShadeTheme.Pixel) {
                                         PixelQuickSettingsGrid(
                                             tiles = state.tiles,
                                             isExpanded = true,

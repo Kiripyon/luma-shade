@@ -1,0 +1,843 @@
+12-14 04:05:12.335  3549  3583 I TestRunner: started: homeCloses(com.supershade.benchmark.ShadeLifecycleTest)
+12-14 04:05:12.336  3549  3583 D UiDevice: Executing shell command: appops set com.lumashade.personal SYSTEM_ALERT_WINDOW allow
+12-14 04:05:12.343   362  4700 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10143 0}
+12-14 04:05:12.344  2148  4689 D TrafficStats: tagSocket(126) with statsTag=0x1809, statsUid=-1
+12-14 04:05:12.344  2148  4689 D TrafficStats: tagSocket(126) with statsTag=0x1809, statsUid=-1
+12-14 04:05:12.346  2148  4689 D TrafficStats: tagSocket(126) with statsTag=0x1809, statsUid=-1
+12-14 04:05:12.347  3549  3583 D UiDevice: Executing shell command: cmd notification allow_listener com.lumashade.personal/com.supershade.service.NotificationCollector
+12-14 04:05:12.355  3549  3583 D UiDevice: Executing shell command: pm grant com.lumashade.personal android.permission.POST_NOTIFICATIONS
+12-14 04:05:12.355  3549  3583 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-14 04:05:12.365  3549  3583 D UiDevice: Executing shell command: wm dismiss-keyguard
+12-14 04:05:12.368   562  1223 W ParceledListSlice: Element #14 is 37964 bytes.
+12-14 04:05:12.369   562  1223 W ParceledListSlice: Element #15 is 18248 bytes.
+12-14 04:05:12.369   562  1223 W ParceledListSlice: Element #22 is 30472 bytes.
+12-14 04:05:12.369   562  1223 W ParceledListSlice: Overly large reply size: 88648
+12-14 04:05:12.376  3549  3583 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.ACTIVATE -p com.lumashade.personal
+12-14 04:05:12.383   562  1223 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.ACTIVATE flg=0x400000 pkg=com.lumashade.personal }
+12-14 04:05:12.388  3604  3604 I LumaDiag: activated
+12-14 04:05:12.388   562   582 I ActivityManager: Broadcast completed: result=0
+12-14 04:05:12.389  3549  3583 D UiDevice: Executing shell command: dumpsys activity services com.lumashade.personal
+12-14 04:05:12.395  3549  3583 D UiDevice: Executing shell command: cmd statusbar collapse
+12-14 04:05:12.400  3549  3583 D UiDevice: Pressing home button.
+12-14 04:05:12.408   179   179 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 148: Using TAG_CERTIFICATE_NOT_BEFORE: 0
+12-14 04:05:12.408   179   179 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 154: Using TAG_CERTIFICATE_NOT_AFTER: 2461449600000
+12-14 04:05:12.408   179   179 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 159: Got certificate date params:  NotBefore = 0, NotAfter = 2461449600000
+12-14 04:05:12.408   179   179 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 273: Setting notBefore to 0
+12-14 04:05:12.408   179   179 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 282: Setting notAfter to 2461449600
+12-14 04:05:12.419   913   913 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-14 04:05:12.420   562   583 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10179, packageName = null, attributionTag = null, token = android.os.Binder@f43f865, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-14 04:05:12.421   913  1129 D KeyguardService: setOccluded(false)
+12-14 04:05:12.421   913  1129 D KeyguardViewMediator: setOccluded(false)
+12-14 04:05:12.421   913   913 D KeyguardViewMediator: handleSetOccluded(false)
+12-14 04:05:12.421   913   913 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-14 04:05:12.421  1216  1216 W SplitSelectStateCtor: Missing session instanceIds
+12-14 04:05:12.421  1216  1216 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-14 04:05:12.422  1216  1216 D OverviewCommandHelper: clearing pending commands - size: 0
+12-14 04:05:12.422  1216  1216 D StatsLog: LAUNCHER_ONRESUME
+12-14 04:05:12.438   562  1507 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-14 04:05:12.440  1216  1256 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: 	... 8 more
+12-14 04:05:12.440  1216  2018 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-14 04:05:12.454  1423  1761 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:05:12.454  1423  1761 I AiAiEcho: EchoTargets:
+12-14 04:05:12.454  1423  1761 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:05:12.454  1423  1761 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:05:12.454  1423  1761 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:05:12.454  1423  1761 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:05:12.455  1423  1761 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:05:12.456  1216  1216 D SsBaseTemplateCard: No text view can be set up
+12-14 04:05:12.456  1216  1216 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:05:12.457  1216  1216 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:05:12.457  1216  1216 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:05:12.457  1216  1216 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: query= size=15
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=papoose eazy,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=papoose eazy searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 37b62c74-5bc7-4d96-9932-4eb6940ad5a5
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=icebreaker finds iceberg with containers,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=icebreaker finds iceberg with containers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 0741abed-2a7b-49e0-9a9e-1d276fdf8c11
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=indeed economist labor market mismatch,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=indeed economist labor market mismatch searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 53a869ce-085b-4648-b457-fc6e68598768
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=brooks xc championships 2026 results,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=brooks xc championships 2026 results searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 1438cf2b-6862-4e4c-98dd-50d67d8682a8
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=serbian explosives factory explosion,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=serbian explosives factory explosion searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: c7e86e59-38a0-4865-bb7d-6839a354ccd0
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=pragmata capcom qa feedback,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=pragmata capcom qa feedback searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 724472c6-7fe7-42cc-ab6e-5f34ac15edb6
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=marco donatelli hannah wright wedding,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=marco donatelli hannah wright wedding searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 620c14d1-991f-44cd-9c1e-03490ac8b3d8
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=warren buffett,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=Warren Buffett searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: e01d92bf-34ab-48ee-a2cb-1ed9c2e6dd7b
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ghost tree big wave surfing,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=ghost tree big wave surfing searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 913cb8b2-99b6-4494-96d5-3b8e7e7c7b8a
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAGAAYAMBIgACEQEDEQH/xAAbAAACAwEBAQAAAAAAAAAAAAAFBgMEBwIBAP/EAD0QAAEDAwMBBQUHAgMJAAAAAAECAwQABREGEiExE0FRYXEUIoGRoQcjMkKxwdEV8FJi8RYkM0NTcoKi4f/EABoBAAMBAQEBAAAAAAAAAAAAAAIEBQMBAAb/xAAnEQACAgEEAgAGAwAAAAAAAAAAAQIDEQQhMUESEwUywdHh8CKBkf/aAAwDAQACEQMRAD8AU9UybFKjW1FijezuNspRKU6SdyghOPe6EA5BOBkjNQam03/RJkCNHkicuTHDoDCd+DtTlII6nJJ6dCnxqzqez246ibt2mnzJZfVtCu0B2rKiCnuwBjvJz41Qu9nn2TUxt7rvaXBJTtU0s5JUfc545Ix86fXSRiTXx652F2VCv8ftXVQVR4yXVbuyBwhKkc8DCfDnHxrq1ykaavkeZGbbntsNJdIcQCkKUgY5PTClDng8YqtqC8P3NU1V9QpdyeDSGHFpCNiQ4VEEY6DBAJ6dKu2S6HTke6QRHZmNy09kH8JUEKSCSpBIIJBKD4cDyoUnlnegtBmi59tM7NLXaOqIbTjCAeQkYA4GcDipH0k0qWm5yGW0x4q2kpJ3LWvr0HAruZIkSSrMh0D/AAZP9/Ss3fGL2CVTa3GZtHHNfFPNJsSXcILiw28tYxkBxeU/Immi03KLc0ZYX94kArbPBT/PrRQtUwZQcS5szUD7Yq7tqNxvNaoEFONZqo81gUZW0MdKovoxnivHAFbIcu4XGLEt6CuUVpLYA6EdD86uRp1ys+p0S5aXFzoziVOtP4WrAO8pOc4OCfMZPSjmqIsrR2rBdLSpTbTmVtYJ2g96DjqOc4/ihOn9QqhajF6uUdqe4sKU52iACpRQRkYwMnjJIPU99czndIJrGxR1Fcl6muTsp1kG6yX2QlDSjtUkIWFY3Hj8nGcUWu95egaWd00/BYMqFIUlctCE7lK3Yx+HPKdvOcnbzQK/vMXCe/cmfuZC5SNjBIIQkpUeDgDCSEgcdMUwW6zzpj0iGspenpUXVla/xq4V1PiSOvFLXWKA3ptM7s78Jsr6f09eZMdqQuFJMdfeEnHrtpoY0FcnnNwKY7Z4ytR3H4Dp86e7bOYiWqOpxxPutJzuWE91TIv0J2GuUFpDaDhXvDip7sbHI0xQlK0JAjtKRJ7R1wjhRURg1n5i/wBIvsdpJKFiR2YPcpJOP0Na2/qCLMwtIKEn8JK05PnjOaRtTQfaNQw5MVBWhRS64sdEbVDnPmMUdUmpbgX1px/iggEGvijKanTymvCnAqsSik4iqUhvrRRdUJfGa8eZomprIze7PKiLx2ijuaWfyLA4P7ehrJNJPWq33RadSQ3HmkNOtKaSvB3bSCMd57gcjB5zWjaX1AZ9ocaeUDLjDas96hjhX7Ur64sKY9zZuiEfdvoAcHcHcdfiB9DS0b4xg30PvRzld6uxPu0Be9y6stbLe7KU3HO3bkckAJycYAx/NN9sUu2O2a5FRDUmO32ivHHuKz8MGgElx6XZlW5IJDMj2lAHoQofvToIXtn2b211KcuR294x125IV/PwpSyXtzIq6eC0slXLjOP9Q9sxoz9uaTNbZUG0YO4bgO7iqlwFvatb7ba2m2+AQpQHnzn1zzVHTspu42qMhtxKXUoSkhQyAR1yM1NqCOJDYTJaivuI5SVpPunx6GluTJx8ZNA9iDapEdEhLbZUngnA3Ag/zQ6Syl6W4+lPuNtlAHGMH/T9a7koUyxvkrQ24TgBCjyPjVeGPaHFPhatgBRt7ieuf7862or9k/ExutVcfJHDbah+KvnU8cVdUgAYqu6njFWUuiI2D1pOaozB1Bok8vbQyQ4FE5rjOplCyzTb7vHeKtqC4EO/9qjj+D8K1e4QWrna3Yjv/MTwr/CruPzrMNb2sW6cpTCf92kL3I8jn3hT1o+7f1O2obWoGTHwh3nkjuV8cfMGpNKabrkfR61qUY6isz23sOMXh+O8na40dq0nxzg1qGnYzTVpbiYy1tUgJ8lEnH1rP9YXKDC1W5IjLS+Vt7ZCWiPdcScYJ9MfKh0nXV5LSmoJRDQTkKQN6x8Tx9M1vXX4rAhqtR7J+WecDDaIkm3aikwmnCHG96sE9Upxg/Ij50enavcaC2VQV9skeWKVvsrdLFxu+pLut2QyzELClOKK1OuOKThOT14SfQGmfSD1p1Tf5MSbFV9212jae44OCCrOT1GOB0NYOrxeEbT1Er07WsYAdstt01XcCo5aihX3jx/CgeA8TQuVq6BF1Q41ASTZWWkxULSclZSVEu+eVKV6jB8qfftauzentNItltCWH52WkJbG3s2h+MjHTqE/+We6sFKAkbE9cdAOlM1x8N0T7JuezNhhXKFcme2gyEPI78cFPqDyPjXboBScVkcR16G6l2M6tpwdFIODTPb9Zut4RcWA4n/qNcK+I6H6U3G1dizg+g/MOM0IkL60R9th3BBVFkIWcZ25woeo60MkjGaNtNA7oc9ZxRNsD5CPfaUHUcc8Hn6ZrP412k2gvSYS9rim1N/MdfUHn4Voel7oLzbWFugF5B2PpxwTj9CDWe62ths909kT/wAFzLjR/wApOAPhyKmyh5TjNFqu7002Uz5/V+QEE8V4eld1JCjGbNjREkgvuobBHUbiBn60yTB/QhNp0Fb7dgdvP3T3c8EJwAj6gfI+NaP9nkOBH0tDmRmUNrdQpTigOc5IwSfDGPhWYSZRuc6cvo0zhmMnwaSAD+m70Kj3Uzagu/8As/8AZbEiMr2yrhvabxwQgklavkcZ8VClotuZSugoaWK4ae/97idqm/2rUl/uU+et5TLaOxt6G88pTnCviSTzjrSPklXkOM+NSrP5R17/ACFcdOK3SwTm8rBya4cVt9e4V66sIHmelV1LUonZgJHVZ/avM4TRpL8WQh9s++g5BH6GnIuJktpdQfcWkKB8jSGAFdfeH+bvpotUnNsaQAPu8o48un0ooPoGSGL7Pp3Y3N6Ko47dsLT6p/8Ah+lUftSkb780jcSGoyTjuBKlH9MVDc4run9QbmPyYcZJ6EHu/UUAv883K6y5ZyA64doJztSOAPkBS9D2cX0U/iEU5K2PEjhKs4NFtLHZeWXzghhC3ME4ydpAGfUigLDmUDxq3CkqYfb2/nWhB9N4P7VtJ4i2hGqKdiT4yOrCfZS4W1fhVuQoju6pJHpjj4UF1lek3a4tpYJ9hgspjRk5J91PVXPie/wxRKe92VrkLz7zaTj0J/ZR/wDbypJ7Q7sZ6VjR2+il8TlvGD+Zc/T7nZOOVHk9agceA6V465VR1ZxWzZKPVuFx9POABnmul7RhJ3HH5R1PrUDBy/nv28VYUPyg7U9+OpriOnJVjqAny76LWRz7p5PgQf7+VCMADgY86vWlzat0eKQaKHzAy4P/2Q==,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=mike johnson,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_que
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=severe weather forecast florida,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=severe weather forecast florida searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 08c5a1ab-1626-4d6c-bbe6-da666d15ae76
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIACEAYAMBIgACEQEDEQH/xAAcAAEBAAICAwAAAAAAAAAAAAAACAUHBAYBAgP/xAA7EAABAgQDBAYGCQUAAAAAAAABAgMABAURBhIhEzFBkRQWIlFSYQcjMpPR0iZWgYOSoaLB8DZCU2Jx/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EAB0RAAMAAgIDAAAAAAAAAAAAAAABAgMREjETQVH/2gAMAwEAAhEDEQA/AN3qcQn2lpH/AE2j127P+VH4hGsvSbM0fD1eZq9Rl23lzTCWcikg3IUe1r5GxPcBGHrVVlWaM3UqJR5SebKrr9WkZU8t8ZdJdmpl10bTqOI6XTnti+8647YEolpdx8pB3ZsiTb7Y4D+NqU20pTbdQcWASEGQebvb/ZaUpH2mOh9OVLURpzpklSHZk58xbBSkngASATawvrujqGLq/OiUFPaxC3URN9hYZYQ2AL8VBR3/ALxFklvSOlYXK2zeeEqxNV2miqTLLUtLzBvKtBV1bMblKPHNvGm63fGbzp8Q5xOslTqFMqRKMrmmtWkJmVzLKUK0zOkNlFwAkKA1Otr+fJRTsNzbEu9JTE6sLS6+UB9olbSbJSgXQnK4VKTwIAB13RecmPHRQOdPiHOGdPiHOJ6Yp1Deey55tJDCM6OkNqSl9RupJWG9yRl/t1zDdYx6s0+hFLzjsw8kbUpbvMpDYbSO0rPstbkHgBa0OaNeG/hQ+dPiHOGdPiHOJjmZmhMSzTTaJt6ouJuWekJSEqUrRIOyINhxJF7X0vGQ6JRUWU+qYQ23LMlxXSmyFPuKyhI9XcJFiSbE6jQcXJGVjplGZ0+Ic4Z0+Ic4nyapdDlVOrW5N5c4bbQp9sbh21XDZNrmwuB7J74+Xo8YdqWKpNcklTKQQ6nthZbSR4gBra43DfFVJ9EqHPZuX0g4ZZxPhmflAyhU4WSZZwgBQWntJF+AJABjRWFqFjnD84FKw/PuShUNqzlFiB3a74pqESpVLTE04e0TfjB2Yr1Vp8vTZB+dKUlapXJYhVyCkgjhbneMf1RxFr9DZrU3Hqm9PL2YosYfpqa2ay3LIRPKTlW4kWKx595jKxzw4VihQvRvLmeS3TJg6o4iv/RkyPLZN/CPPVLEOUg4LmidNS238sU9COukc9smAYRxFp9DJk/dN/D+XgcJYiKQOpcyCBqdk3r+UU/CGkNsl/qjiL6mzXum/ljz1SxD9S5n3Tfwin4Q0htkxIwpiBKQDgiZURxLbev6Y2v6JMKv0ZmanqhICSmHyAljTsC3lGxoQS0G9iEIRSCEIQAhCEAIQhACEIQAhCEAf//Z,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=crossfire game,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=Crossfire searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 3af9672d-b2f2-477b-947c-5ce2ef029180
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=harrison ford on henry winkler,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=harrison ford on henry winkler searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: abda8629-8d27-4cc4-9750-04f8f74d5dfc
+12-14 04:05:12.459  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=uncontrollable high thrust boeing 737,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=uncontrollable high thrust boeing 737 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: a42c9d6f-02c6-42e3-bd0c-b3c3e464dc1d
+12-14 04:05:12.460  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=boxing tim tszyu fight,input_query=android.app.search.Query@8b80460,group_id=web103862,response_id=9159967e-7ae3-4620-bb6f-8e8059dcbb51,support_query_builder=false,} searchAction=boxing tim tszyu fight searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f3d8a5fc-2175-4a65-9872-cfc06ae9531a
+12-14 04:05:12.492   562  1519 D FileUtils: Rounded bytes from 4110737408 to 8000000000
+12-14 04:05:12.535  2148  4689 W SystemServiceRegistry: No service published for: persistent_data_block
+12-14 04:05:12.536  2148  4689 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 04:05:12.536  2148  4689 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 04:05:12.532  2148  2148 W IntentService[D: type=1400 audit(0.0:207): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=318 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-14 04:05:12.532  2148  2148 W IntentService[D: type=1400 audit(0.0:208): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=63 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-14 04:05:12.553  2148  4689 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-14 04:05:12.553  2148  4689 I EGL_emulation: Opening libGLESv2_emulation.so
+12-14 04:05:12.878  1216  1739 D EGL_emulation: app_time_stats: avg=72.98ms min=4.34ms max=1144.36ms count=22
+12-14 04:05:13.027  1386  4047 I Authzen : [DeviceStateSyncManager] The server is in sync with current state. Nothing to do
+12-14 04:05:13.030   562  1709 D FileUtils: Rounded bytes from 4110737408 to 8000000000
+12-14 04:05:13.199  1386  2757 E WakeLock: DG:service ** IS FORCE-RELEASED ON TIMEOUT **
+12-14 04:05:13.473  3549  3583 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal --es preset balanced --ez preload true
+12-14 04:05:13.481   562  1519 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.SET_MOTION flg=0x400000 pkg=com.lumashade.personal (has extras) }
+12-14 04:05:13.486  3604  3604 I LumaDiag: motion settings applied
+12-14 04:05:13.487   562   582 I ActivityManager: Broadcast completed: result=0
+12-14 04:05:13.688  1451  1927 I IPCThreadState: oneway function results for code 2 on binder at 0x72b93bbc4dd0 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-14 04:05:13.884  1216  1739 D EGL_emulation: app_time_stats: avg=55.51ms min=11.78ms max=717.12ms count=18
+12-14 04:05:14.089  3549  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:05:14.155  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.197  3549  3583 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.action.OPEN_SHADE -n com.lumashade.personal/com.supershade.service.ShadeOpenReceiver
+12-14 04:05:14.246  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.246   562  2887 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.action.OPEN_SHADE flg=0x400000 cmp=com.lumashade.personal/com.supershade.service.ShadeOpenReceiver }
+12-14 04:05:14.249   562   593 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:05:14.249   562   593 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:05:14.249   562   593 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 04:05:14.256  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.260  3604  3604 I ShadeOpenReceiver: onReceive: action=com.lumashade.personal.action.OPEN_SHADE
+12-14 04:05:14.261   562   582 I ActivityManager: Broadcast completed: result=0
+12-14 04:05:14.282  3549  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:05:14.303  1662  1887 W CAMPeriodicRefresh: Refreshing not complete, unable to upload top contacts.
+12-14 04:05:14.333  3549  3556 I shade.benchmark: Background concurrent mark compact GC freed 872KB AllocSpace bytes, 28(1256KB) LOS objects, 49% free, 2069KB/4139KB, paused 66us,6.002ms total 24.704ms
+12-14 04:05:14.365  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.379  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.381  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.403  1662  2477 I A       : (REDACTED) Attempting to cache the data for corpora %s.
+12-14 04:05:14.407   433   433 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-14 04:05:14.407   433   433 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-14 04:05:14.407   433   433 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-14 04:05:14.407   433   433 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-14 04:05:14.407   433   433 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-14 04:05:14.408  3549  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:05:14.446  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.446  1662  1872 I A       : No corpus to sync.
+12-14 04:05:14.449  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.451  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.452  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.452  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.452  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.452  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.453  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.453  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.453  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.455  1662  1872 I A       : (REDACTED) Attempting to cache the data for corpora %s.
+12-14 04:05:14.475  1662  3111 I A       : (REDACTED) No accounts found for %s, not syncing anything.
+12-14 04:05:14.480  1662  3312 I A       : No corpus to sync.
+12-14 04:05:14.482   562   574 I system_server: Background concurrent mark compact GC freed 28MB AllocSpace bytes, 51(1136KB) LOS objects, 45% free, 29MB/53MB, paused 2.299ms,1.932ms total 314.512ms
+12-14 04:05:14.487  1662  3310 E SingleDataFileGroupPop: Failed to add file group
+12-14 04:05:14.498  1662  1865 E SingleDataFileGroupPop: Failed to add file group
+12-14 04:05:14.500  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.500  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.500  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.500  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.501  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.504  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.512  1662  3310 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.512  1662  3310 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.512  1662  3310 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.512  1662  3310 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.512  1662  3310 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.512  1662  3310 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.512  1662  3310 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.512  1662  3310 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.513  1662  3310 I A       : Scheduling next refresh
+12-14 04:05:14.513  1662  3310 I A       : Scheduling next refresh
+12-14 04:05:14.513  1662  3310 I A       : Scheduling next refresh
+12-14 04:05:14.514  1662  3310 I A       : Scheduling next refresh
+12-14 04:05:14.514  1662  3310 I A       : Scheduling next refresh
+12-14 04:05:14.514  1662  3310 E SingleDataFileGroupPop: Failed to add file group
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: #scheduleLanguagePackDeletion
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: com.google.common.f.w: MEDIUM
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.android.libraries.speech.b.b.k.aj.b(PG:22)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.gg.y(PG:24)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.gg.C(PG:1)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.gg.i(PG:90)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.android.apps.gsa.staticplugins.at.a.a(PG:9)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.android.libraries.gsa.h.a.i.apply(PG:9)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.common.util.concurrent.h.e(PG:3)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.common.util.concurrent.j.run(PG:42)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.android.libraries.k.x.run(PG:3)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.android.libraries.k.b.run(PG:6)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-14 04:05:14.516  1662  3310 I ZipLPPopulator: #addNewFileGroups
+12-14 04:05:14.516  1662  3310 I A       : #getDownloadableLanguagePacks
+12-14 04:05:14.516  1662  3310 I A       : (REDACTED) Loaded languagepack (LP) flag value from latest config %s: %s
+12-14 04:05:14.517  1662  1880 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-14 04:05:14.517  1662  3310 I A       : (REDACTED) Download file group for language pack: %s
+12-14 04:05:14.517  1662  3310 W A       : (REDACTED) Locale %s is not compatible, please check manifest exists
+12-14 04:05:14.518  1662  3310 I A       : getLocaleToModelSpecsMap
+12-14 04:05:14.518  1662  3310 I A       : Fetching latest config from MDD...
+12-14 04:05:14.518  1662  3310 I A       : (REDACTED) Found map of size: %d
+12-14 04:05:14.518  1662  3310 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
+12-14 04:05:14.518  1662  3310 I A       : getLocaleToModelSpecsMap
+12-14 04:05:14.518  1662  3310 I A       : Fetching latest config from MDD...
+12-14 04:05:14.518  1662  3310 I A       : (REDACTED) Found map of size: %d
+12-14 04:05:14.518  1662  3310 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
+12-14 04:05:14.524  1662  1865 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.524  1662  1865 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.524  1662  1865 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.524  1662  1865 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.524  1662  1865 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.525  1662  1865 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.525  1662  1865 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.525  1662  1865 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.525  1662  1865 I A       : Throttled; returning pending refresh
+12-14 04:05:14.525  1662  1865 I A       : Throttled; returning pending refresh
+12-14 04:05:14.525  1662  1865 I A       : Throttled; returning pending refresh
+12-14 04:05:14.525  1662  1865 I A       : Throttled; returning pending refresh
+12-14 04:05:14.525  1662  1865 I A       : Throttled; returning pending refresh
+12-14 04:05:14.525  1662  1865 E SingleDataFileGroupPop: Failed to add file group
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: #scheduleLanguagePackDeletion
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: com.google.common.f.w: MEDIUM
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at com.google.android.libraries.speech.b.b.k.aj.b(PG:22)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.gg.y(PG:24)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.gg.i(PG:95)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at com.google.android.apps.gsa.staticplugins.at.a.a(PG:9)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at com.google.android.libraries.gsa.h.a.i.apply(PG:9)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at com.google.common.util.concurrent.h.e(PG:3)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at com.google.common.util.concurrent.j.run(PG:42)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at com.google.android.libraries.k.x.run(PG:3)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at com.google.android.libraries.k.b.run(PG:6)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-14 04:05:14.525  1662  1865 I ZipLPPopulator: #addNewFileGroups
+12-14 04:05:14.525  1662  1865 I A       : #getDownloadableLanguagePacks
+12-14 04:05:14.525  1662  1865 I A       : (REDACTED) Loaded languagepack (LP) flag value from latest config %s: %s
+12-14 04:05:14.525  1662  1865 I A       : (REDACTED) Download file group for language pack: %s
+12-14 04:05:14.525  1662  1865 W A       : (REDACTED) Locale %s is not compatible, please check manifest exists
+12-14 04:05:14.527  1662  1880 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-14 04:05:14.530   362  4768 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:05:14.530   362  4769 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:05:14.530   362  4769 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x776b2bc5b5d0
+12-14 04:05:14.530   362  4769 I resolv  : doQuery: rcode=0, ancount=4, return value=143
+12-14 04:05:14.532  1662  1872 I A       : (REDACTED) Attempting to cache the data for corpora %s.
+12-14 04:05:14.533   362  4770 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-14 04:05:14.533   362  4770 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x77696bc541d0
+12-14 04:05:14.533   362  4770 I resolv  : doQuery: rcode=0, ancount=4, return value=95
+12-14 04:05:14.533  1662  1865 I A       : getLocaleToModelSpecsMap
+12-14 04:05:14.534  1662  1865 I A       : Fetching latest config from MDD...
+12-14 04:05:14.534  1662  1865 I A       : (REDACTED) Found map of size: %d
+12-14 04:05:14.534  1662  1865 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
+12-14 04:05:14.536  1662  1865 I A       : getLocaleToModelSpecsMap
+12-14 04:05:14.536  1662  1865 I A       : Fetching latest config from MDD...
+12-14 04:05:14.536  1662  1865 I A       : (REDACTED) Found map of size: %d
+12-14 04:05:14.536  1662  1865 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
+12-14 04:05:14.542   562   684 I ImeTracker: com.lumashade.personal:d7d43654: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-14 04:05:14.542   562   684 I ImeTracker: com.lumashade.personal:d7d43654: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 04:05:14.557  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-14 04:05:14.567  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-14 04:05:14.567  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-14 04:05:14.567  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-14 04:05:14.567  1355  1355 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-14 04:05:14.589   409   420 I RanchuHwc: logCompositionFallbackIfChanged: layer 66 CompositionType fallback from 2 to 1
+12-14 04:05:14.589   409   420 I RanchuHwc: logCompositionFallbackIfChanged: layer 65 CompositionType fallback from 2 to 1
+12-14 04:05:14.648  1662  2012 I A       : #getInstalledPackages
+12-14 04:05:14.648  1662  2012 I A       : #getInstalledPackages
+12-14 04:05:14.649   562  1709 D FileUtils: Rounded bytes from 4110737408 to 8000000000
+12-14 04:05:14.651  1662  1866 W earchbox:search: Long monitor contention with owner BG Thread #1 (1887) at java.lang.Object com.google.android.libraries.phenotype.client.am.b()(PG:543) waiters=1 in java.lang.Object com.google.android.libraries.phenotype.client.am.b() for 127ms
+12-14 04:05:14.653  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.653  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.653  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.657  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.657  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.683  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.684  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.685  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.688  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.688  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.688  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.688  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.689  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.691  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.692  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.692  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.692  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.693  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.694  1662  3301 E SingleDataFileGroupPop: Failed to add file group
+12-14 04:05:14.694  1662  3301 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.694  1662  3301 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.694  1662  3301 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.694  1662  3301 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.694  1662  3301 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.694  1662  3301 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.694  1662  3301 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.694  1662  3301 E PhFileGroupPop: Failed to add file group
+12-14 04:05:14.694  1662  3301 I A       : Throttled; returning pending refresh
+12-14 04:05:14.694  1662  3301 I A       : Throttled; returning pending refresh
+12-14 04:05:14.694  1662  3301 I A       : Throttled; returning pending refresh
+12-14 04:05:14.694  1662  3301 I A       : Throttled; returning pending refresh
+12-14 04:05:14.694  1662  3301 I A       : Throttled; returning pending refresh
+12-14 04:05:14.694  1662  3301 E SingleDataFileGroupPop: Failed to add file group
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: #scheduleLanguagePackDeletion
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: com.google.common.f.w: MEDIUM
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.android.libraries.speech.b.b.k.aj.b(PG:22)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.gg.y(PG:24)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.gg.C(PG:1)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.android.libraries.mdi.download.gg.i(PG:85)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.android.apps.gsa.staticplugins.at.a.a(PG:9)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.android.libraries.gsa.h.a.i.apply(PG:9)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.common.util.concurrent.h.e(PG:3)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.common.util.concurrent.j.run(PG:42)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.android.libraries.k.x.run(PG:3)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.android.libraries.k.b.run(PG:6)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-14 04:05:14.695  1662  3301 I ZipLPPopulator: #addNewFileGroups
+12-14 04:05:14.695  1662  3301 I A       : #getDownloadableLanguagePacks
+12-14 04:05:14.695  1662  3301 I A       : (REDACTED) Loaded languagepack (LP) flag value from latest config %s: %s
+12-14 04:05:14.695  1662  1880 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-14 04:05:14.696  1662  1880 I A       : #getInstalledPackages
+12-14 04:05:14.696  1662  3301 I A       : (REDACTED) Download file group for language pack: %s
+12-14 04:05:14.696  1662  3301 W A       : (REDACTED) Locale %s is not compatible, please check manifest exists
+12-14 04:05:14.696  1662  3301 I A       : getLocaleToModelSpecsMap
+12-14 04:05:14.696  1662  3301 I A       : Fetching latest config from MDD...
+12-14 04:05:14.696  1662  3301 I A       : (REDACTED) Found map of size: %d
+12-14 04:05:14.696  1662  3301 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
+12-14 04:05:14.696  1662  3301 I A       : getLocaleToModelSpecsMap
+12-14 04:05:14.696  1662  3301 I A       : Fetching latest config from MDD...
+12-14 04:05:14.696  1662  3301 I A       : (REDACTED) Found map of size: %d
+12-14 04:05:14.696  1662  3301 I HotwordModelPopulator: (REDACTED) #updateHotwordFileGroup group name: %s, raw locale: %s, locale: %s
+12-14 04:05:14.699  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.700  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.700  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.700  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.700  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.700  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.701  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.702  1662  3311 I A       : Canceling restore - user account is null
+12-14 04:05:14.702  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.702  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.702  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.702  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.702  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.703  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.723  1662  3316 D PhFileGroupPop: Added file groups assistant_appintegration_appactions_config
+12-14 04:05:14.731  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.731  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.731  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.731  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.731  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.731  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.731  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.731  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.731  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.740  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.740  1662  1662 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+12-14 04:05:14.745  1662  3316 D PhFileGroupPop: Added file groups fedass_policy_config_group
+12-14 04:05:14.747  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.747  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.747  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.747  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.747  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.750  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.750  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.750  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.751  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.759  1662  3316 D PhFileGroupPop: Added file groups smart_dictation_policy_config_group
+12-14 04:05:14.810  1662  3316 D PhFileGroupPop: Added file groups tapas_cortex
+12-14 04:05:14.837  1090  4118 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.847  1090  4118 D SettingsSliceProvider: Allowlisting 12 uris to 3 pkgs.
+12-14 04:05:14.848  1662  3316 D PhFileGroupPop: Added file groups assistant_appintegration_appactions_config
+12-14 04:05:14.848  1662  3316 D PhFileGroupPop: Added file groups fedass_policy_config_group
+12-14 04:05:14.848  1662  3316 D PhFileGroupPop: Added file groups smart_dictation_policy_config_group
+12-14 04:05:14.848   362   362 I netd    : tetherGetStats() -> {[]} <0.46ms>
+12-14 04:05:14.848  1662  3316 D PhFileGroupPop: Added file groups tapas_cortex
+12-14 04:05:14.849  1662  1880 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
+12-14 04:05:14.850  1662  1880 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-14 04:05:14.850  1662  1880 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
+12-14 04:05:14.850  1662  1880 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-14 04:05:14.850  1662  3316 D PhFileGroupPop: Added file groups assistant_appintegration_appactions_config
+12-14 04:05:14.850  1662  3316 D PhFileGroupPop: Added file groups fedass_policy_config_group
+12-14 04:05:14.850  1662  3316 D PhFileGroupPop: Added file groups smart_dictation_policy_config_group
+12-14 04:05:14.850  1662  3316 D PhFileGroupPop: Added file groups tapas_cortex
+12-14 04:05:14.850  1662  3312 D t       : Starting download: https://dl.google.com/lens-mdd/configs/raid_config_1.pb
+12-14 04:05:14.850  1662  3312 V t       : Is http uri, downloading (uri: https://dl.google.com/lens-mdd/configs/raid_config_1.pb)
+12-14 04:05:14.851  1662  2012 I LPRequestState: (REDACTED) [%s] #resolveUnusedLanguagePacks
+12-14 04:05:14.852  1662  2012 I LPRequestState: (REDACTED) [%s] #resolveDesiredLanguagePacks
+12-14 04:05:14.854  1090  4118 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.854  1662  3113 D t       : Starting download: https://dl.google.com/lens-mdd/configs/proactive_config_1.pb
+12-14 04:05:14.854  1662  3113 V t       : Is http uri, downloading (uri: https://dl.google.com/lens-mdd/configs/proactive_config_1.pb)
+12-14 04:05:14.855  1090  4118 D SettingsSliceProvider: Allowlisting 5 uris to 3 pkgs.
+12-14 04:05:14.861  1090  1155 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.862  1090  1155 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.862  1090  1155 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.862  1090  2510 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.863  1090  1155 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.863  1090  2510 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/gesture_double_tap_power) in: 1
+12-14 04:05:14.863  1090  2510 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.864  1090  1155 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.864  1090  2510 W SliceData: Highlight menu key res is empty: com.android.settings.deviceinfo.hardwareinfo.DeviceModelPreferenceController
+12-14 04:05:14.865  1090  1155 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.867  1090  3054 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.867  1090  3054 W SliceData: Highlight menu key res is empty: com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController
+12-14 04:05:14.867  1090  1155 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.868  1090  1155 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.868  1090  2510 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/hardware_info_device_model) in: 5
+12-14 04:05:14.868  1090  3045 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.868  1090  4118 D SliceBuilder: Creating slice for: com.android.settings.gestures.DoubleTapPowerPreferenceController
+12-14 04:05:14.869  1090  2510 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.869  1090  2510 D VolumeSliceHelper: Registering uri for broadcast relay: content://com.android.settings.slices/action/media_volume
+12-14 04:05:14.869  1090  1090 D SettingsSliceProvider: Starting background worker for: content://com.android.settings.slices/action/media_volume
+12-14 04:05:14.869  1090  2510 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/media_volume) in: 1
+12-14 04:05:14.869  1090  2510 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.869  1090  3054 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/os_firmware_version) in: 3
+12-14 04:05:14.869  1090  3054 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.869  1090  2510 D VolumeSliceHelper: Registering uri for broadcast relay: content://com.android.settings.slices/action/call_volume
+12-14 04:05:14.870  1090  3054 D VolumeSliceHelper: Registering uri for broadcast relay: content://com.android.settings.slices/action/separate_ring_volume
+12-14 04:05:14.870  1090  3054 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/separate_ring_volume) in: 1
+12-14 04:05:14.870  1090  3054 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.871  1090  2510 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/call_volume) in: 2
+12-14 04:05:14.871  1090  2510 D SettingsSliceProvider: content://com.android.settings.slices/action/alarm_volume loaded from cache
+12-14 04:05:14.871  1090  3054 D VolumeSliceHelper: Registering uri for broadcast relay: content://com.android.settings.slices/action/notification_volume
+12-14 04:05:14.871  1662  3316 E MDD     : SharedFileManager: getSharedFile called on file that doesn't exist! Key = # com.google.android.libraries.mdi.download.cz@d601db20
+12-14 04:05:14.872  1090  3054 D SettingsSliceProvider: Built slice (content://com.android.settings.slices/action/notification_volume) in: 2
+12-14 04:05:14.873  1662  3316 E MDD     : FileGroupManager: Missing file. Logging and deleting file group.
+12-14 04:05:14.873  1090  3045 D SliceBroadcastRelay: Registering Uri for broadcast relay: content://com.android.settings.slices/action/mobile_data
+12-14 04:05:14.876  1090  1090 D SettingsSliceProvider: Starting background worker for: content://com.android.settings.slices/action/mobile_data
+12-14 04:05:14.876  1090  1090 D SliceBackgroundWorker: create instance: class com.android.settings.network.telephony.MobileDataSlice$MobileDataWorker
+12-14 04:05:14.876  1090  3045 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.877  1090  3054 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: Could not create slicedata for uri: content://com.android.settings.slices/intent/wifi_calling
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: java.lang.IllegalStateException: Invalid Slices key from path: wifi_calling
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at com.android.settings.slices.SlicesDatabaseAccessor.getIndexedSliceData(SlicesDatabaseAccessor.java:133)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at com.android.settings.slices.SlicesDatabaseAccessor.getSliceDataFromUri(SlicesDatabaseAccessor.java:76)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at com.android.settings.slices.SettingsSliceProvider.loadSlice(SettingsSliceProvider.java:413)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at com.android.settings.slices.SettingsSliceProvider.lambda$loadSliceInBackground$5(SettingsSliceProvider.java:444)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at com.android.settings.slices.SettingsSliceProvider.$r8$lambda$F6THPPOOlgUQrkUG5e2ThbF-zrY(SettingsSliceProvider.java:0)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at com.android.settings.slices.SettingsSliceProvider$$ExternalSyntheticLambda4.run(R8$$SyntheticClass:0)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at com.google.common.util.concurrent.TrustedListenableFutureTask$TrustedFutureInterruptibleTask.runInterruptibly(TrustedListenableFutureTask.java:131)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at com.google.common.util.concurrent.InterruptibleTask.run(InterruptibleTask.java:76)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at com.google.common.util.concurrent.TrustedListenableFutureTask.run(TrustedListenableFutureTask.java:82)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-14 04:05:14.877  1090  3054 D SettingsSliceProvider: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:05:14.880  1090  3045 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.880  1090  3045 D SliceBroadcastRelay: Registering Uri for broadcast relay: content://com.android.settings.slices/action/zen_mode_toggle
+12-14 04:05:14.881  1090  4118 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.881  1090  3054 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.881  1090  4118 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.882  1090  4118 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.882  1090  4118 D SliceBroadcastRelay: Registering Uri for broadcast relay: content://android.settings.slices/action/bluetooth
+12-14 04:05:14.882  1090  4118 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.882  1090  4118 W ElapsedTimeUtils: getElapsedTime: sSuwFinishedTimeStamp is null
+12-14 04:05:14.882  1090  1090 D SettingsSliceProvider: Starting background worker for: content://android.settings.slices/action/wifi
+12-14 04:05:14.882  1090  1090 D SliceBackgroundWorker: create instance: class com.android.settings.wifi.slice.WifiScanWorker
+12-14 04:05:14.885  1090  2510 D SlicesIndexer: Slices already indexed - returning.
+12-14 04:05:14.889  1090  1090 V WifiPickerTracker: onStart
+12-14 04:05:14.889  1090  1090 D WsuServiceClient: Binding to com.google.android.apps.carrier.carrierwifi
+12-14 04:05:14.889  1090  1090 D WsuServiceClient: the specified wsu service is not installed.
+12-14 04:05:14.892  1090  3045 D SliceBuilder: Creating slice for: com.android.settings.deviceinfo.hardwareinfo.DeviceModelPreferenceController
+12-14 04:05:14.896  1090  3054 D SettingsSliceProvider: Built slice (content://android.settings.slices/action/battery_saver) in: 15
+12-14 04:05:14.896  1090  2510 D SettingsSliceProvider: Built slice (content://android.settings.slices/action/airplane_mode) in: 11
+12-14 04:05:14.898   562  2403 D ConnectivityService: requestNetwork for uid/pid:1000/1090 activeRequest: null callbackRequest: 137 [NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: com.android.settings UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: false
+12-14 04:05:14.900   562  2403 W ScanResultUtil: Empty or null ScanResult list
+12-14 04:05:14.900   562  2403 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-14 04:05:14.903   562   835 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 6]
+12-14 04:05:14.904  4121  4127 W gs.intelligence: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+12-14 04:05:14.904  4121  4127 W gs.intelligence: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-14 04:05:14.905   562   828 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: com.android.settings UnderlyingNetworks: Null] ]
+12-14 04:05:14.905   562   828 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: com.android.settings UnderlyingNetworks: Null] ]
+12-14 04:05:14.905   562   828 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: com.android.settings UnderlyingNetworks: Null] ]
+12-14 04:05:14.905   562   828 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=138, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 1000 RequestorUid: 1000 RequestorPkg: com.android.settings UnderlyingNetworks: Null] ]
+12-14 04:05:14.906   562  1519 W ScanResultUtil: Empty or null ScanResult list
+12-14 04:05:14.906   562  1519 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-14 04:05:14.906   562  1519 W ScanResultUtil: Empty or null ScanResult list
+12-14 04:05:14.906   562  1519 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-14 04:05:14.907   562  1519 W ScanResultUtil: Empty or null ScanResult list
+12-14 04:05:14.907   562  1519 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-14 04:05:14.908   562   835 D ConnectivityService: NetReassign [138 : null → 100] [c 0] [a 0] [i 2]
+12-14 04:05:14.910  1090  1155 D SliceBuilder: Creating slice for: com.android.settings.deviceinfo.firmwareversion.FirmwareVersionDetailPreferenceController
+12-14 04:05:14.912  1090  4776 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-14 04:05:14.912  1090  4776 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][][Level:4][Connected][Internet][Primary][Saved]
+12-14 04:05:14.912  1090  4776 V WifiPickerTracker: MergedCarrierEntry: [MergedCarrierEntry][][][Level:-1][SubId:1]
+12-14 04:05:14.913  1090  4776 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-14 04:05:14.913  1090  4776 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][][Level:4][Connected][Internet][Primary][Saved]
+12-14 04:05:14.913  1090  4776 V WifiPickerTracker: MergedCarrierEntry: [MergedCarrierEntry][][][Level:-1][SubId:1]
+12-14 04:05:14.913  1090  4776 V WifiPickerTracker: Received broadcast: android.net.wifi.WIFI_STATE_CHANGED
+12-14 04:05:14.913  1090  4776 I WifiPickerTracker: Scanning started
+12-14 04:05:14.914  1090  4776 E WifiScanner: listener does not exist
+12-14 04:05:14.914  1090  4776 V WifiPickerTracker: Issuing scan request from WifiScanner
+12-14 04:05:14.915  1662  3316 D t       : Starting download: https://dl.google.com/lens-mdd/configs/page_layout_config_1.pb
+12-14 04:05:14.915  1662  3316 V t       : Is http uri, downloading (uri: https://dl.google.com/lens-mdd/configs/page_layout_config_1.pb)
+12-14 04:05:14.918  1090  1155 D SliceBuilder: Creating slice for: com.android.settings.notification.MediaVolumePreferenceController
+12-14 04:05:14.919  1090  4776 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-14 04:05:14.919  1090  4776 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][][Level:4][Connected][Internet][Primary][Saved]
+12-14 04:05:14.920  1090  4776 V WifiPickerTracker: MergedCarrierEntry: [MergedCarrierEntry][][][Level:-1][SubId:1]
+12-14 04:05:14.920  1090  1155 D MediaVolumePreCtrl: The slice doesn't support end item
+12-14 04:05:14.921  1090  4776 V WifiPickerTracker: Received broadcast: android.net.wifi.STATE_CHANGE
+12-14 04:05:14.923  1090  1155 D VolumeSliceHelper: Unregistering uri broadcast relay: content://com.android.settings.slices/action/media_volume
+12-14 04:05:14.923  1090  1090 D SettingsSliceProvider: Stopping background worker for: content://com.android.settings.slices/action/media_volume
+12-14 04:05:14.923  1090  4776 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-14 04:05:14.923  1090  4776 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][][Level:4][Connected][Internet][Primary][Saved]
+12-14 04:05:14.923  1090  4776 V WifiPickerTracker: MergedCarrierEntry: [MergedCarrierEntry][][][Level:-1][SubId:1]
+12-14 04:05:14.924  1090  4118 D SliceBuilder: Creating slice for: com.android.settings.notification.CallVolumePreferenceController
+12-14 04:05:14.926  1090  4776 V WifiPickerTracker: onWifiEntriesChanged: reason=0
+12-14 04:05:14.926  1090  4776 V WifiPickerTracker: Entry 1/1: [StandardWifiEntry][AndroidWifi][][Level:4][Connected][Internet][Primary][Saved]
+12-14 04:05:14.926  1090  4776 V WifiPickerTracker: MergedCarrierEntry: [MergedCarrierEntry][][][Level:-1][SubId:1]
+12-14 04:05:14.931  1090  4118 D SliceBuilder: Creating slice for: com.android.settings.notification.SeparateRingVolumePreferenceController
+12-14 04:05:14.932  1090  1155 D VolumeSliceHelper: Unregistering uri broadcast relay: content://com.android.settings.slices/action/call_volume
+12-14 04:05:14.935  1090  4118 D SliceBuilder: Creating slice for: com.android.settings.notification.NotificationVolumePreferenceController
+12-14 04:05:14.936  1090  1155 D VolumeSliceHelper: Unregistering uri broadcast relay: content://com.android.settings.slices/action/separate_ring_volume
+12-14 04:05:14.940  1090  1155 D VolumeSliceHelper: Unregistering uri broadcast relay: content://com.android.settings.slices/action/notification_volume
+12-14 04:05:14.940  1090  4118 D SliceBuilder: Creating slice for: com.android.settings.notification.AlarmVolumePreferenceController
+12-14 04:05:14.943  1090  1155 D VolumeSliceHelper: Unregistering uri broadcast relay: content://com.android.settings.slices/action/alarm_volume
+12-14 04:05:14.943  1090  1155 D SliceBroadcastRelay: Unregistering uri broadcast relay: content://com.android.settings.slices/action/volume_slices
+12-14 04:05:14.945  1090  4118 D SubscriptionRepository: getSelectableSubscriptionInfoList: [[SubscriptionInfo: id=1 iccId=89860318640220133897 simSlotIndex=0 portIndex=0 isEmbedded=false carrierId=1 displayName=T-Mobile carrierName=T-Mobile isOpportunistic=false groupUuid=null groupOwner= isGroupDisabled=false displayNameSource=CARRIER iconTint=-15502541 number=+15551234567 dataRoaming=0 mcc=310 mnc=260 ehplmns=[] hplmns=[] cardString=89860318640220133897 cardId=0 nativeAccessRules=null carrierConfigAccessRules=[cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.rsuapp access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.echolocate access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.services.nameid access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.pr.mytmobile access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.vvm.application access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.rsuapp access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.echolocate access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.services.nameid access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.pr.mytmobile access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.vvm.application access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.rsuapp access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.echolocate access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.services.nameid access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.pr.mytmobile access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.vvm.application access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.rsuapp access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.echolocate access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.services.nameid access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.pr.mytmobile access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.vvm.application access: 0] countryIso=us profileClass=-1 mType=LOCAL_SIM areUiccApplicationsEnabled=true usageSetting=DEFAULT isOnlyNonTerrestrialNetwork=false serviceCapabilities=[1, 2, 3] transferStatus=0]]
+12-14 04:05:14.951  1090  4118 D SubscriptionRepository: getSelectableSubscriptionInfoList: [[SubscriptionInfo: id=1 iccId=89860318640220133897 simSlotIndex=0 portIndex=0 isEmbedded=false carrierId=1 displayName=T-Mobile carrierName=T-Mobile isOpportunistic=false groupUuid=null groupOwner= isGroupDisabled=false displayNameSource=CARRIER iconTint=-15502541 number=+15551234567 dataRoaming=0 mcc=310 mnc=260 ehplmns=[] hplmns=[] cardString=89860318640220133897 cardId=0 nativeAccessRules=null carrierConfigAccessRules=[cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.rsuapp access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.echolocate access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.services.nameid access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.pr.mytmobile access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.vvm.application access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.rsuapp access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.echolocate access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.services.nameid access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.pr.mytmobile access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.vvm.application access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.rsuapp access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.echolocate access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.services.nameid access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.pr.mytmobile access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.vvm.application access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.rsuapp access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.echolocate access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.services.nameid access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.pr.mytmobile access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.vvm.application access: 0] countryIso=us profileClass=-1 mType=LOCAL_SIM areUiccApplicationsEnabled=true usageSetting=DEFAULT isOnlyNonTerrestrialNetwork=false serviceCapabilities=[1, 2, 3] transferStatus=0]]
+12-14 04:05:14.952  1090  4118 D SubscriptionRepository: getSelectableSubscriptionInfoList: [[SubscriptionInfo: id=1 iccId=89860318640220133897 simSlotIndex=0 portIndex=0 isEmbedded=false carrierId=1 displayName=T-Mobile carrierName=T-Mobile isOpportunistic=false groupUuid=null groupOwner= isGroupDisabled=false displayNameSource=CARRIER iconTint=-15502541 number=+15551234567 dataRoaming=0 mcc=310 mnc=260 ehplmns=[] hplmns=[] cardString=89860318640220133897 cardId=0 nativeAccessRules=null carrierConfigAccessRules=[cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.rsuapp access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.echolocate access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.services.nameid access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.pr.mytmobile access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.vvm.application access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.rsuapp access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.echolocate access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.services.nameid access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.pr.mytmobile access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.vvm.application access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.rsuapp access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.echolocate access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.services.nameid access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.pr.mytmobile access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.vvm.application access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.rsuapp access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.echolocate access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.services.nameid access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.pr.mytmobile access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.vvm.application access: 0] countryIso=us profileClass=-1 mType=LOCAL_SIM areUiccApplicationsEnabled=true usageSetting=DEFAULT isOnlyNonTerrestrialNetwork=false serviceCapabilities=[1, 2, 3] transferStatus=0]]
+12-14 04:05:14.953  1090  4118 D SubscriptionUtil: remove cached display name : 1
+12-14 04:05:14.954  1090  4118 D SubscriptionRepository: getSelectableSubscriptionInfoList: [[SubscriptionInfo: id=1 iccId=89860318640220133897 simSlotIndex=0 portIndex=0 isEmbedded=false carrierId=1 displayName=T-Mobile carrierName=T-Mobile isOpportunistic=false groupUuid=null groupOwner= isGroupDisabled=false displayNameSource=CARRIER iconTint=-15502541 number=+15551234567 dataRoaming=0 mcc=310 mnc=260 ehplmns=[] hplmns=[] cardString=89860318640220133897 cardId=0 nativeAccessRules=null carrierConfigAccessRules=[cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.rsuapp access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.echolocate access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.services.nameid access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.pr.mytmobile access: 0, cert: 92B5F8117FBD9BD5738FF168A4FA12CBE284BE834EDE1A7BB44DD8455BA15920 pkg: com.tmobile.vvm.application access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.rsuapp access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.echolocate access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.services.nameid access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.pr.mytmobile access: 0, cert: 3D1A4BEF6EE7AF7D34D120E7B1AAC0DD245585DE6237CF100F68333AFACFF562 pkg: com.tmobile.vvm.application access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.rsuapp access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.echolocate access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.services.nameid access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.pr.mytmobile access: 0, cert: 6892793FC413019D2DF609DFED7AF622D0F2D8FCF96EFA7E3FB87EEA34E10B93 pkg: com.tmobile.vvm.application access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.rsuapp access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.echolocate access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.services.nameid access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.pr.mytmobile access: 0, cert: 7B68FD9D4E7610C9CB35FC0C6CC06EA04C6906E3DFA9F48F9A05460AF36BFFFC pkg: com.tmobile.vvm.application access: 0] countryIso=us profileClass=-1 mType=LOCAL_SIM areUiccApplicationsEnabled=true usageSetting=DEFAULT isOnlyNonTerrestrialNetwork=false serviceCapabilities=[1, 2, 3] transferStatus=0]]
+12-14 04:05:14.954  1090  4118 D SubscriptionUtil: remove cached display name : 1
+12-14 04:05:14.959  1662  1866 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
+12-14 04:05:14.959  1662  1887 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
+12-14 04:05:14.960  1090  1155 D SliceBroadcastRelay: Unregistering uri broadcast relay: content://com.android.settings.slices/action/mobile_data
+12-14 04:05:14.961  1090  1090 D SettingsSliceProvider: Stopping background worker for: content://com.android.settings.slices/action/mobile_data
+12-14 04:05:14.961  1662  1880 I A       : (REDACTED) NGA Sync: MDD Task: %s done.
+12-14 04:05:14.962  1662  1887 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
+12-14 04:05:14.962  1662  1880 I A       : (REDACTED) NGA Sync: isNgaSyncEnabled: %s; enableFileGroupPopulator: %s; requiresMddAssets: %s
+12-14 04:05:14.963  1662  1888 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
+12-14 04:05:14.964  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.964  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.964  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:14.964  1662  1866 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
+12-14 04:05:14.964  1662  1888 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
+12-14 04:05:14.966  1662  1888 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
+12-14 04:05:14.967  1662  1888 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
+12-14 04:05:14.967  1662  1887 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
+12-14 04:05:14.967  1662  1866 I MicroModelsUtil: (REDACTED) #getHotwordModelFromMobstore [mobstoreUri: %s]
+12-14 04:05:14.972  1662  1887 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
+12-14 04:05:14.972  1662  1866 I HotwordModelPopulator: (REDACTED) Updated file group for locale '%s' from location: %s. Download in progress, but older model found. Expected version: %d. Found version: %d
+12-14 04:05:15.009  1171  1179 W .gms.persistent: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+12-14 04:05:15.011  1090  4118 D WifiCallingSliceHelper: Wifi calling is either not provisioned or not enabled by Platform
+12-14 04:05:15.018  1090  1155 D SliceBroadcastRelay: Unregistering uri broadcast relay: content://com.android.settings.slices/action/zen_mode_toggle
+12-14 04:05:15.019  1090  4118 D SliceBuilder: Creating slice for: com.android.settings.fuelgauge.batterysaver.BatterySaverButtonPreferenceController
+12-14 04:05:15.021  1090  4118 D SliceBuilder: Creating slice for: com.android.settings.network.AirplaneModePreferenceController
+12-14 04:05:15.023  1386  1386 I NearbySharing: SharingTileService destroyed [CONTEXT service_id=194 ]
+12-14 04:05:15.024  1090  1155 D SliceBroadcastRelay: Unregistering uri broadcast relay: content://android.settings.slices/action/bluetooth
+12-14 04:05:15.027  1090  4118 D WifiSlice: calling uid name : com.google.android.settings.intelligence
+12-14 04:05:15.028  1090  4118 W SatelliteRepository: SatelliteManager is null
+12-14 04:05:15.028  1090  4118 W SatelliteRepository: SatelliteManager is null
+12-14 04:05:15.030  1090  1090 D SettingsSliceProvider: Stopping background worker for: content://android.settings.slices/action/wifi
+12-14 04:05:15.031  1090  1090 V WifiPickerTracker: onStop
+12-14 04:05:15.031  1090  4776 I WifiPickerTracker: Scanning stopped
+12-14 04:05:15.097  3549  3583 D UiDevice: Pressing home button.
+12-14 04:05:15.130   913   913 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-14 04:05:15.130   562   583 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10179, packageName = null, attributionTag = null, token = android.os.Binder@f43f865, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-14 04:05:15.132   913   922 D KeyguardService: setOccluded(false)
+12-14 04:05:15.132   913   922 D KeyguardViewMediator: setOccluded(false)
+12-14 04:05:15.132   913   913 D KeyguardViewMediator: handleSetOccluded(false)
+12-14 04:05:15.132   913   913 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-14 04:05:15.133  1216  1216 W SplitSelectStateCtor: Missing session instanceIds
+12-14 04:05:15.133  1216  1216 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-14 04:05:15.133  1216  1216 D OverviewCommandHelper: clearing pending commands - size: 0
+12-14 04:05:15.133  1216  1216 D StatsLog: LAUNCHER_ONRESUME
+12-14 04:05:15.134  1216  1256 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-14 04:05:15.135   562  1507 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-14 04:05:15.135  1216  2018 D OneSearchSuggestProvider: 	... 8 more
+12-14 04:05:15.136  1216  2018 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-14 04:05:15.137  1423  1761 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 04:05:15.137  1423  1761 I AiAiEcho: EchoTargets:
+12-14 04:05:15.137  1423  1761 I AiAiEcho: Filtered by AiAi flag check:
+12-14 04:05:15.137  1423  1761 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:05:15.137  1423  1761 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 04:05:15.137  1423  1761 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 04:05:15.137  1423  1761 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 04:05:15.140  1662  1668 W earchbox:search: Missing inline cache for java.lang.Object com.google.android.libraries.search.ab.b.e.f.a.b(com.google.android.libraries.search.ab.b.t, com.google.android.libraries.search.ab.b.z, n.c.g)
+12-14 04:05:15.144  1216  1216 D SsBaseTemplateCard: No text view can be set up
+12-14 04:05:15.144  1216  1216 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:05:15.144  1216  1216 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:05:15.144  1216  1216 D SsBaseTemplateCard: Passed-in item info is null
+12-14 04:05:15.144  1216  1216 I SsBaseTemplateCard: Secondary card pane is null
+12-14 04:05:15.148  1216  1739 D EGL_emulation: app_time_stats: avg=33.72ms min=2.56ms max=595.78ms count=33
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: query= size=15
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=papoose eazy,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=papoose eazy searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: fe34f001-c966-414a-b17a-a5a2467520fc
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=icebreaker finds iceberg with containers,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=icebreaker finds iceberg with containers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 74b8d02d-0ade-49aa-a473-5c5217c2f62b
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=indeed economist labor market mismatch,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=indeed economist labor market mismatch searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 9a8787b6-ce22-41e2-b6fe-69d8977538df
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=brooks xc championships 2026 results,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=brooks xc championships 2026 results searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f6151f1d-1585-4b08-a7a7-cdb31bccf3a2
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=serbian explosives factory explosion,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=serbian explosives factory explosion searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 1a38e7b3-b30f-4a86-8191-e11c175dd790
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=pragmata capcom qa feedback,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=pragmata capcom qa feedback searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 2f657274-a709-4fb6-8e20-2cc75bb8c73c
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=marco donatelli hannah wright wedding,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=marco donatelli hannah wright wedding searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 438b33da-6e9b-4a65-91a4-2816e4c703aa
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=warren buffett,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=Warren Buffett searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: dee0982f-7aad-4e4f-ae82-d178df4dfa55
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=ghost tree big wave surfing,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=ghost tree big wave surfing searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 647b399d-1ad0-43ce-b065-67345b0d9ce8
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=mike johnson,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_que
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=severe weather forecast florida,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=severe weather forecast florida searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: df675c9b-7ac9-4083-95c5-aed34210281d
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIACEAYAMBIgACEQEDEQH/xAAcAAEBAAICAwAAAAAAAAAAAAAACAUHBAYBAgP/xAA7EAABAgQDBAYGCQUAAAAAAAABAgMABAURBhIhEzFBkRQWIlFSYQcjMpPR0iZWgYOSoaLB8DZCU2Jx/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EAB0RAAMAAgIDAAAAAAAAAAAAAAABAgMREjETQVH/2gAMAwEAAhEDEQA/AN3qcQn2lpH/AE2j127P+VH4hGsvSbM0fD1eZq9Rl23lzTCWcikg3IUe1r5GxPcBGHrVVlWaM3UqJR5SebKrr9WkZU8t8ZdJdmpl10bTqOI6XTnti+8647YEolpdx8pB3ZsiTb7Y4D+NqU20pTbdQcWASEGQebvb/ZaUpH2mOh9OVLURpzpklSHZk58xbBSkngASATawvrujqGLq/OiUFPaxC3URN9hYZYQ2AL8VBR3/ALxFklvSOlYXK2zeeEqxNV2miqTLLUtLzBvKtBV1bMblKPHNvGm63fGbzp8Q5xOslTqFMqRKMrmmtWkJmVzLKUK0zOkNlFwAkKA1Otr+fJRTsNzbEu9JTE6sLS6+UB9olbSbJSgXQnK4VKTwIAB13RecmPHRQOdPiHOGdPiHOJ6Yp1Deey55tJDCM6OkNqSl9RupJWG9yRl/t1zDdYx6s0+hFLzjsw8kbUpbvMpDYbSO0rPstbkHgBa0OaNeG/hQ+dPiHOGdPiHOJjmZmhMSzTTaJt6ouJuWekJSEqUrRIOyINhxJF7X0vGQ6JRUWU+qYQ23LMlxXSmyFPuKyhI9XcJFiSbE6jQcXJGVjplGZ0+Ic4Z0+Ic4nyapdDlVOrW5N5c4bbQp9sbh21XDZNrmwuB7J74+Xo8YdqWKpNcklTKQQ6nthZbSR4gBra43DfFVJ9EqHPZuX0g4ZZxPhmflAyhU4WSZZwgBQWntJF+AJABjRWFqFjnD84FKw/PuShUNqzlFiB3a74pqESpVLTE04e0TfjB2Yr1Vp8vTZB+dKUlapXJYhVyCkgjhbneMf1RxFr9DZrU3Hqm9PL2YosYfpqa2ay3LIRPKTlW4kWKx595jKxzw4VihQvRvLmeS3TJg6o4iv/RkyPLZN/CPPVLEOUg4LmidNS238sU9COukc9smAYRxFp9DJk/dN/D+XgcJYiKQOpcyCBqdk3r+UU/CGkNsl/qjiL6mzXum/ljz1SxD9S5n3Tfwin4Q0htkxIwpiBKQDgiZURxLbev6Y2v6JMKv0ZmanqhICSmHyAljTsC3lGxoQS0G9iEIRSCEIQAhCEAIQhACEIQAhCEAf//Z,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=crossfire game,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=Crossfire searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 07f1830b-7683-43b4-b53a-21eedf31770f
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=harrison ford on henry winkler,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=harrison ford on henry winkler searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 368259b5-369f-4027-b623-529d41e964f4
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=uncontrollable high thrust boeing 737,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=uncontrollable high thrust boeing 737 searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 1f3d903f-9211-45d7-b9e4-2e17e3b3968e
+12-14 04:05:15.160  1216  1216 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=boxing tim tszyu fight,input_query=android.app.search.Query@9854590,group_id=web106574,response_id=79b34c71-cdc9-4cf0-9f88-235d0a3f20b0,support_query_builder=false,} searchAction=boxing tim tszyu fight searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 4d233bb4-6b6e-4db1-a4d9-0ca5e5a31083
+12-14 04:05:15.189  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/StorageManager/StorageManager.apk' with 1 weak references
+12-14 04:05:15.189  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/StorageManager__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-14 04:05:15.190  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BookmarkProvider/BookmarkProvider.apk' with 1 weak references
+12-14 04:05:15.190  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+12-14 04:05:15.190  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-14 04:05:15.190  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk' with 1 weak references
+12-14 04:05:15.190  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.uwb/priv-app/ServiceUwbResourcesGoogle@350820300/ServiceUwbResourcesGoogle.apk' with 1 weak references
+12-14 04:05:15.190  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle@350820300/ServiceWifiResourcesGoogle.apk' with 1 weak references
+12-14 04:05:15.190  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/ThemePicker/ThemePicker.apk' with 1 weak references
+12-14 04:05:15.192  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/WallpaperPickerGoogleRelease/WallpaperPickerGoogleRelease.apk' with 1 weak references
+12-14 04:05:15.192  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/OdadPrebuilt/OdadPrebuilt.apk' with 1 weak references
+12-14 04:05:15.192  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TeleService/TeleService.apk' with 1 weak references
+12-14 04:05:15.192  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-14 04:05:15.192  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-14 04:05:15.193  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+12-14 04:05:15.193  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk' with 1 weak references
+12-14 04:05:15.193  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk' with 1 weak references
+12-14 04:05:15.193  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/EmergencyInfoGoogleNoUi/EmergencyInfoGoogleNoUi.apk' with 1 weak references
+12-14 04:05:15.193  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk' with 1 weak references
+12-14 04:05:15.193  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FusedLocation/FusedLocation.apk' with 1 weak references
+12-14 04:05:15.193  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk' with 1 weak references
+12-14 04:05:15.194  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-14 04:05:15.194  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-14 04:05:15.194  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicPrebuilt/YouTubeMusicPrebuilt.apk' with 1 weak references
+12-14 04:05:15.194  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BluetoothMidiService/BluetoothMidiService.apk' with 1 weak references
+12-14 04:05:15.194  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Traceur/Traceur.apk' with 1 weak references
+12-14 04:05:15.194  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@350820300/GoogleCellBroadcastApp.apk' with 1 weak references
+12-14 04:05:15.195  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ContactsProvider/ContactsProvider.apk' with 1 weak references
+12-14 04:05:15.195  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/ContactsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-14 04:05:15.195  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-14 04:05:15.195  1352  1374 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleRestorePrebuilt-v526684/GoogleRestorePrebuilt-v526684.apk' with 1 weak references
+12-14 04:05:15.513  1662  1880 I A       : Running throttled refresh
+12-14 04:05:15.513  1662  1880 I A       : Running throttled refresh
+12-14 04:05:15.513  1662  2012 I A       : Running throttled refresh
+12-14 04:05:15.514  1662  1880 I SettingsDataLayer.ML: (REDACTED) #shouldMigrate(): allowMobileLocaleSettingsDataMigration = %b,
+12-14 04:05:15.514  1662  1880 I A       : Running throttled refresh
+12-14 04:05:15.514  1662  1880 I A       : Running throttled refresh
+12-14 04:05:15.518  1662  1892 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_AIP_TOAST_QUALITY, configuration: GddAipToastQuality
+12-14 04:05:15.518  1662  1888 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HEAD_SUGGEST, configuration: GddAgsaApaHeadSuggest
+12-14 04:05:15.519  1662  1892 W A       : (REDACTED) Corpus: %s is disabled
+12-14 04:05:15.520  1662  2012 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-14 04:05:15.521  1662  1892 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HOTWORD_MODEL, configuration: GddAgsaApaHotword
+12-14 04:05:15.522  1662  1880 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-14 04:05:15.522  1662  1892 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_LIGHTWEIGHT_TOKENS, configuration: GddAgsaApaLightweightTokens
+12-14 04:05:15.524  1662  1892 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_BISTO, configuration: GddAgsaApaBisto
+12-14 04:05:15.525  1662  2012 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-14 04:05:15.526  1662  1892 I AppStateUtil: (REDACTED) getting App Capabilities %s
+12-14 04:05:15.529  1662  2012 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-14 04:05:15.529  1662  1866 I DPContextParams: Building Device Properties.
+12-14 04:05:15.530  1662  1866 I AppStateUtil: (REDACTED) getting App Capabilities %s
+12-14 04:05:15.530  1662  1866 I DPContextParams: Building Device Properties.
+12-14 04:05:15.531  1662  1888 I A       : (REDACTED) Setting isLegacySQLite mode to %s.
+12-14 04:05:15.533  1662  1888 I AppStateUtil: (REDACTED) getting App Capabilities %s
+12-14 04:05:15.533  1662  1888 I DPContextParams: Building Device Properties.
+12-14 04:05:15.535  1662  3310 I A       : The GellerConfig is not present, returning null.
+12-14 04:05:15.535  1662  3310 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-14 04:05:15.535   429  1579 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address
+12-14 04:05:15.535   429   859 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address
+12-14 04:05:15.536   429  1579 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address
+12-14 04:05:15.536   429   859 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address
+12-14 04:05:15.536   429   859 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address
+12-14 04:05:15.536   429   859 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address
+12-14 04:05:15.538  1662  3310 I A       : (REDACTED) No previous syncToken for corpus %s found.
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: Failed to create JWT helper. This is unexpected
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: java.lang.NoSuchMethodException: com.google.i.a.l.getScopes []
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at java.lang.Class.getMethod(Class.java:2950)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at java.lang.Class.getMethod(Class.java:2450)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at io.grpc.a.b.<init>(PG:15)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at io.grpc.a.d.<clinit>(PG:27)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at com.google.android.libraries.geller.h.bk.d(PG:99)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at com.google.android.libraries.geller.h.be.a(PG:32)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at com.google.apps.tiktok.tracing.ew.a(PG:18)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at com.google.common.util.concurrent.ac.apply(PG:14)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at com.google.common.util.concurrent.h.e(PG:3)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at com.google.common.util.concurrent.j.run(PG:42)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at com.google.android.libraries.k.x.run(PG:3)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at com.google.common.n.c.c.run(PG:50)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at com.google.android.libraries.k.e.run(PG:8)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at java.lang.Thread.run(Thread.java:1012)
+12-14 04:05:15.540  1662  1888 W io.grpc.a.d: 	at com.google.android.libraries.k.d.b.run(PG:74)
+12-14 04:05:15.541   362  4781 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:05:15.541   362  4782 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:05:15.541   362  4783 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-14 04:05:15.543   429   859 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address
+12-14 04:05:15.543   429   859 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address
+12-14 04:05:15.543   429  1579 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address
+12-14 04:05:15.546  1662  3310 I A       : The GellerConfig is not present, returning null.
+12-14 04:05:15.546  1662  3310 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-14 04:05:15.547  1662  3316 I A       : (REDACTED) No previous syncToken for corpus %s found.
+12-14 04:05:15.547  1662  3310 I A       : The GellerConfig is not present, returning null.
+12-14 04:05:15.547  1662  3310 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-14 04:05:15.547  1662  3312 I A       : (REDACTED) No previous syncToken for corpus %s found.
+12-14 04:05:15.548  1662  3312 I A       : The GellerConfig is not present, returning null.
+12-14 04:05:15.548  1662  3312 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-14 04:05:15.548  1662  3312 I A       : (REDACTED) No previous syncToken for corpus %s found.
+12-14 04:05:15.548   362  4787 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:05:15.548   362  4789 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:05:15.548   362  4792 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:05:15.549   362  4792 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-14 04:05:15.549   362  4793 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-14 04:05:15.549   362  4791 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-14 04:05:15.549   362  4793 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-14 04:05:15.549   362  4791 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-14 04:05:15.549   362  4786 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-14 04:05:15.549   362  4790 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:05:15.549   362  4790 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-14 04:05:15.549   362  4795 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-14 04:05:15.549   362  4795 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-14 04:05:15.549   362  4794 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-14 04:05:15.549   362  4794 I resolv  : resolv_cache_lookup: Waiting for previous request
+12-14 04:05:15.565   362  4783 I resolv  : res_nsend: used send_dg 170 terrno: 0
+12-14 04:05:15.565   362  4791 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7769dbc59430
+12-14 04:05:15.565   362  4791 I resolv  : doQuery: rcode=0, ancount=8, return value=170
+12-14 04:05:15.565   362  4793 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7769dbc59430
+12-14 04:05:15.565   362  4793 I resolv  : doQuery: rcode=0, ancount=8, return value=170
+12-14 04:05:15.565   362  4795 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7769dbc59430
+12-14 04:05:15.565   362  4795 I resolv  : doQuery: rcode=0, ancount=8, return value=170
+12-14 04:05:15.565   362  4783 I resolv  : doQuery: rcode=0, ancount=8, return value=170
+12-14 04:05:15.566   362  4782 I resolv  : res_nsend: used send_dg 266 terrno: 0
+12-14 04:05:15.566   362  4790 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x776b0bc54d90
+12-14 04:05:15.566   362  4790 I resolv  : doQuery: rcode=0, ancount=8, return value=266
+12-14 04:05:15.566   362  4792 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x776b0bc54d90
+12-14 04:05:15.566   362  4792 I resolv  : doQuery: rcode=0, ancount=8, return value=266
+12-14 04:05:15.566   362  4794 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x776b0bc54d90
+12-14 04:05:15.567   362  4794 I resolv  : doQuery: rcode=0, ancount=8, return value=266
+12-14 04:05:15.567   362  4782 I resolv  : doQuery: rcode=0, ancount=8, return value=266
+12-14 04:05:15.570  1662  3113 D TrafficStats: tagSocket(134) with statsTag=0x0, statsUid=-1
+12-14 04:05:15.571  1662  3310 D TrafficStats: tagSocket(261) with statsTag=0x0, statsUid=-1
+12-14 04:05:15.571  1662  3316 D TrafficStats: tagSocket(262) with statsTag=0x0, statsUid=-1
+12-14 04:05:15.572  1662  3312 D TrafficStats: tagSocket(259) with statsTag=0x0, statsUid=-1
+12-14 04:05:15.658  3604  3658 D EGL_emulation: app_time_stats: avg=165.31ms min=15.14ms max=821.28ms count=7
+12-14 04:05:15.730   562  1223 D WifiNl80211Manager: Scan result ready event
+12-14 04:05:15.730   562  1223 D WifiNative: Scan result ready event
+12-14 04:05:15.734   562   828 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-14 04:05:15.810  1662  3284 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-14 04:05:15.811  1662  3284 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-14 04:05:15.816  1451  1927 E A       : Calling getConfiguration() before NgaConfigurationManager is initialized.
+12-14 04:05:15.816  1451  1927 E A       : com.google.common.f.w: MEDIUM
+12-14 04:05:15.816  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.engine.g.a.au.b(PG:29)
+12-14 04:05:15.816  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.api.x.r(PG:11)
+12-14 04:05:15.816  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.api.x.dispatchTransaction(PG:983)
+12-14 04:05:15.816  1451  1927 E A       : 	at com.google.android.a.b.onTransact(PG:13)
+12-14 04:05:15.816  1451  1927 E A       : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+12-14 04:05:15.816  1451  1927 E A       : 	at android.os.Binder.execTransact(Binder.java:1444)
+12-14 04:05:15.902  1662  1865 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-14 04:05:15.903  1662  1865 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-14 04:05:15.908  1451  1927 E A       : Calling getConfiguration() before NgaConfigurationManager is initialized.
+12-14 04:05:15.908  1451  1927 E A       : com.google.common.f.w: MEDIUM
+12-14 04:05:15.908  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.engine.g.a.au.b(PG:29)
+12-14 04:05:15.908  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.api.x.r(PG:11)
+12-14 04:05:15.908  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.api.x.dispatchTransaction(PG:983)
+12-14 04:05:15.908  1451  1927 E A       : 	at com.google.android.a.b.onTransact(PG:13)
+12-14 04:05:15.908  1451  1927 E A       : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+12-14 04:05:15.908  1451  1927 E A       : 	at android.os.Binder.execTransact(Binder.java:1444)
+12-14 04:05:15.957   433   433 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-14 04:05:15.957   433   433 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-14 04:05:15.957   433   433 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-14 04:05:15.957   433   433 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-14 04:05:15.957   433   433 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-14 04:05:15.982   562   684 I ImeTracker: com.google.android.apps.nexuslauncher:2bb35b5d: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-14 04:05:15.982   562   684 I ImeTracker: com.google.android.apps.nexuslauncher:2bb35b5d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-14 04:05:15.984  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-14 04:05:15.985  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-14 04:05:15.985  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-14 04:05:15.985  1355  1355 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-14 04:05:15.985  1355  1355 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-14 04:05:15.992  1662  3284 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-14 04:05:15.992  1662  3284 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-14 04:05:16.009  1451  1927 E A       : Calling getConfiguration() before NgaConfigurationManager is initialized.
+12-14 04:05:16.009  1451  1927 E A       : com.google.common.f.w: MEDIUM
+12-14 04:05:16.009  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.engine.g.a.au.b(PG:29)
+12-14 04:05:16.009  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.api.x.r(PG:11)
+12-14 04:05:16.009  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.api.x.dispatchTransaction(PG:983)
+12-14 04:05:16.009  1451  1927 E A       : 	at com.google.android.a.b.onTransact(PG:13)
+12-14 04:05:16.009  1451  1927 E A       : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+12-14 04:05:16.009  1451  1927 E A       : 	at android.os.Binder.execTransact(Binder.java:1444)
+12-14 04:05:16.048  1662  2477 W MDD     : No download stage experiment ids found even though experiment info is set.
+12-14 04:05:16.048  1662  2477 W MDD     : No download stage experiment ids found even though experiment info is set.
+12-14 04:05:16.049  1662  2477 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-14 04:05:16.049  1662  2477 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-14 04:05:16.061  1451  1927 E A       : Calling getConfiguration() before NgaConfigurationManager is initialized.
+12-14 04:05:16.061  1451  1927 E A       : com.google.common.f.w: MEDIUM
+12-14 04:05:16.061  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.engine.g.a.au.b(PG:29)
+12-14 04:05:16.061  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.api.x.r(PG:11)
+12-14 04:05:16.061  1451  1927 E A       : 	at com.google.android.apps.gsa.nga.api.x.dispatchTransaction(PG:983)
+12-14 04:05:16.061  1451  1927 E A       : 	at com.google.android.a.b.onTransact(PG:13)
+12-14 04:05:16.061  1451  1927 E A       : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+12-14 04:05:16.061  1451  1927 E A       : 	at android.os.Binder.execTransact(Binder.java:1444)
+12-14 04:05:16.143  3549  3583 W InteractionController: Timed out waiting 1000ms for command and events.
+12-14 04:05:16.143  3549  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:05:16.145  1662  3284 W MDD     : No download stage experiment ids found even though experiment info is set.
+12-14 04:05:16.165  3549  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-14 04:05:16.181  3549  3583 D UiDevice: Executing shell command: dumpsys window
+12-14 04:05:16.181  1662  2012 I A       : (REDACTED) NGA Sync: MDD Task: %s done.
+12-14 04:05:16.183  1662  2012 I A       : (REDACTED) NGA Sync: isNgaSyncEnabled: %s; enableFileGroupPopulator: %s; requiresMddAssets: %s
+12-14 04:05:16.183  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:16.183  1662  2176 W SearchServiceCore: Abort, client detached.
+12-14 04:05:16.186  1662  3113 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/ed62ea940f5a5958c55577276e8511a01a19ea87
+12-14 04:05:16.186  1662  3113 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/ed62ea940f5a5958c55577276e8511a01a19ea87)
+12-14 04:05:16.188  1662  3316 D t       : Starting download: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/9ddd15509ef1423e75c283efb4659f475c74ee60
+12-14 04:05:16.188  1662  3316 V t       : Is http uri, downloading (uri: https://dl.google.com/mdi-serving/agsa-apa-bisto-hotword-models/20023/9ddd15509ef1423e75c283efb4659f475c74ee60)
+12-14 04:05:16.189  1662  3284 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797221070682
+12-14 04:05:16.190  1662  3284 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797221070683
+12-14 04:05:16.190  1662  3284 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797221070674
+12-14 04:05:16.191  1662  3284 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797221070684
+12-14 04:05:16.191  1662  3284 I t       : Request is already being executed for key: /data/user/0/com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797221070681
+12-14 04:05:16.197  3549  3583 I TestRunner: finished: homeCloses(com.supershade.benchmark.ShadeLifecycleTest)

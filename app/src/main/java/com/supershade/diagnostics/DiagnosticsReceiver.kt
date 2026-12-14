@@ -52,6 +52,9 @@ class DiagnosticsReceiver : BroadcastReceiver(), KoinComponent {
                         if (intent.hasExtra("preload")) settings.setMotionPreloadOverlay(intent.getBooleanExtra("preload", true))
                         if (intent.hasExtra("blur")) settings.setMotionBlurIntensity(intent.getFloatExtra("blur", 0.75f))
                         if (intent.hasExtra("reduced")) settings.setMotionReducedMotion(intent.getBooleanExtra("reduced", false))
+                        intent.getStringExtra("backdrop")?.let {
+                            settings.setBackdropTheme(com.supershade.ui.theme.BackdropTheme.fromId(it))
+                        }
                         Log.i(TAG, "motion settings applied")
                     }
                 }

@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- **Sync tile** now turns account auto-sync on and off. It was missing Android's sync
+  permissions (normal ones, granted at install), so it always opened Settings instead.
+
 ## [1.3.3-beta.4] — 2026-12-14
 
 ### Added

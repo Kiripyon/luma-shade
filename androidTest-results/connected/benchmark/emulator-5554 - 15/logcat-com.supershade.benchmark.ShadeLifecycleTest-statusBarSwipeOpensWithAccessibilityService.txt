@@ -1,0 +1,338 @@
+12-14 02:56:20.647  3685  3719 I TestRunner: started: statusBarSwipeOpensWithAccessibilityService(com.supershade.benchmark.ShadeLifecycleTest)
+12-14 02:56:20.649  3685  3719 D UiDevice: Executing shell command: appops set com.lumashade.personal SYSTEM_ALERT_WINDOW allow
+12-14 02:56:20.659  3685  3719 D UiDevice: Executing shell command: cmd notification allow_listener com.lumashade.personal/com.supershade.service.NotificationCollector
+12-14 02:56:20.666  3685  3719 D UiDevice: Executing shell command: pm grant com.lumashade.personal android.permission.POST_NOTIFICATIONS
+12-14 02:56:20.666  3685  3719 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-14 02:56:20.678  3685  3719 D UiDevice: Executing shell command: wm dismiss-keyguard
+12-14 02:56:20.688  3685  3719 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.ACTIVATE -p com.lumashade.personal
+12-14 02:56:20.697   550  1229 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.ACTIVATE flg=0x400000 pkg=com.lumashade.personal }
+12-14 02:56:20.699  3744  3744 I LumaDiag: activated
+12-14 02:56:20.699   550   578 I ActivityManager: Broadcast completed: result=0
+12-14 02:56:20.701  3685  3719 D UiDevice: Executing shell command: dumpsys activity services com.lumashade.personal
+12-14 02:56:20.707  3685  3719 D UiDevice: Executing shell command: cmd statusbar collapse
+12-14 02:56:20.764  1181  1704 D EGL_emulation: app_time_stats: avg=123.31ms min=4.92ms max=447.65ms count=9
+12-14 02:56:22.006   354  2279 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-14 02:56:22.006   354  2279 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-14 02:56:22.008   354  2279 W resolv  : TLS Handshake failed
+12-14 02:56:22.008   354  2279 W resolv  : query failed
+12-14 02:56:22.009   354  2279 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-14 02:56:22.010   354  2279 W resolv  : Validation failed
+12-14 02:56:22.121  3685  3719 D UiDevice: Pressing home button.
+12-14 02:56:22.141   550   579 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10178, packageName = null, attributionTag = null, token = android.os.Binder@ad1d896, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-14 02:56:22.142   550   825 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 02:56:22.142   550   825 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 02:56:22.142   550   825 D InetDiagMessage: Destroyed live tcp sockets for uids={10177} in 1ms
+12-14 02:56:22.143   904  1753 D KeyguardService: setOccluded(false)
+12-14 02:56:22.143   904  1753 D KeyguardViewMediator: setOccluded(false)
+12-14 02:56:22.143   904   904 D KeyguardViewMediator: handleSetOccluded(false)
+12-14 02:56:22.144  1181  1181 W SplitSelectStateCtor: Missing session instanceIds
+12-14 02:56:22.144   904   904 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-14 02:56:22.144  1181  1181 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-14 02:56:22.148  1181  1181 D OverviewCommandHelper: clearing pending commands - size: 0
+12-14 02:56:22.149  1181  1181 D StatsLog: LAUNCHER_ONRESUME
+12-14 02:56:22.151   904   904 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-14 02:56:22.158  1181  1226 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-14 02:56:22.161  1181  1704 D EGL_emulation: app_time_stats: avg=24.42ms min=3.75ms max=607.85ms count=45
+12-14 02:56:22.162  1406  1643 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 02:56:22.162  1406  1643 I AiAiEcho: EchoTargets:
+12-14 02:56:22.162  1406  1643 I AiAiEcho: Filtered by AiAi flag check:
+12-14 02:56:22.162  1406  1643 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:22.162  1406  1643 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:22.163  1406  1643 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 02:56:22.163  1406  1643 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 02:56:22.163  1181  1181 D SsBaseTemplateCard: No text view can be set up
+12-14 02:56:22.163  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:22.163  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:22.163  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:22.163  1181  1181 I SsBaseTemplateCard: Secondary card pane is null
+12-14 02:56:22.164   550  1422 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: 	... 8 more
+12-14 02:56:22.165  1181  1853 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: query= size=15
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=legend of zelda master collection,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=legend of zelda master collection searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: da8ab1ef-950b-4da7-9278-4283de85d68d
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=bo bassett wrestling,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=bo bassett wrestling searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 36ff9f36-86b3-4090-a1ca-2ddd9612100f
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=icebreaker finds iceberg with containers,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=icebreaker finds iceberg with containers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 49c7ae7f-37ad-4542-ad56-04e4a998f1cf
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=pope leo xiv new cardinals,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=pope leo xiv new cardinals searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: b40a32e2-b4d4-49ea-9a1c-827255f7cc15
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=today wordle answers,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=today wordle answers searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: ba09075d-c86e-47f6-a773-a45d44faae50
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIACEAYAMBIgACEQEDEQH/xAAcAAEBAAICAwAAAAAAAAAAAAAACAUHBAYBAgP/xAA7EAABAgQDBAYGCQUAAAAAAAABAgMABAURBhIhEzFBkRQWIlFSYQcjMpPR0iZWgYOSoaLB8DZCU2Jx/8QAFwEBAQEBAAAAAAAAAAAAAAAAAAECA//EAB0RAAMAAgIDAAAAAAAAAAAAAAABAgMREjETQVH/2gAMAwEAAhEDEQA/AN3qcQn2lpH/AE2j127P+VH4hGsvSbM0fD1eZq9Rl23lzTCWcikg3IUe1r5GxPcBGHrVVlWaM3UqJR5SebKrr9WkZU8t8ZdJdmpl10bTqOI6XTnti+8647YEolpdx8pB3ZsiTb7Y4D+NqU20pTbdQcWASEGQebvb/ZaUpH2mOh9OVLURpzpklSHZk58xbBSkngASATawvrujqGLq/OiUFPaxC3URN9hYZYQ2AL8VBR3/ALxFklvSOlYXK2zeeEqxNV2miqTLLUtLzBvKtBV1bMblKPHNvGm63fGbzp8Q5xOslTqFMqRKMrmmtWkJmVzLKUK0zOkNlFwAkKA1Otr+fJRTsNzbEu9JTE6sLS6+UB9olbSbJSgXQnK4VKTwIAB13RecmPHRQOdPiHOGdPiHOJ6Yp1Deey55tJDCM6OkNqSl9RupJWG9yRl/t1zDdYx6s0+hFLzjsw8kbUpbvMpDYbSO0rPstbkHgBa0OaNeG/hQ+dPiHOGdPiHOJjmZmhMSzTTaJt6ouJuWekJSEqUrRIOyINhxJF7X0vGQ6JRUWU+qYQ23LMlxXSmyFPuKyhI9XcJFiSbE6jQcXJGVjplGZ0+Ic4Z0+Ic4nyapdDlVOrW5N5c4bbQp9sbh21XDZNrmwuB7J74+Xo8YdqWKpNcklTKQQ6nthZbSR4gBra43DfFVJ9EqHPZuX0g4ZZxPhmflAyhU4WSZZwgBQWntJF+AJABjRWFqFjnD84FKw/PuShUNqzlFiB3a74pqESpVLTE04e0TfjB2Yr1Vp8vTZB+dKUlapXJYhVyCkgjhbneMf1RxFr9DZrU3Hqm9PL2YosYfpqa2ay3LIRPKTlW4kWKx595jKxzw4VihQvRvLmeS3TJg6o4iv/RkyPLZN/CPPVLEOUg4LmidNS238sU9COukc9smAYRxFp9DJk/dN/D+XgcJYiKQOpcyCBqdk3r+UU/CGkNsl/qjiL6mzXum/ljz1SxD9S5n3Tfwin4Q0htkxIwpiBKQDgiZURxLbev6Y2v6JMKv0ZmanqhICSmHyAljTsC3lGxoQS0G9iEIRSCEIQAhCEAIQhACEIQAhCEAf//Z,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=crossfire game,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=Crossfire searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: e2f92d15-23f1-448d-b1de-6eb2b64375e3
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=duke women soccer,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=duke women soccer searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: c291b478-1829-4024-81fb-ebf8b8800705
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=delta air lines,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=delta air lines searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: bf87c0ee-938a-4dbc-a4cb-a2b03232f9e1
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=louisiana runoff election results,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=louisiana runoff election results searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f91b45ed-3ae4-428d-96b8-c41940b7b94a
+12-14 02:56:22.181  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=angel studios movies,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=angel studios movies searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: a112787c-0966-458e-8f97-ba846eb6bb84
+12-14 02:56:22.182  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=long term dividend stocks december,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=long term dividend stocks december searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f13d4804-8073-4478-8fee-ee3c91b21353
+12-14 02:56:22.182  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=natasha mercier martin kabrhel,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=natasha mercier martin kabrhel searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 0a072dff-a488-439d-80d5-43c936d736f9
+12-14 02:56:22.182  1181  1181 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=data:image/jpeg;base64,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,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,sugges
+12-14 02:56:22.182  1181  1181 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=jeremy wiersma road rage,input_query=android.app.search.Query@3e01449,group_id=web121872,response_id=e99bf819-98d9-40a2-9f99-4809e837c746,support_query_builder=false,} searchAction=jeremy wiersma road rage searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: b4ef4d3b-5951-48e0-9b35-89bfa6abadab
+12-14 02:56:22.674   354   354 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-14 02:56:22.743   550   825 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 02:56:22.743   550   825 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 02:56:22.743   550   825 D InetDiagMessage: Destroyed live tcp sockets for uids={10137} in 1ms
+12-14 02:56:23.202  3685  3719 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal --es preset balanced --ez preload true
+12-14 02:56:23.212   550  3115 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.SET_MOTION flg=0x400000 pkg=com.lumashade.personal (has extras) }
+12-14 02:56:23.219  3744  3744 I LumaDiag: motion settings applied
+12-14 02:56:23.221   550   578 I ActivityManager: Broadcast completed: result=0
+12-14 02:56:23.331  1181  1704 D EGL_emulation: app_time_stats: avg=585.01ms min=455.56ms max=714.47ms count=2
+12-14 02:56:23.823  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:23.866  3685  3719 D UiDevice: Executing shell command: appops set com.lumashade.personal ACCESS_RESTRICTED_SETTINGS allow
+12-14 02:56:23.894  3685  3719 D UiDevice: Executing shell command: settings put secure accessibility_enabled 0
+12-14 02:56:23.910   550   825 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 02:56:23.918   550   825 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 02:56:23.918   550   825 D InetDiagMessage: Destroyed live tcp sockets for uids={10188} in 12ms
+12-14 02:56:23.939  1406  1879 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 02:56:23.940  1406  1643 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 02:56:23.940  1406  1643 I AiAiEcho: EchoTargets:
+12-14 02:56:23.940  1406  1643 I AiAiEcho: Filtered by AiAi flag check:
+12-14 02:56:23.940  1406  1643 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.941  3685  3719 D UiDevice: Executing shell command: settings put secure enabled_accessibility_services com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService
+12-14 02:56:23.944  1406  1643 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.945  1406  1643 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 02:56:23.945  1406  1643 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 02:56:23.945  1406  1643 I AiAiEcho: EchoTargets:
+12-14 02:56:23.945  1406  1643 I AiAiEcho: Filtered by AiAi flag check:
+12-14 02:56:23.945  1406  1643 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.945  1406  1643 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.945  1406  1643 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 02:56:23.945  1406  1643 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 02:56:23.945  1406  1643 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 02:56:23.957   904   904 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 02:56:23.970  1406  1879 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_accessibility_services
+12-14 02:56:23.971  1406  1643 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 02:56:23.972  1406  1643 I AiAiEcho: EchoTargets:
+12-14 02:56:23.972  1406  1643 I AiAiEcho: Filtered by AiAi flag check:
+12-14 02:56:23.972  1406  1643 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.972  1406  1643 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.976  1406  1643 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 02:56:23.976  1406  1643 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 02:56:23.977   904   904 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 02:56:23.979  1406  1643 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 02:56:23.979   550   550 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:23.979   550   550 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:23.979   550   550 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:23.979   550   550 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:23.980  1406  1643 I AiAiEcho: EchoTargets:
+12-14 02:56:23.980  1406  1643 I AiAiEcho: Filtered by AiAi flag check:
+12-14 02:56:23.980  1406  1643 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.980  1406  1643 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.980  1406  1643 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 02:56:23.980  1406  1643 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 02:56:23.981   550   550 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:23.981  1406  1879 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 02:56:23.981  1406  1643 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 02:56:23.981  1406  1643 I AiAiEcho: EchoTargets:
+12-14 02:56:23.981  1406  1643 I AiAiEcho: Filtered by AiAi flag check:
+12-14 02:56:23.981  1406  1643 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.982  1406  1643 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.982  1406  1643 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 02:56:23.982  1181  1181 D SsBaseTemplateCard: No text view can be set up
+12-14 02:56:23.982  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:23.982  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:23.982  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:23.982  1181  1181 I SsBaseTemplateCard: Secondary card pane is null
+12-14 02:56:23.982  1406  1643 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 02:56:23.982  1406  1643 I AiAiEcho: EchoTargets:
+12-14 02:56:23.982  1406  1643 I AiAiEcho: Filtered by AiAi flag check:
+12-14 02:56:23.982  1406  1643 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.982  1406  1643 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:23.982  1406  1643 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 02:56:23.982  1406  1643 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 02:56:23.982  1406  1643 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 02:56:23.987  3685  3719 D UiDevice: Executing shell command: settings put secure accessibility_enabled 1
+12-14 02:56:23.988   904   904 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 02:56:24.005  1181  1181 D SsBaseTemplateCard: No text view can be set up
+12-14 02:56:24.005  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:24.005  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:24.005  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:24.005  1181  1181 I SsBaseTemplateCard: Secondary card pane is null
+12-14 02:56:24.005  1181  1181 D SsBaseTemplateCard: No text view can be set up
+12-14 02:56:24.005  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:24.005  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:24.005  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:24.005  1181  1181 I SsBaseTemplateCard: Secondary card pane is null
+12-14 02:56:24.031  1406  1879 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-14 02:56:24.031  1406  1643 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 02:56:24.031  1406  1643 I AiAiEcho: EchoTargets:
+12-14 02:56:24.031  1406  1643 I AiAiEcho: Filtered by AiAi flag check:
+12-14 02:56:24.031  1406  1643 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:24.031  1406  1643 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:24.031  1406  1643 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 02:56:24.031  1406  1643 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-14 02:56:24.031  1406  1643 I AiAiEcho: EchoTargets:
+12-14 02:56:24.031  1406  1643 I AiAiEcho: Filtered by AiAi flag check:
+12-14 02:56:24.031  1406  1643 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:24.031  1406  1643 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-14 02:56:24.031  1406  1643 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-14 02:56:24.031  1406  1643 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-14 02:56:24.031  1406  1643 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-14 02:56:24.040  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:24.042  1181  1181 D SsBaseTemplateCard: No text view can be set up
+12-14 02:56:24.042  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:24.042  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:24.042  1181  1181 D SsBaseTemplateCard: Passed-in item info is null
+12-14 02:56:24.042  1181  1181 I SsBaseTemplateCard: Secondary card pane is null
+12-14 02:56:24.055   904   904 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-14 02:56:24.193  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:24.310  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:24.424  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:24.539  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:24.584  1512  1512 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-14 02:56:24.655  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:24.771  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:24.886  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:25.000  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:25.008  1205  1205 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.phenotype.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-14 02:56:25.115  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:25.168   550   825 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-14 02:56:25.169   550   825 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-14 02:56:25.169   550   825 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 1ms
+12-14 02:56:25.170   550   590 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:25.170   550   590 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:25.179   550   590 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:25.184   550   590 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:25.229  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:25.346  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:25.463  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:25.498  1181  1704 D EGL_emulation: app_time_stats: avg=47.33ms min=3.15ms max=1399.01ms count=41
+12-14 02:56:25.578  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:25.724  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:25.923  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:26.059  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:26.196  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:26.341  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:26.456  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:26.572  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:26.686  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:26.804  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:26.918  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:27.033  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:27.148  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:27.264  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:27.269  1512  1512 I NearbySharing: SharingTileService destroyed [CONTEXT service_id=194 ]
+12-14 02:56:27.380  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:27.495  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:27.610  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:27.665  1181  1704 D EGL_emulation: app_time_stats: avg=49.35ms min=2.44ms max=1391.10ms count=40
+12-14 02:56:27.725  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:27.858  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:28.047  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:28.110   550   570 I system_server: Background concurrent mark compact GC freed 25MB AllocSpace bytes, 20(400KB) LOS objects, 46% free, 27MB/51MB, paused 447us,1.312ms total 209.099ms
+12-14 02:56:28.186  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:28.368  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:28.504  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:28.620  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:28.739  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:28.741  1205  1205 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.scheduler.ACTION_PROXY_SCHEDULE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+12-14 02:56:28.858  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:28.974  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:29.088  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:29.203  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:29.318  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:29.436  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:29.551  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:29.667  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:29.782  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:29.831  1181  1704 D EGL_emulation: app_time_stats: avg=50.10ms min=3.09ms max=1391.40ms count=39
+12-14 02:56:29.900  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:30.018   354   354 I netd    : tetherGetStats() -> {[]} <0.31ms>
+12-14 02:56:30.037  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:30.188  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:30.323  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:30.475  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:30.611  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:30.740  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:30.855  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:30.970  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:31.085  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:31.201  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:31.315  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:31.430  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:31.546  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:31.660  1205  1205 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.clearcut.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+12-14 02:56:31.661  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:31.775  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:31.891  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:31.997  1181  1704 D EGL_emulation: app_time_stats: avg=44.25ms min=3.77ms max=1395.58ms count=41
+12-14 02:56:32.006  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:32.140  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:32.292  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:32.434  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:32.607  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:32.753  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:32.897  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:33.013  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:33.128  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:33.245  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:33.360  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:33.475  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:33.589  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:33.703  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:33.817  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:33.932  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:33.983   550   590 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:33.983   550   590 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:33.984   550   590 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:34.032   550   590 W IPCThreadState: Sending oneway calls to frozen process.
+12-14 02:56:34.047  3685  3719 D UiDevice: Executing shell command: dumpsys window windows
+12-14 02:56:34.061  3685  3719 D UiDevice: Executing shell command: dumpsys accessibility
+12-14 02:56:34.086  3685  3719 I LumaDiag: test: strip_window_present=false a11y=     Bound services:{} |      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}} | [com.google.android.apps.wellbeing][com.google.android.as][com.google.android.googlequicksearchbox][com.google.android.apps.nexuslauncher][com.google.android.inputmethod.latin][com.google.android.googlequicksearchbox][com.google.android.apps.messaging][com.lumashade.personal][com.google.android.tts]}]
+12-14 02:56:34.087  3685  3719 E TestRunner: failed: statusBarSwipeOpensWithAccessibilityService(com.supershade.benchmark.ShadeLifecycleTest)
+12-14 02:56:34.088  3685  3719 E TestRunner: ----- begin exception -----
+12-14 02:56:34.088  3685  3719 E TestRunner: java.lang.AssertionError: accessibility strip window never appeared (a11y:      Bound services:{} |      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}} | [com.google.android.apps.wellbeing][com.google.android.as][com.google.android.googlequicksearchbox][com.google.android.apps.nexuslauncher][com.google.android.inputmethod.latin][com.google.android.googlequicksearchbox][com.google.android.apps.messaging][com.lumashade.personal][com.google.android.tts]}])
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.Assert.fail(Assert.java:89)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.Assert.assertTrue(Assert.java:42)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at com.supershade.benchmark.ShadeLifecycleTest.statusBarSwipeOpensWithAccessibilityService(ShadeLifecycleTest.kt:76)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at androidx.test.internal.runner.junit4.statement.RunBefores.evaluate(RunBefores.java:80)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:128)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.Suite.runChild(Suite.java:27)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
+12-14 02:56:34.088  3685  3719 E TestRunner: 	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2594)
+12-14 02:56:34.088  3685  3719 E TestRunner: ----- end exception -----
+12-14 02:56:34.089  3685  3719 I TestRunner: finished: statusBarSwipeOpensWithAccessibilityService(com.supershade.benchmark.ShadeLifecycleTest)

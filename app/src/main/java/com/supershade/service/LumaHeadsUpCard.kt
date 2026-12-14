@@ -412,6 +412,28 @@ internal fun LumaHeadsUpCard(
                             }
                         }
 
+                        // One-time code: copy straight from the pop-up.
+                        notification.otpCode?.let { code ->
+                            var copied by remember(code) { mutableStateOf(false) }
+                            FilledTonalButton(
+                                onClick = {
+                                    if (com.supershade.util.OtpClipboard.copy(ctx, code)) {
+                                        haptics.tileToggleOn()
+                                        copied = true
+                                    }
+                                },
+                                shape = RoundedCornerShape(50),
+                                modifier = Modifier.padding(top = 10.dp).fillMaxWidth().height(42.dp),
+                            ) {
+                                Text(
+                                    if (copied) "Copied $code" else "Copy code  $code",
+                                    style = MaterialTheme.typography.labelLarge.copy(
+                                        fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace, fontSize = 15.sp,
+                                    ),
+                                )
+                            }
+                        }
+
                         AnimatedVisibility(
                             visible = expanded,
                             enter = expandVertically(spring(1f, 500f)) + fadeIn(tween(160)),

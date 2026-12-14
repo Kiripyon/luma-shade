@@ -5,6 +5,18 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.2-beta.17] — 2026-12-14
+
+### Added
+- **Show One-Time Codes** (Settings → Notifications, Android 15+, off by default). Android
+  hides 2FA codes from notification-access apps to prevent code theft; with this on, Luma is
+  allowed to receive them (RECEIVE_SENSITIVE_NOTIFICATIONS app-op via Shizuku) and shows the
+  message with its Copy code button. Codes stay on the phone and never appear in diagnostics.
+- **Copy code on pop-ups:** a code in a new message can be copied straight from the pop-up.
+
+### Changed
+- Copied codes are marked sensitive, so keyboard/clipboard previews hide them.
+
 ## [1.3.2-beta.16] — 2026-12-14
 
 ### Fixed

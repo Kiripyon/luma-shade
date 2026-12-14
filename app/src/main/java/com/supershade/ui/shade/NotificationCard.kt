@@ -828,8 +828,7 @@ fun NotificationCard(
                         onClick = {
                             haptics.tileToggleOn()
                             try {
-                                val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                clipboard.setPrimaryClip(ClipData.newPlainText("OTP Code", otp))
+                                com.supershade.util.OtpClipboard.copy(context, otp)
                                 isCopied = true
                                 Toast.makeText(context, "Copied $otp to clipboard", Toast.LENGTH_SHORT).show()
                             } catch (_: Exception) {}

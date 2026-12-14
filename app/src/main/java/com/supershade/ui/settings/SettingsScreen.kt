@@ -189,6 +189,8 @@ fun SettingsScreen(
     hideOngoingNotifications: Boolean = false,
     hideSilentNotifications: Boolean = false,
     hideStatusBarWhenOpen: Boolean = true,
+    showOtpCodes: Boolean = false,
+    onShowOtpCodesChange: (Boolean) -> Unit = {},
     autoSilencedApps: List<String> = emptyList(),
     onRestoreAutoSilenced: (String) -> Unit = {},
     onHideStatusBarWhenOpenChange: (Boolean) -> Unit = {},
@@ -3113,6 +3115,34 @@ fun SettingsScreen(
                             onHideOngoingNotificationsChange(enabled)
                         },
                     )
+                }
+
+                // One-time codes (Android 15+ hides them from notification listeners)
+                if (android.os.Build.VERSION.SDK_INT >= 35) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .clickable { onShowOtpCodesChange(!showOtpCodes) }
+                            .padding(horizontal = 4.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Show One-Time Codes",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                            )
+                            Text(
+                                text = "Android hides 2FA codes from apps with notification access to stop code theft. " +
+                                    "Turn on to let Luma show them with a Copy code button (needs Shizuku). " +
+                                    "Codes stay on this phone and are never in diagnostics.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(checked = showOtpCodes, onCheckedChange = { onShowOtpCodesChange(it) })
+                    }
                 }
 
                 // Hide the status bar while the shade is open

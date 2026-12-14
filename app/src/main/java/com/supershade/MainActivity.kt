@@ -58,6 +58,32 @@ class MainActivity : ComponentActivity() {
     private val adaptiveLoop: com.supershade.domain.notification.AdaptivePriorityLoop by inject()
     private val superHaptics: SuperHaptics by inject()
 
+    /**
+     * Android 15+ hides one-time codes from notification listeners. With the user's opt-in,
+     * allow (or revoke) the RECEIVE_SENSITIVE_NOTIFICATIONS app-op for Luma via Shizuku, then
+     * rebind the listener so new notifications arrive with their codes.
+     */
+    private suspend fun applyShowOtpCodes(show: Boolean) {
+        val ok = governor.canRunPrivileged && governor.runShell(
+            "appops", "set", packageName, "RECEIVE_SENSITIVE_NOTIFICATIONS", if (show) "allow" else "default",
+        )
+        if (!ok) {
+            android.widget.Toast.makeText(
+                this,
+                if (!governor.canRunPrivileged) "Needs Shizuku running" else "Android didn't allow this change",
+                android.widget.Toast.LENGTH_LONG,
+            ).show()
+            settings.setShowOtpCodes(false)
+            return
+        }
+        settings.setShowOtpCodes(show)
+        runCatching {
+            android.service.notification.NotificationListenerService.requestRebind(
+                android.content.ComponentName(this, com.supershade.service.NotificationCollector::class.java),
+            )
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         // Haptics are performed on the visible window's view (system-standard, no permission).
@@ -93,6 +119,7 @@ class MainActivity : ComponentActivity() {
             val hideOngoingNotifications by settings.hideOngoingNotifications.collectAsState(initial = false)
             val hideSilentNotifications by settings.hideSilentNotifications.collectAsState(initial = false)
             val hideStatusBarWhenOpen by settings.hideStatusBarWhenOpen.collectAsState(initial = true)
+            val showOtpCodes by settings.showOtpCodes.collectAsState(initial = false)
             val adaptiveScores by adaptiveLoop.scores.collectAsState()
             val autoSilencedApps = remember(adaptiveScores) { adaptiveLoop.autoSilencedApps() }
             val ambientMediaWidgetEnabled by settings.ambientMediaWidgetEnabled.collectAsState(initial = false)
@@ -210,6 +237,8 @@ class MainActivity : ComponentActivity() {
                         hideOngoingNotifications = hideOngoingNotifications,
                         hideSilentNotifications = hideSilentNotifications,
                         hideStatusBarWhenOpen = hideStatusBarWhenOpen,
+                        showOtpCodes = showOtpCodes,
+                        onShowOtpCodesChange = { show -> scope.launch { applyShowOtpCodes(show) } },
                         autoSilencedApps = autoSilencedApps,
                         onRestoreAutoSilenced = { pkg -> adaptiveLoop.restore(pkg) },
                         onHideStatusBarWhenOpenChange = { hide -> scope.launch { settings.setHideStatusBarWhenOpen(hide) } },

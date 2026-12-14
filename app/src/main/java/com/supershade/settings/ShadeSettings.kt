@@ -251,6 +251,7 @@ class ShadeSettings(private val context: Context) {
         private val HIDE_ONGOING_NOTIFICATIONS_KEY = booleanPreferencesKey("hide_ongoing_notifications")
         private val HIDE_SILENT_NOTIFICATIONS_KEY = booleanPreferencesKey("hide_silent_notifications")
         private val HIDE_STATUS_BAR_WHEN_OPEN_KEY = booleanPreferencesKey("hide_status_bar_when_open")
+        private val SHOW_OTP_CODES_KEY = booleanPreferencesKey("show_otp_codes")
         private val DEVICE_CONTROL_MODE_KEY = stringPreferencesKey("device_control_mode")
         private val MONET_ACCENT_STRENGTH_KEY = floatPreferencesKey("monet_accent_strength")
         private val AMBIENT_MEDIA_WIDGET_KEY = booleanPreferencesKey("ambient_media_widget_enabled")
@@ -692,6 +693,16 @@ class ShadeSettings(private val context: Context) {
 
     suspend fun setHideStatusBarWhenOpen(hide: Boolean) {
         context.dataStore.edit { prefs -> prefs[HIDE_STATUS_BAR_WHEN_OPEN_KEY] = hide }
+    }
+
+    /**
+     * The user allowed Luma to see one-time codes (Android 15+ hides them from notification
+     * listeners). The real switch is the RECEIVE_SENSITIVE_NOTIFICATIONS app-op, set via Shizuku.
+     */
+    val showOtpCodes: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[SHOW_OTP_CODES_KEY] ?: false }
+
+    suspend fun setShowOtpCodes(show: Boolean) {
+        context.dataStore.edit { prefs -> prefs[SHOW_OTP_CODES_KEY] = show }
     }
 
     suspend fun setHideOngoingNotifications(hide: Boolean) {

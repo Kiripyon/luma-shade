@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.3-beta.6] — 2026-12-14
+
+### Fixed
+- **Backdrop blur arrives with the shade.** On a real phone each window blur change took about a
+  second to show, so the shade opened sharp and only blurred a second later (or not at all if
+  closed quickly), which made every style except Opaque look the same. The blur is now applied
+  once, at full strength, as soon as the shade starts opening, instead of in steps as the panel moves.
+
 ## [1.3.3-beta.5] — 2026-12-14
 
 ### Changed

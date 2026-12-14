@@ -392,13 +392,20 @@ class ShadeWindowManager(
         return (radius * profile.blurIntensity).roundToInt()
     }
 
-    /** 0..1 share of the full blur radius for the current motion state. */
+    /**
+     * 0 or 1: the blur goes on once, at full strength, as soon as the shade is on its way open,
+     * and stays until it is hidden again.
+     *
+     * It used to step up 3-6 times with the panel. On a real phone each window blur change
+     * reached the screen ~1 s late, so the shade sat open and sharp for a second before the
+     * blur appeared (and it looked as if only Opaque worked). One early change gives Android
+     * that time while the panel is still moving, and fewer window updates per gesture.
+     */
     private fun blurFractionFor(progress: Float, phase: ShadePhase): Float {
         if (phase == ShadePhase.HIDDEN) return 0f
-        if (phase == ShadePhase.OPEN) return 1f
-        val steps = profile.blurStepsDuringGesture
-        if (steps <= 0) return 0f
-        return ((progress.coerceIn(0f, 1f) * steps).roundToInt() / steps.toFloat())
+        if (phase == ShadePhase.OPEN || phase == ShadePhase.OPENING || phase == ShadePhase.CLOSING) return 1f
+        // DRAGGING: ignore tiny accidental touches on the status bar.
+        return if (progress > 0.04f) 1f else 0f
     }
 
     private fun updateBlur() {

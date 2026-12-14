@@ -1,0 +1,63 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "com.lumashade.personal"
+    test_package: "com.supershade.benchmark"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+    }
+    args_map {
+      key: "androidx.benchmark.suppressErrors"
+      value: "EMULATOR,LOW-BATTERY,UNLOCKED"
+    }
+    args_map {
+      key: "class"
+      value: "com.supershade.benchmark.ShadeLifecycleTest"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "/home/runner/work/luma-shade/luma-shade/app/build/outputs/apk/benchmark/app-benchmark.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [/home/runner/work/luma-shade/luma-shade/app/build/outputs/apk/benchmark/app-benchmark.apk] on device emulator-5554.
+INFO: Installing [/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk] on device emulator-5554.
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/com.supershade.benchmark/additional_test_output to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15
+INFO: Stop logcat streaming.
+INFO: Uninstalling com.lumashade.personal for device emulator-5554.
+INFO: Uninstalling com.supershade.benchmark for device emulator-5554.
+INFO: Execute com.supershade.benchmark.ShadeLifecycleTest.dragOpensAndSwipeUpCloses: PASSED
+INFO: Execute com.supershade.benchmark.ShadeLifecycleTest.recoversAfterOverlayPermissionRevoked: PASSED
+INFO: Execute com.supershade.benchmark.ShadeLifecycleTest.doesNotOpenOverKeyguard: PASSED
+INFO: Execute com.supershade.benchmark.ShadeLifecycleTest.rapidOpenCloseEndsHidden: PASSED
+INFO: Execute com.supershade.benchmark.ShadeLifecycleTest.hiddenShadeDoesNotTakeTouches: PASSED
+INFO: Execute com.supershade.benchmark.ShadeLifecycleTest.homeCloses: PASSED
+SEVERE: Execute com.supershade.benchmark.ShadeLifecycleTest.statusBarSwipeOpensWithAccessibilityService: FAILED
+java.lang.AssertionError: java.lang.AssertionError: accessibility strip window never appeared (a11y:      Bound services:{} |      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}} | [com.google.android.inputmethod.latin][com.google.android.tts][com.google.android.apps.nexuslauncher][com.google.android.googlequicksearchbox][com.google.android.apps.wellbeing][com.lumashade.personal][com.google.android.as][com.google.android.apps.messaging][com.google.android.googlequicksearchbox]}])
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.supershade.benchmark.ShadeLifecycleTest.statusBarSwipeOpensWithAccessibilityService(ShadeLifecycleTest.kt:71)
+
+java.lang.AssertionError: accessibility strip window never appeared (a11y:      Bound services:{} |      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}} | [com.google.android.inputmethod.latin][com.google.android.tts][com.google.android.apps.nexuslauncher][com.google.android.googlequicksearchbox][com.google.android.apps.wellbeing][com.lumashade.personal][com.google.android.as][com.google.android.apps.messaging][com.google.android.googlequicksearchbox]}])
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.supershade.benchmark.ShadeLifecycleTest.statusBarSwipeOpensWithAccessibilityService(ShadeLifecycleTest.kt:71)
+INFO: Execute com.supershade.benchmark.ShadeLifecycleTest.backCloses: PASSED

@@ -1,0 +1,76 @@
+INSTRUMENTATION_STATUS: class=com.supershade.benchmark.ShadeMotionBenchmark
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.supershade.benchmark.ShadeMotionBenchmark:
+INSTRUMENTATION_STATUS: test=broadcastOpenBackBalancedWarm
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter000_2026-12-14-05-24-00.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter000_2026-12-14-05-24-00.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter001_2026-12-14-05-24-15.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter001_2026-12-14-05-24-15.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter002_2026-12-14-05-24-30.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter002_2026-12-14-05-24-30.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter003_2026-12-14-05-24-45.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter003_2026-12-14-05-24-45.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter004_2026-12-14-05-25-00.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter004_2026-12-14-05-25-00.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter005_2026-12-14-05-25-15.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter005_2026-12-14-05-25-15.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter006_2026-12-14-05-25-30.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter006_2026-12-14-05-25-30.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: additionalTestOutputFile_ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter007_2026-12-14-05-25-46.perfetto-trace=/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter007_2026-12-14-05-25-46.perfetto-trace
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: EMULATOR_frame_count_median=11.5
+INSTRUMENTATION_STATUS: EMULATOR_frame_count_min=3.0
+INSTRUMENTATION_STATUS: EMULATOR_frame_count_stddev=5.680480361981471
+INSTRUMENTATION_STATUS: EMULATOR_frame_duration_cpu_millis_p50=87.925451
+INSTRUMENTATION_STATUS: EMULATOR_frame_duration_cpu_millis_p90=123.38311940000008
+INSTRUMENTATION_STATUS: EMULATOR_frame_duration_cpu_millis_p95=134.8976723
+INSTRUMENTATION_STATUS: EMULATOR_frame_duration_cpu_millis_p99=180.8606472400001
+INSTRUMENTATION_STATUS: EMULATOR_frame_overrun_millis_p50=111.914529
+INSTRUMENTATION_STATUS: EMULATOR_frame_overrun_millis_p90=147.459675
+INSTRUMENTATION_STATUS: EMULATOR_frame_overrun_millis_p95=170.50015929999998
+INSTRUMENTATION_STATUS: EMULATOR_frame_overrun_millis_p99=220.70445608000006
+INSTRUMENTATION_STATUS: android.studio.display.benchmark=WARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+ShadeMotionBenchmark_broadcastOpenBackBalancedWarm
+frameCount           min   3.0,   median  11.5,   max  18.0
+frameDurationCpuMs   P50   87.9,   P90  123.4,   P95  134.9,   P99  180.9
+frameOverrunMs       P50  111.9,   P90  147.5,   P95  170.5,   P99  220.7
+
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark=WARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+ShadeMotionBenchmark_broadcastOpenBackBalancedWarm
+frameCount           [min   3.0](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter004_2026-12-14-05-25-00.perfetto-trace),   [median  11.5](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter004_2026-12-14-05-25-00.perfetto-trace),   [max  18.0](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter000_2026-12-14-05-24-00.perfetto-trace)
+frameDurationCpuMs   P50   87.9,   P90  123.4,   P95  134.9,   P99  180.9
+frameOverrunMs       P50  111.9,   P90  147.5,   P95  170.5,   P99  220.7
+Traces: Iteration [0](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter000_2026-12-14-05-24-00.perfetto-trace) [1](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter001_2026-12-14-05-24-15.perfetto-trace) [2](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter002_2026-12-14-05-24-30.perfetto-trace) [3](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter003_2026-12-14-05-24-45.perfetto-trace) [4](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter004_2026-12-14-05-25-00.perfetto-trace) [5](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter005_2026-12-14-05-25-15.perfetto-trace) [6](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter006_2026-12-14-05-25-30.perfetto-trace) [7](file://ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter007_2026-12-14-05-25-46.perfetto-trace)
+
+INSTRUMENTATION_STATUS: android.studio.v2display.benchmark.outputDirPath=/sdcard/Android/media/com.supershade.benchmark/additional_test_output
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.supershade.benchmark.ShadeMotionBenchmark
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=broadcastOpenBackBalancedWarm
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 125.594
+
+OK (1 test)
+
+
+INSTRUMENTATION_CODE: -1
+

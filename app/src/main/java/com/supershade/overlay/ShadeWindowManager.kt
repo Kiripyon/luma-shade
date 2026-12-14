@@ -172,6 +172,9 @@ class ShadeWindowManager(
 
     fun isShowing(): Boolean = visible
 
+    /** Whether the shade's window currently has input focus (and so receives Back itself). */
+    fun hasInputFocus(): Boolean = overlayView?.hasWindowFocus() == true
+
     /** Build the window and composition ahead of the first swipe. Safe to call repeatedly. */
     fun preload() {
         if (!profile.preloadOverlay) return

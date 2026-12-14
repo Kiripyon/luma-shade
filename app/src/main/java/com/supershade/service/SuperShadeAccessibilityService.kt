@@ -395,6 +395,15 @@ class SuperShadeAccessibilityService : AccessibilityService() {
                 // Let Android complete the actual navigation as well.
                 return false
             }
+            // Back while the shade is showing but doesn't have focus (e.g. Android's own
+            // pull-down briefly took it after a status-bar swipe): close the shade here. When
+            // the shade has focus it handles Back itself (closing edit mode etc. first).
+            if (keyCode == KeyEvent.KEYCODE_BACK && !shadeWindowManager.hasInputFocus()) {
+                if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
+                    motion.dismiss(com.supershade.overlay.DismissReason.BACK)
+                }
+                return true
+            }
         }
 
         // Samsung Good Lock One Hand Operation+ and Knox inject keycodes:

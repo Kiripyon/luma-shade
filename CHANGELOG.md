@@ -5,7 +5,7 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [1.3.3-beta.5] — 2026-12-14
 
 ### Changed
 - **Camera access and Mic access tiles** switch directly with Shizuku (lit = access allowed, like

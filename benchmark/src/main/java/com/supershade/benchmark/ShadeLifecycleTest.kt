@@ -59,6 +59,13 @@ class ShadeLifecycleTest {
      */
     @Test
     fun statusBarSwipeOpensWithAccessibilityService() {
+        // The test framework's UiAutomation suspends every accessibility service unless asked
+        // not to ("Ui Automation" in dumpsys, "Bound services:{}") — so Luma's service was
+        // enabled but never started. Reconnect it in the mode that leaves services running.
+        androidx.test.uiautomator.Configurator.getInstance().uiAutomationFlags =
+            android.app.UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES
+        androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+            .getUiAutomation(android.app.UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES)
         val svc = "${ShadeDevice.PKG}/com.supershade.service.SuperShadeAccessibilityService"
         // Android 13+ won't run the accessibility service of an app installed outside an app
         // store until "restricted settings" are allowed for it (the user does this in App info).

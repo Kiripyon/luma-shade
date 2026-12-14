@@ -1,0 +1,11 @@
+WARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+ShadeMotionBenchmark_dragQualityWarm
+frameCount           [min 176.0](file://ShadeMotionBenchmark_dragQualityWarm_iter000_2026-12-14-03-15-49.perfetto-trace),   [median 183.5](file://ShadeMotionBenchmark_dragQualityWarm_iter004_2026-12-14-03-17-22.perfetto-trace),   [max 187.0](file://ShadeMotionBenchmark_dragQualityWarm_iter001_2026-12-14-03-16-12.perfetto-trace)
+frameDurationCpuMs   P50   72.9,   P90  117.1,   P95  140.8,   P99  202.9
+frameOverrunMs       P50   80.3,   P90  161.3,   P95  214.7,   P99  330.3
+Traces: Iteration [0](file://ShadeMotionBenchmark_dragQualityWarm_iter000_2026-12-14-03-15-49.perfetto-trace) [1](file://ShadeMotionBenchmark_dragQualityWarm_iter001_2026-12-14-03-16-12.perfetto-trace) [2](file://ShadeMotionBenchmark_dragQualityWarm_iter002_2026-12-14-03-16-36.perfetto-trace) [3](file://ShadeMotionBenchmark_dragQualityWarm_iter003_2026-12-14-03-16-59.perfetto-trace) [4](file://ShadeMotionBenchmark_dragQualityWarm_iter004_2026-12-14-03-17-22.perfetto-trace) [5](file://ShadeMotionBenchmark_dragQualityWarm_iter005_2026-12-14-03-17-46.perfetto-trace) [6](file://ShadeMotionBenchmark_dragQualityWarm_iter006_2026-12-14-03-18-10.perfetto-trace) [7](file://ShadeMotionBenchmark_dragQualityWarm_iter007_2026-12-14-03-18-33.perfetto-trace)

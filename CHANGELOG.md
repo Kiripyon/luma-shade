@@ -8,6 +8,8 @@ Releases follow [Semantic Versioning](https://semver.org/).
 ## [1.3.3-beta.3] — 2026-12-14
 
 ### Fixed
+- **Backdrop style sticks:** moving the transparency slider no longer switches the chosen
+  style (Frosted, Liquid, Blurry…) to whichever one matched the new value.
 - **Glass theme in Separate panel mode:** the Quick Settings page now uses the Glass Control
   Center too (it only applied in Together mode, so it looked as if the setting hadn't stuck).
 - **Back closes the shade** even when it lost focus (e.g. after Android's own pull-down

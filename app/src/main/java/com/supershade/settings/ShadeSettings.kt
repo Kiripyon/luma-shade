@@ -348,10 +348,10 @@ class ShadeSettings(private val context: Context) {
         prefs[BACKDROP_OPACITY_KEY] ?: when (prefs[BACKDROP_THEME_KEY]) {
             "opaque" -> 1.00f
             "blurry" -> 0.90f
-            "frosted" -> 0.52f
+            "frosted" -> 0.78f
             "liquid" -> 0.68f
             "transparent" -> 0.50f
-            else -> 0.52f
+            else -> 0.78f
         }
     }
 
@@ -637,18 +637,10 @@ class ShadeSettings(private val context: Context) {
     }
 
     suspend fun setBackdropOpacity(opacity: Float) {
+        // The slider only changes transparency. It used to also rewrite the chosen style from the
+        // value, so nudging it silently switched e.g. Frosted to Liquid or Transparent.
         val clamped = opacity.coerceIn(0.20f, 1.00f)
-        val matchingTheme = when {
-            clamped >= 0.98f -> BackdropTheme.OPAQUE
-            clamped >= 0.86f -> BackdropTheme.BLURRY
-            clamped >= 0.74f -> BackdropTheme.FROSTED_GLASS
-            clamped >= 0.58f -> BackdropTheme.LIQUID_GLASS
-            else -> BackdropTheme.TRANSPARENT
-        }
-        context.dataStore.edit { prefs ->
-            prefs[BACKDROP_OPACITY_KEY] = clamped
-            prefs[BACKDROP_THEME_KEY] = matchingTheme.id
-        }
+        context.dataStore.edit { prefs -> prefs[BACKDROP_OPACITY_KEY] = clamped }
     }
 
     val hiddenChannels: Flow<Set<String>> = context.dataStore.data.map { prefs ->

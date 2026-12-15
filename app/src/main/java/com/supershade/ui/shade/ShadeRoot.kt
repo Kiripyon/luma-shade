@@ -213,6 +213,8 @@ fun ShadeRoot(
     // per-frame progress is read in draw/layer lambdas below.
     val isSettled = motion.phase == ShadePhase.OPEN
     val isWideScreen = LocalConfiguration.current.screenWidthDp >= 720
+    // Unfolded foldables and tablets: notifications and Quick Settings side by side.
+    val twoPane = LocalConfiguration.current.screenWidthDp >= 600
 
     val pagerState = rememberPagerState(
         initialPage = if (state.activePanel == ShadePanel.QUICK_SETTINGS) 1 else 0,
@@ -488,7 +490,7 @@ fun ShadeRoot(
                     Box(
                         modifier = Modifier
                             .fillMaxHeight()
-                            .then(if (isWideScreen) Modifier.widthIn(max = 720.dp) else Modifier)
+                            .then(if (isWideScreen) Modifier.widthIn(max = if (twoPane) 1280.dp else 720.dp) else Modifier)
                             .fillMaxWidth()
                             .onSizeChanged { motion.travelPx = it.height.toFloat() }
                             .graphicsLayer {
@@ -648,7 +650,7 @@ fun ShadeRoot(
                         // Active View Content
                         // TOGETHER mode: single unified vertical feed (One UI 8/9 style)
                         // Separate modes: fluid horizontal panel slide
-                        if (isTogether) {
+                        if (isTogether && !twoPane) {
                             // ── TOGETHER MODE: QS tiles on top, notifications below, one scrollable feed ──
                             Column(
                                 modifier = Modifier
@@ -919,25 +921,7 @@ fun ShadeRoot(
                         } else {
 
                         // Separate/Combined panels: fluid continuous horizontal page tracking (One UI 9 style)
-                        HorizontalPager(
-                            state = pagerState,
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth(),
-                            userScrollEnabled = !isEditingTiles,
-                            beyondViewportPageCount = 1,
-                        ) { page ->
-                            val pageOffset = (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
-                            val clampedOffset = pageOffset.coerceIn(-1f, 1f)
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .graphicsLayer {
-                                        alpha = 1f - kotlin.math.abs(clampedOffset) * 0.20f
-                                        scaleX = 1f - kotlin.math.abs(clampedOffset) * 0.025f
-                                        scaleY = 1f - kotlin.math.abs(clampedOffset) * 0.025f
-                                    }
-                            ) {
+                        val separatePage: @Composable (Int) -> Unit = { page ->
                                 if (page == 0) {
                                     Column(modifier = Modifier.fillMaxSize()) {
                                         // Media playback card (if active)
@@ -1152,11 +1136,43 @@ fun ShadeRoot(
                                 }
                             }
                         }
+                        if (twoPane) {
+                            // Wide screen: both pages at once, notifications left, Quick Settings right.
+                            Row(
+                                modifier = Modifier.weight(1f).fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                Box(Modifier.weight(1f).fillMaxHeight()) { separatePage(0) }
+                                Box(Modifier.weight(1f).fillMaxHeight()) { separatePage(1) }
+                            }
+                        } else {
+                        HorizontalPager(
+                            state = pagerState,
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth(),
+                            userScrollEnabled = !isEditingTiles,
+                            beyondViewportPageCount = 1,
+                        ) { page ->
+                            val pageOffset = (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
+                            val clampedOffset = pageOffset.coerceIn(-1f, 1f)
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .graphicsLayer {
+                                        alpha = 1f - kotlin.math.abs(clampedOffset) * 0.20f
+                                        scaleX = 1f - kotlin.math.abs(clampedOffset) * 0.025f
+                                        scaleY = 1f - kotlin.math.abs(clampedOffset) * 0.025f
+                                    }
+                            ) {
+                                separatePage(page)
+                            }
                     }
+                        }
                 } // end else isTogether
 
                         // Bottom Panel Switcher Pill (accessibility and quick-switching dock)
-                        if (state.showPanelSwitcherPill) {
+                        if (state.showPanelSwitcherPill && !twoPane) {
                             if (!isCombined) {
                                 // Separate (Split) mode: Horizontal segmented pill dock
                                 Row(

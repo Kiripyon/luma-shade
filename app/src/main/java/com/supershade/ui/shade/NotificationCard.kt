@@ -65,6 +65,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import com.supershade.ui.theme.getCardBorder
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -1062,6 +1064,43 @@ fun NotificationCard(
                             .clip(bigPicShape)
                             .then(if (bigPicBorder != null) Modifier.border(bigPicBorder, bigPicShape) else Modifier),
                     )
+                }
+
+                // One-tap replies (the app's suggestions + Android's), sent straight away.
+                val quickReplyAction = notification.actions.firstOrNull { it.replyInput != null }
+                if (expanded && quickReplyAction != null && notification.smartReplies.isNotEmpty() && replyingAction == null) {
+                    Spacer(Modifier.height(10.dp))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    ) {
+                        notification.smartReplies.forEach { suggestion ->
+                            Surface(
+                                onClick = {
+                                    val ri = quickReplyAction.replyInput ?: return@Surface
+                                    haptics.tileToggleOn()
+                                    val intent = android.content.Intent().addFlags(android.content.Intent.FLAG_RECEIVER_FOREGROUND)
+                                    android.app.RemoteInput.addResultsToIntent(
+                                        arrayOf(ri), intent,
+                                        android.os.Bundle().apply { putCharSequence(ri.resultKey, suggestion) },
+                                    )
+                                    com.supershade.util.PendingIntents.send(quickReplyAction.pendingIntent, context, intent, what = "smart_reply")
+                                    onReply?.invoke(notification, suggestion)
+                                },
+                                shape = RoundedCornerShape(50),
+                                color = if (shadeTheme is ShadeTheme.Glass) Glass.bubbleOff else MaterialTheme.colorScheme.secondaryContainer,
+                                border = if (shadeTheme is ShadeTheme.Glass) BorderStroke(1.dp, Glass.rim) else null,
+                            ) {
+                                Text(
+                                    suggestion,
+                                    maxLines = 1,
+                                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
+                                    color = if (shadeTheme is ShadeTheme.Glass) Color.White else MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                                )
+                            }
+                        }
+                    }
                 }
 
                 if (expanded && notification.actions.isNotEmpty()) {

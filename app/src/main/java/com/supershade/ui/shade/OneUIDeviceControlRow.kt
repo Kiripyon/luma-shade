@@ -211,7 +211,7 @@ fun OneUIDeviceControlRow(
                 onClick = {
                     if (!isEditing) {
                         haptics.lightTap()
-                        launchMediaOutput(context)
+                        com.supershade.util.MediaOutput.open(context, "")
                         onDismissShade()
                     }
                 },

@@ -95,16 +95,26 @@ data class NotificationGroup(
  * tags them as a group (many don't). Ongoing items (calls, timers, navigation, Live Updates) stay
  * on their own so they're never hidden inside a stack. The group sits where its newest item is.
  */
-fun List<ShadeNotification>.toGroups(): List<NotificationGroup> {
+/** "Group notifications by app" setting (Settings → Notifications). Snapshot state, so the feed regroups live. */
+object NotificationGrouping {
+    var byApp by androidx.compose.runtime.mutableStateOf(true)
+}
+
+fun List<ShadeNotification>.toGroups(byApp: Boolean = NotificationGrouping.byApp): List<NotificationGroup> {
     val map = linkedMapOf<String, MutableList<ShadeNotification>>()
     forEach { n ->
-        val key = if (n.isOngoing) "${n.packageName}::ongoing::${n.key}" else n.packageName
+        val key = when {
+            n.isOngoing -> "${n.packageName}::ongoing::${n.key}"
+            byApp -> n.packageName
+            // Off: only what the app itself groups stacks together (the old behaviour).
+            else -> "${n.packageName}::grp::${n.groupKey ?: n.key}"
+        }
         map.getOrPut(key) { mutableListOf() }.add(n)
     }
     return map.entries.map { (key, items) ->
         NotificationGroup(
             packageName = items.first().packageName,
-            groupKey = if (key.contains("::ongoing::")) key.substringAfter("::") else null,
+            groupKey = if (key.contains("::")) key.substringAfter("::") else null,
             notifications = items,
         )
     }

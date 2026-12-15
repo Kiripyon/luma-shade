@@ -218,6 +218,31 @@ class NotificationRepository(
      */
     private val hiddenUnclearable = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
 
+    /** Adds Android's suggested replies (if any) to the app's own, for notifications that can be replied to. */
+    private fun ShadeNotification.withSystemSmartReplies(): ShadeNotification {
+        if (actions.none { it.replyInput != null }) return this
+        val nls = com.supershade.service.NotificationCollector.instance ?: return this
+        val suggested = runCatching {
+            val ranking = android.service.notification.NotificationListenerService.Ranking()
+            if (nls.currentRanking?.getRanking(key, ranking) == true) ranking.smartReplies.map { it.toString() } else emptyList()
+        }.getOrDefault(emptyList())
+        val merged = (smartReplies + suggested).map { it.trim() }.filter { it.isNotEmpty() }.distinct().take(3)
+        return if (merged == smartReplies) this else copy(smartReplies = merged)
+    }
+
+    /** Android's suggestions often arrive a moment after the notification, in a ranking update. */
+    fun onRankingUpdate() {
+        _notifications.update { current ->
+            var changed = false
+            val updated = current.map { n ->
+                val m = n.withSystemSmartReplies()
+                if (m !== n) changed = true
+                m
+            }
+            if (changed) updated else current
+        }
+    }
+
     fun onNotificationPosted(sbn: StatusBarNotification) {
         activeSbns[sbn.key] = sbn
         if (sbn.key in hiddenUnclearable) return
@@ -233,7 +258,7 @@ class NotificationRepository(
         }
 
         val category = categoryEngine.categorize(sbn, currentClassificationMode, currentAppOverrides, adaptiveLoop)
-        val shade = sbn.toShadeNotification(category)
+        val shade = sbn.toShadeNotification(category).withSystemSmartReplies()
 
         // Notifications with only a custom layout (the Clock app's ringing timer/alarm, many
         // call screens) have no title or text. Keep them when they matter — urgent or with

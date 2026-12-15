@@ -123,6 +123,7 @@ class MainActivity : ComponentActivity() {
             val showTapsWhileRecording by settings.showTapsWhileRecording.collectAsState(initial = false)
             // null = never decided (new install, or an install from before the setup guide).
             val setupDoneStored by settings.setupDone.collectAsState(initial = true)
+            val groupByApp by settings.groupByApp.collectAsState(initial = true)
             val adaptiveScores by adaptiveLoop.scores.collectAsState()
             val autoSilencedApps = remember(adaptiveScores) { adaptiveLoop.autoSilencedApps() }
             val ambientMediaWidgetEnabled by settings.ambientMediaWidgetEnabled.collectAsState(initial = false)
@@ -413,6 +414,8 @@ class MainActivity : ComponentActivity() {
                         // Installs from before the guide that already have the essentials skip it.
                         setupDone = setupDoneStored ?: (notifAccessGranted && overlayGranted),
                         onSetupDone = { done -> scope.launch { settings.setSetupDone(done) } },
+                        groupByApp = groupByApp,
+                        onGroupByAppChange = { on -> scope.launch { settings.setGroupByApp(on) } },
                         onShowTapsWhileRecordingChange = { show -> scope.launch { settings.setShowTapsWhileRecording(show) } },
                         showWideCards = showWideCards,
                         onShowWideCardsChange = { show ->

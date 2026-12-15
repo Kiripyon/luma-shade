@@ -256,19 +256,7 @@ fun AudioOutputChip(
     Surface(
         onClick = {
             haptics.sheetDetent()
-            try {
-                val intent = Intent("com.android.settings.panel.action.MEDIA_OUTPUT").apply {
-                    putExtra("com.android.settings.panel.extra.PACKAGE_NAME", packageName)
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                context.startActivity(intent)
-            } catch (_: Exception) {
-                try {
-                    context.startActivity(Intent(Settings.ACTION_SOUND_SETTINGS).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    })
-                } catch (_: Exception) {}
-            }
+            com.supershade.util.MediaOutput.open(context, packageName)
         },
         shape = chipShape,
         color = chipBg,

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -25,6 +26,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DoNotDisturbOn
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Speaker
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
@@ -369,6 +371,19 @@ private fun GlassMedia(
                 Box(Modifier.size(44.dp).clip(RoundedCornerShape(10.dp)).background(Glass.bubbleOff),
                     contentAlignment = Alignment.Center) {
                     Icon(Icons.Default.MusicNote, null, tint = Color.White, modifier = Modifier.size(22.dp))
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            // Where the sound plays (speaker, Bluetooth, cast): Android's own switcher.
+            if (media != null) {
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                Box(
+                    Modifier.size(34.dp).clip(CircleShape).background(Glass.bubbleOff)
+                        .border(1.dp, Glass.rim, CircleShape)
+                        .clickable { haptics?.lightTap(); com.supershade.util.MediaOutput.open(ctx, media.packageName) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Default.Speaker, "Media output", tint = Color.White, modifier = Modifier.size(18.dp))
                 }
             }
         }

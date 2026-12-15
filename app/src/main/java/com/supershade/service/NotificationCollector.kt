@@ -27,6 +27,11 @@ class NotificationCollector : NotificationListenerService() {
         repository.onNotificationPosted(sbn)
     }
 
+    override fun onNotificationRankingUpdate(rankingMap: RankingMap?) {
+        super.onNotificationRankingUpdate(rankingMap)
+        repository.onRankingUpdate()
+    }
+
     /**
      * The 3-argument form carries why the notification went away (user dismiss, app cancel,
      * snooze, and so on). The Vault needs that to tell "the app withdrew this" apart from

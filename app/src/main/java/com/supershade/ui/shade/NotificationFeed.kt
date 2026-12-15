@@ -725,7 +725,7 @@ fun NotificationFeed(
                 }
             }
         }
-        val groups = remember(filteredNotifications) { filteredNotifications.toGroups() }
+        val groups = remember(filteredNotifications, NotificationGrouping.byApp) { filteredNotifications.toGroups() }
         val sections = remember(groups, pinnedKeys, shadeTheme) {
             groups.toSections(pinnedKeys, shadeTheme)
         }
@@ -925,7 +925,7 @@ fun TogetherNotificationFeed(
                 }
             }
         }
-        val groups = remember(filteredNotifications) { filteredNotifications.toGroups() }
+        val groups = remember(filteredNotifications, NotificationGrouping.byApp) { filteredNotifications.toGroups() }
         val sections = remember(groups, pinnedKeys, shadeTheme) {
             groups.toSections(pinnedKeys, shadeTheme)
         }

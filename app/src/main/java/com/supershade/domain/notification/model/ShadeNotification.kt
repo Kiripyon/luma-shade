@@ -38,6 +38,12 @@ data class ShadeNotification(
     val bigText: String = "",
     /** A media player's notification (MediaStyle / media session) — shown as the player card. */
     val isMediaStyle: Boolean = false,
+    /**
+     * One-tap replies: the app's own suggestions (RemoteInput choices) plus Android's suggested
+     * replies for the notification (NotificationListenerService.Ranking). Empty when the
+     * notification has no reply action.
+     */
+    val smartReplies: List<String> = emptyList(),
 )
 
 data class NotificationAction(
@@ -127,6 +133,10 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
             ) else null
         } ?: emptyList(),
         isClearable = isClearable,
+        smartReplies = notification.actions
+            ?.firstOrNull { a -> a.remoteInputs?.any { it.allowFreeFormInput || !it.choices.isNullOrEmpty() } == true }
+            ?.remoteInputs?.firstOrNull()?.choices?.map { it.toString() }?.filter { it.isNotBlank() }
+            ?: emptyList(),
         contentIntent = notification.contentIntent,
         isConversation = isMessaging,
         conversationTitle = conversationTitle?.trim(),

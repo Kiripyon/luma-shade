@@ -254,6 +254,7 @@ class ShadeSettings(private val context: Context) {
         private val SHOW_OTP_CODES_KEY = booleanPreferencesKey("show_otp_codes")
         private val SHOW_TAPS_WHILE_RECORDING_KEY = booleanPreferencesKey("show_taps_while_recording")
         private val SETUP_DONE_KEY = booleanPreferencesKey("setup_done")
+        private val GROUP_BY_APP_KEY = booleanPreferencesKey("group_by_app")
         private val DEVICE_CONTROL_MODE_KEY = stringPreferencesKey("device_control_mode")
         private val MONET_ACCENT_STRENGTH_KEY = floatPreferencesKey("monet_accent_strength")
         private val AMBIENT_MEDIA_WIDGET_KEY = booleanPreferencesKey("ambient_media_widget_enabled")
@@ -703,6 +704,13 @@ class ShadeSettings(private val context: Context) {
      * never see it: MainActivity marks it done for them.
      */
     val setupDone: Flow<Boolean?> = context.dataStore.data.map { prefs -> prefs[SETUP_DONE_KEY] }
+
+    /** Stack several notifications from one app into one card (Samsung-style). */
+    val groupByApp: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[GROUP_BY_APP_KEY] ?: true }
+
+    suspend fun setGroupByApp(on: Boolean) {
+        context.dataStore.edit { prefs -> prefs[GROUP_BY_APP_KEY] = on }
+    }
 
     suspend fun setSetupDone(done: Boolean) {
         context.dataStore.edit { prefs -> prefs[SETUP_DONE_KEY] = done }

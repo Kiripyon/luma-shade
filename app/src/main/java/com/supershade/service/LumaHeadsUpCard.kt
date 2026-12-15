@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -431,6 +432,42 @@ internal fun LumaHeadsUpCard(
                                         fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace, fontSize = 15.sp,
                                     ),
                                 )
+                            }
+                        }
+
+                        // One-tap replies, visible without expanding (the app's + Android's suggestions).
+                        val quickReply = notification.actions.firstOrNull { it.replyInput != null }
+                        if (quickReply != null && notification.smartReplies.isNotEmpty() && replyingAction == null && !settingsMode) {
+                            Row(
+                                Modifier.padding(top = 10.dp).fillMaxWidth()
+                                    .horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                notification.smartReplies.forEach { suggestion ->
+                                    Surface(
+                                        onClick = {
+                                            val ri = quickReply.replyInput ?: return@Surface
+                                            haptics.tileToggleOn()
+                                            val intent = Intent().addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
+                                            RemoteInput.addResultsToIntent(
+                                                arrayOf(ri), intent,
+                                                Bundle().apply { putCharSequence(ri.resultKey, suggestion) },
+                                            )
+                                            com.supershade.util.PendingIntents.send(quickReply.pendingIntent, ctx, intent, what = "heads-up smart reply")
+                                            leave()
+                                        },
+                                        shape = RoundedCornerShape(50),
+                                        color = MaterialTheme.colorScheme.secondaryContainer,
+                                    ) {
+                                        Text(
+                                            suggestion,
+                                            maxLines = 1,
+                                            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium, fontFamily = mono),
+                                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                                        )
+                                    }
+                                }
                             }
                         }
 

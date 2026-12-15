@@ -17,8 +17,9 @@ Releases follow [Semantic Versioning](https://semver.org/).
 - **Media output:** the player's output chip (and a new speaker button on the Glass player) opens
   Android's own "play on" switcher for the app that's playing, via Shizuku; without it, the
   previous Settings fallbacks.
-- **Smart replies:** expanded message notifications show one-tap replies: the app's own suggestions
-  plus Android's suggested replies. Tapping one sends it straight away.
+- **Smart replies:** message pop-ups (without expanding) and expanded notifications in the shade
+  show one-tap replies: the app's own suggestions plus Android's suggested replies. Tapping one
+  sends it straight away.
 - **Group Notifications by App** switch (Settings → Notifications), on by default.
 
 ### Changed

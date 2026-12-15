@@ -1,0 +1,116 @@
+12-15 01:32:02.267  3856  3874 I TestRunner: started: backCloses(com.supershade.benchmark.ShadeLifecycleTest)
+12-15 01:32:02.268  3856  3874 D UiDevice: Executing shell command: appops set com.lumashade.personal SYSTEM_ALERT_WINDOW allow
+12-15 01:32:02.278  3856  3874 D UiDevice: Executing shell command: cmd notification allow_listener com.lumashade.personal/com.supershade.service.NotificationCollector
+12-15 01:32:02.286  3856  3874 D UiDevice: Executing shell command: pm grant com.lumashade.personal android.permission.POST_NOTIFICATIONS
+12-15 01:32:02.286  3856  3874 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-15 01:32:02.305  3856  3874 D UiDevice: Executing shell command: wm dismiss-keyguard
+12-15 01:32:02.318  3856  3874 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.ACTIVATE -p com.lumashade.personal
+12-15 01:32:02.326   561  1786 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.ACTIVATE flg=0x400000 pkg=com.lumashade.personal }
+12-15 01:32:02.329  3898  3898 I LumaDiag: activated
+12-15 01:32:02.329   561   582 I ActivityManager: Broadcast completed: result=0
+12-15 01:32:02.330  3856  3874 D UiDevice: Executing shell command: dumpsys activity services com.lumashade.personal
+12-15 01:32:02.336  3856  3874 D UiDevice: Executing shell command: cmd statusbar collapse
+12-15 01:32:02.798  3856  3874 D UiDevice: Pressing home button.
+12-15 01:32:02.827   915   915 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-15 01:32:02.828   561   583 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10179, packageName = null, attributionTag = null, token = android.os.Binder@da5b4ad, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-15 01:32:02.829   915  2133 D KeyguardService: setOccluded(false)
+12-15 01:32:02.829   915  2133 D KeyguardViewMediator: setOccluded(false)
+12-15 01:32:02.830  1189  1189 W SplitSelectStateCtor: Missing session instanceIds
+12-15 01:32:02.830  1189  1189 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-15 01:32:02.830  1189  1189 D OverviewCommandHelper: clearing pending commands - size: 0
+12-15 01:32:02.831  1189  1189 D StatsLog: LAUNCHER_ONRESUME
+12-15 01:32:02.831   915   915 D KeyguardViewMediator: handleSetOccluded(false)
+12-15 01:32:02.831   915   915 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-15 01:32:02.836   561  1485 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-15 01:32:02.836  1189  1967 D OneSearchSuggestProvider: 	... 8 more
+12-15 01:32:02.837  1189  1967 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-15 01:32:02.848  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:32:02.851  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:32:02.851  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:32:02.851  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:02.851  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:02.851  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:32:02.851  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:32:02.851  1189  1211 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-15 01:32:02.852  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:32:02.852  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:02.852  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:02.852  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:02.852  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:32:02.863  1189  1189 D SearchTargetUtil: query= size=0
+12-15 01:32:03.299  1189  1595 D EGL_emulation: app_time_stats: avg=1199.55ms min=1199.55ms max=1199.55ms count=1
+12-15 01:32:03.882  3856  3874 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal --es preset balanced --ez preload true
+12-15 01:32:03.891   561   972 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.SET_MOTION flg=0x400000 pkg=com.lumashade.personal (has extras) }
+12-15 01:32:03.900  3898  3898 I LumaDiag: motion settings applied
+12-15 01:32:03.900   561   582 I ActivityManager: Broadcast completed: result=0
+12-15 01:32:04.308  1189  1595 D EGL_emulation: app_time_stats: avg=54.09ms min=6.17ms max=717.03ms count=17
+12-15 01:32:04.504  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:04.584  3856  3874 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.action.OPEN_SHADE -n com.lumashade.personal/com.supershade.service.ShadeOpenReceiver
+12-15 01:32:04.608   561   972 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.action.OPEN_SHADE flg=0x400000 cmp=com.lumashade.personal/com.supershade.service.ShadeOpenReceiver }
+12-15 01:32:04.613  3898  3898 I ShadeOpenReceiver: onReceive: action=com.lumashade.personal.action.OPEN_SHADE
+12-15 01:32:04.621   561   582 I ActivityManager: Broadcast completed: result=0
+12-15 01:32:04.629  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:04.804   431   431 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-15 01:32:04.804   431   431 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-15 01:32:04.804   431   431 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-15 01:32:04.804   431   431 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-15 01:32:04.804   431   431 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-15 01:32:04.888  3856  3862 I shade.benchmark: Background concurrent mark compact GC freed 1124KB AllocSpace bytes, 37(1676KB) LOS objects, 49% free, 2278KB/4556KB, paused 40us,8.199ms total 191.887ms
+12-15 01:32:04.992   561   684 I ImeTracker: com.lumashade.personal:94b169d9: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-15 01:32:04.992   561   684 I ImeTracker: com.lumashade.personal:94b169d9: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 01:32:04.999  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-15 01:32:05.002  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-15 01:32:05.002  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-15 01:32:05.006  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-15 01:32:05.006  1340  1340 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-15 01:32:05.017   400   466 I RanchuHwc: logCompositionFallbackIfChanged: layer 88 CompositionType fallback from 2 to 1
+12-15 01:32:05.017   400   466 I RanchuHwc: logCompositionFallbackIfChanged: layer 89 CompositionType fallback from 2 to 1
+12-15 01:32:05.078  1435  1834 W AiAiEcho: LyftNotificationParser Ridesharing ETA not enabled
+12-15 01:32:05.078  1435  1834 I AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-15 01:32:05.130  3898  3916 I ashade.personal: Background concurrent mark compact GC freed 5081KB AllocSpace bytes, 3(120KB) LOS objects, 49% free, 5808KB/11MB, paused 719us,3.951ms total 174.954ms
+12-15 01:32:05.278   915  1248 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-15 01:32:05.400   915  1248 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-15 01:32:05.514   561   574 I system_server: Background concurrent mark compact GC freed 22MB AllocSpace bytes, 35(732KB) LOS objects, 48% free, 25MB/49MB, paused 582us,1.300ms total 448.802ms
+12-15 01:32:05.516   561   576 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~uUp3n_cK_j1Ahl0bG1i9RQ==/com.lumashade.personal-mo49eR_rp8qgvVX15lAFNQ==/base.apk' with 1 weak references
+12-15 01:32:05.803   361   361 I netd    : tetherGetStats() -> {[]} <0.32ms>
+12-15 01:32:06.054  3856  3874 D UiDevice: Pressing back button.
+12-15 01:32:06.086  1340  1340 I StylusModule: StylusModule.onUpdateToolType():770 Update tool type = 0
+12-15 01:32:06.104  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:06.120  3898  3956 D EGL_emulation: app_time_stats: avg=74.95ms min=15.04ms max=508.26ms count=16
+12-15 01:32:06.231  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:06.246  1189  1595 D EGL_emulation: app_time_stats: avg=62.23ms min=4.51ms max=1276.84ms count=29
+12-15 01:32:06.495   431   431 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-15 01:32:06.495   431   431 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-15 01:32:06.495   431   431 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-15 01:32:06.495   431   431 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-15 01:32:06.495   431   431 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-15 01:32:06.511  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:06.575   561   684 I ImeTracker: com.google.android.apps.nexuslauncher:8c6acdc4: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-15 01:32:06.576   561   684 I ImeTracker: com.google.android.apps.nexuslauncher:8c6acdc4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 01:32:06.579  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:06.587  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-15 01:32:06.588  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-15 01:32:06.588  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-15 01:32:06.588  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-15 01:32:06.602  1340  1340 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-15 01:32:06.642  3856  3874 D UiDevice: Executing shell command: dumpsys window
+12-15 01:32:06.697  3856  3874 I TestRunner: finished: backCloses(com.supershade.benchmark.ShadeLifecycleTest)

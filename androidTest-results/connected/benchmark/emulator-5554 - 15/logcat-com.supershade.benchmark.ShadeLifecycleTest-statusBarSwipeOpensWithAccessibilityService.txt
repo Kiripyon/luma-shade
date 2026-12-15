@@ -1,0 +1,809 @@
+12-15 01:31:47.107  3856  3874 I TestRunner: started: statusBarSwipeOpensWithAccessibilityService(com.supershade.benchmark.ShadeLifecycleTest)
+12-15 01:31:47.108  3856  3874 D UiDevice: Executing shell command: appops set com.lumashade.personal SYSTEM_ALERT_WINDOW allow
+12-15 01:31:47.118  3856  3874 D UiDevice: Executing shell command: cmd notification allow_listener com.lumashade.personal/com.supershade.service.NotificationCollector
+12-15 01:31:47.124  3856  3874 D UiDevice: Executing shell command: pm grant com.lumashade.personal android.permission.POST_NOTIFICATIONS
+12-15 01:31:47.124  3856  3874 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-15 01:31:47.134  3856  3874 D UiDevice: Executing shell command: wm dismiss-keyguard
+12-15 01:31:47.142  3856  3874 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.ACTIVATE -p com.lumashade.personal
+12-15 01:31:47.150   561  1902 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.ACTIVATE flg=0x400000 pkg=com.lumashade.personal }
+12-15 01:31:47.153  3898  3898 I LumaDiag: activated
+12-15 01:31:47.153   561   582 I ActivityManager: Broadcast completed: result=0
+12-15 01:31:47.154  3856  3874 D UiDevice: Executing shell command: dumpsys activity services com.lumashade.personal
+12-15 01:31:47.160  3856  3874 D UiDevice: Executing shell command: cmd statusbar collapse
+12-15 01:31:47.249  1189  1595 D EGL_emulation: app_time_stats: avg=130.60ms min=10.77ms max=463.63ms count=9
+12-15 01:31:48.412  1392  1392 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.auth.cryptauth.cryptauthservice.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-15 01:31:48.606  3856  3874 D UiDevice: Pressing home button.
+12-15 01:31:48.627   561   583 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10179, packageName = null, attributionTag = null, token = android.os.Binder@da5b4ad, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-15 01:31:48.627   915   915 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-15 01:31:48.628   915  2133 D KeyguardService: setOccluded(false)
+12-15 01:31:48.628   915  2133 D KeyguardViewMediator: setOccluded(false)
+12-15 01:31:48.628   915   915 D KeyguardViewMediator: handleSetOccluded(false)
+12-15 01:31:48.629   915   915 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-15 01:31:48.629  1189  1189 W SplitSelectStateCtor: Missing session instanceIds
+12-15 01:31:48.629  1189  1189 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-15 01:31:48.629  1189  1189 D OverviewCommandHelper: clearing pending commands - size: 0
+12-15 01:31:48.629  1189  1189 D StatsLog: LAUNCHER_ONRESUME
+12-15 01:31:48.635   561  1485 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: 	... 8 more
+12-15 01:31:48.638  1189  1967 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-15 01:31:48.640  1189  1595 D EGL_emulation: app_time_stats: avg=28.00ms min=4.14ms max=589.80ms count=42
+12-15 01:31:48.642  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:48.642  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:48.642  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:48.642  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:48.642  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:48.643  1189  1211 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-15 01:31:48.643  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:48.651  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:31:48.651  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:31:48.651  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:48.651  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:48.652  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:48.652  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:31:48.663  1189  1189 D SearchTargetUtil: query= size=0
+12-15 01:31:48.881   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:48.881   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:48.881   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 0ms
+12-15 01:31:48.920   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:48.921   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:48.921   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10193} in 0ms
+12-15 01:31:48.940   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:48.941   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:48.941   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10166} in 2ms
+12-15 01:31:48.952   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:48.953   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:48.953   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10201} in 1ms
+12-15 01:31:48.962   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:48.962   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:48.962   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10206} in 0ms
+12-15 01:31:48.974   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:48.975   561   835 D InetDiagMessage: Destroyed 1 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:48.975   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10130} in 2ms
+12-15 01:31:49.003   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:49.004   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:49.004   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10126} in 1ms
+12-15 01:31:49.013   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:49.013   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:49.013   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10138} in 1ms
+12-15 01:31:49.023   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:49.024   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:49.024   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10095} in 1ms
+12-15 01:31:49.681  3856  3874 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal --es preset balanced --ez preload true
+12-15 01:31:49.690   561  1077 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.SET_MOTION flg=0x400000 pkg=com.lumashade.personal (has extras) }
+12-15 01:31:49.696  3898  3898 I LumaDiag: motion settings applied
+12-15 01:31:49.697   561   582 I ActivityManager: Broadcast completed: result=0
+12-15 01:31:49.816  1189  1595 D EGL_emulation: app_time_stats: avg=587.94ms min=459.09ms max=716.79ms count=2
+12-15 01:31:50.300  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:50.371   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.371   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.371   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.371   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.372   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.372   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.372   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.372   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.372   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.373   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.374  1435  2391 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 01:31:50.375  1556  1681 I A       : NGA enabled in interactor.
+12-15 01:31:50.375  1556  1681 I A       : (REDACTED) Nga state changed to %s
+12-15 01:31:50.375  1556  1681 I A       : (REDACTED) isTngActive=%s
+12-15 01:31:50.379   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.379   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.385   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.385   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.385   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.389  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.389  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.389  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.389  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.389  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.389  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.389  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.389  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.389  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.389  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.389  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.389  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.390  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:31:50.390  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:31:50.394  1480  1807 I A       : (REDACTED) on opa visibility changed %s
+12-15 01:31:50.394  1480  1807 I A       : (REDACTED) on opa visibility changed %s
+12-15 01:31:50.394  1480  2227 I A       : Initializing all components
+12-15 01:31:50.394  1480  1807 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-15 01:31:50.394  1480  1807 I A       : (REDACTED) onIsEnabledChanged, isEnabled: %s
+12-15 01:31:50.394  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.394  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.394  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 I A       : (REDACTED) Setting session to type: %s
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.395  1480  1807 I A       : (REDACTED) setNavBarVisible: %s
+12-15 01:31:50.397  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.400  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.400  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.400  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.400  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.400  1480  1807 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-15 01:31:50.401  1480  1807 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-15 01:31:50.404   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.404   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.404   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.404   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.404   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.404   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.404   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.404   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.404   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.405   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.405   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.405   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.405   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.405   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.405   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.410   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:31:50.419  3856  3874 D UiDevice: Executing shell command: appops set com.lumashade.personal ACCESS_RESTRICTED_SETTINGS allow
+12-15 01:31:50.420  3856  3874 D UiDevice: Setting accessibility service flags: 65618
+12-15 01:31:50.423  3856  5382 V UiAutomation: Init UiAutomation@33a2b53[id=2, displayId=0, flags=1]
+12-15 01:31:50.425  1480  1806 I ALT.ARCProvider: (REDACTED) #audio# activating audio request client(%s)
+12-15 01:31:50.426   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.426   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.426   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.426   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.426   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.426   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.426   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.426   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.426   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.426   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.464  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:31:50.465  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.465  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.465  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.465  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:31:50.467  3856  3874 D UiDevice: Executing shell command: settings put secure accessibility_enabled 0
+12-15 01:31:50.473  1480  1806 I ALT.ClientsRegy: (REDACTED) #audio# activating audio client(token(%d), %s)
+12-15 01:31:50.482  1480  1806 I ALT.ClientsRegy: (REDACTED) #audio# enforcing concurrency state on a new client(%s, token(%d))
+12-15 01:31:50.483  1435  2393 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 01:31:50.483  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.484  1480  1806 I ALT.AudioRoutesRegy: (REDACTED) #audio# initializing the default route(%d) for %s
+12-15 01:31:50.487  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.487  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.487  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.487  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.487  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.487  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.487  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.487  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.487  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.488  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.488  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.488  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:31:50.489  1480  1806 I ALT.ARClient: (REDACTED) #audio# routing audio request client(token(%d)) to(%s)
+12-15 01:31:50.489  1480  1806 I ALT.HotwordRoutesRegy: (REDACTED) #audio# initializing the default route(%s) for hotword
+12-15 01:31:50.489  1480  1806 I ALT.AudioRoutesRegy: (REDACTED) #audio# updating to audio route(token(%d), %s) for %s
+12-15 01:31:50.490  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:31:50.493  1435  2393 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 01:31:50.493  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.493  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.493  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.493  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.493  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.493  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.493  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.493  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.493  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.493  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.493  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.493  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.494  1480  1806 I ALT.AudioRoutesRegy: (REDACTED) #audio# audio route(token(%d), %s) OK to update
+12-15 01:31:50.494  1480  1806 I ALT.AudioRoutesRegy: (REDACTED) #audio# enforcing concurrency state on a new audio route of %s
+12-15 01:31:50.494  1480  1806 I ALT.AudioRoutesRegy: (REDACTED) #audio# disconnecting(%s) audio %s for %s
+12-15 01:31:50.495  1480  1807 I A       : Initialize
+12-15 01:31:50.496  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:31:50.496  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:31:50.510  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:31:50.510  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.510  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.510  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.510  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:31:50.510  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:31:50.510  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.510  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.510  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.510  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:31:50.513  1480  1806 I ALT.AudioRoutesRegy: (REDACTED) #audio# starting connection to audio route(token(%d), %s) for %s
+12-15 01:31:50.522  1480  1806 I A       : (REDACTED) State changed: %s => %s by %s and %s with %s
+12-15 01:31:50.522  1480  1806 I A       : (REDACTED) Recognizer choice: (recognizer_type: %s, recognizer_mode: %s, choice_reason: %s)
+12-15 01:31:50.523  1480  1806 I A       : (REDACTED) onActiveStateChangeEvent: %s => %s
+12-15 01:31:50.548  3856  3874 D UiDevice: Executing shell command: settings put secure enabled_accessibility_services com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService
+12-15 01:31:50.549  1480  1807 I NgaEntryPointEventSendr: setupConnection
+12-15 01:31:50.550  1480  1806 W A       : (REDACTED) Missing generator mapping for generator %s
+12-15 01:31:50.550  1480  1806 W A       : (REDACTED) Missing generator mapping for generator %s
+12-15 01:31:50.550  1480  1806 W A       : (REDACTED) Missing generator mapping for generator %s
+12-15 01:31:50.552  1480  1806 I A       : (REDACTED) #onActiveStateChangeEvent, newState: %s, previousState: %s.
+12-15 01:31:50.552  1556  1683 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-15 01:31:50.553  1556  1683 I A       : (REDACTED) Nga state changed to %s
+12-15 01:31:50.553  1556  1683 I A       : (REDACTED) isTngActive=%s
+12-15 01:31:50.558  1435  2393 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 01:31:50.559   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:31:50.565  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.565  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.565  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.565  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.565  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.566  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.566  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.566  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.566  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.566  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.566  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.566  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.566  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:31:50.566  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:31:50.566   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:31:50.566   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:31:50.590  1480  1807 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-15 01:31:50.590  1480  1807 I NgaEntryPointEventSendr: onServiceConnected
+12-15 01:31:50.591  1556  2440 I A       : Calling beginBinderSession().
+12-15 01:31:50.592  1556  2440 I A       : beginBinderSession(): calling binder
+12-15 01:31:50.592  1480  1807 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+12-15 01:31:50.593  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:31:50.593  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.593  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.593  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.593  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:31:50.595  1480  1806 I A       : (REDACTED) stopListening(%s, %s)
+12-15 01:31:50.616  1480  1807 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-15 01:31:50.618  3856  3874 D UiDevice: Executing shell command: settings put secure accessibility_enabled 1
+12-15 01:31:50.621  1435  2393 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_accessibility_services
+12-15 01:31:50.622  1480  1806 I ALT.RefManager: (REDACTED) #audio# referencing(%s) to(%s), (%s)
+12-15 01:31:50.624  1480  1806 I INV.SystemUI: showGestureNav
+12-15 01:31:50.625  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.625  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.625  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.625  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.626  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.626  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.626  1480  1806 I INV.SystemUI: (REDACTED) setUiHints(hints = %s)
+12-15 01:31:50.626  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.627  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.627  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.627  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.627  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.627  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.628  1480  1807 I ALT.AudioEventsHolder: (REDACTED) #audio# route(%s) for audio request client(token(%d)) updated with status(%s)
+12-15 01:31:50.636  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:31:50.636   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:31:50.637  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:31:50.638  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:31:50.638  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.638  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.638  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.638  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:31:50.639   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.639   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.639   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.640   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.640   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.640  1480  1806 I A       : (REDACTED) #audio# audio routing(%s) took %d(ms)
+12-15 01:31:50.642  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:50.648   361   361 I netd    : tetherGetStats() -> {[]} <0.31ms>
+12-15 01:31:50.648  1435  2393 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 01:31:50.649  1435  2393 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 01:31:50.652  1480  1806 I A       : Successfully initialized all components
+12-15 01:31:50.653  1435  2393 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-15 01:31:50.654   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.654   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.654   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.654   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.655   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.656  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.656  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.656  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.656  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.656  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.657  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.658  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.659  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.659  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.659  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.660  1480  1806 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+12-15 01:31:50.660  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.660  1480  1806 I A       : Unsubscribed to apa or classic variant change.
+12-15 01:31:50.660   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.660   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.660   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.660   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.660   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:31:50.664  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.665  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.667  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.667  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.667  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.667  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.667  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.669  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.670  3898  3898 I SuperShadeA11y: onServiceConnected: initializing settings observer
+12-15 01:31:50.670  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.670  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.670  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.673  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.673  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.673  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.673  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.673  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.673  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.678  1480  1806 I INV.SystemUI: setUiHints: finished successfully
+12-15 01:31:50.679  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.679  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.681  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:31:50.681  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:31:50.681  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:31:50.681  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.681  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:31:50.682  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:31:50.684  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:31:50.684   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:31:50.687  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:31:50.687  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:31:50.687  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.687  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.687  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.687  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:31:50.689  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:31:50.690   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:31:50.691  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:31:50.691  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:31:50.691   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:31:50.692  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:31:50.693  3898  3898 I SuperShadeA11y: TYPE_ACCESSIBILITY_OVERLAY touch window added successfully at height 88 px
+12-15 01:31:50.697  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:31:50.697  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.697  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.697  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.697  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:31:50.697  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:31:50.697  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.697  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.697  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:31:50.697  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:31:50.702  1480  1806 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+12-15 01:31:50.703  1556  2796 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+12-15 01:31:50.704  1556  2193 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+12-15 01:31:50.708  1556  2193 W SearchServiceCore: Abort, client detached.
+12-15 01:31:50.721  1480  3706 V ClearcutMetricXmitter: Transmission is done.
+12-15 01:31:50.790  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:50.800   561   574 I system_server: Background concurrent mark compact GC freed 24MB AllocSpace bytes, 50(1056KB) LOS objects, 47% free, 26MB/50MB, paused 451us,1.092ms total 129.878ms
+12-15 01:31:50.809  3856  3874 D UiDevice: Executing shell command: dumpsys accessibility
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y: ACCESSIBILITY MANAGER (dumpsys accessibility)
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y:
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y: currentUserId=0
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y: hasMagnificationConnection=false
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y: Magnifier on display#0
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y:     MagnificationConfig[mode: 1, activated: false, scale: 1.0, centerX: 0.0, centerY: 0.0]
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y:     Magnification region=SkRegion((0,0,768,1280))
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y:     IdOfLastServiceToMagnify=-1
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y:     SupportWindowMagnification=true
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y:     WindowMagnificationConnectionState=DISCONNECTED
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y: User state[
+12-15 01:31:50.821  3856  3874 I LumaDiag: a11y:      attributes:{id=0, touchExplorationEnabled=false, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, requestTwoFingerPassthrough=false, sendMotionEventsEnabledfalse, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeout=0, interactiveUiTimeout=0, installedServiceCount=4, magnificationModes={0=1}, magnificationCapabilities=3, audioDescriptionByDefaultEnabled=false, magnificationFollowTypingEnabled=true, alwaysOnMagnificationEnabled=true}
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      shortcut key:{}
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      button:{}
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      button target:{null}
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      qs shortcut targets:{}
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      a11y tiles in QS panel:{}
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      Bound services:{Service[label=Luma Shade, feedbackType[FEEDBACK_GENERIC], capabilities=8, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}}
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      Binding services:{}
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      Crashed services:{}
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      Client list info:{
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:           Client list callbacks: 9
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:           Client list killed: false
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:           Client list broadcasts count: -1
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:           Registered clients:{
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: [com.lumashade.personal][com.google.android.apps.nexuslauncher][com.google.android.googlequicksearchbox][com.google.android.inputmethod.latin][com.google.android.googlequicksearchbox][com.google.android.as][com.google.android.apps.wellbeing][com.google.android.tts][com.google.android.apps.messaging]}]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: Ui Automation[eventTypes=TYPES_ALL_MASK, notificationTimeout=0]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: Global Info [ Top focused display Id = 0
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      Active Window Id = 15
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      Top Focused Window Id = 15
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:      Accessibility Focused Window Id = -1 ]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: Display[0] :
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=LumaShadeA11yGestureStrip, displayId=0, id=24, taskId=-1, type=TYPE_ACCESSIBILITY_OVERLAY, layer=3, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), focused=false, active=false, pictureInPicture=false, transitionTime=129313, hasParent=false, isAnchored=false, hasChildren=false]]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: WindowInfo[WindowInfo[title=LumaShadeA11yGestureStrip, displayId=0, taskId=-1, type=2032, layer=0, token=android.os.BinderProxy@2290dbe, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), parent=null, focused=false, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: ,
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=null, displayId=0, id=17, taskId=-1, type=TYPE_SYSTEM, layer=2, region=SkRegion((0,0,768,48)), bounds=Rect(0, 0 - 768, 48), focused=false, active=false, pictureInPicture=false, transitionTime=129054, hasParent=false, isAnchored=false, hasChildren=false]]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: WindowInfo[WindowInfo[title=null, displayId=0, taskId=-1, type=2000, layer=1, token=android.os.BinderProxy@389f352, region=SkRegion((0,0,768,48)), bounds=Rect(0, 0 - 768, 48), parent=null, focused=false, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: ,
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=null, displayId=0, id=19, taskId=-1, type=TYPE_SYSTEM, layer=1, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), focused=false, active=false, pictureInPicture=false, transitionTime=129055, hasParent=false, isAnchored=false, hasChildren=false]]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: WindowInfo[WindowInfo[title=null, displayId=0, taskId=-1, type=2038, layer=2, token=android.os.BinderProxy@31bf5ad, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), parent=null, focused=false, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: ,
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=Home, displayId=0, id=15, taskId=7, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,768,1280)), bounds=Rect(0, 0 - 768, 1280), focused=true, active=true, pictureInPicture=false, transitionTime=129042, hasParent=false, isAnchored=false, hasChildren=false]]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: WindowInfo[WindowInfo[title=Home, displayId=0, taskId=7, type=1, layer=3, token=android.os.BinderProxy@a248c66, region=SkRegion((0,0,768,1280)), bounds=Rect(0, 0 - 768, 1280), parent=null, focused=true, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: Window attributes:[{12=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 13=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 14=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation barmLocales=[en_US]}, 15=AccessibilityWindowAttributes{mAccessibilityWindowTitle=HomemLocales=[en_US]}, 16=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 17=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 18=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 19=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 20=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 21=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 22=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 23=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation bar Edge PanelmLocales=[en_US]}, 24=AccessibilityWindowAttributes{mAccessibilityWindowTitle=LumaShadeA11yGestureStripmLocales=[en_US]}}]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: A11yInputFilter Info :
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: Enabled features of Display [0] = [KeyboardInterceptor]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: Global client list info:{
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:     Client list callbacks: 8
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:     Client list killed: false
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:     Client list broadcasts count: -1
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:     Registered clients:{
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: [com.android.dynsystem, com.android.providers.settings, com.android.inputdevices, com.android.keychain, android, com.android.DeviceAsWebcam, com.android.emulator.multidisplay, com.android.location.fused, com.android.server.telecom, com.android.localtransport, com.android.settings][com.android.dynsystem, com.android.providers.settings, com.android.inputdevices, com.android.keychain, android, com.android.DeviceAsWebcam, com.android.emulator.multidisplay, com.android.location.fused, com.android.server.telecom, com.android.localtransport, com.android.settings][com.google.android.documentsui][com.google.android.settings.intelligence][com.google.android.gms, com.google.android.gsf][com.android.systemui][com.google.android.permissioncontroller][com.google.android.googlesdksetup]
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: Proxy manager state:
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:     Number of proxy connections: 0
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:     Registered proxy connections:
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y: Accessibility Display Listener:
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:     SystemUI uid: 10181
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:     1 valid display: 0
+12-15 01:31:50.822  3856  3874 I LumaDiag: a11y:
+12-15 01:31:50.822  3856  3874 D UiDevice: Executing shell command: appops get com.lumashade.personal
+12-15 01:31:50.832  3856  3874 I LumaDiag: a11y appops: Uid mode: COARSE_LOCATION: ignore;FINE_LOCATION: ignore;READ_CONTACTS: ignore;WRITE_CONTACTS: ignore;READ_CALL_LOG: ignore;WRITE_CALL_LOG: ignore;READ_CALENDAR: ignore;WRITE_CALENDAR: ignore;CALL_PHONE: ignore;READ_SMS: ignore;RECEIVE_SMS: ignore;RECEIVE_MMS: ignore;RECEIVE_WAP_PUSH: ignore;SEND_SMS: ignore;CAMERA: ignore;RECORD_AUDIO: ignore;READ_PHONE_STATE: ignore;ADD_VOICEMAIL: ignore;USE_SIP: ignore;PROCESS_OUTGOING_CALLS: ignore;BODY_SENSORS: ignore;READ_CELL_BROADCASTS: ignore;READ_EXTERNAL_STORAGE: ignore;WRITE_EXTERNAL_STORAGE: ignore;GET_ACCOUNTS: ignore;READ_PHONE_NUMBERS: ignore;ANSWER_PHONE_CALLS: ignore;ACCEPT_HANDOVER: ignore;BLUETOOTH_SCAN: ignore;ACTIVITY_RECOGNITION: ignore;READ_MEDIA_AUDIO: ignore;READ_MEDIA_VIDEO: ignore;READ_MEDIA_IMAGES: ignore;ACCESS_MEDIA_LOCATION: ignore;BLUETOOTH_CONNECT: ignore;UWB_RANGING: ignore;BLUETOOTH_ADVERTISE: ignore;NEARBY_WIFI_DEVICES: ignore;READ_MEDIA_VISUAL_USER_SELECTED: ignore;VIBRATE: allow; time=+9s527ms ago; duration=+102ms;SYSTEM_ALERT_WINDOW: allow; time=+42s277ms ago (running);BIND_ACCESSIBILITY_SERVICE: allow; time=+29s319ms ago;START_FOREGROUND: allow; time=+59s772ms ago (running);ACCESS_ACCESSIBILITY: allow; time=+98ms ago;ACCESS_RESTRICTED_SETTINGS: allow; time=+208ms ago;CREATE_ACCESSIBILITY_OVERLAY: allow; time=+139ms ago (running);RECEIVE_SENSITIVE_NOTIFICATIONS: ignore; rejectTime=+3s708ms ago;
+12-15 01:31:50.841  3856  3874 I LumaDiag: test: strip_window_present=true a11y=     Bound services:{Service[label=Luma Shade, feedbackType[FEEDBACK_GENERIC], capabilities=8, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]} |      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}} | [com.lumashade.personal][com.google.android.apps.nexuslauncher][com.google.android.googlequicksearchbox][com.google.android.inputmethod.latin][com.google.android.googlequicksearchbox][com.google.android.as][com.google.android.apps.wellbeing][com.google.android.tts][com.google.android.apps.messaging]}] | A11yWindow[AccessibilityWindowInfo[title=LumaShadeA11yGestureStrip, displayId=0, id=24, taskId=-1, type=TYPE_ACCESSIBILITY_OVERLAY, layer=3, region=SkRegion((0,0,768,88)), bounds=Rect(
+12-15 01:31:50.841  3856  3874 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.DIAG_START -p com.lumashade.personal
+12-15 01:31:50.849   561   643 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.DIAG_START flg=0x400000 pkg=com.lumashade.personal }
+12-15 01:31:50.864   561   582 I ActivityManager: Broadcast completed: result=0
+12-15 01:31:51.366  3856  3874 D UiDevice: Swiping from (384, 8) to (384, 768) in 40 steps.
+12-15 01:31:51.455   431   431 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-15 01:31:51.455   431   431 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-15 01:31:51.455   431   431 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-15 01:31:51.455   431   431 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-15 01:31:51.455   431   431 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-15 01:31:51.472  1189  1595 D EGL_emulation: app_time_stats: avg=38.17ms min=8.13ms max=852.80ms count=40
+12-15 01:31:51.542   561   684 I ImeTracker: com.lumashade.personal:98b6761b: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-15 01:31:51.542   561   684 I ImeTracker: com.lumashade.personal:98b6761b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 01:31:51.544  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-15 01:31:51.545  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-15 01:31:51.545  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-15 01:31:51.545  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-15 01:31:51.546  1340  1340 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-15 01:31:51.740   400   466 I RanchuHwc: logCompositionFallbackIfChanged: layer 76 CompositionType fallback from 2 to 1
+12-15 01:31:51.740   400   466 I RanchuHwc: logCompositionFallbackIfChanged: layer 77 CompositionType fallback from 2 to 1
+12-15 01:31:51.813  1189  1595 D EGL_emulation: app_time_stats: avg=11289.99ms min=37.05ms max=33778.84ms count=3
+12-15 01:31:51.903   915   915 D ZenModeController: Added callback class com.android.systemui.qs.tiles.DndTile$3
+12-15 01:31:51.912   915   915 D ZenModeController: Removed callback class com.android.systemui.qs.tiles.DndTile$3
+12-15 01:31:51.934   431   431 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-15 01:31:52.100   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:52.100   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:52.100   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10200} in 1ms
+12-15 01:31:52.285   915  1052 D EGL_emulation: app_time_stats: avg=13120.36ms min=13120.36ms max=13120.36ms count=1
+12-15 01:31:52.408   915   915 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@9287cd4
+12-15 01:31:52.408   915   915 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@c3dee7d
+12-15 01:31:52.475   915   915 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-15 01:31:52.476   915   915 D DLObserver: onDockEvent mDockState = 0
+12-15 01:31:52.476   915   915 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-15 01:31:52.476   915   915 D DLObserver: onDockEvent mDockState = 0
+12-15 01:31:52.476   915   915 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@cfa9240
+12-15 01:31:52.476   915   915 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@cbff579
+12-15 01:31:52.552  1189  1595 D EGL_emulation: app_time_stats: avg=78.89ms min=7.33ms max=413.84ms count=12
+12-15 01:31:52.958   915  1052 D EGL_emulation: app_time_stats: avg=139.18ms min=10.25ms max=508.41ms count=7
+12-15 01:31:52.964   915   915 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-15 01:31:52.964   915   915 D DLObserver: onDockEvent mDockState = 0
+12-15 01:31:52.965   915   915 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-15 01:31:52.965   915   915 D DLObserver: onDockEvent mDockState = 0
+12-15 01:31:53.048   915   915 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@f16926c
+12-15 01:31:53.055   915   915 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@8c17035
+12-15 01:31:53.145   915   915 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-15 01:31:53.146   915   915 D DLObserver: onDockEvent mDockState = 0
+12-15 01:31:53.146   915   915 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-15 01:31:53.146   915   915 D DLObserver: onDockEvent mDockState = 0
+12-15 01:31:53.447   915  1029 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+12-15 01:31:53.452   915  1029 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-15 01:31:53.617   915  1029 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+12-15 01:31:53.618   915  1029 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-15 01:31:53.840   915  1029 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+12-15 01:31:53.840   915  1029 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-15 01:31:54.036   915  1052 D EGL_emulation: app_time_stats: avg=93.83ms min=10.18ms max=334.93ms count=10
+12-15 01:31:54.193  1189  1595 D EGL_emulation: app_time_stats: avg=229.04ms min=6.95ms max=1190.26ms count=6
+12-15 01:31:54.737  1189  1595 D EGL_emulation: app_time_stats: avg=539.54ms min=5.89ms max=2509.50ms count=5
+12-15 01:31:55.067   915  1052 D EGL_emulation: app_time_stats: avg=66.46ms min=8.16ms max=302.43ms count=11
+12-15 01:31:55.975  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:56.068   915  1052 D EGL_emulation: app_time_stats: avg=44.40ms min=13.21ms max=299.57ms count=19
+12-15 01:31:56.125   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-15 01:31:56.125   561   835 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-15 01:31:56.125   561   835 D InetDiagMessage: Destroyed live tcp sockets for uids={10142} in 1ms
+12-15 01:31:56.334  1189  1595 D EGL_emulation: app_time_stats: avg=207.55ms min=3.80ms max=1330.72ms count=9
+12-15 01:31:56.477  1189  1595 D EGL_emulation: app_time_stats: avg=574.74ms min=94.91ms max=1415.08ms count=3
+12-15 01:31:56.829  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:56.857  3856  3874 D UiDevice: Executing shell command: dumpsys window
+12-15 01:31:56.870   915   915 D ZenModeController: Added callback class com.android.systemui.qs.tiles.DndTile$3
+12-15 01:31:56.943  3856  3874 I LumaDiag: test: focus_before_back=mCurrentFocus=Window{1af2887 u0 NotificationShade}
+12-15 01:31:57.379  3856  3874 D UiDevice: Pressing back button.
+12-15 01:31:57.441  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:57.449   915  1052 D EGL_emulation: app_time_stats: avg=57.17ms min=13.86ms max=580.90ms count=23
+12-15 01:31:57.474   561   684 I ImeTracker: com.lumashade.personal:26fd32da: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+12-15 01:31:57.478  1189  1595 D EGL_emulation: app_time_stats: avg=143.06ms min=23.57ms max=748.22ms count=7
+12-15 01:31:57.485   561   684 I ImeTracker: com.lumashade.personal:26fd32da: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 01:31:57.489  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-15 01:31:57.489  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-15 01:31:57.489  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-15 01:31:57.489  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-15 01:31:57.489  1340  1340 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-15 01:31:57.584  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:57.670   431   431 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-15 01:31:57.775  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:57.976  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:58.046   915  1052 D EGL_emulation: app_time_stats: avg=2870.19ms min=30.64ms max=5709.75ms count=2
+12-15 01:31:58.102   915   915 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.systemui.back.domain.interactor.BackActionInteractor$callback$2@3fd3b12
+12-15 01:31:58.113   400   466 I RanchuHwc: logCompositionFallbackIfChanged: layer 79 CompositionType fallback from 2 to 1
+12-15 01:31:58.113   400   466 I RanchuHwc: logCompositionFallbackIfChanged: layer 80 CompositionType fallback from 2 to 1
+12-15 01:31:58.113   400   466 I RanchuHwc: logCompositionFallbackIfChanged: layer 81 CompositionType fallback from 2 to 1
+12-15 01:31:58.113   400   466 I RanchuHwc: logCompositionFallbackIfChanged: layer 82 CompositionType fallback from 2 to 1
+12-15 01:31:58.134   361   361 I netd    : tetherGetStats() -> {[]} <0.46ms>
+12-15 01:31:58.148   915   915 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@cfa9240
+12-15 01:31:58.148   915   915 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@cbff579
+12-15 01:31:58.152   915   915 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@9287cd4
+12-15 01:31:58.152   915   915 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@c3dee7d
+12-15 01:31:58.154   915   915 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@f16926c
+12-15 01:31:58.154   915   915 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@8c17035
+12-15 01:31:58.156   915  1029 D ControlsListingControllerImpl: Unsubscribing callback
+12-15 01:31:58.156   915  1029 D ControlsListingControllerImpl: Unsubscribing callback
+12-15 01:31:58.156   915  1029 D ControlsListingControllerImpl: Unsubscribing callback
+12-15 01:31:58.177   915   915 D ZenModeController: Removed callback class com.android.systemui.qs.tiles.DndTile$3
+12-15 01:31:58.209  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:58.356  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:58.378   561   574 I system_server: Background concurrent mark compact GC freed 26MB AllocSpace bytes, 24(512KB) LOS objects, 47% free, 26MB/50MB, paused 739us,1.237ms total 154.990ms
+12-15 01:31:58.383   561   576 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~uUp3n_cK_j1Ahl0bG1i9RQ==/com.lumashade.personal-mo49eR_rp8qgvVX15lAFNQ==/base.apk' with 1 weak references
+12-15 01:31:58.483  1189  1595 D EGL_emulation: app_time_stats: avg=65.42ms min=2.64ms max=1402.39ms count=29
+12-15 01:31:58.516  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:58.540   993   999 I rkstack.process: Background concurrent mark compact GC freed 2710KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2988KB/5976KB, paused 65us,6.660ms total 24.338ms
+12-15 01:31:58.671  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:58.796  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:58.921  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:59.085  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:59.184   561  1786 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=137765 mSleepTimeMs=0 mIdleTimeMs=137745 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-15 01:31:59.204   361   361 I netd    : tetherGetStats() -> {[]} <0.33ms>
+12-15 01:31:59.233  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:59.366  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:59.482  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:59.600  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:59.714  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:59.830  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:31:59.944  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:00.002  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:32:00.002  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:32:00.002  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:32:00.002  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:00.002  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:00.002  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:32:00.002  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:32:00.002  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:32:00.002  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:32:00.002  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:00.002  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:00.002  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:32:00.002  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:32:00.003  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:32:00.004  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:32:00.005  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:00.005  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:00.005  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:00.005  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:32:00.030   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:32:00.031  3898  3956 D EGL_emulation: app_time_stats: avg=838.85ms min=20.82ms max=7854.19ms count=10
+12-15 01:32:00.032  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:32:00.032  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:32:00.032  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:32:00.032  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:00.032  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:00.032  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:32:00.032  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:32:00.032  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:32:00.032  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:32:00.032  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:00.032  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:00.032  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:32:00.033  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:32:00.033   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:32:00.033  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:32:00.035  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:32:00.035  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:00.035  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:00.035  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:00.035  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:32:00.039   915  1052 D EGL_emulation: app_time_stats: avg=1992.59ms min=1992.59ms max=1992.59ms count=1
+12-15 01:32:00.058  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:00.182  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:00.297  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:00.383   561   592 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:00.411  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:00.483   561   592 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:00.493   561   592 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:00.525  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:00.543  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:00.551   561   592 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:00.560  3856  3874 D UiDevice: Executing shell command: dumpsys window
+12-15 01:32:00.577  3856  3874 I LumaDiag: test: first Back swallowed, focus=mCurrentFocus=Window{91d4a3a u0 LumaShade}
+12-15 01:32:00.578  3856  3862 I shade.benchmark: Background concurrent mark compact GC freed 768KB AllocSpace bytes, 31(1372KB) LOS objects, 49% free, 2570KB/5140KB, paused 657us,13.777ms total 21.346ms
+12-15 01:32:00.604  3856  3874 D UiDevice: Pressing back button.
+12-15 01:32:00.620   561   592 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:00.637  1340  1340 I StylusModule: StylusModule.onUpdateToolType():770 Update tool type = 0
+12-15 01:32:00.642   561   592 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:00.644   561   592 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:00.650  1189  1595 D EGL_emulation: app_time_stats: avg=70.48ms min=3.36ms max=1368.54ms count=25
+12-15 01:32:00.653   561   592 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:00.700   400   466 I RanchuHwc: logCompositionFallbackIfChanged: layer 86 CompositionType fallback from 2 to 1
+12-15 01:32:00.762  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:01.033  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:01.044  3898  3956 D EGL_emulation: app_time_stats: avg=117.94ms min=2.87ms max=643.10ms count=8
+12-15 01:32:01.079   431   431 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-15 01:32:01.079   431   431 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-15 01:32:01.079   431   431 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-15 01:32:01.079   431   431 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-15 01:32:01.079   431   431 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-15 01:32:01.140   561   684 I ImeTracker: com.google.android.apps.nexuslauncher:1effca62: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-15 01:32:01.141   561   684 I ImeTracker: com.google.android.apps.nexuslauncher:1effca62: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-15 01:32:01.142  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-15 01:32:01.142  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-15 01:32:01.142  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-15 01:32:01.143  1340  1340 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-15 01:32:01.144  1340  1340 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-15 01:32:01.188  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:01.258  3856  3874 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.DIAG_STOP -p com.lumashade.personal
+12-15 01:32:01.279   561   643 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.DIAG_STOP flg=0x400000 pkg=com.lumashade.personal }
+12-15 01:32:01.313  3898  3915 W ashade.personal: Missing inline cache for java.lang.String com.supershade.diagnostics.ShadeDiagnostics.buildReport(android.content.Context, java.lang.String)
+12-15 01:32:01.314  3898  3915 W ashade.personal: Missing inline cache for java.lang.String com.supershade.diagnostics.ShadeDiagnostics.buildReport(android.content.Context, java.lang.String)
+12-15 01:32:01.387  3898  3898 I LumaDiag: # Luma Shade performance report
+12-15 01:32:01.387  3898  3898 I LumaDiag: format=1
+12-15 01:32:01.387  3898  3898 I LumaDiag: app_version=1.1.0 (63)
+12-15 01:32:01.387  3898  3898 I LumaDiag: device=Google sdk_gphone64_x86_64
+12-15 01:32:01.387  3898  3898 I LumaDiag: android=15 (API 35)
+12-15 01:32:01.387  3898  3898 I LumaDiag: recording_seconds=10.4
+12-15 01:32:01.387  3898  3898 I LumaDiag: motion_profile=preset=balanced customised=true duration=1.0 blur=0.75 preload=true high_refresh=true reduced_motion=false
+12-15 01:32:01.387  3898  3898 I LumaDiag:
+12-15 01:32:01.387  3898  3898 I LumaDiag: ## Gesture capture status [MEASURED (app)]
+12-15 01:32:01.387  3898  3898 I LumaDiag: a11y_service_running=true
+12-15 01:32:01.387  3898  3898 I LumaDiag: a11y_service_enabled_in_settings=true
+12-15 01:32:01.387  3898  3898 I LumaDiag: a11y_service=connected
+12-15 01:32:01.387  3898  3898 I LumaDiag: a11y_strip=attached top=0px height=88px (status bar should start at 0)
+12-15 01:32:01.387  3898  3898 I LumaDiag: a11y_strip_visible=true
+12-15 01:32:01.387  3898  3898 I LumaDiag: below_bar_strip=attached top=0px height=88px
+12-15 01:32:01.387  3898  3898 I LumaDiag:
+12-15 01:32:01.387  3898  3898 I LumaDiag: ## Display / foldable configuration [MEASURED (app)]
+12-15 01:32:01.387  3898  3898 I LumaDiag: config: 384x640dp sw=384dp density=320 orientation=1
+12-15 01:32:01.387  3898  3898 I LumaDiag: display 0: 768x1280 current=60Hz available=[60] state=2 rotation=0
+12-15 01:32:01.387  3898  3898 I LumaDiag:
+12-15 01:32:01.387  3898  3898 I LumaDiag: ## Frames [vsync -> frame submitted to compositor; MEASURED (app) timestamps]
+12-15 01:32:01.387  3898  3898 I LumaDiag: note: excludes GPU completion and display scan-out; deadline = one refresh period after vsync
+12-15 01:32:01.387  3898  3898 I LumaDiag: all_frames: n=19 median=176.6 p90=297.9 p95=661.9 p99=8018.8 max=8018.8 (ms)
+12-15 01:32:01.387  3898  3898 I LumaDiag: all_frames missed_deadline_estimate=19 (100.0%) [ESTIMATE]
+12-15 01:32:01.387  3898  3898 I LumaDiag: frames_during_motion: n=17 median=147.9 p90=232.5 p95=262.1 p99=297.9 max=297.9 (ms)
+12-15 01:32:01.387  3898  3898 I LumaDiag: frames_during_motion missed_deadline_estimate=17 (100.0%) [ESTIMATE]
+12-15 01:32:01.387  3898  3898 I LumaDiag: frames_during_motion skipped_vsyncs_estimate=21 [ESTIMATE]
+12-15 01:32:01.387  3898  3898 I LumaDiag: frames_static: n=2 median=8018.8 p90=8018.8 p95=8018.8 p99=8018.8 max=8018.8 (ms)
+12-15 01:32:01.387  3898  3898 I LumaDiag: frames_static missed_deadline_estimate=2 (100.0%) [ESTIMATE]
+12-15 01:32:01.387  3898  3898 I LumaDiag: frames_recorded=19 (cap 30000)
+12-15 01:32:01.387  3898  3898 I LumaDiag:
+12-15 01:32:01.387  3898  3898 I LumaDiag: ## Gesture & overlay latency [MEASURED (app), ms]
+12-15 01:32:01.387  3898  3898 I LumaDiag: touch_down_to_drag_recognised: n=1 median=34.0 p90=34.0 p95=34.0 p99=34.0 max=34.0
+12-15 01:32:01.387  3898  3898 I LumaDiag: drag_input_event_to_first_frame_submitted: n=1 median=89.8 p90=89.8 p95=89.8 p99=89.8 max=89.8
+12-15 01:32:01.387  3898  3898 I LumaDiag: overlay_visible_to_first_frame_submitted: n=1 median=74.6 p90=74.6 p95=74.6 p99=74.6 max=74.6
+12-15 01:32:01.387  3898  3898 I LumaDiag: dismiss_request_to_overlay_hidden: n=1 median=404.5 p90=404.5 p95=404.5 p99=404.5 max=404.5
+12-15 01:32:01.387  3898  3898 I LumaDiag: note: input event times are kernel timestamps of the touch event; touch-sensor and display latency are not included
+12-15 01:32:01.387  3898  3898 I LumaDiag:
+12-15 01:32:01.387  3898  3898 I LumaDiag: ## Memory [MEASURED (app)]
+12-15 01:32:01.387  3898  3898 I LumaDiag: at_start: pss=34.3MB java_heap_used=7.0MB native_heap=18.6MB low_ram_device=false
+12-15 01:32:01.387  3898  3898 I LumaDiag: at_stop: pss=37.9MB java_heap_used=9.4MB native_heap=18.7MB low_ram_device=false
+12-15 01:32:01.387  3898  3898 I LumaDiag:
+12-15 01:32:01.387  3898  3898 I LumaDiag: ## System frame metrics [MEASURED (system): dumpsys gfxinfo via Shizuku]
+12-15 01:32:01.387  3898  3898 I LumaDiag: unavailable (Shizuku not connected)
+12-15 01:32:01.387  3898  3898 I LumaDiag:
+12-15 01:32:01.388  3898  3898 I LumaDiag: ## Events (overlay lifecycle, dismissal sources, refresh rate, errors)
+12-15 01:32:01.388  3898  3898 I LumaDiag: +13ms recording started
+12-15 01:32:01.388  3898  3898 I LumaDiag: +13ms system_metrics unavailable (no Shizuku)
+12-15 01:32:01.388  3898  3898 I LumaDiag: +542ms strip_down LumaShadeA11yGestureStrip y=8 phase=HIDDEN
+12-15 01:32:01.388  3898  3898 I LumaDiag: +543ms overlay prewarm
+12-15 01:32:01.388  3898  3898 I LumaDiag: +563ms phase DRAGGING
+12-15 01:32:01.388  3898  3898 I LumaDiag: +564ms overlay visible
+12-15 01:32:01.388  3898  3898 I LumaDiag: +564ms refresh_rate requested=60 actual_at_show=60
+12-15 01:32:01.388  3898  3898 I LumaDiag: +640ms strip_cancel LumaShadeA11yGestureStrip mode=DRAG
+12-15 01:32:01.388  3898  3898 I LumaDiag: +640ms system_shade_chase takeover blocked=false
+12-15 01:32:01.388  3898  3898 I LumaDiag: +645ms system_takeover completing open dragging=true phase=DRAGGING
+12-15 01:32:01.388  3898  3898 I LumaDiag: +645ms phase OPENING
+12-15 01:32:01.388  3898  3898 I LumaDiag: +711ms blur radius=19
+12-15 01:32:01.388  3898  3898 I LumaDiag: +754ms blur radius=37
+12-15 01:32:01.388  3898  3898 I LumaDiag: +862ms blur radius=56
+12-15 01:32:01.388  3898  3898 I LumaDiag: +1162ms phase OPEN
+12-15 01:32:01.388  3898  3898 I LumaDiag: +1166ms blur_reassert radius=56
+12-15 01:32:01.388  3898  3898 I LumaDiag: +1233ms focus_lost_ignored system shade after top swipe
+12-15 01:32:01.388  3898  3898 I LumaDiag: +1918ms display changed 0 768x1280 60Hz state=2
+12-15 01:32:01.388  3898  3898 I LumaDiag: +3183ms system_shade_chase done collapses=14 still_visible=false
+12-15 01:32:01.388  3898  3898 I LumaDiag: +9788ms dismiss BACK
+12-15 01:32:01.388  3898  3898 I LumaDiag: +9788ms phase CLOSING
+12-15 01:32:01.388  3898  3898 I LumaDiag: +9788ms dismiss_ignored PROGRAMMATIC (already closing)
+12-15 01:32:01.388  3898  3898 I LumaDiag: +9788ms dismiss_ignored PROGRAMMATIC (already closing)
+12-15 01:32:01.388  3898  3898 I LumaDiag: +9833ms blur radius=37
+12-15 01:32:01.388  3898  3898 I LumaDiag: +9981ms blur radius=0
+12-15 01:32:01.388  3898  3898 I LumaDiag: +10192ms phase HIDDEN
+12-15 01:32:01.388  3898  3898 I LumaDiag: +10192ms overlay hidden
+12-15 01:32:01.388  3898  3898 I LumaDiag: +10431ms recording stopped
+12-15 01:32:01.388  3898  3898 I LumaDiag:
+12-15 01:32:01.388  3898  3898 I LumaDiag: ## Window blur [MEASURED (app/system)]
+12-15 01:32:01.388  3898  3898 I LumaDiag: backdrop_style=frosted opacity=0.78
+12-15 01:32:01.388  3898  3898 I LumaDiag: shade_theme=OneUI
+12-15 01:32:01.388  3898  3898 I LumaDiag: luma_thinks_blur_enabled=true
+12-15 01:32:01.388  3898  3898 I LumaDiag: android_isCrossWindowBlurEnabled=true
+12-15 01:32:01.388  3898  3898 I LumaDiag: battery_saver=false
+12-15 01:32:01.388  3898  3898 I LumaDiag: thermal_status=0 (0=none … 6=shutdown)
+12-15 01:32:01.388  3898  3898 I LumaDiag: (Shizuku not connected: system blur settings not read)
+12-15 01:32:01.388  3898  3898 I LumaDiag:
+12-15 01:32:01.388  3898  3898 I LumaDiag: END_OF_REPORT
+12-15 01:32:01.396   561   582 I ActivityManager: Broadcast completed: result=0
+12-15 01:32:02.100  1189  1595 D EGL_emulation: app_time_stats: avg=50.42ms min=6.93ms max=678.23ms count=25
+12-15 01:32:02.199  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:02.214  3856  3874 D UiDevice: Executing shell command: dumpsys window windows
+12-15 01:32:02.228  3856  3874 D UiDevice: Executing shell command: dumpsys window
+12-15 01:32:02.243  3856  3874 D UiDevice: Executing shell command: settings put secure enabled_accessibility_services ''
+12-15 01:32:02.252  3856  3874 D UiDevice: Executing shell command: settings put secure accessibility_enabled 0
+12-15 01:32:02.252  1435  2013 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_accessibility_services
+12-15 01:32:02.252  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:32:02.252  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:32:02.252  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:32:02.252  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:02.252  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:02.253  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:32:02.253  1435  1654 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-15 01:32:02.253  1435  1654 I AiAiEcho: EchoTargets:
+12-15 01:32:02.253  1435  1654 I AiAiEcho: Filtered by AiAi flag check:
+12-15 01:32:02.253  1435  1654 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:02.253  1435  1654 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-15 01:32:02.253  1435  1654 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-15 01:32:02.253  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-15 01:32:02.253  1435  1654 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-15 01:32:02.253   915   915 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-15 01:32:02.255   561   561 W InputManager-JNI: Input channel object 'c9eee1f LumaShadeA11yGestureStrip (client)' was disposed without first being removed with the input manager!
+12-15 01:32:02.255  1189  1189 D SsBaseTemplateCard: No text view can be set up
+12-15 01:32:02.256  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:02.256  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:02.256  1189  1189 D SsBaseTemplateCard: Passed-in item info is null
+12-15 01:32:02.256  1189  1189 I SsBaseTemplateCard: Secondary card pane is null
+12-15 01:32:02.256  3898  3898 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@976d486
+12-15 01:32:02.260   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.260   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.260   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.260   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.260   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.260   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.260   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.262   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.262   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.262   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.262   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.262   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.262   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.262   561   561 W IPCThreadState: Sending oneway calls to frozen process.
+12-15 01:32:02.264  3856  3874 I TestRunner: finished: statusBarSwipeOpensWithAccessibilityService(com.supershade.benchmark.ShadeLifecycleTest)

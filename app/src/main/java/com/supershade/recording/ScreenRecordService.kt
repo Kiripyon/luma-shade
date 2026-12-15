@@ -11,7 +11,6 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
-import android.media.MediaRecorder
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
@@ -58,7 +57,7 @@ class ScreenRecordService : Service() {
 
     private var projection: MediaProjection? = null
     private var virtualDisplay: VirtualDisplay? = null
-    private var recorder: MediaRecorder? = null
+    private var recorder: ScreenEncoder? = null
     private var output: ParcelFileDescriptor? = null
     private var outputUri: Uri? = null
     private var startedAtMs = 0L
@@ -75,7 +74,7 @@ class ScreenRecordService : Service() {
                 val code = intent.getIntExtra(EXTRA_CODE, 0)
                 val data = if (Build.VERSION.SDK_INT >= 33) intent.getParcelableExtra(EXTRA_DATA, Intent::class.java)
                     else @Suppress("DEPRECATION") intent.getParcelableExtra(EXTRA_DATA)
-                val audio = intent.getBooleanExtra(EXTRA_AUDIO, false)
+                val audio = RecordAudio.fromId(intent.getStringExtra(EXTRA_AUDIO))
                 if (data == null) { stopSelf(); return START_NOT_STICKY }
                 startRecording(code, data, audio)
             }
@@ -84,12 +83,13 @@ class ScreenRecordService : Service() {
         return START_NOT_STICKY
     }
 
-    private fun startRecording(code: Int, data: Intent, audio: Boolean) {
+    private fun startRecording(code: Int, data: Intent, audio: RecordAudio) {
         ensureChannel()
         // Android 14+: the media-projection service must be in the foreground before the
         // projection is created.
         var type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
-        if (audio) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+        // Phone-sound capture records through the audio system like the microphone does.
+        if (audio != RecordAudio.NONE) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
         try {
             ServiceCompat.startForeground(this, NOTIF_ID, recordingNotification(), type)
         } catch (e: Exception) {
@@ -112,28 +112,19 @@ class ScreenRecordService : Service() {
             val pfd = contentResolver.openFileDescriptor(uri, "rw") ?: run { fail("Couldn't open the video file"); return }
             output = pfd
 
-            val rec = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(this) else @Suppress("DEPRECATION") MediaRecorder()
-            if (audio) rec.setAudioSource(MediaRecorder.AudioSource.MIC)
-            rec.setVideoSource(MediaRecorder.VideoSource.SURFACE)
-            rec.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-            rec.setOutputFile(pfd.fileDescriptor)
-            rec.setVideoEncoder(MediaRecorder.VideoEncoder.H264)
-            rec.setVideoSize(w, h)
-            rec.setVideoFrameRate(fps)
-            rec.setVideoEncodingBitRate((w.toLong() * h * fps / 8).coerceIn(4_000_000L, 20_000_000L).toInt())
-            if (audio) {
-                rec.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-                rec.setAudioEncodingBitRate(128_000)
-                rec.setAudioSamplingRate(44_100)
-            }
-            rec.prepare()
-            recorder = rec
+            val bitRate = (w.toLong() * h * fps / 8).coerceIn(4_000_000L, 20_000_000L).toInt()
+            val enc = ScreenEncoder(pfd.fileDescriptor, w, h, fps, bitRate, audio, proj)
+            enc.prepare()
+            recorder = enc
             virtualDisplay = proj.createVirtualDisplay(
                 "LumaScreenRecord", w, h, dpi,
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-                rec.surface, null, null,
+                enc.inputSurface, null, null,
             )
-            rec.start()
+            enc.start()
+            if (audio != RecordAudio.NONE && !enc.audioActive) {
+                Toast.makeText(this, "Sound couldn't be recorded, recording the screen only", Toast.LENGTH_LONG).show()
+            }
             startedAtMs = System.currentTimeMillis()
             _isRecording.value = true
             onStateChanged?.invoke()
@@ -147,12 +138,11 @@ class ScreenRecordService : Service() {
         if (!_isRecording.value && recorder == null) { stopSelf(); return }
         val savedUri = outputUri
         var saved = false
-        try {
-            recorder?.stop()
-            saved = true
-        } catch (_: RuntimeException) {
-            // stop() throws if no frames were captured (stopped immediately).
-        }
+        // Stop the picture source first so the encoder can finish cleanly.
+        runCatching { virtualDisplay?.release() }
+        virtualDisplay = null
+        saved = runCatching { recorder?.stop() ?: false }.getOrDefault(false)
+        recorder = null
         cleanup()
         val uri = savedUri
         if (uri != null) {
@@ -174,7 +164,6 @@ class ScreenRecordService : Service() {
     }
 
     private fun cleanup() {
-        runCatching { recorder?.reset() }
         runCatching { recorder?.release() }
         recorder = null
         runCatching { virtualDisplay?.release() }
@@ -335,12 +324,12 @@ class ScreenRecordService : Service() {
         /** Lets the tile list refresh when recording starts or stops. */
         @Volatile var onStateChanged: (() -> Unit)? = null
 
-        fun start(ctx: Context, code: Int, data: Intent, audio: Boolean) {
+        fun start(ctx: Context, code: Int, data: Intent, audio: RecordAudio) {
             val i = Intent(ctx, ScreenRecordService::class.java)
                 .setAction(ACTION_START)
                 .putExtra(EXTRA_CODE, code)
                 .putExtra(EXTRA_DATA, data)
-                .putExtra(EXTRA_AUDIO, audio)
+                .putExtra(EXTRA_AUDIO, audio.id)
             ctx.startForegroundService(i)
         }
 

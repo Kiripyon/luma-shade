@@ -1,0 +1,230 @@
+{
+    "context": {
+        "build": {
+            "brand": "google",
+            "device": "emu64xa",
+            "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+            "id": "AE3A.240806.043",
+            "model": "sdk_gphone64_x86_64",
+            "type": "userdebug",
+            "version": {
+                "codename": "REL",
+                "sdk": 35
+            }
+        },
+        "cpuCoreCount": 2,
+        "cpuLocked": false,
+        "cpuMaxFreqHz": 2000,
+        "memTotalBytes": 4110737408,
+        "sustainedPerformanceModeEnabled": false,
+        "artMainlineVersion": 350820300,
+        "osCodenameAbbreviated": "A",
+        "compilationMode": "run-from-apk"
+    },
+    "benchmarks": [
+        {
+            "name": "broadcastOpenBackBalancedWarm",
+            "params": {},
+            "className": "com.supershade.benchmark.ShadeMotionBenchmark",
+            "totalRunTimeNs": 119874867231,
+            "metrics": {
+                "frameCount": {
+                    "minimum": 3.0,
+                    "maximum": 14.0,
+                    "median": 3.0,
+                    "runs": [
+                        14.0,
+                        3.0,
+                        3.0,
+                        3.0,
+                        3.0,
+                        3.0,
+                        3.0,
+                        11.0
+                    ]
+                }
+            },
+            "sampledMetrics": {
+                "frameDurationCpuMs": {
+                    "P50": 70.829663,
+                    "P90": 119.94533440000006,
+                    "P95": 148.637185,
+                    "P99": 155.87126808,
+                    "runs": [
+                        [
+                            95.786035,
+                            150.760148,
+                            79.487274,
+                            89.826762,
+                            76.118159,
+                            36.860883,
+                            133.645831,
+                            159.572424,
+                            150.302891,
+                            73.418894,
+                            73.000377,
+                            76.29557,
+                            70.401893,
+                            68.713694
+                        ],
+                        [
+                            65.466345,
+                            75.519424,
+                            65.778726
+                        ],
+                        [
+                            66.499251,
+                            62.150593,
+                            73.350203
+                        ],
+                        [
+                            74.79006,
+                            66.585694,
+                            67.449682
+                        ],
+                        [
+                            76.95232,
+                            37.019345,
+                            61.630482
+                        ],
+                        [
+                            51.581302,
+                            59.342968,
+                            69.00196
+                        ],
+                        [
+                            70.829663,
+                            69.458648,
+                            67.378142
+                        ],
+                        [
+                            67.212868,
+                            71.990371,
+                            85.448604,
+                            59.291172,
+                            66.28005,
+                            60.239754,
+                            63.076112,
+                            74.485896,
+                            75.301977,
+                            107.45878,
+                            123.066973
+                        ]
+                    ]
+                },
+                "frameOverrunMs": {
+                    "P50": 89.688587,
+                    "P90": 166.76717200000002,
+                    "P95": 177.8598107,
+                    "P99": 218.16187087999998,
+                    "runs": [
+                        [
+                            97.733933,
+                            211.863717,
+                            175.718564,
+                            103.936056,
+                            104.840178,
+                            89.688587,
+                            167.702239,
+                            222.722603,
+                            178.097727,
+                            163.026904,
+                            86.083093,
+                            89.759829,
+                            91.660968,
+                            80.412232
+                        ],
+                        [
+                            49.765953,
+                            86.800567,
+                            70.978182
+                        ],
+                        [
+                            52.239803,
+                            89.882589,
+                            68.233701
+                        ],
+                        [
+                            97.587965,
+                            84.049016,
+                            92.051725
+                        ],
+                        [
+                            85.472352,
+                            89.516499,
+                            84.398083
+                        ],
+                        [
+                            81.433748,
+                            66.264353,
+                            76.095
+                        ],
+                        [
+                            59.176476,
+                            94.942557,
+                            93.46591
+                        ],
+                        [
+                            78.178085,
+                            98.467691,
+                            89.214285,
+                            94.035787,
+                            58.455995,
+                            74.946418,
+                            76.711137,
+                            89.59233,
+                            94.416619,
+                            114.896699,
+                            137.14265
+                        ]
+                    ]
+                }
+            },
+            "warmupIterations": 0,
+            "repeatIterations": 8,
+            "thermalThrottleSleepSeconds": 0,
+            "profilerOutputs": [
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 0",
+                    "filename": "ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter000_2026-12-15-14-02-48.perfetto-trace"
+                },
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 1",
+                    "filename": "ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter001_2026-12-15-14-03-03.perfetto-trace"
+                },
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 2",
+                    "filename": "ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter002_2026-12-15-14-03-17.perfetto-trace"
+                },
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 3",
+                    "filename": "ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter003_2026-12-15-14-03-31.perfetto-trace"
+                },
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 4",
+                    "filename": "ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter004_2026-12-15-14-03-46.perfetto-trace"
+                },
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 5",
+                    "filename": "ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter005_2026-12-15-14-04-00.perfetto-trace"
+                },
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 6",
+                    "filename": "ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter006_2026-12-15-14-04-15.perfetto-trace"
+                },
+                {
+                    "type": "PerfettoTrace",
+                    "label": "Trace Iteration 7",
+                    "filename": "ShadeMotionBenchmark_broadcastOpenBackBalancedWarm_iter007_2026-12-15-14-04-29.perfetto-trace"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,510 @@
+# proto-message: google.testing.platform.proto.api.core.TestSuiteResult
+# 2026-12-15T13:55:57.678450852Z:
+test_suite_meta_data {
+  scheduled_test_case_count: 1
+  device {
+    id: "emulator-5554"
+    friendly_name: "primary"
+  }
+}
+test_status: PASSED
+test_result {
+  test_case {
+    test_class: "ShadeMotionBenchmark"
+    test_package: "com.supershade.benchmark"
+    test_method: "dragBalancedCold"
+    start_time {
+      seconds: 1797342786
+      nanos: 627000000
+    }
+    end_time {
+      seconds: 1797342955
+      nanos: 96000000
+    }
+    device {
+      id: "emulator-5554"
+      friendly_name: "primary"
+    }
+  }
+  test_status: PASSED
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.message"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/additionaltestoutput.benchmark.message_com.supershade.benchmark.ShadeMotionBenchmark.dragBalancedCold.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "additionaltestoutput.benchmark.trace"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace"
+    }
+  }
+  output_artifact {
+    label {
+      label: "logcat"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/logcat-com.supershade.benchmark.ShadeMotionBenchmark-dragBalancedCold.txt"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/device-info.pb"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.meminfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/meminfo"
+    }
+  }
+  output_artifact {
+    label {
+      label: "device-info.cpuinfo"
+      namespace: "android"
+    }
+    source_path {
+      path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/cpuinfo"
+    }
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "181.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "178.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "2.2638462845343543"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "39.753424"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "82.4865044"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "98.33927959999997"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "157.32225780000002"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "32.58041"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "104.1554248"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "127.08689799999992"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "213.94791900000018"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nShadeMotionBenchmark_dragBalancedCold\nframeCount           min 178.0,   median 181.0,   max 186.0\nframeDurationCpuMs   P50   39.8,   P90   82.5,   P95   98.3,   P99  157.3\nframeOverrunMs       P50   32.6,   P90  104.2,   P95  127.1,   P99  213.9\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nShadeMotionBenchmark_dragBalancedCold\nframeCount           [min 178.0](file://ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace),   [median 181.0](file://ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace),   [max 186.0](file://ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace)\nframeDurationCpuMs   P50   39.8,   P90   82.5,   P95   98.3,   P99  157.3\nframeOverrunMs       P50   32.6,   P90  104.2,   P95  127.1,   P99  213.9\nTraces: Iteration [0](file://ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace) [1](file://ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace) [2](file://ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace) [3](file://ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace) [4](file://ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace) [5](file://ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace) [6](file://ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace) [7](file://ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "181.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "178.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "2.2638462845343543"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "39.753424"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "82.4865044"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "98.33927959999997"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "157.32225780000002"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "32.58041"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "104.1554248"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "127.08689799999992"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "213.94791900000018"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nShadeMotionBenchmark_dragBalancedCold\nframeCount           min 178.0,   median 181.0,   max 186.0\nframeDurationCpuMs   P50   39.8,   P90   82.5,   P95   98.3,   P99  157.3\nframeOverrunMs       P50   32.6,   P90  104.2,   P95  127.1,   P99  213.9\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nShadeMotionBenchmark_dragBalancedCold\nframeCount           [min 178.0](file://ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace),   [median 181.0](file://ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace),   [max 186.0](file://ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace)\nframeDurationCpuMs   P50   39.8,   P90   82.5,   P95   98.3,   P99  157.3\nframeOverrunMs       P50   32.6,   P90  104.2,   P95  127.1,   P99  213.9\nTraces: Iteration [0](file://ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace) [1](file://ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace) [2](file://ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace) [3](file://ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace) [4](file://ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace) [5](file://ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace) [6](file://ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace) [7](file://ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "181.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "178.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "2.2638462845343543"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "39.753424"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "82.4865044"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "98.33927959999997"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "157.32225780000002"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "32.58041"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "104.1554248"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "127.08689799999992"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "213.94791900000018"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nShadeMotionBenchmark_dragBalancedCold\nframeCount           min 178.0,   median 181.0,   max 186.0\nframeDurationCpuMs   P50   39.8,   P90   82.5,   P95   98.3,   P99  157.3\nframeOverrunMs       P50   32.6,   P90  104.2,   P95  127.1,   P99  213.9\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nShadeMotionBenchmark_dragBalancedCold\nframeCount           [min 178.0](file://ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace),   [median 181.0](file://ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace),   [max 186.0](file://ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace)\nframeDurationCpuMs   P50   39.8,   P90   82.5,   P95   98.3,   P99  157.3\nframeOverrunMs       P50   32.6,   P90  104.2,   P95  127.1,   P99  213.9\nTraces: Iteration [0](file://ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace) [1](file://ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace) [2](file://ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace) [3](file://ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace) [4](file://ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace) [5](file://ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace) [6](file://ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace) [7](file://ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace"
+  }
+  details {
+    key: "additionalTestOutputFile_ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace"
+  }
+  details {
+    key: "EMULATOR_frame_count_median"
+    value: "181.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_min"
+    value: "178.0"
+  }
+  details {
+    key: "EMULATOR_frame_count_stddev"
+    value: "2.2638462845343543"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p50"
+    value: "39.753424"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p90"
+    value: "82.4865044"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p95"
+    value: "98.33927959999997"
+  }
+  details {
+    key: "EMULATOR_frame_duration_cpu_millis_p99"
+    value: "157.32225780000002"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p50"
+    value: "32.58041"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p90"
+    value: "104.1554248"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p95"
+    value: "127.08689799999992"
+  }
+  details {
+    key: "EMULATOR_frame_overrun_millis_p99"
+    value: "213.94791900000018"
+  }
+  details {
+    key: "android.studio.display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nShadeMotionBenchmark_dragBalancedCold\nframeCount           min 178.0,   median 181.0,   max 186.0\nframeDurationCpuMs   P50   39.8,   P90   82.5,   P95   98.3,   P99  157.3\nframeOverrunMs       P50   32.6,   P90  104.2,   P95  127.1,   P99  213.9\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark"
+    value: "WARNING: Running on Emulator\nBenchmark is running on an emulator, which is not representative of\nreal user devices. Use a physical device to benchmark. Emulator\nbenchmark improvements might not carry over to a real user\'s\nexperience (or even regress real device performance).\n\nShadeMotionBenchmark_dragBalancedCold\nframeCount           [min 178.0](file://ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace),   [median 181.0](file://ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace),   [max 186.0](file://ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace)\nframeDurationCpuMs   P50   39.8,   P90   82.5,   P95   98.3,   P99  157.3\nframeOverrunMs       P50   32.6,   P90  104.2,   P95  127.1,   P99  213.9\nTraces: Iteration [0](file://ShadeMotionBenchmark_dragBalancedCold_iter000_2026-12-15-13-53-28.perfetto-trace) [1](file://ShadeMotionBenchmark_dragBalancedCold_iter001_2026-12-15-13-53-49.perfetto-trace) [2](file://ShadeMotionBenchmark_dragBalancedCold_iter002_2026-12-15-13-54-10.perfetto-trace) [3](file://ShadeMotionBenchmark_dragBalancedCold_iter003_2026-12-15-13-54-30.perfetto-trace) [4](file://ShadeMotionBenchmark_dragBalancedCold_iter004_2026-12-15-13-54-50.perfetto-trace) [5](file://ShadeMotionBenchmark_dragBalancedCold_iter005_2026-12-15-13-55-11.perfetto-trace) [6](file://ShadeMotionBenchmark_dragBalancedCold_iter006_2026-12-15-13-55-31.perfetto-trace) [7](file://ShadeMotionBenchmark_dragBalancedCold_iter007_2026-12-15-13-55-52.perfetto-trace)\n"
+  }
+  details {
+    key: "android.studio.v2display.benchmark.outputDirPath"
+    value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+  }
+}
+output_artifact {
+  label {
+    label: "test-results.log"
+    namespace: "com.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriver"
+  }
+  source_path {
+    path: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/androidTest-results/connected/benchmark/emulator-5554 - 15/testlog/test-results.log"
+  }
+  type: TEST_DATA
+  mime_type: "text/plain"
+}

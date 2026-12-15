@@ -5,6 +5,25 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.4-beta.2] — 2026-12-16
+
+### Added
+- **App tiles:** the tile editor lists Quick Settings tiles from your other apps (smart home, VPN,
+  timers, garage doors…). With Shizuku, tapping one presses it exactly like Android's own Quick
+  Settings would (Luma adds it there behind the scenes first if needed); without Shizuku it opens
+  the app. Luma can't read these tiles' on/off state, so they don't light up.
+- **Unfolded / tablet layout:** on screens 600 dp and wider, notifications and Quick Settings show
+  side by side instead of one at a time (both panel modes).
+- **Media output:** the player's output chip (and a new speaker button on the Glass player) opens
+  Android's own "play on" switcher for the app that's playing, via Shizuku; without it, the
+  previous Settings fallbacks.
+- **Smart replies:** expanded message notifications show one-tap replies: the app's own suggestions
+  plus Android's suggested replies. Tapping one sends it straight away.
+- **Group Notifications by App** switch (Settings → Notifications), on by default.
+
+### Changed
+- Settings code split into smaller files (home, setup guide, shared components). No visible change.
+
 ## [1.3.4-beta.1] — 2026-12-16
 
 ### Added

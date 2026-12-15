@@ -5,6 +5,15 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.4-beta.3] — 2026-12-16
+
+### Fixed
+- **Media output opened Sound settings instead of the switcher.** Luma now tries each way Android
+  versions accept to open System UI's output switcher (the newer "show output switcher" action and
+  the original one, sent directly and through Shizuku), checks that the switcher actually appeared,
+  and only falls back to Settings if none did. It also works from buttons that didn't know which
+  app was playing. Each attempt is recorded in diagnostics.
+
 ## [1.3.4-beta.2] — 2026-12-16
 
 ### Added

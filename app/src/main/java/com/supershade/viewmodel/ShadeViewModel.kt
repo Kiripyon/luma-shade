@@ -422,7 +422,8 @@ class ShadeViewModel(
             label = label,
             isActive = false,
             capability = capability,
-            componentName = TILE_COMPONENTS[canonical] ?: TILE_COMPONENTS[tileId],
+            componentName = TILE_COMPONENTS[canonical] ?: TILE_COMPONENTS[tileId]
+                ?: com.supershade.domain.tile.AppTiles.componentOf(tileId),
             settingsAction = TILE_SETTINGS_ACTIONS[canonical] ?: TILE_SETTINGS_ACTIONS[tileId],
             subtitle = null,
         )
@@ -430,6 +431,8 @@ class ShadeViewModel(
         _state.update { it.copy(tiles = updated) }
         viewModelScope.launch {
             settings.setEnabledTiles(updated.map { canonicalTileId(it.id) })
+            // Reload so app tiles get their real name and icon.
+            if (com.supershade.domain.tile.AppTiles.componentOf(tileId) != null) tileRepo.reload()
         }
     }
 

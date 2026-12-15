@@ -37,9 +37,15 @@ class TileToggler(
         val newState = !tile.isActive
 
         // Optimistically update visual state immediately so touch feels instant
-        if (id != "wallet") tileRepo?.setTileActiveOptimistic(tile.id, newState)
+        // (App tiles have no state Luma can read, so they don't flip.)
+        if (id != "wallet" && !tile.id.startsWith("custom(")) tileRepo?.setTileActiveOptimistic(tile.id, newState)
 
         try {
+            // Another app's tile: press it the way Android's Quick Settings would.
+            AppTiles.componentOf(tile.id)?.let { component ->
+                toggleAppTile(component)
+                return
+            }
             // Tiles matched by exact id first: the loose name checks below used to send
             // Night Light → Dark Mode, Data Saver → Mobile Data, Protect Battery → Battery
             // Saver, and never reached Extra Dim. Anything handled here returns.
@@ -442,6 +448,28 @@ class TileToggler(
                 val component = tile.componentName ?: tile.id
                 governor.clickTile(component)
             }
+        }
+    }
+
+    private val addedToSystemQs = HashSet<String>()
+
+    /**
+     * With Shizuku: make sure Android's own Quick Settings has the tile (its "click" only reaches
+     * tiles it has), then click it, so the app's tile does exactly what it does there. Without
+     * Shizuku: open the app instead.
+     */
+    private suspend fun toggleAppTile(component: String) {
+        if (governor.canRunPrivileged) {
+            if (component !in addedToSystemQs) {
+                val current = governor.getCurrentTiles()
+                if (!current.contains("custom($component)")) governor.runShell("cmd", "statusbar", "add-tile", component)
+                addedToSystemQs += component
+            }
+            if (governor.clickTile(component)) return
+        }
+        val pkg = component.substringBefore('/')
+        if (!launchFirstApp(pkg)) {
+            launch(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:$pkg")))
         }
     }
 

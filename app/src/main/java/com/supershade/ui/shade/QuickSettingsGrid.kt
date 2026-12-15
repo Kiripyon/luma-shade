@@ -384,6 +384,48 @@ fun QuickSettingsGrid(
                         c !in activeCanonical && c !in pinnedCanonical && (isSamsung || c !in samsungOnly)
                     }
                 }
+                // Tiles from other installed apps (pressed via Shizuku like Android's own QS).
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                val appTiles = remember(tiles) {
+                    val active = tiles.map { it.id }.toSet()
+                    com.supershade.domain.tile.AppTiles.installed(ctx).filter { it.id !in active }
+                }
+                if (appTiles.isNotEmpty()) {
+                    Text(
+                        text = "App tiles",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
+                    )
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        appTiles.forEach { t ->
+                            Surface(
+                                onClick = { haptics.tileToggleOn(); onAddTile(t.id) },
+                                shape = RoundedCornerShape(50),
+                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                border = getCardBorder(alpha = 0.35f),
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Icon(Icons.Default.Add, "Add ${t.label}", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+                                    Text(
+                                        text = if (t.label.equals(t.appLabel, true)) t.label else "${t.label} · ${t.appLabel}",
+                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
                 if (availableTileIds.isNotEmpty()) {
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = 4.dp),

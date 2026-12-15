@@ -40,6 +40,10 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- Other apps' Quick Settings tiles (Settings → Quick Settings → edit → App tiles) -->
+        <intent>
+            <action android:name="android.service.quicksettings.action.QS_TILE" />
+        </intent>
     </queries>
 
     <application

@@ -116,6 +116,8 @@ val CANONICAL_TILES: List<String> = listOf(
  * Prevents duplicate tiles (e.g. 'AirplaneMode' vs 'airplane', 'SoundMode' vs 'mute') from appearing.
  */
 fun canonicalTileId(raw: String): String {
+    // Other apps' tiles keep their exact component name (class names are case-sensitive).
+    if (raw.trim().startsWith("custom(")) return raw.trim()
     val clean = raw.trim().lowercase()
     return when {
         clean == "caffeinate" || clean == "caffeine" || clean == "awake" || clean == "screen_awake" -> "caffeinate"

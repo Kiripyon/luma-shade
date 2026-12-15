@@ -321,7 +321,7 @@ fun NotificationCard(
         val cardElevation = (dragProgress * 8f).dp
         val baseThemeShape = when (shadeTheme) {
             is ShadeTheme.OneUI -> RoundedCornerShape(if (expanded) 30.dp else if (compact) 32.dp else 38.dp)
-            is ShadeTheme.Glass -> RoundedCornerShape(24.dp)
+            is ShadeTheme.Glass -> RoundedCornerShape(if (compact) 22.dp else 26.dp)
             is ShadeTheme.Cyberpunk -> ChamferedCornerShape(10.dp)
             is ShadeTheme.Nothing -> RoundedCornerShape(16.dp)
             is ShadeTheme.Pixel -> RoundedCornerShape(26.dp)
@@ -339,6 +339,8 @@ fun NotificationCard(
             is ShadeTheme.Nothing -> BorderStroke(1.dp, Color.White.copy(alpha = 0.16f))
             is ShadeTheme.OneUI -> BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
             is ShadeTheme.Pixel -> null
+            // Same bright specular rim as the Glass Control Center modules.
+            is ShadeTheme.Glass -> BorderStroke(1.dp, Glass.rim)
             else -> getCardBorder(alpha = 0.25f)
         }
 
@@ -346,7 +348,7 @@ fun NotificationCard(
             is ShadeTheme.Cyberpunk -> Color(0xFF0A0E1A)
             is ShadeTheme.Nothing -> Color(0xFF0D0F12)
             is ShadeTheme.OneUI -> MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.78f)
-            is ShadeTheme.Glass -> Color.White.copy(alpha = 0.16f)
+            is ShadeTheme.Glass -> Glass.module
             else -> MaterialTheme.colorScheme.surfaceContainer
         }
 

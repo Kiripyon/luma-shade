@@ -265,6 +265,7 @@ fun GroupedNotificationCard(
             is ShadeTheme.Pixel -> RoundedCornerShape(26.dp)
             is ShadeTheme.PureMaterial -> RoundedCornerShape(24.dp)
             is ShadeTheme.OneUI -> RoundedCornerShape(24.dp)
+            is ShadeTheme.Glass -> RoundedCornerShape(26.dp)
             else -> shapes.card
         }
 
@@ -279,6 +280,7 @@ fun GroupedNotificationCard(
             is ShadeTheme.Nothing -> BorderStroke(1.dp, Color.White.copy(alpha = 0.16f))
             is ShadeTheme.OneUI -> BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
             is ShadeTheme.Pixel -> null
+            is ShadeTheme.Glass -> BorderStroke(1.dp, Glass.rim)
             else -> getCardBorder(alpha = 0.25f)
         }
 
@@ -286,6 +288,7 @@ fun GroupedNotificationCard(
             is ShadeTheme.Cyberpunk -> Color(0xFF0A0E1A)
             is ShadeTheme.Nothing -> Color(0xFF0D0F12)
             is ShadeTheme.Pixel -> MaterialTheme.colorScheme.surfaceContainerHigh
+            is ShadeTheme.Glass -> Glass.module
             else -> MaterialTheme.colorScheme.surfaceContainer
         }
 

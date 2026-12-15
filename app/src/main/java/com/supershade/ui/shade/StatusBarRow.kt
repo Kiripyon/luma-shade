@@ -13,6 +13,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -462,8 +463,8 @@ fun StatusBarRow(
                     time,
                     color = headerColor,
                     style = androidx.compose.ui.text.TextStyle(
-                        fontSize = 30.sp,
-                        fontWeight = FontWeight.Medium,
+                        fontSize = if (shadeTheme is ShadeTheme.Glass) 34.sp else 30.sp,
+                        fontWeight = if (shadeTheme is ShadeTheme.Glass) FontWeight.SemiBold else FontWeight.Medium,
                         letterSpacing = (-0.5).sp,
                         fontFeatureSettings = "tnum",
                         platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false),
@@ -481,14 +482,19 @@ fun StatusBarRow(
                     modifier = Modifier.weight(1f).clickable { launchCalendar(context) },
                     maxLines = 1,
                 )
-                IconButton(onClick = onOpenEdit, modifier = Modifier.size(40.dp)) {
+                // Glass: header buttons sit in small glass circles, like the Control Center.
+                val glassButton = if (shadeTheme is ShadeTheme.Glass) {
+                    Modifier.padding(horizontal = 3.dp).clip(CircleShape).background(Glass.bubbleOff)
+                        .border(1.dp, Glass.rim, CircleShape)
+                } else Modifier
+                IconButton(onClick = onOpenEdit, modifier = glassButton.size(40.dp)) {
                     Icon(Icons.Default.Edit, "Edit tiles", tint = headerColor, modifier = Modifier.size(24.dp))
                 }
-                IconButton(onClick = onOpenPowerMenu, modifier = Modifier.size(40.dp)) {
+                IconButton(onClick = onOpenPowerMenu, modifier = glassButton.size(40.dp)) {
                     Icon(Icons.Default.PowerSettingsNew, "Power", tint = headerColor, modifier = Modifier.size(24.dp))
                 }
                 Box(
-                    modifier = Modifier
+                    modifier = glassButton
                         .size(40.dp)
                         .clip(CircleShape)
                         .combinedClickable(

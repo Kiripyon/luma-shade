@@ -523,6 +523,20 @@ class SuperShadeAccessibilityService : AccessibilityService() {
         // drawn, and Back didn't reach Luma, until the panel was touched). So always collapse it
         // after a takeover; a few tries are enough when it can't actually expand.
         if (reallyBlocked && reason != "takeover") return
+        if (reallyBlocked) {
+            // Once Luma has settled open (finger up, so Android can't pull its own shade down
+            // under it), clear the half-alive system pull-down properly.
+            scope.launch {
+                val settled = kotlinx.coroutines.withTimeoutOrNull(3000) {
+                    androidx.compose.runtime.snapshotFlow { motion.phase }
+                        .first { it == com.supershade.overlay.ShadePhase.OPEN || it == com.supershade.overlay.ShadePhase.HIDDEN }
+                }
+                if (settled == com.supershade.overlay.ShadePhase.OPEN) {
+                    val ok = withContext(Dispatchers.IO) { governor.releaseLingeringSystemShade() }
+                    com.supershade.diagnostics.ShadeDiagnostics.event("system_shade_release", "ok=$ok")
+                }
+            }
+        }
         if (chaseJob?.isActive == true) return
         com.supershade.diagnostics.ShadeDiagnostics.event("system_shade_chase", "$reason blocked=$reallyBlocked")
         val tries = if (reallyBlocked) 4 else 14

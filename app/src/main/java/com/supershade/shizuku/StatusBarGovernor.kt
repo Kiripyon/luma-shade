@@ -162,8 +162,11 @@ class StatusBarGovernor(
      * when it closes), keeping the system-shade block if it is on. The status bar draws above
      * every app window, so this is the only way to clear it.
      */
+    @Volatile private var contentHidden = false
+
     suspend fun setStatusBarContentHidden(hidden: Boolean): Boolean {
         if (!Shizuku.pingBinder()) return false
+        contentHidden = hidden
         val flags = buildList {
             if (shouldDisableExpansion) add("statusbar-expansion")
             if (hidden) { add("clock"); add("system-icons"); add("notification-icons") }
@@ -208,6 +211,29 @@ class StatusBarGovernor(
         runShell("cmd", "statusbar", "collapse") ||
         runShell("/system/bin/cmd", "statusbar", "collapse") ||
         runShell("sh", "-c", "cmd statusbar collapse")
+
+    /**
+     * With expansion blocked, a status-bar swipe that Android grabs can leave its pull-down
+     * window half-alive on top of Luma (a Pixel kept it there: Luma's blur wasn't drawn and Back
+     * went to it until the panel was touched). "collapse" alone doesn't clear it while
+     * expansion is disabled, so: lift the block for a moment, collapse properly, and put the
+     * block (and any hidden status-bar content) back. Runs only after Luma has settled open.
+     */
+    suspend fun releaseLingeringSystemShade(): Boolean = withContext(Dispatchers.IO) {
+        if (!Shizuku.pingBinder() || !shouldDisableExpansion) return@withContext false
+        val withoutBlock = buildList {
+            if (contentHidden) { add("clock"); add("system-icons"); add("notification-icons") }
+        }.ifEmpty { listOf("none") }
+        runShell("cmd", "statusbar", "send-disable-flag", *withoutBlock.toTypedArray())
+        runShell("cmd", "statusbar", "collapse")
+        val ok = runShell("cmd", "statusbar", "collapse")
+        val withBlock = buildList {
+            add("statusbar-expansion")
+            if (contentHidden) { add("clock"); add("system-icons"); add("notification-icons") }
+        }
+        runShell("cmd", "statusbar", "send-disable-flag", *withBlock.toTypedArray())
+        ok
+    }
 
     suspend fun expandSettings(): Boolean =
         runShell("cmd", "statusbar", "expand-settings")

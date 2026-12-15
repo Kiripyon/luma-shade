@@ -5,6 +5,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.3-beta.10] — 2026-12-15
+
+### Fixed
+- **Backdrop blur with Block system shade on.** Diagnostics from a Pixel 11 Pro Fold showed blur
+  enabled and set at full strength while the screen stayed sharp: after Android grabbed the
+  status-bar swipe, its blocked pull-down stayed half-alive on top of Luma, which stopped the blur
+  being drawn (and took the first Back press) until the panel was touched. Once Luma has settled
+  open, it now lifts the block for a moment, closes Android's pull-down properly, and puts the
+  block straight back.
+
 ## [1.3.3-beta.9] — 2026-12-15
 
 ### Fixed

@@ -8,6 +8,10 @@ Releases follow [Semantic Versioning](https://semver.org/).
 ## [1.3.4-beta.3] — 2026-12-16
 
 ### Fixed
+- **Grouped notifications look tidier:** the count label ("2 new") uses the accent colour with
+  dark text so it's readable; the stacked cards below show as slim slivers in the card's own
+  colour instead of a dark bar; and the next couple of messages show as one-line previews
+  ("Name  message") instead of only "+1 more".
 - **Media output opened Sound settings instead of the switcher.** Luma now tries each way Android
   versions accept to open System UI's output switcher (the newer "show output switcher" action and
   the original one, sent directly and through Shizuku), checks that the switcher actually appeared,

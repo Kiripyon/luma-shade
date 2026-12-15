@@ -338,32 +338,32 @@ fun GroupedNotificationCard(
 
             val showGhostCards = !expanded && (shadeTheme !is ShadeTheme.Pixel && shadeTheme !is ShadeTheme.PureMaterial)
 
-            // Farthest ghost — narrowest, offsets most below the main card (One UI 8dp offset)
+            // Stacked cards peeking out below (Samsung-style): the card's own colour, a little
+            // fainter and narrower each step, showing only their rounded bottom edge.
+            // Short, so they barely tuck under the (slightly see-through) card.
+            val sliverShape = RoundedCornerShape(bottomStart = 10.dp, bottomEnd = 10.dp)
             if (showGhostCards && group.notifications.size >= 3) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 8.dp)
+                        .padding(horizontal = 30.dp)
                         .align(Alignment.BottomCenter)
-                        .offset(y = 8.dp)
-                        .height(16.dp)
-                        .clip(dynamicCardShape)
-                        .background(ghostLowestBg)
-                        .then(if (ghostBorder != null) Modifier.border(ghostBorder, dynamicCardShape) else Modifier),
+                        .offset(y = 12.dp)
+                        .height(8.dp)
+                        .clip(sliverShape)
+                        .background(cardBg.copy(alpha = cardBg.alpha * 0.45f)),
                 )
             }
-            // Closer ghost — slightly less narrow, offset less (One UI 4dp offset)
             if (showGhostCards && group.notifications.size >= 2) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 4.dp)
+                        .padding(horizontal = 15.dp)
                         .align(Alignment.BottomCenter)
-                        .offset(y = 4.dp)
-                        .height(12.dp)
-                        .clip(dynamicCardShape)
-                        .background(ghostLowBg)
-                        .then(if (ghostBorder != null) Modifier.border(ghostBorder, dynamicCardShape) else Modifier),
+                        .offset(y = 7.dp)
+                        .height(10.dp)
+                        .clip(sliverShape)
+                        .background(cardBg.copy(alpha = cardBg.alpha * 0.7f)),
                 )
             }
 
@@ -489,15 +489,16 @@ fun GroupedNotificationCard(
                                         is ShadeTheme.Cyberpunk -> Color(0xFF00F0FF).copy(alpha = 0.20f)
                                         is ShadeTheme.Nothing -> Color(0xFFD71920)
                                         is ShadeTheme.Pixel -> MaterialTheme.colorScheme.secondaryContainer
-                                        is ShadeTheme.OneUI -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.75f)
-                                        else -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+                                        // Solid accent with its own text colour: readable on any wallpaper palette.
+                                        is ShadeTheme.Glass -> Color.White.copy(alpha = 0.9f)
+                                        else -> MaterialTheme.colorScheme.primary
                                     }
                                     val countBadgeTextColor = when (shadeTheme) {
                                         is ShadeTheme.Cyberpunk -> Color(0xFF00F0FF)
                                         is ShadeTheme.Nothing -> Color.White
                                         is ShadeTheme.Pixel -> MaterialTheme.colorScheme.onSecondaryContainer
-                                        is ShadeTheme.OneUI -> MaterialTheme.colorScheme.onPrimaryContainer
-                                        else -> MaterialTheme.colorScheme.primary
+                                        is ShadeTheme.Glass -> Color.Black.copy(alpha = 0.85f)
+                                        else -> MaterialTheme.colorScheme.onPrimary
                                     }
                                     val badgeText = when (shadeTheme) {
                                         is ShadeTheme.OneUI -> if (compact) "${group.notifications.size}" else "${group.notifications.size} new"
@@ -646,12 +647,39 @@ fun GroupedNotificationCard(
                                             overflow = TextOverflow.Ellipsis,
                                         )
                                     }
-                                    if (group.notifications.size > 1) {
+                                    // The next couple of messages as one-liners ("Name  text").
+                                    val others = group.notifications.filter { it.key != preview.key }
+                                    val showLines = if (shadeTheme is ShadeTheme.Cyberpunk || shadeTheme is ShadeTheme.Nothing) 0 else 2
+                                    others.take(showLines).forEach { n ->
+                                        Spacer(Modifier.height(3.dp))
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Text(
+                                                text = n.title.ifBlank { appName },
+                                                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+                                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.weight(1f, fill = false),
+                                            )
+                                            if (n.text.isNotBlank()) {
+                                                Text(
+                                                    text = "  ${n.text.lineSequence().first()}",
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis,
+                                                    modifier = Modifier.weight(1f),
+                                                )
+                                            }
+                                        }
+                                    }
+                                    val remaining = others.size - showLines
+                                    if (remaining > 0) {
                                         Spacer(Modifier.height(4.dp))
                                         val moreText = when (shadeTheme) {
-                                            is ShadeTheme.Cyberpunk -> "[+${group.notifications.size - 1} PACKETS PENDING]"
-                                            is ShadeTheme.Nothing -> "+${group.notifications.size - 1} MORE"
-                                            else -> "+${group.notifications.size - 1} more"
+                                            is ShadeTheme.Cyberpunk -> "[+$remaining PACKETS PENDING]"
+                                            is ShadeTheme.Nothing -> "+$remaining MORE"
+                                            else -> "+$remaining more"
                                         }
                                         Text(
                                             text = moreText,

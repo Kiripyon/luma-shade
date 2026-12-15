@@ -5,6 +5,27 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.3] — 2026-12-15 (stable)
+
+Everything from 1.3.3-beta.1 to beta.10. Highlights:
+
+- **Screen Record tile works on every phone:** Luma records itself, with "Record with Audio" /
+  "Record without Audio", a Stop notification, and optional **Show Taps While Recording** (Shizuku).
+- **Camera access / Mic access tiles** switch directly with Shizuku; **Sync tile** toggles auto-sync.
+- **Swipe away** silenced and non-dismissable notifications.
+- **Media:** YouTube (and similar apps) show the video name instead of "Unknown Title".
+- **Glass theme:** crisper (bright rims, round buttons, capsule brightness), and it now applies in
+  Separate panel mode too.
+- **Backdrop:** the chosen style sticks when you move the transparency slider; several blur fixes,
+  and a "Window blur" section in diagnostics reports.
+- **Back** closes the shade after a status-bar swipe (without Shizuku the first press can be
+  swallowed by Android's own pull-down; see below).
+
+### Known limitations
+- **Blur with Block system shade on (some Pixels):** the backdrop blur may only appear once the open
+  panel is touched. With Block system shade off it works as expected.
+- **Without Shizuku:** if Android grabs the status-bar swipe, the first Back press may do nothing.
+
 ## [1.3.3-beta.10] — 2026-12-15
 
 ### Fixed

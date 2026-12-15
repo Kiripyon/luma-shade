@@ -1,0 +1,66 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "com.lumashade.personal"
+    test_package: "com.supershade.benchmark"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+    }
+    args_map {
+      key: "androidx.benchmark.suppressErrors"
+      value: "EMULATOR,LOW-BATTERY,UNLOCKED"
+    }
+    args_map {
+      key: "class"
+      value: "com.supershade.benchmark.ShadeMotionBenchmark#dragPerformanceWarm"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "/home/runner/work/luma-shade/luma-shade/app/build/outputs/apk/benchmark/app-benchmark.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [/home/runner/work/luma-shade/luma-shade/app/build/outputs/apk/benchmark/app-benchmark.apk] on device emulator-5554.
+INFO: Installing [/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk] on device emulator-5554.
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/com.supershade.benchmark/additional_test_output to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter000_2026-12-15-01-36-51.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter000_2026-12-15-01-36-51.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter001_2026-12-15-01-37-12.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter001_2026-12-15-01-37-12.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter002_2026-12-15-01-37-32.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter002_2026-12-15-01-37-32.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter003_2026-12-15-01-37-52.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter003_2026-12-15-01-37-52.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter004_2026-12-15-01-38-12.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter004_2026-12-15-01-38-12.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter005_2026-12-15-01-38-33.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter005_2026-12-15-01-38-33.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter006_2026-12-15-01-38-55.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter006_2026-12-15-01-38-55.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter007_2026-12-15-01-39-17.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter007_2026-12-15-01-39-17.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/com.supershade.benchmark-benchmarkData.json to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/com.supershade.benchmark-benchmarkData.json
+INFO: Copying files from device to host: /sdcard/Android/media/com.supershade.benchmark/additional_test_output to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter000_2026-12-15-01-36-51.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter000_2026-12-15-01-36-51.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter001_2026-12-15-01-37-12.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter001_2026-12-15-01-37-12.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter002_2026-12-15-01-37-32.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter002_2026-12-15-01-37-32.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter003_2026-12-15-01-37-52.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter003_2026-12-15-01-37-52.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter004_2026-12-15-01-38-12.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter004_2026-12-15-01-38-12.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter005_2026-12-15-01-38-33.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter005_2026-12-15-01-38-33.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter006_2026-12-15-01-38-55.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter006_2026-12-15-01-38-55.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/ShadeMotionBenchmark_dragPerformanceWarm_iter007_2026-12-15-01-39-17.perfetto-trace to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/ShadeMotionBenchmark_dragPerformanceWarm_iter007_2026-12-15-01-39-17.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/com.supershade.benchmark-benchmarkData.json to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/com.supershade.benchmark-benchmarkData.json
+INFO: Stop logcat streaming.
+INFO: Uninstalling com.lumashade.personal for device emulator-5554.
+INFO: Uninstalling com.supershade.benchmark for device emulator-5554.
+INFO: Execute com.supershade.benchmark.ShadeMotionBenchmark.dragPerformanceWarm: PASSED

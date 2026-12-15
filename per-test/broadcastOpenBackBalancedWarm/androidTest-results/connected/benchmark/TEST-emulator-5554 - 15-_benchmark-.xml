@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.supershade.benchmark.ShadeMotionBenchmark" tests="1" failures="0" errors="0" skipped="0" time="123.406" timestamp="2026-12-15T01:51:17" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":benchmark" />
+  </properties>
+  <testcase name="broadcastOpenBackBalancedWarm" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="122.087" />
+</testsuite>

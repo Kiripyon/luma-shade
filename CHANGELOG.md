@@ -5,6 +5,28 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.4-beta.1] — 2026-12-16
+
+### Added
+- **Phone sound in screen recordings.** "Record with Audio" now offers **Phone** (sound from
+  apps: music, videos, games), **Mic**, or **Both** mixed together; your last choice is
+  remembered. Uses Android's playback capture: some apps don't allow it, and calls are never
+  recorded. The recorder was rebuilt on Android's video/audio encoders to make this possible.
+- **Setup guide** on first launch: notification access, display over other apps, the
+  status-bar swipe (with the "Allow restricted settings" tip and an App info shortcut),
+  brightness/rotation and Shizuku, as numbered steps that tick off. Existing installs that
+  already have the essentials skip it; reopen it from Settings → About.
+
+### Changed
+- **Glass theme all the way through:** notification cards and grouped cards use the same
+  frosted glass with a bright rim as the Control Center; the header clock is bolder and its
+  buttons sit in small glass circles.
+- **Notifications group by app** (Samsung-style): several notifications from one app stack into
+  one card, even when the app doesn't tag them as a group. Ongoing items (calls, timers,
+  navigation, Live Updates) stay separate.
+- **Settings pages match the settings home:** the same raised cards without outlines, and each
+  page's header shows its category's coloured icon.
+
 ## [1.3.3] — 2026-12-15 (stable)
 
 Everything from 1.3.3-beta.1 to beta.10. Highlights:

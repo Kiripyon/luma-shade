@@ -90,16 +90,21 @@ data class NotificationGroup(
     val preview: ShadeNotification get() = notifications.first()
 }
 
+/**
+ * Samsung-style: every notification from one app stacks into one group, whether or not the app
+ * tags them as a group (many don't). Ongoing items (calls, timers, navigation, Live Updates) stay
+ * on their own so they're never hidden inside a stack. The group sits where its newest item is.
+ */
 fun List<ShadeNotification>.toGroups(): List<NotificationGroup> {
     val map = linkedMapOf<String, MutableList<ShadeNotification>>()
     forEach { n ->
-        val key = "${n.packageName}::${n.groupKey.orEmpty()}"
+        val key = if (n.isOngoing) "${n.packageName}::ongoing::${n.key}" else n.packageName
         map.getOrPut(key) { mutableListOf() }.add(n)
     }
-    return map.values.map { items ->
+    return map.entries.map { (key, items) ->
         NotificationGroup(
             packageName = items.first().packageName,
-            groupKey = items.first().groupKey,
+            groupKey = if (key.contains("::ongoing::")) key.substringAfter("::") else null,
             notifications = items,
         )
     }

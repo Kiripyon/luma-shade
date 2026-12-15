@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -216,6 +217,8 @@ fun SettingsScreen(
     onGrantAccessibility: () -> Unit = {},
     onRequestShizukuPermission: () -> Unit = {},
     onOpenShizukuManager: () -> Unit = {},
+    setupDone: Boolean = true,
+    onSetupDone: (Boolean) -> Unit = {},
     onCheckUpdate: () -> Unit,
     isCheckingUpdate: Boolean = false,
     onShowWhatsNew: () -> Unit,
@@ -275,7 +278,34 @@ fun SettingsScreen(
         ) {
 
         val page = settingsPage.value
-        if (page == null) {
+        if (page == null && !setupDone) {
+            SetupGuide(
+                notificationAccessGranted = notificationAccessGranted,
+                overlayGranted = overlayGranted,
+                accessibilityGranted = accessibilityGranted,
+                writeSettingsGranted = writeSettingsGranted,
+                shizukuOk = shizukuOk,
+                shizukuConnected = shizukuConnected,
+                shadeActive = shadeActive,
+                onNotificationAccess = {
+                    context.startActivity(
+                        Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                },
+                onOverlay = onGrantOverlay,
+                onAccessibility = onGrantAccessibility,
+                onAppInfo = {
+                    context.startActivity(
+                        Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${context.packageName}"))
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                },
+                onWriteSettings = onGrantWriteSettings,
+                onShizuku = if (shizukuConnected && !shizukuPermGranted) onRequestShizukuPermission else onOpenShizukuManager,
+                onStartShade = { onToggleShade(true) },
+                onFinish = { onSetupDone(true) },
+            )
+        } else if (page == null) {
             SettingsHome(
                 appVersion = appVersion,
                 shadeActive = shadeActive,
@@ -290,7 +320,7 @@ fun SettingsScreen(
                 onOpen = { settingsPage.value = it },
             )
         } else {
-            SettingsSubPageHeader(title = settingsPageTitle(page), onBack = { settingsPage.value = null })
+            SettingsSubPageHeader(title = settingsPageTitle(page), page = page, onBack = { settingsPage.value = null })
         }
         if (page == "system") {
         // =======================================================================
@@ -305,9 +335,9 @@ fun SettingsScreen(
         )
 
         Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+            // Same card style as the settings home (raised, no outline).
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -460,9 +490,9 @@ fun SettingsScreen(
         )
 
         Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+            // Same card style as the settings home (raised, no outline).
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(
@@ -1040,9 +1070,9 @@ fun SettingsScreen(
         SectionHeader(title = "Appearance")
 
         Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+            // Same card style as the settings home (raised, no outline).
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(
@@ -2403,9 +2433,9 @@ fun SettingsScreen(
         )
 
         Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+            // Same card style as the settings home (raised, no outline).
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(
@@ -2739,9 +2769,9 @@ fun SettingsScreen(
         )
 
         Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+            // Same card style as the settings home (raised, no outline).
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(
@@ -3436,10 +3466,15 @@ fun SettingsScreen(
 
         SectionHeader(title = "About")
 
+        androidx.compose.material3.OutlinedButton(
+            onClick = { onSetupDone(false); settingsPage.value = null },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Run the setup guide again") }
+
         Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+            // Same card style as the settings home (raised, no outline).
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(
@@ -4028,13 +4063,147 @@ private fun SettingsCategoryCard(c: SettingsCategory, modifier: Modifier, onClic
     }
 }
 
+/** Icon and colour of each settings category, shared by the home grid and page headers. */
+private fun settingsPageIcon(page: String): Pair<ImageVector, Color> = when (page) {
+    "appearance" -> Icons.Default.Palette to Color(0xFFFF6B9A)
+    "tiles" -> Icons.Default.GridView to Color(0xFF4F8DFF)
+    "notifications" -> Icons.Default.Notifications to Color(0xFFFF9F43)
+    "gestures" -> Icons.Default.TouchApp to Color(0xFF2ED47A)
+    "motion" -> Icons.Default.Speed to Color(0xFFA66BFF)
+    "system" -> Icons.Default.Security to Color(0xFF1FC8C8)
+    else -> Icons.Default.Info to Color(0xFF9AA0A6)
+}
+
 @Composable
-private fun SettingsSubPageHeader(title: String, onBack: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun SettingsSubPageHeader(title: String, page: String, onBack: () -> Unit) {
+    val (icon, tint) = settingsPageIcon(page)
+    Row(
+        Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         androidx.compose.material3.IconButton(onClick = onBack) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
         }
-        Spacer(Modifier.width(4.dp))
+        Spacer(Modifier.width(6.dp))
+        // Same tinted icon tile as the category card on the home screen.
+        Box(
+            Modifier.size(40.dp).clip(RoundedCornerShape(13.dp)).background(tint.copy(alpha = 0.18f)),
+            contentAlignment = Alignment.Center,
+        ) { Icon(icon, null, tint = tint, modifier = Modifier.size(22.dp)) }
+        Spacer(Modifier.width(12.dp))
         Text(title, style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.SemiBold))
+    }
+}
+
+/**
+ * First-run setup: the permissions Luma needs, as numbered steps that tick off as they're
+ * granted, then a button to start the shade. Shown until the user taps Finish; reopened from
+ * About. Nothing here is new: the same checks as the System page, in order.
+ */
+@Composable
+private fun SetupGuide(
+    notificationAccessGranted: Boolean,
+    overlayGranted: Boolean,
+    accessibilityGranted: Boolean,
+    writeSettingsGranted: Boolean,
+    shizukuOk: Boolean,
+    shizukuConnected: Boolean,
+    shadeActive: Boolean,
+    onNotificationAccess: () -> Unit,
+    onOverlay: () -> Unit,
+    onAccessibility: () -> Unit,
+    onAppInfo: () -> Unit,
+    onWriteSettings: () -> Unit,
+    onShizuku: () -> Unit,
+    onStartShade: () -> Unit,
+    onFinish: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val required = notificationAccessGranted && overlayGranted
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(Modifier.padding(top = 12.dp, start = 4.dp, end = 4.dp)) {
+            Text("Welcome to Luma Shade", style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold))
+            Text(
+                "A few permissions and it's ready. Steps 1 and 2 are needed; the rest make it work like the real thing.",
+                style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 6.dp),
+            )
+        }
+        Surface(shape = RoundedCornerShape(26.dp), color = scheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(vertical = 6.dp)) {
+                SetupStep(1, "Notification access", "Lets Luma show and clear your notifications.", notificationAccessGranted, "Allow", onNotificationAccess)
+                SetupStep(2, "Display over other apps", "Lets Luma draw the shade on top of everything.", overlayGranted, "Allow", onOverlay)
+                SetupStep(
+                    3, "Swipe from the status bar",
+                    "Turns on Luma's accessibility service so swiping down at the top opens Luma. " +
+                        "If the switch is greyed out, tap App info → ⋮ → Allow restricted settings first.",
+                    accessibilityGranted, "Turn on", onAccessibility,
+                    secondaryLabel = if (accessibilityGranted) null else "App info", onSecondary = onAppInfo,
+                )
+                SetupStep(4, "Brightness and rotation", "Lets the brightness slider and auto-rotate tile work.", writeSettingsGranted, "Allow", onWriteSettings)
+                SetupStep(
+                    5, "Shizuku (optional)",
+                    "Unlocks the most: blocking Android's own pull-down, Wi-Fi and mobile data switches, and more. " +
+                        "Install Shizuku and start it, then authorise Luma.",
+                    shizukuOk, if (shizukuConnected) "Authorise" else "Set up", onShizuku,
+                )
+            }
+        }
+        Button(
+            onClick = { if (!shadeActive) onStartShade(); onFinish() },
+            enabled = required,
+            modifier = Modifier.fillMaxWidth().height(52.dp),
+            shape = RoundedCornerShape(26.dp),
+        ) { Text(if (shadeActive) "Finish" else "Start Luma Shade") }
+        if (!required) {
+            Text(
+                "Steps 1 and 2 are needed before Luma can start.",
+                style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+        }
+        androidx.compose.material3.TextButton(onClick = onFinish, modifier = Modifier.fillMaxWidth()) {
+            Text("Skip for now")
+        }
+    }
+}
+
+@Composable
+private fun SetupStep(
+    number: Int,
+    title: String,
+    subtitle: String,
+    done: Boolean,
+    actionLabel: String,
+    onAction: () -> Unit,
+    secondaryLabel: String? = null,
+    onSecondary: () -> Unit = {},
+) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier.size(32.dp).clip(CircleShape).background(if (done) Color(0xFF2ED47A) else scheme.primary.copy(alpha = 0.16f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (done) Icon(Icons.Default.Check, "Done", tint = Color.White, modifier = Modifier.size(18.dp))
+            else Text("$number", color = scheme.primary, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold))
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+            if (!done && secondaryLabel != null) {
+                androidx.compose.material3.TextButton(onClick = onSecondary, contentPadding = PaddingValues(0.dp)) {
+                    Text(secondaryLabel)
+                }
+            }
+        }
+        if (!done) {
+            Spacer(Modifier.width(8.dp))
+            androidx.compose.material3.FilledTonalButton(onClick = onAction) { Text(actionLabel) }
+        }
     }
 }

@@ -121,6 +121,8 @@ class MainActivity : ComponentActivity() {
             val hideStatusBarWhenOpen by settings.hideStatusBarWhenOpen.collectAsState(initial = true)
             val showOtpCodes by settings.showOtpCodes.collectAsState(initial = false)
             val showTapsWhileRecording by settings.showTapsWhileRecording.collectAsState(initial = false)
+            // null = never decided (new install, or an install from before the setup guide).
+            val setupDoneStored by settings.setupDone.collectAsState(initial = true)
             val adaptiveScores by adaptiveLoop.scores.collectAsState()
             val autoSilencedApps = remember(adaptiveScores) { adaptiveLoop.autoSilencedApps() }
             val ambientMediaWidgetEnabled by settings.ambientMediaWidgetEnabled.collectAsState(initial = false)
@@ -408,6 +410,9 @@ class MainActivity : ComponentActivity() {
                             scope.launch { settings.setTileColumns(cols) }
                         },
                         showTapsWhileRecording = showTapsWhileRecording,
+                        // Installs from before the guide that already have the essentials skip it.
+                        setupDone = setupDoneStored ?: (notifAccessGranted && overlayGranted),
+                        onSetupDone = { done -> scope.launch { settings.setSetupDone(done) } },
                         onShowTapsWhileRecordingChange = { show -> scope.launch { settings.setShowTapsWhileRecording(show) } },
                         showWideCards = showWideCards,
                         onShowWideCardsChange = { show ->

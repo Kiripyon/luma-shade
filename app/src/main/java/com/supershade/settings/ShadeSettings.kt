@@ -253,6 +253,7 @@ class ShadeSettings(private val context: Context) {
         private val HIDE_STATUS_BAR_WHEN_OPEN_KEY = booleanPreferencesKey("hide_status_bar_when_open")
         private val SHOW_OTP_CODES_KEY = booleanPreferencesKey("show_otp_codes")
         private val SHOW_TAPS_WHILE_RECORDING_KEY = booleanPreferencesKey("show_taps_while_recording")
+        private val SETUP_DONE_KEY = booleanPreferencesKey("setup_done")
         private val DEVICE_CONTROL_MODE_KEY = stringPreferencesKey("device_control_mode")
         private val MONET_ACCENT_STRENGTH_KEY = floatPreferencesKey("monet_accent_strength")
         private val AMBIENT_MEDIA_WIDGET_KEY = booleanPreferencesKey("ambient_media_widget_enabled")
@@ -696,6 +697,16 @@ class ShadeSettings(private val context: Context) {
 
     /** Screen recording: turn on Android's touch indicators while recording (needs Shizuku). */
     val showTapsWhileRecording: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[SHOW_TAPS_WHILE_RECORDING_KEY] ?: false }
+
+    /**
+     * First-run setup finished (or skipped). Existing installs that already have the essentials
+     * never see it: MainActivity marks it done for them.
+     */
+    val setupDone: Flow<Boolean?> = context.dataStore.data.map { prefs -> prefs[SETUP_DONE_KEY] }
+
+    suspend fun setSetupDone(done: Boolean) {
+        context.dataStore.edit { prefs -> prefs[SETUP_DONE_KEY] = done }
+    }
 
     suspend fun setShowTapsWhileRecording(show: Boolean) {
         context.dataStore.edit { prefs -> prefs[SHOW_TAPS_WHILE_RECORDING_KEY] = show }

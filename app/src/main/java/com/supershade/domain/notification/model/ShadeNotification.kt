@@ -162,7 +162,7 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         bigText = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
             ?: extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.joinToString("\n")
             ?: "").trim(),
-        nowKind = nowKindOf(notification, extras, progressMax, isProgressStyle),
+        nowKind = nowKindOf(packageName, notification, extras, progressMax, isProgressStyle),
         chronometerBase = if (extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER) && notification.`when` > 0) notification.`when` else null,
         chronometerCountDown = extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN),
         isUrgent = notification.fullScreenIntent != null ||
@@ -176,7 +176,12 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
  * Only ongoing (non-dismissable) items that are happening right now qualify, never media players
  * (they have their own card) or quiet background services.
  */
-private fun nowKindOf(n: Notification, extras: android.os.Bundle, progressMax: Int, isProgressStyle: Boolean): NowKind? {
+private val CLOCK_APPS = setOf(
+    "com.google.android.deskclock", "com.android.deskclock", "com.sec.android.app.clockpackage",
+    "com.oneplus.deskclock", "com.coloros.alarmclock", "com.android.BBKClock", "com.miui.clock",
+)
+
+private fun nowKindOf(pkg: String, n: Notification, extras: android.os.Bundle, progressMax: Int, isProgressStyle: Boolean): NowKind? {
     val ongoing = n.flags and Notification.FLAG_ONGOING_EVENT != 0
     val promoted = n.flags and 0x00040000 != 0 // FLAG_PROMOTED_ONGOING (Android 16 Live Updates)
     if (!ongoing && !promoted) return null
@@ -184,6 +189,9 @@ private fun nowKindOf(n: Notification, extras: android.os.Bundle, progressMax: I
     val chrono = extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER)
     return when {
         n.category == Notification.CATEGORY_CALL -> NowKind.CALL
+        // Clock apps' running timers and stopwatches, however the app labels them.
+        pkg in CLOCK_APPS && (chrono || n.category == Notification.CATEGORY_ALARM ||
+            n.channelId?.contains("timer", true) == true || n.channelId?.contains("stopwatch", true) == true) -> NowKind.TIMER
         n.category == Notification.CATEGORY_NAVIGATION -> NowKind.NAVIGATION
         n.category == Notification.CATEGORY_ALARM || n.category == "stopwatch" ||
             n.channelId?.contains("timer", true) == true -> NowKind.TIMER

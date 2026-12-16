@@ -5,6 +5,15 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.5-beta.2] — 2026-12-16
+
+### Fixed
+- **Clock timers missing from the Now bar.** A running Clock timer is a quiet, ongoing
+  notification, so with "Hide silent notifications" (or "Hide ongoing notifications") on it was
+  filtered out before the Now bar saw it. Live items now always show. Clock apps' timers and
+  stopwatches are also recognised by app, however the app labels them. Diagnostics reports record
+  whether each notification was treated as live.
+
 ## [1.3.5-beta.1] — 2026-12-16
 
 ### Added

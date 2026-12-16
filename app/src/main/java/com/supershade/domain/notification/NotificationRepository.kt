@@ -302,7 +302,10 @@ class NotificationRepository(
         com.supershade.diagnostics.ShadeDiagnostics.event("notif_posted",
             "new=$isNew urgent=$urgent ongoing=${shade.isOngoing} promoted=$promoted template=${template.ifBlank { "none" }} " +
                 "custom=${shade.customView != null} title=${shade.title.isNotBlank()} text=${shade.text.isNotBlank()} " +
-                "actions=${shade.actions.size} summary=${shade.isGroupSummary} channel_hidden=false")
+                "actions=${shade.actions.size} summary=${shade.isGroupSummary} channel_hidden=false " +
+                // Settings only, no content: why something is or isn't in the Now bar.
+                "now=${shade.nowKind?.name ?: "none"} category=${n.category ?: "none"} chrono=${shade.chronometerBase != null} " +
+                "silent=${shade.category == com.supershade.domain.notification.model.ShadeCategory.Silent}")
         val isSelf = shade.packageName == com.supershade.BuildConfig.APPLICATION_ID
         if (!isSelf && !shade.isGroupSummary) {
             if (urgent) {

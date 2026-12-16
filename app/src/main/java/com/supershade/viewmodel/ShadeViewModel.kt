@@ -1024,9 +1024,15 @@ class ShadeViewModel(
         hideSilent: Boolean = _state.value.hideSilentNotifications,
     ): List<com.supershade.domain.notification.model.ShadeNotification> {
         // Music players appear as the media card, not as a second notification (as on Android).
-        val byOngoing = (if (hideOngoing) notifications.filter { !it.isOngoing } else notifications)
+        // Live items (Now bar: timers, calls, navigation…) are never "background noise": they skip
+        // Hide ongoing / Hide silent. A running Clock timer is a quiet, ongoing notification, so
+        // with Hide silent on it used to vanish before the Now bar could show it.
+        val byOngoing = notifications
             .filter { !it.isMediaStyle }
-            .let { list -> if (hideSilent) list.filter { it.category != ShadeCategory.Silent } else list }
+            .filter { n ->
+                n.nowKind != null ||
+                    ((!hideOngoing || !n.isOngoing) && (!hideSilent || n.category != ShadeCategory.Silent))
+            }
         val byCategory = if (category == ShadeCategory.All) byOngoing
             else byOngoing.filter { it.category == category }
         if (hiddenChannels.isEmpty()) return byCategory

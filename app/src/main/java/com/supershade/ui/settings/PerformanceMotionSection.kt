@@ -120,7 +120,7 @@ fun PerformanceMotionSection(
                 SliderSetting(
                     title = "Animation duration",
                     valueLabel = "${(duration * 100).roundToInt()}%",
-                    description = "How long the shade takes to settle after you let go. Dragging always follows your finger.",
+                    description = "How long the shade takes to settle after you let go",
                     value = duration,
                     range = MotionProfile.MIN_DURATION_SCALE..MotionProfile.MAX_DURATION_SCALE,
                     onChange = { duration = it },
@@ -133,9 +133,9 @@ fun PerformanceMotionSection(
                     title = "Background blur",
                     valueLabel = if (blur <= 0.01f) "Off" else "${(blur * 100).roundToInt()}%",
                     description = if (blurSupported) {
-                        "Hardware window blur behind the shade. Off uses a tinted translucent background instead."
+                        "How much the background blurs behind the shade"
                     } else {
-                        "Window blur is unavailable right now (unsupported, or turned off by battery saver), so a tinted background is used."
+                        "Blur is off right now (Battery Saver or not supported)"
                     },
                     value = blur,
                     range = 0f..1f,
@@ -146,7 +146,7 @@ fun PerformanceMotionSection(
 
                 SwitchSetting(
                     title = "Keep shade preloaded",
-                    description = "Keeps the shade's window ready while hidden so it opens without a cold start. Uses some memory; no work runs while hidden.",
+                    description = "Opens faster, uses a little memory",
                     checked = profile.preloadOverlay,
                     onChange = { scope.launch { settings.setMotionPreloadOverlay(it) } },
                 )
@@ -163,7 +163,7 @@ fun PerformanceMotionSection(
                 val hapticsOn by settings.hapticsEnabled.collectAsState(initial = true)
                 SwitchSetting(
                     title = "Haptic feedback",
-                    description = "Subtle system haptics for toggles, sliders, long presses and expand/collapse. Follows Android's touch-feedback setting.",
+                    description = "Gentle vibration on taps and slides",
                     checked = hapticsOn,
                     onChange = { on ->
                         scope.launch { settings.setHapticsEnabled(on) }

@@ -49,9 +49,9 @@ enum class TileSize(
     val heightDp: Int,
     val iconSizeDp: Int,
 ) {
-    COMPACT("compact", "Compact (58dp)", "Space-saving height; fits more notifications and media", 58, 20),
-    STANDARD("standard", "Standard (72dp)", "Balanced One UI 8 height with clear icon, label & status", 72, 22),
-    COMFORTABLE("comfortable", "Comfortable (84dp)", "Spacious height with large iconography for easy reach", 84, 26);
+    COMPACT("compact", "Compact (58dp)", "Shorter tiles, more room for notifications", 58, 20),
+    STANDARD("standard", "Standard (72dp)", "The usual One UI size", 72, 22),
+    COMFORTABLE("comfortable", "Comfortable (84dp)", "Bigger tiles, easier to tap", 84, 26);
 }
 
 enum class TileGridColumns(val id: String, val label: String, val count: Int) {
@@ -65,9 +65,9 @@ enum class NotificationDensity(
     val label: String,
     val subtitle: String,
 ) {
-    COMPACT("compact", "Compact (Space-saving)", "28dp icons, single-line headers, dense layout fits 2-3x more notifications"),
-    BALANCED("balanced", "Balanced (Standard)", "Comfortable One UI spacing with full previews and action chips"),
-    EXPANSIVE("expansive", "Expansive (Detailed)", "Generous padding with multi-line text and prominent media");
+    COMPACT("compact", "Compact (Space-saving)", "Fits the most notifications"),
+    BALANCED("balanced", "Balanced (Standard)", "Comfortable spacing with full previews"),
+    EXPANSIVE("expansive", "Expansive (Detailed)", "Roomy, with more text per notification");
 }
 
 enum class ClassificationMode(
@@ -208,17 +208,17 @@ enum class DeviceControlMode(
 ) {
     SHOW_WHEN_EXPANDED(
         "show_when_expanded",
-        "Show when expanded",
+        "When open",
         "Show buttons when the Quick Panel is fully expanded",
     ),
     SHOW_ALWAYS(
         "show_always",
-        "Show always",
+        "Always",
         "Always show buttons in compact and expanded views",
     ),
     DONT_SHOW(
         "dont_show",
-        "Don't show",
+        "Never",
         "Remove buttons from the Quick Panel",
     );
 }

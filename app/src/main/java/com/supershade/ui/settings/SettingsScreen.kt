@@ -374,7 +374,7 @@ fun SettingsScreen(
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 Text(
-                                    text = "Notifications, Overlay, Accessibility, Settings, & Shizuku ready",
+                                    text = "Everything Luma needs is set up",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -389,7 +389,7 @@ fun SettingsScreen(
                         }
                     }
                     if (permissionsExpanded) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                        Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
                     }
                 }
 
@@ -399,7 +399,7 @@ fun SettingsScreen(
                         PermissionRow(
                             icon = Icons.Default.Notifications,
                             title = "Notification Access",
-                            subtitle = "Reads & categorizes notifications with bidirectional swipe dismiss",
+                            subtitle = "Lets Luma show and clear your notifications",
                             isGranted = notificationAccessGranted,
                             isRequired = true,
                             actionText = "Grant",
@@ -411,20 +411,20 @@ fun SettingsScreen(
                             },
                         )
 
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                        Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                         // 2. Display Over Other Apps (Required)
                         PermissionRow(
                             icon = Icons.Default.Layers,
                             title = "Display Over Other Apps",
-                            subtitle = "Enables drawing the full-screen shade and Quick Settings window",
+                            subtitle = "Lets Luma draw the shade over other apps",
                             isGranted = overlayGranted,
                             isRequired = true,
                             actionText = "Grant",
                             onClick = onGrantOverlay,
                         )
 
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                        Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                         // 3. Accessibility Service (Zero-ADB - Recommended)
                         PermissionRow(
@@ -433,8 +433,8 @@ fun SettingsScreen(
                             subtitle = if (accessibilityGranted)
                                 "On — swiping down from the status bar opens Luma Shade"
                             else
-                                "Needed for swiping down from the status bar. If the switch is greyed out " +
-                                    "(\"Restricted setting\"), open App info → ⋮ → Allow restricted settings, then try again.",
+                                "Opens Luma when you swipe down from the top. Greyed out? " +
+                                    "App info → ⋮ → Allow restricted settings.",
                             isGranted = accessibilityGranted,
                             isRequired = false,
                             isRecommended = true,
@@ -442,13 +442,13 @@ fun SettingsScreen(
                             onClick = onGrantAccessibility,
                         )
 
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                        Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                         // 4. Modify System Settings (Recommended)
                         PermissionRow(
                             icon = Icons.Default.BrightnessMedium,
                             title = "Modify System Settings",
-                            subtitle = "Direct screen brightness and auto-rotation control without Shizuku",
+                            subtitle = "For the brightness slider and auto-rotate",
                             isGranted = writeSettingsGranted,
                             isRequired = false,
                             isRecommended = true,
@@ -456,16 +456,16 @@ fun SettingsScreen(
                             onClick = onGrantWriteSettings,
                         )
 
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                        Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                         // 5. Shizuku Privileged API (Advanced)
                         PermissionRow(
                             icon = Icons.Default.Smartphone,
                             title = "Shizuku Privileged API",
                             subtitle = when {
-                                shizukuOk -> "Connected — privileged hardware controls & system panel suppression"
+                                shizukuOk -> "Connected: extra tile controls and blocking Android's pull-down"
                                 shizukuConnected && !shizukuPermGranted -> "Connected — tap to authorize permission"
-                                else -> "Tap to open Shizuku/ShizukuPlus to start service & set up rootless toggles"
+                                else -> "Optional: unlocks Wi-Fi, data and more switches, no root"
                             },
                             isGranted = shizukuOk,
                             isRequired = false,
@@ -509,7 +509,7 @@ fun SettingsScreen(
                 val isTogether = splitGestureMode.isTogether
 
                 Text(
-                    text = "Panel Layout Mode",
+                    text = "Layout",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 )
 
@@ -564,7 +564,7 @@ fun SettingsScreen(
                                 color = if (isTogether) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = "One UI unified feed. Compact QS tiles on top, notifications below. Drag down expands QS.",
+                                text = "Tiles on top, notifications below, in one panel",
                                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -620,7 +620,7 @@ fun SettingsScreen(
                                 color = if (!isTogether) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
-                                text = "Open panels independently from top right or left. Swipe horizontally between pages.",
+                                text = "Notifications and tiles on their own pages",
                                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -651,16 +651,13 @@ fun SettingsScreen(
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Text(
-                                    text = "Together Gestures (Swipe Down Anywhere)",
+                                    text = "How it works",
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold, fontSize = 13.sp),
                                     color = MaterialTheme.colorScheme.primary,
                                 )
                             }
                             Text(
-                                text = "• Swiping down anywhere along status bar opens the combined panel.\n" +
-                                    "• Pulling down on compact Quick Settings tiles expands full Quick Settings.\n" +
-                                    "• Swiping up when QS is expanded smoothly collapses it back to compact.\n" +
-                                    "• Swiping up on notifications or bottom handle dismisses the shade.",
+                                text = "Swipe down from the top to open, pull the tiles down to expand them.\nSwipe up on the list or the handle to close.",
                                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 18.sp),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -674,7 +671,7 @@ fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "Status Bar Pull Split",
+                            text = "Where to swipe",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Surface(
@@ -942,7 +939,7 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Bottom Panel Switcher Pill Toggle
                 Row(
@@ -960,11 +957,11 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Bottom Panel Switcher Pill",
+                            text = "Page switcher",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Display accessible dock pill at the bottom to switch between Notifications and Quick Settings (swipe gestures are always active)",
+                            text = "A small switcher at the bottom of the shade",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -978,7 +975,7 @@ fun SettingsScreen(
                     )
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
 
 
@@ -998,15 +995,15 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Block native system shade",
+                            text = "Block Android's pull-down",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
                             text = when {
                                 !shizukuOk && blockSystemShade -> "Panel suppression will enforce as soon as Shizuku connects"
-                                !shizukuOk -> "Requires Shizuku connection to enforce native panel suppression"
-                                blockSystemShade -> "On: no system pull-down at all. Android also hides its own notification pop-ups while this is on, so Luma shows its own"
-                                else -> "Off: your phone's own notification pop-ups work. A swipe from the top may briefly show the system pull-down before Luma takes over"
+                                !shizukuOk -> "Needs Shizuku"
+                                blockSystemShade -> "Stops Android's own pull-down. Luma then shows its own pop-ups"
+                                else -> "Android's pull-down may flash briefly before Luma opens"
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -2055,12 +2052,12 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Shade Style
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Shade Style & OS Design",
+                        text = "Style",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     )
                     val themes = listOf(
@@ -2099,12 +2096,12 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Dark Theme Mode
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Theme Mode",
+                        text = "Light or dark",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     )
                     val darkModes = listOf(
@@ -2130,7 +2127,7 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Glass & Backdrop Theme
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -2140,7 +2137,7 @@ fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "Glass & Backdrop Theme",
+                            text = "Background",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Row(
@@ -2190,8 +2187,8 @@ fun SettingsScreen(
                     ) {
                         Text(
                             text = if (windowBlurOn) "Window blur is on — styles blur what's behind the shade"
-                                else "Android has window blur turned off right now (Battery Saver or Reduce transparency), " +
-                                    "so the shade can't blur what's behind it. Styles still differ in tint.",
+                                else "Blur is off right now (Battery Saver or Reduce transparency), " +
+                                    "so styles differ only in tint.",
                             style = MaterialTheme.typography.labelMedium,
                             color = if (windowBlurOn) MaterialTheme.colorScheme.onSecondaryContainer
                                 else MaterialTheme.colorScheme.onErrorContainer,
@@ -2282,12 +2279,12 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Color Palette
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Accent Color Palette",
+                        text = "Accent colour",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     )
                     Row(
@@ -2321,7 +2318,7 @@ fun SettingsScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
-                                    text = "Wallpaper Monet Strength",
+                                    text = "Wallpaper colours",
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                                 )
                                 Text(
@@ -2331,7 +2328,7 @@ fun SettingsScreen(
                                 )
                             }
                             Text(
-                                text = "Blends Android wallpaper extraction into quick tiles and system surface cards",
+                                text = "How much your wallpaper colours tint the shade",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -2349,12 +2346,12 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Card Borders & Outlines
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Card Border Stroke",
+                        text = "Card outline",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     )
                     Text(
@@ -2406,11 +2403,11 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Hide Status Bar When Open",
+                            text = "Hide status bar",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Clear the clock and icons at the top of the screen while the shade is pulled down (needs Shizuku)",
+                            text = "Hides the clock and icons while the shade is open (needs Shizuku)",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -2448,7 +2445,7 @@ fun SettingsScreen(
                 // Tile Shape Selector
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Tile Shape & Rounding",
+                        text = "Tile shape",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     )
                     Text(
@@ -2529,27 +2526,27 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Tile Size & Touch Ergonomics
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Tile Size & Height",
+                        text = "Tile size",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     )
                     Text(
                         text = when (tileSize) {
-                            TileSize.COMPACT -> "Compact (58dp): Streamlined profile leaving extra space for notifications and media"
-                            TileSize.COMFORTABLE -> "Tall & Spacious (84dp): Large touch targets and enhanced thumb readability"
-                            else -> "Standard (72dp): Balanced One UI 8 height with clear icon, label & status"
+                            TileSize.COMPACT -> "Shorter tiles, more room for notifications"
+                            TileSize.COMFORTABLE -> "Bigger tiles, easier to tap"
+                            else -> "The usual One UI size"
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     val sizeOptions = listOf(
-                        TileSize.COMPACT to "Compact 58dp",
-                        TileSize.STANDARD to "Standard 72dp",
-                        TileSize.COMFORTABLE to "Tall 84dp",
+                        TileSize.COMPACT to "Short",
+                        TileSize.STANDARD to "Standard",
+                        TileSize.COMFORTABLE to "Tall",
                     )
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                         sizeOptions.forEachIndexed { index, (sizeOption, label) ->
@@ -2568,17 +2565,17 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Grid Columns Density
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Tile Grid Density",
+                        text = "Tiles per row",
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     )
                     Text(
                         text = when (tileColumns) {
-                            TileGridColumns.COMFORTABLE -> "3 Columns: Extra-large cards for comfortable thumb reach & readability"
+                            TileGridColumns.COMFORTABLE -> "3 per row: large and easy to reach"
                             TileGridColumns.COMPACT -> "5 Columns: Dense layout showing maximum toggles per row"
                             else -> "4 Columns: Standard balanced One UI 8 grid density"
                         },
@@ -2586,9 +2583,9 @@ fun SettingsScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     val colsList = listOf(
-                        TileGridColumns.COMFORTABLE to "3 Large",
-                        TileGridColumns.STANDARD to "4 Standard",
-                        TileGridColumns.COMPACT to "5 Dense",
+                        TileGridColumns.COMFORTABLE to "3",
+                        TileGridColumns.STANDARD to "4",
+                        TileGridColumns.COMPACT to "5",
                     )
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                         colsList.forEachIndexed { index, (colOption, label) ->
@@ -2607,7 +2604,7 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Dual Connectivity Pills Toggle
                 Row(
@@ -2625,11 +2622,11 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Prominent Connectivity Pills",
+                            text = "Wide Wi-Fi & Bluetooth",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Display dedicated top Wi-Fi & Bluetooth island cards in expanded Quick Settings",
+                            text = "Wide Wi-Fi and Bluetooth cards in full Quick Settings",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -2643,7 +2640,7 @@ fun SettingsScreen(
                     )
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Screen Record tile: show taps in recordings
                 Row(
@@ -2657,14 +2654,14 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Show Taps While Recording",
+                            text = "Show taps in recordings",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
                             text = if (shizukuOk) {
-                                "When you record with the Screen Record tile, show a dot wherever you touch. Turned back off when recording stops."
+                                "Shows your touches in screen recordings"
                             } else {
-                                "Needs Shizuku. Shows a dot wherever you touch while the Screen Record tile is recording."
+                                "Shows your touches in screen recordings (needs Shizuku)"
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -2677,7 +2674,7 @@ fun SettingsScreen(
                     )
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Device Control & Media Mode (One UI 8.5/9 style)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2688,7 +2685,7 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Device control & Media",
+                                text = "Device & media buttons",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                             )
                             Text(
@@ -2740,7 +2737,7 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 Surface(
                     shape = RoundedCornerShape(12.dp),
@@ -2753,7 +2750,7 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
-                            text = "💡 Tip: Customize, reorder, and add tiles directly in Luma Shade by tapping the edit pencil in the header.",
+                            text = "Tip: tap the pencil in the shade's header to add or reorder tiles.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -2785,7 +2782,7 @@ fun SettingsScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Column {
                         Text(
-                            text = "Notification Density",
+                            text = "Spacing",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
@@ -2812,7 +2809,7 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Classification Engine
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -2823,11 +2820,11 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Classification Engine",
+                                text = "Sorting",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                             )
                             Text(
-                                text = "Independent of active theme — choose how alerts are categorized & grouped",
+                                text = "How notifications are sorted into categories",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -2909,7 +2906,7 @@ fun SettingsScreen(
                     }
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Show Category Filter Bar Toggle
                 Row(
@@ -2927,11 +2924,11 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Category Filter Tabs",
+                            text = "Category chips",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Show horizontal category chips above the feed for instant filtering",
+                            text = "Category chips above the list for quick filtering",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -2945,7 +2942,7 @@ fun SettingsScreen(
                     )
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // App Category Overrides
                 var showAddOverrideDialog by remember { mutableStateOf(false) }
@@ -2967,7 +2964,7 @@ fun SettingsScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(
-                                    text = "Custom App Routing",
+                                    text = "App categories",
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                                 )
                                 if (appCategoryOverrides.isNotEmpty()) {
@@ -3150,7 +3147,7 @@ fun SettingsScreen(
                     )
                 }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                 // Sticky / Ongoing Notifications toggle
                 Row(
@@ -3168,11 +3165,11 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Hide Sticky Notifications",
+                            text = "Hide ongoing notifications",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Hide persistent background and ongoing system notifications from the feed",
+                            text = "Hides ongoing background notifications",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3206,11 +3203,11 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Group Notifications by App",
+                            text = "Group by app",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Stack several notifications from one app into one card. Off: only what the app groups itself.",
+                            text = "Several notifications from one app stack into one card",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3240,11 +3237,11 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Hide Silent Notifications",
+                            text = "Hide silent notifications",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Hide notifications from quiet channels (the Silent section) from the shade",
+                            text = "Hides the Silent section",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3276,11 +3273,11 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Lockscreen & Ambient Media Widget",
+                            text = "Mini player",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Show compact media controls when track changes on lockscreen or over apps",
+                            text = "Small player when the song changes",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3296,14 +3293,14 @@ fun SettingsScreen(
 
                 // Apps Luma quieted automatically (after you kept swiping their notifications away)
                 if (autoSilencedApps.isNotEmpty()) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                    Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
-                            text = "Quieted Automatically",
+                            text = "Quieted automatically",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "You often swiped these apps' notifications away, so Luma files them under Silent. Tap Restore to bring an app back.",
+                            text = "You often swipe these away, so they go to Silent. Restore to undo.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3326,7 +3323,7 @@ fun SettingsScreen(
 
                 // Hidden Categories manager
                 if (hiddenChannels.isNotEmpty()) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                    Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Row(
@@ -3417,11 +3414,11 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Now Bar",
+                            text = "Now bar",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Live things (timers, calls, navigation, downloads, recordings) as slim pills above your notifications. Off: they show as normal cards.",
+                            text = "Timers, calls, navigation and downloads as slim pills at the top",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3434,14 +3431,6 @@ fun SettingsScreen(
                         },
                     )
                 }
-            }
-        }
-        Surface(
-            shape = RoundedCornerShape(26.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 // Luma pop-up cards for new notifications (off = system notifications untouched)
                 Row(
                     modifier = Modifier
@@ -3458,14 +3447,14 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Luma Shade Pop-ups",
+                            text = "Pop-ups",
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
                             text = if (blockSystemShade)
-                                "Always on while \"Block system shade\" is on — Android hides its own notification pop-ups whenever the system pull-down is blocked, so Luma shows them instead"
+                                "Always on while Block system shade is on"
                             else
-                                "Show Luma's own pop-up card for new notifications. Off: your phone's normal pop-ups are used",
+                                "Luma's own pop-ups for new notifications",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -3478,14 +3467,6 @@ fun SettingsScreen(
                         },
                     )
                 }
-            }
-        }
-        Surface(
-            shape = RoundedCornerShape(26.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 // One-time codes (Android 15+ hides them from notification listeners)
                 if (android.os.Build.VERSION.SDK_INT >= 35) {
                     Row(
@@ -3499,12 +3480,12 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Show One-Time Codes",
+                                text = "Show sign-in codes",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                             )
                             Text(
-                                text = "Android hides 2FA codes from apps with notification access to stop code theft. " +
-                                    "Turn on to let Luma show them with a Copy code button (needs Shizuku). " +
+                                text = "Shows sign-in codes with a Copy button. " +
+                                    "Needs Shizuku. " +
                                     "Codes stay on this phone and are never in diagnostics.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -3521,57 +3502,6 @@ fun SettingsScreen(
         // PERFORMANCE & MOTION
         // =======================================================================
         PerformanceMotionSection()
-        Surface(
-            shape = RoundedCornerShape(26.dp),
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                // Haptic feedback info row
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Vibration,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp),
-                        )
-                    }
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Tactile Haptic Feedback",
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                        )
-                        Text(
-                            text = "Mechanical clock tick feedback on crossing pull threshold",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
-                    ) {
-                        Text(
-                            text = "Active",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                        )
-                    }
-                }
-            }
-        }
         DiagnosticsSection()
 
         }
@@ -3598,7 +3528,7 @@ fun SettingsScreen(
             }
         }
         Text(
-            "Saves your theme, tiles, layout and notification rules to a file. No notifications or personal data are included.",
+            "Theme, tiles and layout to a file. No personal data.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -3760,7 +3690,7 @@ fun SettingsScreen(
                             }
                         }
 
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                        Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(

@@ -10,27 +10,27 @@ enum class BackdropTheme(
     FROSTED_GLASS(
         id = "frosted",
         label = "Frosted Glass",
-        subtitle = "Refined acrylic glass with dynamic backdrop blur and luminous accents",
+        subtitle = "Soft frosted glass",
     ),
     LIQUID_GLASS(
         id = "liquid",
         label = "Liquid Glass",
-        subtitle = "Luminous specular reflections, iridescent light refraction & vivid fluid depth",
+        subtitle = "Clear glass with a light sheen",
     ),
     BLURRY(
         id = "blurry",
         label = "Blurry",
-        subtitle = "Deep Gaussian blur with enriched contrast for effortless reading",
+        subtitle = "Heavy blur, easiest to read",
     ),
     OPAQUE(
         id = "opaque",
         label = "Opaque",
-        subtitle = "100% solid surface with zero bleed-through for maximum legibility",
+        subtitle = "Solid, no see-through",
     ),
     TRANSPARENT(
         id = "transparent",
         label = "Transparent",
-        subtitle = "Clean translucent glass letting your wallpaper and content shine through",
+        subtitle = "See-through, lightly tinted",
     );
 
     companion object {

@@ -142,6 +142,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
@@ -156,43 +157,65 @@ import com.supershade.ui.theme.ShadeTheme
 
 // Building blocks shared by the settings pages: section headers, permission rows, colour swatches.
 
+/**
+ * Small group heading above a settings card: short, normal capitals, quiet colour. Headings that
+ * only repeat the page's own name are skipped (the page header already says it); a status such as
+ * "2 of 5 ready" still shows, as a small chip.
+ */
 @Composable
 internal fun SectionHeader(
     title: String,
     badge: String? = null,
     badgeColor: Color = MaterialTheme.colorScheme.primary,
 ) {
+    val repeatsPageName = title in setOf(
+        "System Integration", "Gestures & Controls", "Appearance", "Quick Tiles & Grid",
+        "Notifications", "Performance & Motion", "About",
+    )
+    if (repeatsPageName && badge == null) return
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 2.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+            .padding(start = 6.dp, end = 4.dp, top = 6.dp, bottom = 2.dp),
+        horizontalArrangement = if (repeatsPageName) Arrangement.End else Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = title.uppercase(),
-            style = MaterialTheme.typography.labelMedium.copy(
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
-            ),
-            color = MaterialTheme.colorScheme.primary,
-        )
+        if (!repeatsPageName) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         if (badge != null) {
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = badgeColor.copy(alpha = 0.15f),
-            ) {
+            Surface(shape = RoundedCornerShape(50), color = badgeColor.copy(alpha = 0.14f)) {
                 Text(
                     text = badge,
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = badgeColor,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                    maxLines = 1,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
                 )
             }
         }
     }
 }
 
+/** Coloured rounded-square icon, the same as on the settings home grid. */
+@Composable
+internal fun SettingsIconTile(icon: ImageVector, tint: Color, size: Dp = 40.dp) {
+    Box(
+        modifier = Modifier.size(size).clip(RoundedCornerShape(size * 0.32f)).background(tint.copy(alpha = 0.16f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(size * 0.55f))
+    }
+}
+
+/**
+ * One permission: coloured icon, name, one short line, and either a green tick (granted) or an
+ * Allow button. "Needed" / "Recommended" is a small coloured word under the name.
+ */
 @Composable
 internal fun PermissionRow(
     icon: ImageVector,
@@ -201,117 +224,50 @@ internal fun PermissionRow(
     isGranted: Boolean,
     isRequired: Boolean = false,
     isRecommended: Boolean = false,
-    actionText: String = "Grant",
+    actionText: String = "Allow",
     onClick: (() -> Unit)?,
 ) {
+    val scheme = MaterialTheme.colorScheme
+    val tint = when {
+        isGranted -> Color(0xFF2ED47A)
+        isRequired -> scheme.error
+        else -> scheme.primary
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = onClick != null, onClick = { onClick?.invoke() })
-            .padding(16.dp),
+            .clickable(enabled = onClick != null && !isGranted, onClick = { onClick?.invoke() })
+            .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(42.dp)
-                .clip(CircleShape)
-                .background(
-                    if (isGranted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
-                    else MaterialTheme.colorScheme.surfaceContainerHigh
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = if (isGranted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(22.dp),
-            )
-        }
-
-        Column(modifier = Modifier.weight(1f)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
+        SettingsIconTile(icon, tint)
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold), maxLines = 1)
+            if (!isGranted && (isRequired || isRecommended)) {
                 Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                    text = if (isRequired) "Needed" else "Recommended",
+                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                    color = if (isRequired) scheme.error else scheme.primary,
                 )
-                if (isRequired && !isGranted) {
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = MaterialTheme.colorScheme.errorContainer,
-                    ) {
-                        Text(
-                            text = "Required",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 9.sp,
-                            ),
-                            color = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
-                        )
-                    }
-                } else if (isRecommended && !isGranted) {
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
-                    ) {
-                        Text(
-                            text = "Recommended",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 9.sp,
-                            ),
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
-                        )
-                    }
-                }
             }
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = scheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
         }
-
         if (isGranted) {
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Check,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(14.dp),
-                    )
-                    Text(
-                        text = "Granted",
-                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-            }
+            Icon(Icons.Default.CheckCircle, contentDescription = "Granted", tint = Color(0xFF2ED47A), modifier = Modifier.size(24.dp))
         } else if (onClick != null) {
-            Surface(
-                shape = RoundedCornerShape(50),
-                color = if (isRequired) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer,
+            androidx.compose.material3.FilledTonalButton(
+                onClick = onClick,
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 0.dp),
+                modifier = Modifier.height(34.dp),
             ) {
-                Text(
-                    text = actionText,
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                    color = if (isRequired) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
-                )
+                Text(if (actionText == "Grant" || actionText == "Enable") "Allow" else actionText, style = MaterialTheme.typography.labelLarge)
             }
         }
     }

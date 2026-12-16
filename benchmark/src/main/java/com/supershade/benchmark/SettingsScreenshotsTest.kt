@@ -69,21 +69,27 @@ class SettingsScreenshotsTest {
             "08_about" to "About & updates",
         )
         for ((prefix, title) in pages) {
-            // Back to the top of home, then find the category card (scroll down if needed).
-            var card = device.findObject(By.text(title))
-            var tries = 0
-            while (card == null && tries < 4) {
-                device.swipe(device.displayWidth / 2, device.displayHeight * 3 / 4, device.displayWidth / 2, device.displayHeight / 4, 30)
-                Thread.sleep(400)
-                card = device.findObject(By.text(title)); tries++
+            // Scroll home back to the top, then find the category card (scroll down if needed).
+            repeat(3) { device.swipe(device.displayWidth / 2, device.displayHeight / 3, device.displayWidth / 2, device.displayHeight * 5 / 6, 15) }
+            Thread.sleep(500)
+            var opened = false
+            for (attempt in 0 until 5) {
+                val card = device.findObject(By.text(title))
+                if (card == null) {
+                    device.swipe(device.displayWidth / 2, device.displayHeight * 2 / 3, device.displayWidth / 2, device.displayHeight / 3, 30)
+                    Thread.sleep(600)
+                    continue
+                }
+                card.click()
+                // A settings page has a Back button in its header.
+                if (device.wait(Until.hasObject(By.desc("Back")), 2500) == true) { opened = true; break }
             }
-            if (card == null) { Log.w("LumaShots", "no card for $title"); continue }
-            card.click()
-            Thread.sleep(900)
+            if (!opened) { Log.w("LumaShots", "couldn't open $title"); continue }
+            Thread.sleep(600)
             shotPage(prefix)
-            device.pressBack()
-            Thread.sleep(700)
-            repeat(3) { device.swipe(device.displayWidth / 2, device.displayHeight / 4, device.displayWidth / 2, device.displayHeight * 3 / 4, 20) }
+            device.findObject(By.desc("Back"))?.click() ?: device.pressBack()
+            device.wait(Until.gone(By.desc("Back")), 2500)
+            Thread.sleep(600)
         }
     }
 }

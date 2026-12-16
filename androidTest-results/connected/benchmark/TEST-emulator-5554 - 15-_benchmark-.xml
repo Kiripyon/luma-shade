@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.supershade.benchmark.SettingsScreenshotsTest" tests="1" failures="0" errors="0" skipped="0" time="91.88" timestamp="2026-12-16T07:41:16" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":benchmark" />
+  </properties>
+  <testcase name="captureSettingsPages" classname="com.supershade.benchmark.SettingsScreenshotsTest" time="88.811" />
+</testsuite>

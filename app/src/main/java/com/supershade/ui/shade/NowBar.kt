@@ -54,6 +54,14 @@ import com.supershade.ui.theme.ShadeTheme
 import kotlinx.coroutines.delay
 
 /**
+ * Whether this live item is shown as a Now bar pill. Plain progress items (downloads, uploads,
+ * installs) stay as full cards in the feed: their progress bar and actions are the point, and a
+ * pill hid them until they finished.
+ */
+internal val ShadeNotification.showsAsNowPill: Boolean
+    get() = nowKind != null && nowKind != NowKind.PROGRESS
+
+/**
  * Now bar (One UI 7 style): a slim row of pills for what's live right now (a running timer, a
  * call, navigation, a download or delivery, a screen recording, Android's Live Updates), above
  * the notifications. Tap a pill to open its full card underneath (actions like Stop or Pause are
@@ -126,6 +134,10 @@ private fun NowPill(
         NowKind.TIMER -> Color(0xFFFF9F0A)
         else -> scheme.primary
     }
+    val iconTint = when (notification.nowKind) {
+        NowKind.CALL, NowKind.RECORDING, NowKind.NAVIGATION, NowKind.TIMER -> Color.White
+        else -> scheme.onPrimary
+    }
     val bg = when {
         glass -> if (selected) Color.White.copy(alpha = 0.40f) else Glass.bubbleOff
         selected -> scheme.primaryContainer
@@ -154,7 +166,7 @@ private fun NowPill(
             ) {
                 val icon = rememberSmallIcon(notification)
                 if (icon != null) {
-                    Image(icon, null, modifier = Modifier.size(16.dp), colorFilter = ColorFilter.tint(Color.White))
+                    Image(icon, null, modifier = Modifier.size(16.dp), colorFilter = ColorFilter.tint(iconTint))
                 }
             }
             if (notification.nowKind == NowKind.PROGRESS && notification.progressMax > 0) {

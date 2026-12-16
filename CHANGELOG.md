@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.5-beta.3] — 2026-12-17
+
+### Fixed
+- **Downloads shrank to a small pill until they finished.** Downloads, uploads and other plain
+  progress notifications now stay as full cards in the feed, with their progress bar and actions.
+  The Now bar keeps timers, calls, navigation, screen recordings and Live Updates.
+- **Blank icon on some Now bar pills.** The app icon now contrasts with the theme colour behind it.
+
 ## [1.3.5-beta.2] — 2026-12-16
 
 ### Fixed

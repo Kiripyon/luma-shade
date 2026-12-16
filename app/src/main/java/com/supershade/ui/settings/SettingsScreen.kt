@@ -218,6 +218,8 @@ fun SettingsScreen(
     onRequestShizukuPermission: () -> Unit = {},
     onOpenShizukuManager: () -> Unit = {},
     setupDone: Boolean = true,
+    onBackupSettings: () -> Unit = {},
+    onRestoreSettings: () -> Unit = {},
     groupByApp: Boolean = true,
     onGroupByAppChange: (Boolean) -> Unit = {},
     onSetupDone: (Boolean) -> Unit = {},
@@ -3506,6 +3508,21 @@ fun SettingsScreen(
             onClick = { onSetupDone(false); settingsPage.value = null },
             modifier = Modifier.fillMaxWidth(),
         ) { Text("Run the setup guide again") }
+
+        // Save Luma's settings to a file, or load them (new phone, reinstall).
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.material3.FilledTonalButton(onClick = onBackupSettings, modifier = Modifier.weight(1f)) {
+                Text("Back up settings")
+            }
+            androidx.compose.material3.FilledTonalButton(onClick = onRestoreSettings, modifier = Modifier.weight(1f)) {
+                Text("Restore settings")
+            }
+        }
+        Text(
+            "Saves your theme, tiles, layout and notification rules to a file. No notifications or personal data are included.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
 
         Surface(
             // Same card style as the settings home (raised, no outline).

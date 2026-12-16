@@ -124,6 +124,34 @@ class MainActivity : ComponentActivity() {
             // null = never decided (new install, or an install from before the setup guide).
             val setupDoneStored by settings.setupDone.collectAsState(initial = true)
             val groupByApp by settings.groupByApp.collectAsState(initial = true)
+            val backupContext = androidx.compose.ui.platform.LocalContext.current
+            val backupLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+                androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json"),
+            ) { uri ->
+                if (uri != null) scope.launch {
+                    val ok = runCatching {
+                        val json = settings.exportBackup()
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                            backupContext.contentResolver.openOutputStream(uri, "wt")?.use { it.write(json.toByteArray()) }
+                        }
+                    }.isSuccess
+                    android.widget.Toast.makeText(backupContext, if (ok) "Settings backed up" else "Couldn't save the backup", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+            val restoreLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+                androidx.activity.result.contract.ActivityResultContracts.OpenDocument(),
+            ) { uri ->
+                if (uri != null) scope.launch {
+                    val result = runCatching {
+                        val json = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                            backupContext.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() }
+                        } ?: error("empty")
+                        settings.importBackup(json)
+                    }
+                    val msg = result.fold({ "Restored $it settings" }, { "That file isn't a Luma Shade backup" })
+                    android.widget.Toast.makeText(backupContext, msg, android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
             val adaptiveScores by adaptiveLoop.scores.collectAsState()
             val autoSilencedApps = remember(adaptiveScores) { adaptiveLoop.autoSilencedApps() }
             val ambientMediaWidgetEnabled by settings.ambientMediaWidgetEnabled.collectAsState(initial = false)
@@ -415,6 +443,11 @@ class MainActivity : ComponentActivity() {
                         setupDone = setupDoneStored ?: (notifAccessGranted && overlayGranted),
                         onSetupDone = { done -> scope.launch { settings.setSetupDone(done) } },
                         groupByApp = groupByApp,
+                        onBackupSettings = {
+                            val stamp = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+                            backupLauncher.launch("luma-shade-settings-$stamp.json")
+                        },
+                        onRestoreSettings = { restoreLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
                         onGroupByAppChange = { on -> scope.launch { settings.setGroupByApp(on) } },
                         onShowTapsWhileRecordingChange = { show -> scope.launch { settings.setShowTapsWhileRecording(show) } },
                         showWideCards = showWideCards,

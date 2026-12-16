@@ -14,6 +14,7 @@ import com.supershade.domain.notification.model.ShadeCategory
 import com.supershade.ui.theme.BackdropTheme
 import com.supershade.ui.theme.ShadeTheme
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 enum class QsTileTapAction {
@@ -710,6 +711,73 @@ class ShadeSettings(private val context: Context) {
 
     suspend fun setGroupByApp(on: Boolean) {
         context.dataStore.edit { prefs -> prefs[GROUP_BY_APP_KEY] = on }
+    }
+
+    // ── Back up / restore ──
+    // A readable JSON file of Luma's settings (themes, tiles, layout, notification rules).
+    // Holds no notification content. Left out: on/off state, setup progress, update checks and
+    // diagnostics (which must always start switched off).
+
+    private val backupExcluded = setOf(
+        "is_active", "last_seen_version", "last_update_check_ms", "setup_done", "diagnostics_enabled",
+    )
+
+    suspend fun exportBackup(): String {
+        val prefs = context.dataStore.data.first()
+        val settings = org.json.JSONObject()
+        prefs.asMap().forEach { (key, value) ->
+            if (key.name in backupExcluded) return@forEach
+            val e = org.json.JSONObject()
+            when (value) {
+                is Boolean -> e.put("t", "b").put("v", value)
+                is Int -> e.put("t", "i").put("v", value)
+                is Long -> e.put("t", "l").put("v", value)
+                is Float -> e.put("t", "f").put("v", value.toDouble())
+                is Double -> e.put("t", "d").put("v", value)
+                is String -> e.put("t", "s").put("v", value)
+                is Set<*> -> e.put("t", "ss").put("v", org.json.JSONArray(value.map { it.toString() }))
+                else -> return@forEach
+            }
+            settings.put(key.name, e)
+        }
+        return org.json.JSONObject()
+            .put("app", "luma-shade")
+            .put("format", 1)
+            .put("exported", java.time.Instant.now().toString())
+            .put("settings", settings)
+            .toString(2)
+    }
+
+    /** Applies a backup. Returns how many settings were restored; throws if it isn't a Luma backup. */
+    suspend fun importBackup(json: String): Int {
+        val root = org.json.JSONObject(json)
+        require(root.optString("app") == "luma-shade") { "Not a Luma Shade backup" }
+        val settings = root.getJSONObject("settings")
+        var count = 0
+        context.dataStore.edit { prefs ->
+            settings.keys().forEach { name ->
+                if (name in backupExcluded) return@forEach
+                val e = settings.optJSONObject(name) ?: return@forEach
+                runCatching {
+                    when (e.getString("t")) {
+                        "b" -> prefs[booleanPreferencesKey(name)] = e.getBoolean("v")
+                        "i" -> prefs[androidx.datastore.preferences.core.intPreferencesKey(name)] = e.getInt("v")
+                        "l" -> prefs[androidx.datastore.preferences.core.longPreferencesKey(name)] = e.getLong("v")
+                        "f" -> prefs[androidx.datastore.preferences.core.floatPreferencesKey(name)] = e.getDouble("v").toFloat()
+                        "d" -> prefs[androidx.datastore.preferences.core.doublePreferencesKey(name)] = e.getDouble("v")
+                        "s" -> prefs[androidx.datastore.preferences.core.stringPreferencesKey(name)] = e.getString("v")
+                        "ss" -> {
+                            val arr = e.getJSONArray("v")
+                            prefs[androidx.datastore.preferences.core.stringSetPreferencesKey(name)] =
+                                (0 until arr.length()).map { arr.getString(it) }.toSet()
+                        }
+                        else -> return@forEach
+                    }
+                    count++
+                }
+            }
+        }
+        return count
     }
 
     suspend fun setSetupDone(done: Boolean) {

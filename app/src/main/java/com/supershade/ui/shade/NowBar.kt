@@ -49,6 +49,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.supershade.domain.notification.model.NowKind
 import com.supershade.domain.notification.model.ShadeNotification
+import com.supershade.ui.theme.LocalShadeTheme
 import com.supershade.ui.theme.ShadeTheme
 import kotlinx.coroutines.delay
 

@@ -5,6 +5,21 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.5-beta.1] — 2026-12-16
+
+### Added
+- **Now bar:** live things (a running timer or stopwatch, a call, navigation, a download or delivery,
+  a screen recording, Android's Live Updates) show as slim pills above the notifications instead
+  of full cards. Clocks tick in the pill. Tap a pill to open its full card with its buttons (Stop,
+  Pause…); tap again to fold it away. Clocks only tick while the shade is open.
+- **Back up and restore settings** (Settings → About): saves your theme, tiles, layout and
+  notification rules to a file you choose, and loads one back. No notifications or personal data
+  are included; on/off state, setup progress and diagnostics are never restored.
+
+### Changed
+- **Sections are labelled:** when there's more than one kind, notifications are split under
+  **Conversations** (messages from people), **Notifications**, **Pinned** and **Silent** headings.
+
 ## [1.3.4] — 2026-12-16 (stable)
 
 Everything from 1.3.4-beta.1 to beta.6, plus:

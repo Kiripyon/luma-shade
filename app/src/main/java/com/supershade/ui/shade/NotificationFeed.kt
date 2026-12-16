@@ -249,7 +249,7 @@ fun FeedSectionType.getTitle(theme: ShadeTheme): String = when (theme) {
     else -> when (this) {
         FeedSectionType.PINNED -> "Pinned"
         FeedSectionType.CONVERSATIONS -> "Conversations"
-        FeedSectionType.ALERTS -> "Alerts"
+        FeedSectionType.ALERTS -> "Notifications"
         FeedSectionType.SILENT -> "Silent"
     }
 }
@@ -725,7 +725,28 @@ fun NotificationFeed(
                 }
             }
         }
-        val groups = remember(filteredNotifications, NotificationGrouping.byApp) { filteredNotifications.toGroups() }
+        // Live items (timers, calls, navigation, progress, recordings) go to the Now bar instead.
+        val nowItems = remember(filteredNotifications, searchQuery) {
+            if (searchQuery.isBlank()) filteredNotifications.filter { it.nowKind != null } else emptyList()
+        }
+        val feedNotifications = remember(filteredNotifications, nowItems) {
+            if (nowItems.isEmpty()) filteredNotifications
+            else nowItems.map { it.key }.toSet().let { live -> filteredNotifications.filter { it.key !in live } }
+        }
+        val nowCard: @Composable (ShadeNotification) -> Unit = { n ->
+            NotificationCard(
+                notification = n,
+                onDismiss = { onDismiss(n.key) },
+                onClick = { onNotificationClick(n) },
+                onSnooze = { delayMs -> onSnooze(n.key, delayMs) },
+                onHideChannel = onHideChannel,
+                isPinned = n.key in pinnedKeys,
+                onTogglePin = { onTogglePin(n.key) },
+                compact = compact,
+                onReply = onReply,
+            )
+        }
+        val groups = remember(feedNotifications, NotificationGrouping.byApp) { feedNotifications.toGroups() }
         val sections = remember(groups, pinnedKeys, shadeTheme) {
             groups.toSections(pinnedKeys, shadeTheme)
         }
@@ -802,6 +823,10 @@ fun NotificationFeed(
                 }
             }
 
+            if (nowItems.isNotEmpty()) {
+                item(key = "now_bar") { NowBar(items = nowItems, card = nowCard, modifier = Modifier.padding(vertical = 2.dp)) }
+            }
+
             if (isSearchExpanded) {
                 item(key = "feed_search_bar") {
                     NotificationFeedSearchBar(
@@ -827,7 +852,9 @@ fun NotificationFeed(
             }
 
             sections.forEach { section ->
-                if (sections.size > 1 && (section.type == FeedSectionType.PINNED || section.type == FeedSectionType.SILENT)) {
+                // With more than one section, every section gets its heading (Pinned,
+                // Conversations, Notifications, Silent), so chats stand apart from app alerts.
+                if (sections.size > 1) {
                     item(key = "section_header_${section.type.name}") {
                         FeedSectionHeader(section = section, theme = shadeTheme)
                     }
@@ -925,7 +952,28 @@ fun TogetherNotificationFeed(
                 }
             }
         }
-        val groups = remember(filteredNotifications, NotificationGrouping.byApp) { filteredNotifications.toGroups() }
+        // Live items (timers, calls, navigation, progress, recordings) go to the Now bar instead.
+        val nowItems = remember(filteredNotifications, searchQuery) {
+            if (searchQuery.isBlank()) filteredNotifications.filter { it.nowKind != null } else emptyList()
+        }
+        val feedNotifications = remember(filteredNotifications, nowItems) {
+            if (nowItems.isEmpty()) filteredNotifications
+            else nowItems.map { it.key }.toSet().let { live -> filteredNotifications.filter { it.key !in live } }
+        }
+        val nowCard: @Composable (ShadeNotification) -> Unit = { n ->
+            NotificationCard(
+                notification = n,
+                onDismiss = { onDismiss(n.key) },
+                onClick = { onNotificationClick(n) },
+                onSnooze = { delayMs -> onSnooze(n.key, delayMs) },
+                onHideChannel = onHideChannel,
+                isPinned = n.key in pinnedKeys,
+                onTogglePin = { onTogglePin(n.key) },
+                compact = compact,
+                onReply = onReply,
+            )
+        }
+        val groups = remember(feedNotifications, NotificationGrouping.byApp) { feedNotifications.toGroups() }
         val sections = remember(groups, pinnedKeys, shadeTheme) {
             groups.toSections(pinnedKeys, shadeTheme)
         }
@@ -999,6 +1047,10 @@ fun TogetherNotificationFeed(
                 }
             }
 
+            if (nowItems.isNotEmpty()) {
+                NowBar(items = nowItems, card = nowCard, modifier = Modifier.padding(horizontal = 18.dp, vertical = 2.dp))
+            }
+
             if (isSearchExpanded) {
                 NotificationFeedSearchBar(
                     query = searchQuery,
@@ -1022,7 +1074,9 @@ fun TogetherNotificationFeed(
 
             // Notification groups organized by sections (Column, not LazyColumn)
             sections.forEach { section ->
-                if (sections.size > 1 && (section.type == FeedSectionType.PINNED || section.type == FeedSectionType.SILENT)) {
+                // With more than one section, every section gets its heading (Pinned,
+                // Conversations, Notifications, Silent), so chats stand apart from app alerts.
+                if (sections.size > 1) {
                     FeedSectionHeader(section = section, theme = shadeTheme)
                 }
                 section.groups.forEach { group ->

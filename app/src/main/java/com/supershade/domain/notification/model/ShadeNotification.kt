@@ -44,7 +44,15 @@ data class ShadeNotification(
      * notification has no reply action.
      */
     val smartReplies: List<String> = emptyList(),
+    /** What kind of live item this is for the Now bar (null = an ordinary notification). */
+    val nowKind: NowKind? = null,
+    /** Chronometer base (epoch ms) when the app shows a running clock (timers, calls, stopwatches). */
+    val chronometerBase: Long? = null,
+    val chronometerCountDown: Boolean = false,
 )
+
+/** Live, ongoing things that get a pill in the Now bar. */
+enum class NowKind { CALL, TIMER, NAVIGATION, PROGRESS, RECORDING, LIVE }
 
 data class NotificationAction(
     val label: String,
@@ -154,9 +162,35 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         bigText = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
             ?: extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.joinToString("\n")
             ?: "").trim(),
+        nowKind = nowKindOf(notification, extras, progressMax, isProgressStyle),
+        chronometerBase = if (extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER) && notification.`when` > 0) notification.`when` else null,
+        chronometerCountDown = extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN),
         isUrgent = notification.fullScreenIntent != null ||
             notification.category == Notification.CATEGORY_CALL ||
             (notification.category == Notification.CATEGORY_ALARM &&
                 (notification.flags and Notification.FLAG_INSISTENT) != 0),
     )
+}
+
+/**
+ * Only ongoing (non-dismissable) items that are happening right now qualify, never media players
+ * (they have their own card) or quiet background services.
+ */
+private fun nowKindOf(n: Notification, extras: android.os.Bundle, progressMax: Int, isProgressStyle: Boolean): NowKind? {
+    val ongoing = n.flags and Notification.FLAG_ONGOING_EVENT != 0
+    val promoted = n.flags and 0x00040000 != 0 // FLAG_PROMOTED_ONGOING (Android 16 Live Updates)
+    if (!ongoing && !promoted) return null
+    if (extras.containsKey(Notification.EXTRA_MEDIA_SESSION)) return null
+    val chrono = extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER)
+    return when {
+        n.category == Notification.CATEGORY_CALL -> NowKind.CALL
+        n.category == Notification.CATEGORY_NAVIGATION -> NowKind.NAVIGATION
+        n.category == Notification.CATEGORY_ALARM || n.category == "stopwatch" ||
+            n.channelId?.contains("timer", true) == true -> NowKind.TIMER
+        n.channelId == "luma_screen_record" -> NowKind.RECORDING
+        isProgressStyle || (progressMax > 0 && n.category == Notification.CATEGORY_PROGRESS) -> NowKind.PROGRESS
+        promoted -> NowKind.LIVE
+        chrono && n.category != Notification.CATEGORY_SERVICE -> NowKind.TIMER
+        else -> null
+    }
 }

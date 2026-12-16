@@ -1,0 +1,68 @@
+INFO: Constructing runner from config.
+INFO: Configuring Android Instrumentation driver: android_instrumentation_runtime {
+  instrumentation_info {
+    app_package: "com.lumashade.personal"
+    test_package: "com.supershade.benchmark"
+    test_runner_class: "androidx.test.runner.AndroidJUnitRunner"
+  }
+  instrumentation_args {
+    args_map {
+      key: "additionalTestOutputDir"
+      value: "/sdcard/Android/media/com.supershade.benchmark/additional_test_output"
+    }
+    args_map {
+      key: "androidx.benchmark.suppressErrors"
+      value: "EMULATOR,LOW-BATTERY,UNLOCKED"
+    }
+    args_map {
+      key: "class"
+      value: "com.supershade.benchmark.SettingsScreenshotsTest"
+    }
+  }
+}
+am_instrument_timeout: 31536000
+
+INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
+  apk_paths: "/home/runner/work/luma-shade/luma-shade/app/build/outputs/apk/benchmark/app-benchmark.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+apks_to_install {
+  apk_paths: "/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk"
+  install_options {
+  }
+  uninstall_after_test: true
+}
+
+INFO: No installables found in test fixture. Nothing to install.
+INFO: Installing [/home/runner/work/luma-shade/luma-shade/app/build/outputs/apk/benchmark/app-benchmark.apk] on device emulator-5554.
+INFO: Installing [/home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk] on device emulator-5554.
+INFO: Start logcat streaming.
+INFO: Running Android Instrumentation driver.
+INFO: Copying files from device to host: /sdcard/Android/media/com.supershade.benchmark/additional_test_output to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots
+INFO: Copying files from device to host: /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/00_home_0.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/00_home_0.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/00_home_1.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/00_home_1.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/01_system_0.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/01_system_0.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/01_system_1.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/01_system_1.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/02_appearance_0.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/02_appearance_0.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/02_appearance_1.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/02_appearance_1.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/03_tiles_0.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/03_tiles_0.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/03_tiles_1.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/03_tiles_1.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/03_tiles_2.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/03_tiles_2.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/04_notifications_0.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/04_notifications_0.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/04_notifications_1.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/04_notifications_1.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/05_live_0.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/05_live_0.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/05_live_1.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/05_live_1.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/06_gestures_0.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/06_gestures_0.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/06_gestures_1.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/06_gestures_1.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/07_motion_0.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/07_motion_0.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/07_motion_1.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/07_motion_1.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/08_about_0.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/08_about_0.png
+INFO: Copying /sdcard/Android/media/com.supershade.benchmark/additional_test_output/settings-shots/08_about_1.png to /home/runner/work/luma-shade/luma-shade/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/emulator-5554 - 15/settings-shots/08_about_1.png
+INFO: Stop logcat streaming.
+INFO: Uninstalling com.lumashade.personal for device emulator-5554.
+INFO: Uninstalling com.supershade.benchmark for device emulator-5554.
+INFO: Execute com.supershade.benchmark.SettingsScreenshotsTest.captureSettingsPages: PASSED

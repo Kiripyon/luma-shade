@@ -5,6 +5,24 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.4] — 2026-12-16 (stable)
+
+Everything from 1.3.4-beta.1 to beta.6, plus:
+
+### Fixed
+- **Media output opened Sound settings behind the switcher.** The "did the switcher appear?" check
+  only looked at system-type windows; the switcher on a Pixel isn't one. It now notices any new
+  window.
+
+### Highlights of 1.3.4
+- Screen recording with phone sound, microphone or both.
+- Other apps' Quick Settings tiles (pressed via Shizuku).
+- Side-by-side notifications and Quick Settings on unfolded / wide screens.
+- Media output button opens Android's own "play on" switcher.
+- One-tap smart replies in the shade and in pop-ups.
+- Notifications grouped by app (Samsung-style, compact, with a switch to turn it off).
+- Glass theme throughout (cards and header), settings pages restyled, first-run setup guide.
+
 ## [1.3.4-beta.6] — 2026-12-16
 
 ### Fixed

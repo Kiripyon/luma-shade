@@ -100,11 +100,15 @@ object MediaOutput {
         }
     }
 
-    /** Ids of on-screen system windows (dialogs System UI shows), or null if they can't be read. */
+    /**
+     * Ids of every on-screen window, or null if they can't be read. Any new one after a send means
+     * the switcher opened: on a Pixel 11 Pro Fold it isn't a "system" type window, so checking only
+     * those missed it and Luma opened Sound settings behind the switcher.
+     */
     private fun systemWindowIds(): Set<Int>? {
         val svc = SuperShadeAccessibilityService.instance ?: return null
         return runCatching {
-            svc.windows.filter { it.type == AccessibilityWindowInfo.TYPE_SYSTEM }.map { it.id }.toSet()
+            svc.windows.filter { it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY }.map { it.id }.toSet()
         }.getOrNull()
     }
 }

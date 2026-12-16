@@ -454,11 +454,18 @@ fun GroupedNotificationCard(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
+                                // Collapsed: the newest message's title sits in this top row (like a single
+                                // card) so the group needs no extra header line; the icon shows the app.
+                                val titleInHeader = !expanded && !compact &&
+                                    shadeTheme !is ShadeTheme.Cyberpunk && shadeTheme !is ShadeTheme.Nothing
                                 Text(
                                     text = if (shadeTheme is ShadeTheme.Cyberpunk) "[GROUP // ${appName.uppercase()}]"
                                            else if (shadeTheme is ShadeTheme.Nothing) appName.uppercase()
+                                           else if (titleInHeader) group.preview.title.ifBlank { appName }
                                            else appName,
-                                    style = if (compact)
+                                    style = if (titleInHeader)
+                                        MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold)
+                                    else if (compact)
                                         MaterialTheme.typography.labelSmall.copy(
                                             fontWeight = FontWeight.SemiBold,
                                             fontFamily = if (shadeTheme is ShadeTheme.Cyberpunk) FontFamily.Monospace else FontFamily.Default,
@@ -469,7 +476,9 @@ fun GroupedNotificationCard(
                                             fontWeight = FontWeight.SemiBold,
                                             fontFamily = if (shadeTheme is ShadeTheme.Cyberpunk) FontFamily.Monospace else FontFamily.Default,
                                         ),
-                                    color = if (shadeTheme is ShadeTheme.Cyberpunk) Color(0xFF00F0FF) else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = if (shadeTheme is ShadeTheme.Cyberpunk) Color(0xFF00F0FF)
+                                            else if (titleInHeader) MaterialTheme.colorScheme.onSurface
+                                            else MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f, fill = false),
@@ -629,27 +638,30 @@ fun GroupedNotificationCard(
                                         }
                                     }
                                 } else {
-                                    Spacer(Modifier.height(2.dp))
-                                    Text(
-                                        text = displayTitle,
-                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                    if (preview.text.isNotBlank()) {
+                                    val plainTheme = shadeTheme !is ShadeTheme.Cyberpunk && shadeTheme !is ShadeTheme.Nothing
+                                    if (!plainTheme) {
                                         Spacer(Modifier.height(2.dp))
                                         Text(
-                                            text = preview.text,
+                                            text = displayTitle,
+                                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                    if (preview.text.isNotBlank()) {
+                                        Spacer(Modifier.height(if (plainTheme) 1.dp else 2.dp))
+                                        Text(
+                                            text = preview.text.lineSequence().first(),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            maxLines = 2,
+                                            maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                         )
                                     }
                                     // The next couple of messages as one-liners ("Name  text").
                                     val others = group.notifications.filter { it.key != preview.key }
-                                    val showLines = if (shadeTheme is ShadeTheme.Cyberpunk || shadeTheme is ShadeTheme.Nothing) 0 else 2
+                                    val showLines = if (plainTheme) 1 else 0
                                     others.take(showLines).forEach { n ->
                                         Spacer(Modifier.height(3.dp))
                                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -673,8 +685,9 @@ fun GroupedNotificationCard(
                                             }
                                         }
                                     }
+                                    // Plain themes: the "N new" label already says how many; no "+N more" line.
                                     val remaining = others.size - showLines
-                                    if (remaining > 0) {
+                                    if (remaining > 0 && !plainTheme) {
                                         Spacer(Modifier.height(4.dp))
                                         val moreText = when (shadeTheme) {
                                             is ShadeTheme.Cyberpunk -> "[+$remaining PACKETS PENDING]"

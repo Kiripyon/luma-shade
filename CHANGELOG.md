@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.4-beta.4] — 2026-12-16
+
+### Changed
+- **Compact grouped notifications:** a collapsed group is now about the size of a single card. The
+  newest message's title sits in the top row next to the app icon and the "N new" label (no extra
+  app-name line), its message gets one line, and the next message shows as one preview line. No
+  "+N more" line, since the label already says how many.
+
 ## [1.3.4-beta.3] — 2026-12-16
 
 ### Fixed

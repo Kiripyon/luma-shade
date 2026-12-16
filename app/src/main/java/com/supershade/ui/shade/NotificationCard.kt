@@ -363,7 +363,8 @@ fun NotificationCard(
         }
 
         Card(
-            shape = dynamicCardShape,
+            // Rows inside a group: gentle corners only (the big card radius clipped the first letters).
+            shape = if (embeddedRow) RoundedCornerShape(12.dp) else dynamicCardShape,
             colors = CardDefaults.cardColors(
                 containerColor = if (embeddedRow) Color.Transparent else cardBg,
             ),
@@ -391,7 +392,7 @@ fun NotificationCard(
                 ),
         ) {
             val oneUiPill = shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass
-            val hPadding = if (embeddedRow) 0.dp else if (oneUiPill) 16.dp else if (compact) 10.dp else 14.dp
+            val hPadding = if (embeddedRow) 10.dp else if (oneUiPill) 16.dp else if (compact) 10.dp else 14.dp
             val vPadding = if (embeddedRow) 8.dp else if (oneUiPill) (if (compact) 9.dp else 13.dp) else if (compact) 6.dp else 12.dp
             val iconBoxSize = if (compact) 30.dp else 38.dp
             val iconRadius = if (compact) 8.dp else 12.dp

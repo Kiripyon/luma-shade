@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.4-beta.6] — 2026-12-16
+
+### Fixed
+- **Expanded groups cut off the first letter of each line** (the rows still clipped to the big
+  card corners). Rows now have a small inner margin and gentle corners, still lined up with the
+  group header.
+
 ## [1.3.4-beta.5] — 2026-12-16
 
 ### Changed

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.supershade.benchmark.ShadeMotionBenchmark" tests="1" failures="0" errors="0" skipped="0" time="181.91" timestamp="2026-12-16T05:37:00" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":benchmark" />
+  </properties>
+  <testcase name="dragBalancedCold" classname="com.supershade.benchmark.ShadeMotionBenchmark" time="180.096" />
+</testsuite>

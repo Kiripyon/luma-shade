@@ -15,6 +15,9 @@ run() {
 adb shell settings put global window_animation_scale 1
 adb shell settings put global animator_duration_scale 1
 
+if [ "$SUITE" = settingsshots ]; then
+  run :benchmark:connectedBenchmarkAndroidTest $P.SettingsScreenshotsTest
+fi
 if [ "$SUITE" = blurprobe ]; then
   run :benchmark:connectedBenchmarkAndroidTest $P.ShadeBlurProbeTest
 fi

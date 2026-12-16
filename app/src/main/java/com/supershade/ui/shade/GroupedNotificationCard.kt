@@ -98,6 +98,8 @@ data class NotificationGroup(
 /** "Group notifications by app" setting (Settings → Notifications). Snapshot state, so the feed regroups live. */
 object NotificationGrouping {
     var byApp by androidx.compose.runtime.mutableStateOf(true)
+    /** "Now Bar" setting (Settings → Now bar & pop-ups). */
+    var nowBar by androidx.compose.runtime.mutableStateOf(true)
 }
 
 fun List<ShadeNotification>.toGroups(byApp: Boolean = NotificationGrouping.byApp): List<NotificationGroup> {

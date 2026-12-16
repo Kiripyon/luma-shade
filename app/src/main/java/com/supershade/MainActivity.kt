@@ -124,6 +124,7 @@ class MainActivity : ComponentActivity() {
             // null = never decided (new install, or an install from before the setup guide).
             val setupDoneStored by settings.setupDone.collectAsState(initial = true)
             val groupByApp by settings.groupByApp.collectAsState(initial = true)
+            val nowBarEnabled by settings.nowBarEnabled.collectAsState(initial = true)
             val backupContext = androidx.compose.ui.platform.LocalContext.current
             val backupLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
                 androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json"),
@@ -443,6 +444,8 @@ class MainActivity : ComponentActivity() {
                         setupDone = setupDoneStored ?: (notifAccessGranted && overlayGranted),
                         onSetupDone = { done -> scope.launch { settings.setSetupDone(done) } },
                         groupByApp = groupByApp,
+                        nowBarEnabled = nowBarEnabled,
+                        onNowBarEnabledChange = { on -> scope.launch { settings.setNowBarEnabled(on) } },
                         onBackupSettings = {
                             val stamp = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
                             backupLauncher.launch("luma-shade-settings-$stamp.json")

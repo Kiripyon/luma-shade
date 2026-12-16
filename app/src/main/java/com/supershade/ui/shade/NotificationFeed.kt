@@ -726,8 +726,8 @@ fun NotificationFeed(
             }
         }
         // Live items (timers, calls, navigation, progress, recordings) go to the Now bar instead.
-        val nowItems = remember(filteredNotifications, searchQuery) {
-            if (searchQuery.isBlank()) filteredNotifications.filter { it.nowKind != null } else emptyList()
+        val nowItems = remember(filteredNotifications, searchQuery, NotificationGrouping.nowBar) {
+            if (searchQuery.isBlank() && NotificationGrouping.nowBar) filteredNotifications.filter { it.nowKind != null } else emptyList()
         }
         val feedNotifications = remember(filteredNotifications, nowItems) {
             if (nowItems.isEmpty()) filteredNotifications
@@ -953,8 +953,8 @@ fun TogetherNotificationFeed(
             }
         }
         // Live items (timers, calls, navigation, progress, recordings) go to the Now bar instead.
-        val nowItems = remember(filteredNotifications, searchQuery) {
-            if (searchQuery.isBlank()) filteredNotifications.filter { it.nowKind != null } else emptyList()
+        val nowItems = remember(filteredNotifications, searchQuery, NotificationGrouping.nowBar) {
+            if (searchQuery.isBlank() && NotificationGrouping.nowBar) filteredNotifications.filter { it.nowKind != null } else emptyList()
         }
         val feedNotifications = remember(filteredNotifications, nowItems) {
             if (nowItems.isEmpty()) filteredNotifications

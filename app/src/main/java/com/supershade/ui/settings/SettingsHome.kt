@@ -60,6 +60,7 @@ import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.DashboardCustomize
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Notifications
@@ -169,6 +170,7 @@ internal fun settingsPageTitle(page: String): String = when (page) {
     "appearance" -> "Look & feel"
     "tiles" -> "Quick tiles"
     "notifications" -> "Notifications"
+    "live" -> "Now bar & pop-ups"
     "gestures" -> "Gestures"
     "motion" -> "Motion & performance"
     "system" -> "Permissions & access"
@@ -277,6 +279,7 @@ internal fun SettingsHome(
             SettingsCategory("appearance", Icons.Default.Palette, Color(0xFFFF6B9A), themeLabel),
             SettingsCategory("tiles", Icons.Default.GridView, Color(0xFF4F8DFF), tilesSummary),
             SettingsCategory("notifications", Icons.Default.Notifications, Color(0xFFFF9F43), notificationsSummary),
+            SettingsCategory("live", Icons.Default.Bolt, Color(0xFFFF5C5C), "Live pills, pop-ups, codes"),
             SettingsCategory("gestures", Icons.Default.TouchApp, Color(0xFF2ED47A), gesturesSummary),
             SettingsCategory("motion", Icons.Default.Speed, Color(0xFFA66BFF), "Animations, haptics, diagnostics"),
             SettingsCategory("system", Icons.Default.Security, Color(0xFF1FC8C8), "$readyCount of 5 ready"),
@@ -322,6 +325,7 @@ internal fun settingsPageIcon(page: String): Pair<ImageVector, Color> = when (pa
     "appearance" -> Icons.Default.Palette to Color(0xFFFF6B9A)
     "tiles" -> Icons.Default.GridView to Color(0xFF4F8DFF)
     "notifications" -> Icons.Default.Notifications to Color(0xFFFF9F43)
+    "live" -> Icons.Default.Bolt to Color(0xFFFF5C5C)
     "gestures" -> Icons.Default.TouchApp to Color(0xFF2ED47A)
     "motion" -> Icons.Default.Speed to Color(0xFFA66BFF)
     "system" -> Icons.Default.Security to Color(0xFF1FC8C8)

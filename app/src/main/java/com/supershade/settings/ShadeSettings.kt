@@ -256,6 +256,7 @@ class ShadeSettings(private val context: Context) {
         private val SHOW_TAPS_WHILE_RECORDING_KEY = booleanPreferencesKey("show_taps_while_recording")
         private val SETUP_DONE_KEY = booleanPreferencesKey("setup_done")
         private val GROUP_BY_APP_KEY = booleanPreferencesKey("group_by_app")
+        private val NOW_BAR_KEY = booleanPreferencesKey("now_bar_enabled")
         private val DEVICE_CONTROL_MODE_KEY = stringPreferencesKey("device_control_mode")
         private val MONET_ACCENT_STRENGTH_KEY = floatPreferencesKey("monet_accent_strength")
         private val AMBIENT_MEDIA_WIDGET_KEY = booleanPreferencesKey("ambient_media_widget_enabled")
@@ -705,6 +706,13 @@ class ShadeSettings(private val context: Context) {
      * never see it: MainActivity marks it done for them.
      */
     val setupDone: Flow<Boolean?> = context.dataStore.data.map { prefs -> prefs[SETUP_DONE_KEY] }
+
+    /** Live items as pills above the notifications (Now bar). */
+    val nowBarEnabled: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[NOW_BAR_KEY] ?: true }
+
+    suspend fun setNowBarEnabled(on: Boolean) {
+        context.dataStore.edit { prefs -> prefs[NOW_BAR_KEY] = on }
+    }
 
     /** Stack several notifications from one app into one card (Samsung-style). */
     val groupByApp: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[GROUP_BY_APP_KEY] ?: true }

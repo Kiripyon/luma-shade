@@ -220,6 +220,8 @@ fun SettingsScreen(
     setupDone: Boolean = true,
     onBackupSettings: () -> Unit = {},
     onRestoreSettings: () -> Unit = {},
+    nowBarEnabled: Boolean = true,
+    onNowBarEnabledChange: (Boolean) -> Unit = {},
     groupByApp: Boolean = true,
     onGroupByAppChange: (Boolean) -> Unit = {},
     onSetupDone: (Boolean) -> Unit = {},
@@ -978,51 +980,7 @@ fun SettingsScreen(
 
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
 
-                // Haptic feedback info row
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(38.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Vibration,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp),
-                        )
-                    }
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Tactile Haptic Feedback",
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                        )
-                        Text(
-                            text = "Mechanical clock tick feedback on crossing pull threshold",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Surface(
-                        shape = RoundedCornerShape(50),
-                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
-                    ) {
-                        Text(
-                            text = "Active",
-                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                        )
-                    }
-                }
 
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
 
                 // Block system shade toggle
                 Row(
@@ -2426,6 +2384,47 @@ fun SettingsScreen(
             }
         }
 
+        Surface(
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                // Hide the status bar while the shade is open
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable {
+                            val next = !hideStatusBarWhenOpen
+                            if (next) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+                            onHideStatusBarWhenOpenChange(next)
+                        }
+                        .padding(horizontal = 4.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Hide Status Bar When Open",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        )
+                        Text(
+                            text = "Clear the clock and icons at the top of the screen while the shade is pulled down (needs Shizuku)",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = hideStatusBarWhenOpen,
+                        onCheckedChange = { enabled ->
+                            if (enabled) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+                            onHideStatusBarWhenOpenChange(enabled)
+                        },
+                    )
+                }
+            }
+        }
         }
         if (page == "tiles") {
         // =======================================================================
@@ -3187,67 +3186,9 @@ fun SettingsScreen(
                     )
                 }
 
-                // One-time codes (Android 15+ hides them from notification listeners)
-                if (android.os.Build.VERSION.SDK_INT >= 35) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
-                            .clickable { onShowOtpCodesChange(!showOtpCodes) }
-                            .padding(horizontal = 4.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "Show One-Time Codes",
-                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                            )
-                            Text(
-                                text = "Android hides 2FA codes from apps with notification access to stop code theft. " +
-                                    "Turn on to let Luma show them with a Copy code button (needs Shizuku). " +
-                                    "Codes stay on this phone and are never in diagnostics.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(checked = showOtpCodes, onCheckedChange = { onShowOtpCodesChange(it) })
-                    }
-                }
 
-                // Hide the status bar while the shade is open
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable {
-                            val next = !hideStatusBarWhenOpen
-                            if (next) haptics?.tileToggleOn() else haptics?.tileToggleOff()
-                            onHideStatusBarWhenOpenChange(next)
-                        }
-                        .padding(horizontal = 4.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Hide Status Bar When Open",
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                        )
-                        Text(
-                            text = "Clear the clock and icons at the top of the screen while the shade is pulled down (needs Shizuku)",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = hideStatusBarWhenOpen,
-                        onCheckedChange = { enabled ->
-                            if (enabled) haptics?.tileToggleOn() else haptics?.tileToggleOff()
-                            onHideStatusBarWhenOpenChange(enabled)
-                        },
-                    )
-                }
+
+
 
                 // Group notifications by app
                 Row(
@@ -3317,42 +3258,7 @@ fun SettingsScreen(
                     )
                 }
 
-                // Luma pop-up cards for new notifications (off = system notifications untouched)
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .clickable {
-                            val next = !notificationPopupsEnabled
-                            if (next) haptics?.tileToggleOn() else haptics?.tileToggleOff()
-                            onNotificationPopupsEnabledChange(next)
-                        }
-                        .padding(horizontal = 4.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Luma Shade Pop-ups",
-                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                        )
-                        Text(
-                            text = if (blockSystemShade)
-                                "Always on while \"Block system shade\" is on — Android hides its own notification pop-ups whenever the system pull-down is blocked, so Luma shows them instead"
-                            else
-                                "Show Luma's own pop-up card for new notifications. Off: your phone's normal pop-ups are used",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = notificationPopupsEnabled,
-                        onCheckedChange = { enabled ->
-                            if (enabled) haptics?.tileToggleOn() else haptics?.tileToggleOff()
-                            onNotificationPopupsEnabledChange(enabled)
-                        },
-                    )
-                }
+
 
                 // Lockscreen & Ambient Media Widget
                 Row(
@@ -3488,11 +3394,184 @@ fun SettingsScreen(
         }
 
         }
+        if (page == "live") {
+        Surface(
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                // Now bar on/off
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable {
+                            val next = !nowBarEnabled
+                            if (next) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+                            onNowBarEnabledChange(next)
+                        }
+                        .padding(horizontal = 4.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Now Bar",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        )
+                        Text(
+                            text = "Live things (timers, calls, navigation, downloads, recordings) as slim pills above your notifications. Off: they show as normal cards.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = nowBarEnabled,
+                        onCheckedChange = { on ->
+                            if (on) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+                            onNowBarEnabledChange(on)
+                        },
+                    )
+                }
+            }
+        }
+        Surface(
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                // Luma pop-up cards for new notifications (off = system notifications untouched)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable {
+                            val next = !notificationPopupsEnabled
+                            if (next) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+                            onNotificationPopupsEnabledChange(next)
+                        }
+                        .padding(horizontal = 4.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Luma Shade Pop-ups",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        )
+                        Text(
+                            text = if (blockSystemShade)
+                                "Always on while \"Block system shade\" is on — Android hides its own notification pop-ups whenever the system pull-down is blocked, so Luma shows them instead"
+                            else
+                                "Show Luma's own pop-up card for new notifications. Off: your phone's normal pop-ups are used",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = notificationPopupsEnabled,
+                        onCheckedChange = { enabled ->
+                            if (enabled) haptics?.tileToggleOn() else haptics?.tileToggleOff()
+                            onNotificationPopupsEnabledChange(enabled)
+                        },
+                    )
+                }
+            }
+        }
+        Surface(
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                // One-time codes (Android 15+ hides them from notification listeners)
+                if (android.os.Build.VERSION.SDK_INT >= 35) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .clickable { onShowOtpCodesChange(!showOtpCodes) }
+                            .padding(horizontal = 4.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Show One-Time Codes",
+                                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                            )
+                            Text(
+                                text = "Android hides 2FA codes from apps with notification access to stop code theft. " +
+                                    "Turn on to let Luma show them with a Copy code button (needs Shizuku). " +
+                                    "Codes stay on this phone and are never in diagnostics.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(checked = showOtpCodes, onCheckedChange = { onShowOtpCodesChange(it) })
+                    }
+                }
+            }
+        }
+        }
         if (page == "motion") {
         // =======================================================================
         // PERFORMANCE & MOTION
         // =======================================================================
         PerformanceMotionSection()
+        Surface(
+            shape = RoundedCornerShape(26.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                // Haptic feedback info row
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Vibration,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Tactile Haptic Feedback",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        )
+                        Text(
+                            text = "Mechanical clock tick feedback on crossing pull threshold",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(50),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
+                    ) {
+                        Text(
+                            text = "Active",
+                            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        )
+                    }
+                }
+            }
+        }
         DiagnosticsSection()
 
         }
@@ -3669,7 +3748,7 @@ fun SettingsScreen(
                             )
                             Column {
                                 Text(
-                                    text = "Developer Diagnostics",
+                                    text = "Device info",
                                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                     color = MaterialTheme.colorScheme.tertiary,
                                 )

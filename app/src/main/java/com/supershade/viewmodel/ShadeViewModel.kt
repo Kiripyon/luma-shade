@@ -118,6 +118,9 @@ class ShadeViewModel(
         settings.groupByApp
             .onEach { com.supershade.ui.shade.NotificationGrouping.byApp = it }
             .launchIn(viewModelScope)
+        settings.nowBarEnabled
+            .onEach { com.supershade.ui.shade.NotificationGrouping.nowBar = it }
+            .launchIn(viewModelScope)
 
         settings.hideSilentNotifications
             .onEach { hide ->

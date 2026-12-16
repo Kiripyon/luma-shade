@@ -36,10 +36,10 @@ enum class TileShape(val id: String, val label: String, val cornerRadiusDp: Int)
 }
 
 enum class CardBorderWidth(val id: String, val label: String, val widthDp: Float) {
-    NONE("none", "Borderless (0dp)", 0f),
-    THIN("thin", "Subtle (1dp)", 1f),
-    DISTINCT("distinct", "Distinct (1.5dp)", 1.5f),
-    BOLD("bold", "Bold (2dp)", 2f);
+    NONE("none", "None", 0f),
+    THIN("thin", "Thin", 1f),
+    DISTINCT("distinct", "Medium", 1.5f),
+    BOLD("bold", "Bold", 2f);
 }
 
 enum class TileSize(
@@ -77,28 +77,28 @@ enum class ClassificationMode(
 ) {
     ONE_UI(
         id = "one_ui",
-        label = "One UI 9 (Domain Buckets)",
-        subtitle = "Messages, Social, Email, Calls, Tasks, Media, System & Apps",
+        label = "By type (One UI)",
+        subtitle = "Messages, social, email, calls, tasks, media and more",
     ),
     AOSP(
         id = "aosp",
-        label = "Pixel / AOSP (Priority)",
-        subtitle = "Android 15/16 channels: Conversations, Alerting / Important, and Silent",
+        label = "By priority (Pixel)",
+        subtitle = "Conversations, important and silent",
     ),
     ESSENTIAL(
         id = "essential",
-        label = "Nothing OS (Essential)",
-        subtitle = "Streamlined glyph focus: Essential alerts (VIPs, Comms, Alarms) vs General",
+        label = "Essential first (Nothing)",
+        subtitle = "Key people, calls and alarms, then everything else",
     ),
     CYBERPUNK(
         id = "cyberpunk",
-        label = "Cyberpunk HUD (Telemetry)",
-        subtitle = "Matrix packet routing: Comms, Task Cycles, Audio Feed, and Net Kernel",
+        label = "Cyberpunk",
+        subtitle = "Comms, tasks, audio and system, themed",
     ),
     UNIFIED(
         id = "unified",
-        label = "Unified (Flat Feed)",
-        subtitle = "No category chips; all alerts shown in a clean, chronological feed",
+        label = "One list",
+        subtitle = "No categories, newest first",
     );
 
     companion object {

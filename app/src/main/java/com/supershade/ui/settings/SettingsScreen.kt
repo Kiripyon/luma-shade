@@ -1000,7 +1000,7 @@ fun SettingsScreen(
                         )
                         Text(
                             text = when {
-                                !shizukuOk && blockSystemShade -> "Panel suppression will enforce as soon as Shizuku connects"
+                                !shizukuOk && blockSystemShade -> "Starts working once Shizuku is running"
                                 !shizukuOk -> "Needs Shizuku"
                                 blockSystemShade -> "Stops Android's own pull-down. Luma then shows its own pop-ups"
                                 else -> "Android's pull-down may flash briefly before Luma opens"
@@ -2449,7 +2449,7 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     )
                     Text(
-                        text = "Select your preferred quick tile contour and corner radius",
+                        text = "Square, rounded or round",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -2576,8 +2576,8 @@ fun SettingsScreen(
                     Text(
                         text = when (tileColumns) {
                             TileGridColumns.COMFORTABLE -> "3 per row: large and easy to reach"
-                            TileGridColumns.COMPACT -> "5 Columns: Dense layout showing maximum toggles per row"
-                            else -> "4 Columns: Standard balanced One UI 8 grid density"
+                            TileGridColumns.COMPACT -> "5 per row: fits the most"
+                            else -> "4 per row: the usual layout"
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -2982,7 +2982,7 @@ fun SettingsScreen(
                                 }
                             }
                             Text(
-                                text = "Explicitly assign individual apps to specific categories",
+                                text = "Choose a category for any app",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

@@ -60,9 +60,9 @@ fun PerformanceMotionSection(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "PERFORMANCE & MOTION",
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
-                color = MaterialTheme.colorScheme.primary,
+                text = "Motion",
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
                 text = if (profile.isCustomised) "${profile.preset.label} • Custom" else profile.preset.label,
@@ -73,8 +73,7 @@ fun PerformanceMotionSection(
 
         Surface(
             shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(

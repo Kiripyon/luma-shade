@@ -17,6 +17,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
   are included; on/off state, setup progress and diagnostics are never restored.
 
 ### Changed
+- **Settings redesign.** Every page is simpler and more modern: short plain names in sentence case
+  ("Tiles per row", "Block Android's pull-down") with one-line descriptions instead of paragraphs;
+  quiet headings instead of blue ALL-CAPS labels, and no headings that just repeat the page name;
+  rows separated by space instead of divider lines; one-word option buttons ("Short / Standard /
+  Tall", "3 / 4 / 5"); clearer sorting choices ("By type", "By priority", "One list…").
+- **Permissions page:** each permission has a coloured icon, a green tick when granted or an
+  **Allow** button, and "Needed" / "Recommended" as a small word instead of a squeezed badge.
+- **New "Now bar & pop-ups" page** (eight settings pages now): the Now bar switch, pop-ups and
+  sign-in codes. Haptics moved to Motion & performance, "Hide status bar" to Look & feel, and the
+  About page's device panel is now called "Device info".
 - **Sections are labelled:** when there's more than one kind, notifications are split under
   **Conversations** (messages from people), **Notifications**, **Pinned** and **Silent** headings.
 

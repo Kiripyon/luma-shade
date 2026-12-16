@@ -40,7 +40,9 @@ class SettingsScreenshotsTest {
         var last: String? = null
         for (i in 0 until max) {
             shot("${prefix}_$i")
-            val before = device.findObjects(By.textStartsWith("")).take(6).joinToString { it.text ?: "" }
+            val before = runCatching {
+                device.findObjects(By.textStartsWith("")).take(6).joinToString { runCatching { it.text }.getOrNull() ?: "" }
+            }.getOrDefault("$i")
             if (before == last) break
             last = before
             val w = device.displayWidth; val h = device.displayHeight
@@ -80,14 +82,14 @@ class SettingsScreenshotsTest {
                     Thread.sleep(600)
                     continue
                 }
-                card.click()
+                runCatching { card.click() }
                 // A settings page has a Back button in its header.
                 if (device.wait(Until.hasObject(By.desc("Back")), 2500) == true) { opened = true; break }
             }
             if (!opened) { Log.w("LumaShots", "couldn't open $title"); continue }
             Thread.sleep(600)
             shotPage(prefix)
-            device.findObject(By.desc("Back"))?.click() ?: device.pressBack()
+            runCatching { device.findObject(By.desc("Back"))?.click() } .getOrNull() ?: device.pressBack()
             device.wait(Until.gone(By.desc("Back")), 2500)
             Thread.sleep(600)
         }

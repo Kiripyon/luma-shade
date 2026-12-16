@@ -128,11 +128,19 @@ fun NotificationCard(
     onTogglePin: (() -> Unit)? = null,
     compact: Boolean = false,
     onReply: ((ShadeNotification, String) -> Unit)? = null,
+    /**
+     * Shown inside an expanded group card (One UI / Glass): no card of its own (background,
+     * outline, shadow) and no picture, which would only repeat the group's app icon. Messages
+     * read as plain rows under the group header, like Samsung's.
+     */
+    embedded: Boolean = false,
 ) {
     val context = LocalContext.current
     val haptics = LocalSuperHaptics.current ?: remember(context) { com.supershade.haptics.SuperHaptics(context) }
     val shapes = LocalShadeShapeScheme.current
     val shadeTheme = LocalShadeTheme.current
+    // Plain row inside an expanded group (only the One UI / Glass layouts have one).
+    val embeddedRow = embedded && (shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass)
     var expanded by remember { mutableStateOf(false) }
     var replyingAction by remember { mutableStateOf<NotificationAction?>(null) }
     var showSettingsMenu by remember { mutableStateOf(false) }
@@ -357,10 +365,10 @@ fun NotificationCard(
         Card(
             shape = dynamicCardShape,
             colors = CardDefaults.cardColors(
-                containerColor = cardBg,
+                containerColor = if (embeddedRow) Color.Transparent else cardBg,
             ),
-            elevation = CardDefaults.cardElevation(defaultElevation = cardElevation),
-            border = cardBorder,
+            elevation = CardDefaults.cardElevation(defaultElevation = if (embeddedRow) 0.dp else cardElevation),
+            border = if (embeddedRow) null else cardBorder,
             modifier = Modifier
                 .fillMaxWidth()
                 .animateContentSize()
@@ -383,8 +391,8 @@ fun NotificationCard(
                 ),
         ) {
             val oneUiPill = shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass
-            val hPadding = if (oneUiPill) 16.dp else if (compact) 10.dp else 14.dp
-            val vPadding = if (oneUiPill) (if (compact) 9.dp else 13.dp) else if (compact) 6.dp else 12.dp
+            val hPadding = if (embeddedRow) 0.dp else if (oneUiPill) 16.dp else if (compact) 10.dp else 14.dp
+            val vPadding = if (embeddedRow) 8.dp else if (oneUiPill) (if (compact) 9.dp else 13.dp) else if (compact) 6.dp else 12.dp
             val iconBoxSize = if (compact) 30.dp else 38.dp
             val iconRadius = if (compact) 8.dp else 12.dp
             val iconImgSize = if (compact) 26.dp else 34.dp
@@ -402,6 +410,7 @@ fun NotificationCard(
                     // One UI 8 card: big app icon (or contact photo), bold title with the time
                     // beside it, two lines of text, thumbnail + chevron on the right.
                     OneUiNotificationRow(
+                        showIcon = !embeddedRow,
                         largeIcon = largeIconBitmap,
                         appIcon = appIconBitmap,
                         appName = appName,
@@ -1541,6 +1550,7 @@ private fun relativeTime(postTime: Long): String {
 
 @Composable
 private fun OneUiNotificationRow(
+    showIcon: Boolean = true,
     largeIcon: androidx.compose.ui.graphics.ImageBitmap?,
     appIcon: androidx.compose.ui.graphics.ImageBitmap?,
     appName: String,
@@ -1566,7 +1576,7 @@ private fun OneUiNotificationRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // Icon: contact photo (round) or the app's own icon at full size.
-        Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
+        if (showIcon) Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
             when {
                 largeIcon != null -> {
                     Image(

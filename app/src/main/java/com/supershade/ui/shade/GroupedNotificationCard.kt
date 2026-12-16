@@ -803,8 +803,11 @@ fun GroupedNotificationCard(
                     enter = expandVertically(spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium)),
                     exit = shrinkVertically(spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMedium)),
                 ) {
+                    // One UI / Glass: messages are plain rows under the header (no inner cards,
+                    // no divider lines), indented to line up with the header's text.
+                    val plainRows = shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass
                     Column {
-                        HorizontalDivider(modifier = Modifier.padding(horizontal = 14.dp))
+                        if (!plainRows) HorizontalDivider(modifier = Modifier.padding(horizontal = 14.dp))
 
                         // Group notifications by channelId so we can show channel sub-headers
                         val byChannel = remember(group.notifications) {
@@ -910,10 +913,15 @@ fun GroupedNotificationCard(
                                     onTogglePin = { onTogglePin(notification.key) },
                                     compact = compact,
                                     onReply = onReply,
-                                    modifier = Modifier.padding(horizontal = 4.dp, vertical = if (compact) 2.dp else 4.dp),
+                                    embedded = plainRows,
+                                    modifier = if (plainRows) {
+                                        Modifier.padding(start = if (compact) 55.dp else 66.dp, end = 12.dp)
+                                    } else {
+                                        Modifier.padding(horizontal = 4.dp, vertical = if (compact) 2.dp else 4.dp)
+                                    },
                                 )
                                 val isLast = channelIdx == byChannel.lastIndex && index == channelNotifs.lastIndex
-                                if (!isLast) {
+                                if (!isLast && !plainRows) {
                                     HorizontalDivider(
                                         modifier = Modifier.padding(horizontal = 14.dp),
                                         thickness = if (shadeTheme is ShadeTheme.Pixel) 0.8.dp else 0.5.dp,

@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.4-beta.5] — 2026-12-16
+
+### Changed
+- **Expanded groups are cleaner (One UI / Glass):** each message is a plain row under the group
+  header, lined up with its title, instead of an outlined card inside the card with the app's icon
+  repeated and divider lines between everything. Swipe, tap, expand and reply work as before.
+
 ## [1.3.4-beta.4] — 2026-12-16
 
 ### Changed

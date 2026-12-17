@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.5-beta.6] — 2026-12-17
+
+### Changed
+- **Earbuds card polish.** A drawn earbuds icon on a blue gradient replaces the plain headphones,
+  and status words like "Fully charged •" are dropped from the title, since the gauges show it.
+
 ## [1.3.5-beta.5] — 2026-12-17
 
 ### Fixed

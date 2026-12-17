@@ -15,9 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,6 +54,37 @@ internal fun parseDeviceBattery(text: String): List<BatteryPart>? {
     return parts.sortedBy { order.indexOf(it.label) }
 }
 
+private val statusSegment = Regex("""(?i)^(fully\s+)?(charged|charging|connected|disconnected|low battery|battery( low)?)$""")
+
+/** "Fully charged • Mitchell's Pixel Buds Pro 2" → "Mitchell's Pixel Buds Pro 2": the gauges already say it. */
+internal fun cleanDeviceTitle(title: String): String {
+    val kept = title.split(" • ", " · ", " - ", " — ").map { it.trim() }
+        .filter { it.isNotEmpty() && !statusSegment.matches(it) }
+    return kept.joinToString(" • ").ifBlank { title }
+}
+
+/** Two earbuds in white, drawn rather than taken from an icon set so they look the same everywhere. */
+@Composable
+private fun EarbudsGlyph(modifier: Modifier, color: Color) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        fun bud(cx: Float, flip: Float) {
+            // Rounded head with a speaker tip pointing inward, plus a short stem.
+            drawCircle(color, radius = w * 0.14f, center = androidx.compose.ui.geometry.Offset(cx, h * 0.32f))
+            drawCircle(color, radius = w * 0.06f, center = androidx.compose.ui.geometry.Offset(cx + flip * w * 0.12f, h * 0.36f))
+            drawRoundRect(
+                color,
+                topLeft = androidx.compose.ui.geometry.Offset(cx - w * 0.055f - flip * w * 0.02f, h * 0.34f),
+                size = androidx.compose.ui.geometry.Size(w * 0.11f, h * 0.50f),
+                cornerRadius = androidx.compose.ui.geometry.CornerRadius(w * 0.055f),
+            )
+        }
+        bud(w * 0.20f, 1f)
+        bud(w * 0.80f, -1f)
+    }
+}
+
 private fun batteryColor(pct: Int): Color = when {
     pct <= 10 -> Color(0xFFFF453A)
     pct <= 20 -> Color(0xFFFF9F0A)
@@ -82,21 +110,18 @@ internal fun DeviceBatteryRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Box(
-            Modifier.size(50.dp).clip(CircleShape)
-                .background(if (glass) Color.White.copy(alpha = 0.22f) else scheme.primaryContainer),
+            Modifier.size(50.dp).clip(CircleShape).background(
+                if (glass) androidx.compose.ui.graphics.SolidColor(Color.White.copy(alpha = 0.24f))
+                else androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF4F8DFF), Color(0xFF8B5CF6))),
+            ),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                Icons.Default.Headphones,
-                contentDescription = null,
-                tint = if (glass) Color.White else scheme.onPrimaryContainer,
-                modifier = Modifier.size(26.dp),
-            )
+            EarbudsGlyph(Modifier.size(30.dp), Color.White)
         }
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = title,
+                    text = cleanDeviceTitle(title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, fontSize = 16.sp),
                     color = scheme.onSurface,
                     maxLines = 1,

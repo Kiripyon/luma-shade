@@ -211,7 +211,7 @@ internal fun HomeHero(
             ) { t ->
                 ThemeMiniPreview(
                     t,
-                    Modifier.fillMaxWidth().height(168.dp).clip(RoundedCornerShape(22.dp)),
+                    Modifier.fillMaxWidth().height(204.dp).clip(RoundedCornerShape(22.dp)),
                     detailed = true,
                 )
             }
@@ -326,7 +326,7 @@ internal fun ThemeStrip(selected: ShadeTheme, onSelect: (ShadeTheme) -> Unit) {
                             ThemeMiniPreview(t, Modifier.size(width = 106.dp, height = 64.dp).clip(RoundedCornerShape(16.dp)))
                             if (isSelected) {
                                 Box(
-                                    Modifier.align(Alignment.TopEnd).padding(5.dp).size(18.dp)
+                                    Modifier.align(Alignment.BottomEnd).padding(6.dp).size(18.dp)
                                         .clip(CircleShape).background(scheme.primary),
                                     contentAlignment = Alignment.Center,
                                 ) { Icon(Icons.Default.Check, null, tint = scheme.onPrimary, modifier = Modifier.size(12.dp)) }

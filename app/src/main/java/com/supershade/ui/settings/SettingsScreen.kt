@@ -3444,7 +3444,7 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                         )
                         Text(
-                            text = "Timers, calls, navigation and downloads as slim pills at the top",
+                            text = "Timers, calls, navigation and recordings as slim pills at the top",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

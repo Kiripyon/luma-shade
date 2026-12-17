@@ -439,21 +439,12 @@ fun FeedSectionHeader(
                         ),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
-                    // Same readable pair as an "on" tile / Clear all (was light-on-light).
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.primary,
-                    ) {
-                        Text(
-                            text = "$totalCount",
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 11.sp,
-                            ),
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 1.5.dp),
-                        )
-                    }
+                    // Plain grey count: the heading is a label, not something to tap.
+                    Text(
+                        text = "$totalCount",
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium, fontSize = 13.sp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }
@@ -808,7 +799,6 @@ fun NotificationFeed(
                             HeaderActionButton(
                                 icon = Icons.Default.ClearAll,
                                 label = clearLabel,
-                                isPrimary = true,
                                 onClick = {
                                     haptics.sheetDetent()
                                     if (searchQuery.isNotBlank()) {
@@ -852,9 +842,9 @@ fun NotificationFeed(
             }
 
             sections.forEach { section ->
-                // With more than one section, every section gets its heading (Pinned,
-                // Conversations, Notifications, Silent), so chats stand apart from app alerts.
-                if (sections.size > 1) {
+                // Headings (Pinned, Conversations, Notifications, Silent) only once the list is long
+                // enough to need them; with a handful, compact Silent cards already set them apart.
+                if (sections.size > 1 && sections.sumOf { sec -> sec.groups.sumOf { it.notifications.size } } > 4) {
                     item(key = "section_header_${section.type.name}") {
                         FeedSectionHeader(section = section, theme = shadeTheme)
                     }
@@ -889,6 +879,7 @@ fun NotificationFeed(
                             onTogglePin = { onTogglePin(notification.key) },
                             compact = compact,
                             onReply = onReply,
+                            minimised = section.type == FeedSectionType.SILENT,
                             modifier = Modifier.animateItem(),
                         )
                     }
@@ -1033,7 +1024,6 @@ fun TogetherNotificationFeed(
                         HeaderActionButton(
                             icon = Icons.Default.ClearAll,
                             label = clearLabel,
-                            isPrimary = true,
                             onClick = {
                                 haptics.sheetDetent()
                                 if (searchQuery.isNotBlank()) {
@@ -1074,9 +1064,9 @@ fun TogetherNotificationFeed(
 
             // Notification groups organized by sections (Column, not LazyColumn)
             sections.forEach { section ->
-                // With more than one section, every section gets its heading (Pinned,
-                // Conversations, Notifications, Silent), so chats stand apart from app alerts.
-                if (sections.size > 1) {
+                // Headings (Pinned, Conversations, Notifications, Silent) only once the list is long
+                // enough to need them; with a handful, compact Silent cards already set them apart.
+                if (sections.size > 1 && sections.sumOf { sec -> sec.groups.sumOf { it.notifications.size } } > 4) {
                     FeedSectionHeader(section = section, theme = shadeTheme)
                 }
                 section.groups.forEach { group ->
@@ -1107,6 +1097,7 @@ fun TogetherNotificationFeed(
                             onTogglePin = { onTogglePin(notification.key) },
                             compact = compact,
                             onReply = onReply,
+                            minimised = section.type == FeedSectionType.SILENT,
                             modifier = Modifier.padding(horizontal = 12.dp),
                         )
                     }

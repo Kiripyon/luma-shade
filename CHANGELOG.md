@@ -10,6 +10,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 ### Changed
 - **Earbuds card polish.** A drawn earbuds icon on a blue gradient replaces the plain headphones,
   and status words like "Fully charged •" are dropped from the title, since the gauges show it.
+- **Calmer notification list.** Section headings (Conversations, Notifications, Silent) only appear
+  once there are more than four notifications, and their counts are plain grey numbers.
+  Clear all is a dark pill like History instead of a bright white one.
+- **Compact silent notifications.** In One UI and Glass, silent ones ("… is running") are a single
+  line with a small icon; tap the arrow to see them in full.
 
 ## [1.3.5-beta.5] — 2026-12-17
 

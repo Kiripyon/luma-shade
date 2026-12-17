@@ -134,6 +134,11 @@ fun NotificationCard(
      * read as plain rows under the group header, like Samsung's.
      */
     embedded: Boolean = false,
+    /**
+     * Silent notifications (One UI / Glass): one line with a small icon, like Android's minimised
+     * notifications. Tapping the chevron shows it in full.
+     */
+    minimised: Boolean = false,
 ) {
     val context = LocalContext.current
     val haptics = LocalSuperHaptics.current ?: remember(context) { com.supershade.haptics.SuperHaptics(context) }
@@ -393,7 +398,8 @@ fun NotificationCard(
         ) {
             val oneUiPill = shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass
             val hPadding = if (embeddedRow) 10.dp else if (oneUiPill) 16.dp else if (compact) 10.dp else 14.dp
-            val vPadding = if (embeddedRow) 8.dp else if (oneUiPill) (if (compact) 9.dp else 13.dp) else if (compact) 6.dp else 12.dp
+            val minimisedRow = minimised && oneUiPill && !embeddedRow && !expanded
+            val vPadding = if (embeddedRow || minimisedRow) 8.dp else if (oneUiPill) (if (compact) 9.dp else 13.dp) else if (compact) 6.dp else 12.dp
             val iconBoxSize = if (compact) 30.dp else 38.dp
             val iconRadius = if (compact) 8.dp else 12.dp
             val iconImgSize = if (compact) 26.dp else 34.dp
@@ -422,13 +428,14 @@ fun NotificationCard(
                     // beside it, two lines of text, thumbnail + chevron on the right.
                     OneUiNotificationRow(
                         embedded = embeddedRow,
+                        minimised = minimisedRow,
                         largeIcon = largeIconBitmap,
                         appIcon = appIconBitmap,
                         appName = appName,
                         title = displayTitle,
                         text = if (expanded) expandedText else displayText,
                         time = postTimeLabel,
-                        picture = if (!expanded) notification.picture?.asImageBitmap() else null,
+                        picture = if (!expanded && !minimisedRow) notification.picture?.asImageBitmap() else null,
                         expanded = expanded,
                         canExpand = notification.actions.isNotEmpty() || notification.picture != null || displayText.length > 50 || expandedText.length > displayText.length,
                         onToggleExpand = {
@@ -1562,6 +1569,7 @@ internal fun relativeTime(postTime: Long): String {
 @Composable
 private fun OneUiNotificationRow(
     embedded: Boolean = false,
+    minimised: Boolean = false,
     largeIcon: androidx.compose.ui.graphics.ImageBitmap?,
     appIcon: androidx.compose.ui.graphics.ImageBitmap?,
     appName: String,
@@ -1577,7 +1585,7 @@ private fun OneUiNotificationRow(
 ) {
     // Inside an expanded group the header already shows the app, so each message shows just the
     // sender: their photo, or the app icon when the app sends no photo.
-    val iconSize = if (embedded) (if (compact) 34.dp else 40.dp) else if (compact) 42.dp else 50.dp
+    val iconSize = if (minimised) 32.dp else if (embedded) (if (compact) 34.dp else 40.dp) else if (compact) 42.dp else 50.dp
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         animationSpec = spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow),
@@ -1666,6 +1674,27 @@ private fun OneUiNotificationRow(
                     },
                     modifier = Modifier.fillMaxWidth().heightIn(max = 160.dp),
                 )
+            }
+        } else if (minimised) {
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = title.ifBlank { appName },
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                if (text.isNotBlank()) {
+                    Text(
+                        text = "  " + text.lineSequence().first(),
+                        style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
         } else
         Column(Modifier.weight(1f)) {

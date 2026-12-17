@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -338,7 +339,8 @@ fun GroupedNotificationCard(
                 else -> MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.9f)
             }
 
-            val showGhostCards = !expanded && (shadeTheme !is ShadeTheme.Pixel && shadeTheme !is ShadeTheme.PureMaterial)
+            // Only the stylised themes keep the stacked-card lip; the plain themes use a count pill instead.
+            val showGhostCards = !expanded && (shadeTheme is ShadeTheme.Cyberpunk || shadeTheme is ShadeTheme.Nothing)
 
             // Stacked cards peeking out below (Samsung-style): the card's own colour, a little
             // fainter and narrower each step, showing only their rounded bottom edge.
@@ -401,6 +403,19 @@ fun GroupedNotificationCard(
                 }
 
                 Column(modifier = Modifier.padding(horizontal = hPadding, vertical = vPadding)) {
+                    // Collapsed, plain themes: look exactly like a single notification (photo with app
+                    // badge, name and time, the newest message) plus a small count pill.
+                    val singleCardLook = !expanded && !compact &&
+                        shadeTheme !is ShadeTheme.Cyberpunk && shadeTheme !is ShadeTheme.Nothing
+                    if (singleCardLook) {
+                        CollapsedGroupRow(
+                            group = group,
+                            appName = appName,
+                            appIcon = appIconBitmap,
+                            glass = shadeTheme is ShadeTheme.Glass,
+                            onExpand = { haptics.lightTap(); expanded = true },
+                        )
+                    } else
                     // One UI / Multi-Theme Group header & collapsed preview
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -941,6 +956,113 @@ fun GroupedNotificationCard(
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * Collapsed group in the plain themes, laid out like a single notification card so groups and
+ * single notifications sit together evenly: contact photo (app badge) or app icon, the newest
+ * sender and its time, up to two lines of the newest message, and a quiet count pill.
+ */
+@Composable
+private fun CollapsedGroupRow(
+    group: NotificationGroup,
+    appName: String,
+    appIcon: androidx.compose.ui.graphics.ImageBitmap?,
+    glass: Boolean,
+    onExpand: () -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val preview = group.preview
+    val largeIcon = rememberLargeIcon(preview.key, preview.postTime, preview.largeIcon)
+    val time by androidx.compose.runtime.produceState(relativeTime(preview.postTime), preview.postTime) {
+        while (true) {
+            kotlinx.coroutines.delay(60_000L)
+            value = relativeTime(preview.postTime)
+        }
+    }
+    val iconSize = 50.dp
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
+            when {
+                largeIcon != null -> {
+                    Image(
+                        bitmap = largeIcon,
+                        contentDescription = null,
+                        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.size(iconSize).clip(CircleShape),
+                    )
+                    if (appIcon != null) {
+                        Image(
+                            bitmap = appIcon,
+                            contentDescription = null,
+                            modifier = Modifier.align(Alignment.BottomEnd).size(20.dp).clip(CircleShape),
+                        )
+                    }
+                }
+                appIcon != null -> Image(bitmap = appIcon, contentDescription = null, modifier = Modifier.size(iconSize))
+                else -> Box(
+                    Modifier.size(iconSize).clip(RoundedCornerShape(16.dp)).background(scheme.primaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        appName.take(1).uppercase(),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                        color = scheme.onPrimaryContainer,
+                    )
+                }
+            }
+        }
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = preview.title.ifBlank { appName },
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, fontSize = 16.sp),
+                    color = scheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = time,
+                    style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp),
+                    color = scheme.onSurfaceVariant.copy(alpha = 0.85f),
+                    maxLines = 1,
+                )
+            }
+            if (preview.text.isNotBlank()) {
+                Text(
+                    text = preview.text,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.sp),
+                    color = scheme.onSurface.copy(alpha = 0.88f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        // Count pill + chevron, both quiet so the message stays the focus.
+        Text(
+            text = "${group.notifications.size}",
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 13.sp),
+            color = if (glass) Color.White else scheme.onSurface,
+            modifier = Modifier
+                .clip(RoundedCornerShape(50))
+                .background(if (glass) Color.White.copy(alpha = 0.22f) else scheme.onSurface.copy(alpha = 0.10f))
+                .padding(horizontal = 9.dp, vertical = 3.dp),
+        )
+        IconButton(onClick = onExpand, modifier = Modifier.size(28.dp).offset(x = 4.dp)) {
+            Icon(
+                imageVector = Icons.Default.KeyboardArrowDown,
+                contentDescription = "Expand group",
+                tint = scheme.onSurface,
+                modifier = Modifier.size(24.dp),
+            )
         }
     }
 }

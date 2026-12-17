@@ -1538,7 +1538,7 @@ private fun ThemedNotificationProgressBar(
     }
 }
 
-private fun relativeTime(postTime: Long): String {
+internal fun relativeTime(postTime: Long): String {
     val delta = System.currentTimeMillis() - postTime
     return when {
         delta < 60_000L    -> "now"

@@ -5,6 +5,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.5-beta.4] — 2026-12-17
+
+### Changed
+- **New home screen.** A live preview of your shade style at the top with the on/off switch and
+  Open shade, a short note of anything left to set up, a style strip to switch looks in one tap,
+  and shorter names on the settings cards so none are cut off.
+- **Grouped notifications look like single ones.** A collapsed group now shows the sender's photo
+  with the app badge, the name and time, and the newest message, plus a small count. The stacked
+  edge under the card is gone (it stays in the Nothing and Cyberpunk themes).
+
 ## [1.3.5-beta.3] — 2026-12-17
 
 ### Fixed

@@ -153,10 +153,12 @@ class ShadeService : Service() {
                 val systemPopupsSuppressed = blockingShade &&
                     runCatching { rikka.shizuku.Shizuku.pingBinder() }.getOrDefault(false)
                 val shadeOpen = shadeViewModel.state.value.isOpen
-                val show = (popupsByUser || systemPopupsSuppressed) && !shadeOpen
+                val rule = com.supershade.domain.rules.AppRules.of(notification.packageName).alert
+                val blockedByRule = rule != com.supershade.domain.rules.AppAlert.DEFAULT
+                val show = (popupsByUser || systemPopupsSuppressed) && !shadeOpen && !blockedByRule
                 com.supershade.diagnostics.ShadeDiagnostics.event("popup",
                     if (show) "shown urgent=${notification.isUrgent}"
-                    else "skipped by_user=$popupsByUser blocking=$blockingShade shade_open=$shadeOpen")
+                    else "skipped by_user=$popupsByUser blocking=$blockingShade shade_open=$shadeOpen rule=${rule.id}")
                 if (show) headsUpOverlay.show(notification)
             }
             .launchIn(scope)

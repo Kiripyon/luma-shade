@@ -5,6 +5,17 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.1] — 2026-12-18
+
+### Added
+- **App rules** (Settings → Notifications → App rules). For each app choose its alerts
+  (Default, No pop-ups, Silent, Hidden) and grouping (Default, Together, Separate). Silent apps go
+  to the Silent section even if they are chat apps; Hidden apps don't show in Luma. Live items in
+  the Now bar (timers, calls) are never hidden. Rules are included in settings backups.
+- **"Luma rules for this app"** in a notification's long-press menu jumps straight to that app.
+- **Download complete card** (One UI and Glass): a file-type icon with the app's badge,
+  "Download complete" as the title, the full file name and an Open button.
+
 ## [1.3.5] — 2026-12-18
 
 Stable release of everything in 1.3.5-beta.1 to beta.6.

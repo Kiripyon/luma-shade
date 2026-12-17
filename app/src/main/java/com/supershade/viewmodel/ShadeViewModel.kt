@@ -115,6 +115,15 @@ class ShadeViewModel(
             }
             .launchIn(viewModelScope)
 
+        settings.appRules
+            .onEach { rules ->
+                com.supershade.domain.rules.AppRules.current = rules
+                _state.update { current ->
+                    current.copy(visibleNotifications = filterFor(current.allNotifications, current.selectedCategory))
+                }
+            }
+            .launchIn(viewModelScope)
+
         settings.groupByApp
             .onEach { com.supershade.ui.shade.NotificationGrouping.byApp = it }
             .launchIn(viewModelScope)
@@ -1027,7 +1036,17 @@ class ShadeViewModel(
         // Live items (Now bar: timers, calls, navigation…) are never "background noise": they skip
         // Hide ongoing / Hide silent. A running Clock timer is a quiet, ongoing notification, so
         // with Hide silent on it used to vanish before the Now bar could show it.
-        val byOngoing = notifications
+        // Per-app rules: Hidden apps never show; Silent apps join the Silent section.
+        val rules = com.supershade.domain.rules.AppRules.current
+        val ruled = if (rules.isEmpty()) notifications else notifications.mapNotNull { n ->
+            when (rules[n.packageName]?.alert) {
+                com.supershade.domain.rules.AppAlert.HIDDEN -> if (n.nowKind != null) n else null
+                com.supershade.domain.rules.AppAlert.SILENT ->
+                    if (n.nowKind != null) n else n.copy(category = ShadeCategory.Silent, userSilenced = true)
+                else -> n
+            }
+        }
+        val byOngoing = ruled
             .filter { !it.isMediaStyle }
             .filter { n ->
                 n.nowKind != null ||

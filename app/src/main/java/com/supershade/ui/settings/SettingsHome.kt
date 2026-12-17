@@ -175,6 +175,7 @@ internal fun settingsPageTitle(page: String): String = when (page) {
     "motion" -> "Motion & performance"
     "system" -> "Permissions & access"
     "about" -> "About & updates"
+    "apps" -> "App rules"
     else -> "Settings"
 }
 

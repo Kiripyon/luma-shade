@@ -90,8 +90,15 @@ class MainActivity : ComponentActivity() {
         superHaptics.attachHost(window.decorView)
     }
 
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        com.supershade.ui.settings.SettingsNav.fromIntent(intent)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) com.supershade.ui.settings.SettingsNav.fromIntent(intent)
 
         setContent {
             CompositionLocalProvider(LocalSuperHaptics provides superHaptics) {

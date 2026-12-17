@@ -266,7 +266,17 @@ fun SettingsScreen(
 
     // Home grid → one page per category (back returns to the grid).
     val settingsPage = androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
-    androidx.activity.compose.BackHandler(enabled = settingsPage.value != null) { settingsPage.value = null }
+    // App rules sits under Notifications, so Back returns there.
+    val parentOf: (String?) -> String? = { p -> if (p == "apps") "notifications" else null }
+    var appRulesFocus by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    androidx.activity.compose.BackHandler(enabled = settingsPage.value != null) { settingsPage.value = parentOf(settingsPage.value) }
+    // Opened from the shade ("Rules for this app"): jump to that page and app.
+    androidx.compose.runtime.LaunchedEffect(SettingsNav.request) {
+        val req = SettingsNav.request ?: return@LaunchedEffect
+        settingsPage.value = req.first
+        appRulesFocus = req.second
+        SettingsNav.request = null
+    }
     val pageScroll = rememberScrollState()
     LaunchedEffect(settingsPage.value) { pageScroll.scrollTo(0) }
 
@@ -337,7 +347,7 @@ fun SettingsScreen(
                 onOpen = { settingsPage.value = it },
             )
         } else {
-            SettingsSubPageHeader(title = settingsPageTitle(page), page = page, onBack = { settingsPage.value = null })
+            SettingsSubPageHeader(title = settingsPageTitle(page), page = page, onBack = { settingsPage.value = parentOf(page) })
         }
         if (page == "system") {
         // =======================================================================
@@ -2770,6 +2780,9 @@ fun SettingsScreen(
             }
         }
         }
+        if (page == "apps") {
+            AppRulesPage(focusPackage = appRulesFocus)
+        }
         if (page == "notifications") {
         // =======================================================================
         // 6. NOTIFICATIONS
@@ -2778,6 +2791,8 @@ fun SettingsScreen(
             title = "Notifications",
             badge = notificationDensity.label.substringBefore(" ("),
         )
+
+        AppRulesEntry(onOpen = { appRulesFocus = null; settingsPage.value = "apps" })
 
         Surface(
             // Same card style as the settings home (raised, no outline).

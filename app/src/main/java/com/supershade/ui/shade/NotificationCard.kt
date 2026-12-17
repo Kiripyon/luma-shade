@@ -36,6 +36,7 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Tune
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.widget.Toast
@@ -414,6 +415,7 @@ fun NotificationCard(
 
             Column(modifier = Modifier.padding(horizontal = hPadding, vertical = vPadding)) {
                 val batteryParts = remember(displayText) { parseDeviceBattery(displayText) }
+                val downloadDone = remember(displayTitle, displayText) { parseDownloadDone(displayTitle, displayText) }
                 if ((shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass) &&
                     batteryParts != null && notification.customView == null) {
                     // Earbuds battery ("Left 96% Case 85% Right 94%"): gauges instead of a text line.
@@ -422,6 +424,17 @@ fun NotificationCard(
                         time = postTimeLabel,
                         parts = batteryParts,
                         glass = shadeTheme is ShadeTheme.Glass,
+                    )
+                } else if ((shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass) &&
+                    downloadDone != null && !expanded && notification.customView == null
+                ) {
+                    // Finished download: file-type tile, "Download complete", full file name, Open.
+                    DownloadDoneRow(
+                        done = downloadDone,
+                        time = postTimeLabel,
+                        appIcon = appIconBitmap,
+                        glass = shadeTheme is ShadeTheme.Glass,
+                        onOpen = onClick,
                     )
                 } else if (shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass) {
                     // One UI 8 card: big app icon (or contact photo), bold title with the time
@@ -940,6 +953,23 @@ fun NotificationCard(
                                 }
                                 context.startActivity(intent)
                             } catch (_: Exception) {}
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text("Luma rules for this app", style = MaterialTheme.typography.bodyMedium) },
+                        leadingIcon = {
+                            Icon(Icons.Default.Tune, contentDescription = null, modifier = Modifier.size(20.dp))
+                        },
+                        onClick = {
+                            showSettingsMenu = false
+                            runCatching {
+                                context.startActivity(
+                                    Intent(context, com.supershade.MainActivity::class.java)
+                                        .putExtra(com.supershade.ui.settings.SettingsNav.EXTRA_PAGE, "apps")
+                                        .putExtra(com.supershade.ui.settings.SettingsNav.EXTRA_APP, notification.packageName)
+                                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                                )
+                            }
                         },
                     )
                     if (notification.isOngoing) {

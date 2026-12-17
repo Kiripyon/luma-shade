@@ -39,6 +39,7 @@ import com.supershade.ui.theme.LocalShadeShapeScheme
 import com.supershade.ui.theme.getCardBorder
 import androidx.compose.ui.graphics.graphicsLayer
 import android.content.Intent
+import androidx.compose.material.icons.filled.Tune
 import android.provider.Settings
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ClearAll
@@ -106,8 +107,12 @@ object NotificationGrouping {
 fun List<ShadeNotification>.toGroups(byApp: Boolean = NotificationGrouping.byApp): List<NotificationGroup> {
     val map = linkedMapOf<String, MutableList<ShadeNotification>>()
     forEach { n ->
+        val grouping = com.supershade.domain.rules.AppRules.of(n.packageName).grouping
         val key = when {
             n.isOngoing -> "${n.packageName}::ongoing::${n.key}"
+            // Per-app rule first: always together, or every notification on its own card.
+            grouping == com.supershade.domain.rules.AppGrouping.TOGETHER -> n.packageName
+            grouping == com.supershade.domain.rules.AppGrouping.SEPARATE -> "${n.packageName}::one::${n.key}"
             byApp -> n.packageName
             // Off: only what the app itself groups stacks together (the old behaviour).
             else -> "${n.packageName}::grp::${n.groupKey ?: n.key}"
@@ -751,6 +756,23 @@ fun GroupedNotificationCard(
                                     }
                                     context.startActivity(intent)
                                 } catch (_: Exception) {}
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text("Luma rules for this app", style = MaterialTheme.typography.bodyMedium) },
+                            leadingIcon = {
+                                Icon(Icons.Default.Tune, contentDescription = null, modifier = Modifier.size(20.dp))
+                            },
+                            onClick = {
+                                showSettingsMenu = false
+                                runCatching {
+                                    context.startActivity(
+                                        Intent(context, com.supershade.MainActivity::class.java)
+                                            .putExtra(com.supershade.ui.settings.SettingsNav.EXTRA_PAGE, "apps")
+                                            .putExtra(com.supershade.ui.settings.SettingsNav.EXTRA_APP, group.packageName)
+                                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                                    )
+                                }
                             },
                         )
                         val channelId = group.preview.channelId

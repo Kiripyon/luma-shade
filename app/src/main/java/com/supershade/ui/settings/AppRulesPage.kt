@@ -1,0 +1,269 @@
+package com.supershade.ui.settings
+
+import android.content.Intent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.core.graphics.drawable.toBitmap
+import com.supershade.domain.rules.AppAlert
+import com.supershade.domain.rules.AppGrouping
+import com.supershade.domain.rules.AppRule
+import com.supershade.settings.ShadeSettings
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.koin.compose.koinInject
+
+/** Asks the settings screen to open a page (and optionally one app on App rules), e.g. from the shade. */
+object SettingsNav {
+    var request by mutableStateOf<Pair<String, String?>?>(null)
+
+    const val EXTRA_PAGE = "luma_open_page"
+    const val EXTRA_APP = "luma_open_app"
+
+    fun fromIntent(intent: Intent?) {
+        val page = intent?.getStringExtra(EXTRA_PAGE) ?: return
+        request = page to intent.getStringExtra(EXTRA_APP)
+    }
+}
+
+private data class LauncherApp(val packageName: String, val label: String)
+
+/**
+ * Settings → Notifications → App rules. One row per launchable app (found through the existing
+ * launcher <queries> entry, no extra permission); tap a row to choose its alerts and grouping.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun AppRulesPage(focusPackage: String?, settings: ShadeSettings = koinInject()) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val rules by settings.appRules.collectAsState(initial = emptyMap())
+    val apps by produceState<List<LauncherApp>?>(null) {
+        value = withContext(Dispatchers.IO) {
+            val pm = context.packageManager
+            val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            pm.queryIntentActivities(launcher, 0)
+                .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+                .filter { it.first != context.packageName }
+                .distinctBy { it.first }
+                .map { LauncherApp(it.first, it.second) }
+        }
+    }
+    var query by remember { mutableStateOf("") }
+    var open by remember { mutableStateOf(focusPackage) }
+    LaunchedEffect(focusPackage) { if (focusPackage != null) open = focusPackage }
+
+    Text(
+        "Choose how each app's notifications behave in Luma. Android's own notification settings still apply.",
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 4.dp),
+    )
+
+    OutlinedTextField(
+        value = query,
+        onValueChange = { query = it },
+        singleLine = true,
+        placeholder = { Text("Search apps") },
+        leadingIcon = { Icon(Icons.Default.Search, null) },
+        shape = RoundedCornerShape(24.dp),
+        modifier = Modifier.fillMaxWidth(),
+    )
+
+    val list = apps
+    if (list == null) {
+        Text("Loading apps…", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(4.dp))
+        return
+    }
+    // The app opened from the shade first, then apps with a rule, then everything A–Z.
+    val shown = list
+        .filter { query.isBlank() || it.label.contains(query, ignoreCase = true) || it.packageName.contains(query, ignoreCase = true) }
+        .sortedWith(
+            compareByDescending<LauncherApp> { it.packageName == focusPackage }
+                .thenByDescending { rules[it.packageName]?.isDefault == false }
+                .thenBy { it.label.lowercase() },
+        )
+
+    Surface(
+        shape = RoundedCornerShape(26.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(vertical = 6.dp)) {
+            if (shown.isEmpty()) {
+                Text("No apps match", style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(18.dp))
+            }
+            shown.forEach { app ->
+                val rule = rules[app.packageName] ?: AppRule()
+                val isOpen = open == app.packageName
+                AppRuleRow(
+                    app = app,
+                    rule = rule,
+                    open = isOpen,
+                    onToggle = { open = if (isOpen) null else app.packageName },
+                    onChange = { newRule -> scope.launch { settings.setAppRule(app.packageName, newRule) } },
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AppRuleRow(
+    app: LauncherApp,
+    rule: AppRule,
+    open: Boolean,
+    onToggle: () -> Unit,
+    onChange: (AppRule) -> Unit,
+) {
+    val context = LocalContext.current
+    val icon by produceState<ImageBitmap?>(null, app.packageName) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                context.packageManager.getApplicationIcon(app.packageName).toBitmap(96, 96).asImageBitmap()
+            }.getOrNull()
+        }
+    }
+    val scheme = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(horizontal = 18.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(38.dp)) {
+                icon?.let { Image(it, contentDescription = null, modifier = Modifier.size(38.dp)) }
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(app.label, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    rule.summary,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (rule.isDefault) scheme.onSurfaceVariant else scheme.primary,
+                )
+            }
+        }
+        AnimatedVisibility(open, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            Column(
+                Modifier.fillMaxWidth().padding(start = 70.dp, end = 18.dp, bottom = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text("Alerts", style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppAlert.entries.forEach { a ->
+                        RuleChip(a.label, rule.alert == a) { onChange(rule.copy(alert = a)) }
+                    }
+                }
+                Text(rule.alert.description, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+                Spacer(Modifier.height(4.dp))
+                Text("Grouping", style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppGrouping.entries.forEach { g ->
+                        RuleChip(g.label, rule.grouping == g) { onChange(rule.copy(grouping = g)) }
+                    }
+                }
+                Text(
+                    when (rule.grouping) {
+                        AppGrouping.DEFAULT -> "Follows Group by app"
+                        AppGrouping.TOGETHER -> "All its notifications stack into one card"
+                        AppGrouping.SEPARATE -> "Every notification gets its own card"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RuleChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(label) },
+        leadingIcon = if (selected) {
+            { Icon(Icons.Default.Check, null, Modifier.size(16.dp)) }
+        } else null,
+        shape = RoundedCornerShape(50),
+        colors = FilterChipDefaults.filterChipColors(),
+    )
+}
+
+/** Row on the Notifications page that opens App rules. */
+@Composable
+internal fun AppRulesEntry(onOpen: () -> Unit, settings: ShadeSettings = koinInject()) {
+    val scheme = MaterialTheme.colorScheme
+    val ruleCount = settings.appRules.collectAsState(initial = emptyMap()).value.size
+    Surface(
+        onClick = onOpen,
+        shape = RoundedCornerShape(26.dp),
+        color = scheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("App rules", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
+                Text(
+                    if (ruleCount == 0) "Pop-ups, silent and grouping for each app"
+                    else if (ruleCount == 1) "1 app has a rule" else "$ruleCount apps have rules",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+            Icon(Icons.Default.ChevronRight, null, tint = scheme.onSurfaceVariant)
+        }
+    }
+}

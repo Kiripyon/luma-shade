@@ -46,6 +46,8 @@ data class ShadeNotification(
     val smartReplies: List<String> = emptyList(),
     /** What kind of live item this is for the Now bar (null = an ordinary notification). */
     val nowKind: NowKind? = null,
+    /** Moved to Silent by the user's per-app rule (wins over the Conversations section). */
+    val userSilenced: Boolean = false,
     /** Chronometer base (epoch ms) when the app shows a running clock (timers, calls, stopwatches). */
     val chronometerBase: Long? = null,
     val chronometerCountDown: Boolean = false,

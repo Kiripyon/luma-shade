@@ -284,6 +284,8 @@ fun List<NotificationGroup>.toSections(
                 (!group.preview.isOngoing && group.notifications.all { it.category == ShadeCategory.Silent })
 
             when {
+                // A per-app "Silent" rule wins, even for chat apps.
+                group.notifications.all { it.userSilenced } -> silent.add(group)
                 isConv -> conversations.add(group)
                 isSilent -> silent.add(group)
                 else -> alerts.add(group)
@@ -737,7 +739,7 @@ fun NotificationFeed(
                 onReply = onReply,
             )
         }
-        val groups = remember(feedNotifications, NotificationGrouping.byApp) { feedNotifications.toGroups() }
+        val groups = remember(feedNotifications, NotificationGrouping.byApp, com.supershade.domain.rules.AppRules.current) { feedNotifications.toGroups() }
         val sections = remember(groups, pinnedKeys, shadeTheme) {
             groups.toSections(pinnedKeys, shadeTheme)
         }
@@ -964,7 +966,7 @@ fun TogetherNotificationFeed(
                 onReply = onReply,
             )
         }
-        val groups = remember(feedNotifications, NotificationGrouping.byApp) { feedNotifications.toGroups() }
+        val groups = remember(feedNotifications, NotificationGrouping.byApp, com.supershade.domain.rules.AppRules.current) { feedNotifications.toGroups() }
         val sections = remember(groups, pinnedKeys, shadeTheme) {
             groups.toSections(pinnedKeys, shadeTheme)
         }

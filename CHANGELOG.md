@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.5-beta.5] — 2026-12-17
+
+### Fixed
+- **Letters instead of icons in open groups.** Messages with no sender photo (ChatGPT, for example)
+  now show the app's icon instead of a letter.
+
 ## [1.3.5-beta.4] — 2026-12-17
 
 ### Changed

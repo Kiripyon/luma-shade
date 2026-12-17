@@ -1566,7 +1566,7 @@ private fun OneUiNotificationRow(
     customView: android.widget.RemoteViews? = null,
 ) {
     // Inside an expanded group the header already shows the app, so each message shows just the
-    // sender: their photo, or their initial when the app sends no photo.
+    // sender: their photo, or the app icon when the app sends no photo.
     val iconSize = if (embedded) (if (compact) 34.dp else 40.dp) else if (compact) 42.dp else 50.dp
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
@@ -1587,6 +1587,9 @@ private fun OneUiNotificationRow(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.size(iconSize).clip(CircleShape),
                 )
+            } else if (appIcon != null) {
+                // No sender photo (ChatGPT, Gmail, …): the app's own icon reads better than a letter.
+                Image(bitmap = appIcon, contentDescription = null, modifier = Modifier.size(iconSize))
             } else {
                 Box(
                     Modifier.size(iconSize).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),

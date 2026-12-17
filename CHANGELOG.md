@@ -14,6 +14,8 @@ Releases follow [Semantic Versioning](https://semver.org/).
 - **Grouped notifications look like single ones.** A collapsed group now shows the sender's photo
   with the app badge, the name and time, and the newest message, plus a small count. The stacked
   edge under the card is gone (it stays in the Nothing and Cyberpunk themes).
+- **Photos in expanded groups.** Each message in an open group shows the sender's photo (or their
+  initial) beside it, instead of a blank gap.
 
 ## [1.3.5-beta.3] — 2026-12-17
 

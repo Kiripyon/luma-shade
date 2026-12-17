@@ -411,7 +411,7 @@ fun NotificationCard(
                     // One UI 8 card: big app icon (or contact photo), bold title with the time
                     // beside it, two lines of text, thumbnail + chevron on the right.
                     OneUiNotificationRow(
-                        showIcon = !embeddedRow,
+                        embedded = embeddedRow,
                         largeIcon = largeIconBitmap,
                         appIcon = appIconBitmap,
                         appName = appName,
@@ -1551,7 +1551,7 @@ internal fun relativeTime(postTime: Long): String {
 
 @Composable
 private fun OneUiNotificationRow(
-    showIcon: Boolean = true,
+    embedded: Boolean = false,
     largeIcon: androidx.compose.ui.graphics.ImageBitmap?,
     appIcon: androidx.compose.ui.graphics.ImageBitmap?,
     appName: String,
@@ -1565,7 +1565,9 @@ private fun OneUiNotificationRow(
     compact: Boolean = false,
     customView: android.widget.RemoteViews? = null,
 ) {
-    val iconSize = if (compact) 42.dp else 50.dp
+    // Inside an expanded group the header already shows the app, so each message shows just the
+    // sender: their photo, or their initial when the app sends no photo.
+    val iconSize = if (embedded) (if (compact) 34.dp else 40.dp) else if (compact) 42.dp else 50.dp
     val chevronRotation by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
         animationSpec = spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessMediumLow),
@@ -1577,7 +1579,27 @@ private fun OneUiNotificationRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         // Icon: contact photo (round) or the app's own icon at full size.
-        if (showIcon) Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
+        if (embedded) Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
+            if (largeIcon != null) {
+                Image(
+                    bitmap = largeIcon,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(iconSize).clip(CircleShape),
+                )
+            } else {
+                Box(
+                    Modifier.size(iconSize).clip(CircleShape).background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        title.ifBlank { appName }.substringAfterLast(": ").trim().take(1).uppercase(),
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+            }
+        } else Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
             when {
                 largeIcon != null -> {
                     Image(

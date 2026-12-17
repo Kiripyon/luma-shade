@@ -932,8 +932,8 @@ fun GroupedNotificationCard(
                                     onReply = onReply,
                                     embedded = plainRows,
                                     modifier = if (plainRows) {
-                                        // 10 dp less than the header's text inset: the row adds its own 10 dp margin.
-                                        Modifier.padding(start = if (compact) 45.dp else 56.dp, end = 4.dp)
+                                        // Each message now has its sender's photo; indent it a little under the app icon.
+                                        Modifier.padding(start = if (compact) 4.dp else 6.dp, end = 4.dp)
                                     } else {
                                         Modifier.padding(horizontal = 4.dp, vertical = if (compact) 2.dp else 4.dp)
                                     },

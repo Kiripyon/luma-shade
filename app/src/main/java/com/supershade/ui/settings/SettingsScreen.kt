@@ -323,6 +323,17 @@ fun SettingsScreen(
                 tilesSummary = "${tileColumns.count} columns · ${tileShape.label}",
                 notificationsSummary = notificationDensity.label.substringBefore(" ("),
                 gesturesSummary = splitGestureMode.label,
+                selectedTheme = selectedTheme,
+                onThemeChange = onThemeChange,
+                missingRequired = listOfNotNull(
+                    "notification access".takeUnless { notificationAccessGranted },
+                    "display over other apps".takeUnless { overlayGranted },
+                ),
+                missingOptional = listOfNotNull(
+                    "Shizuku".takeUnless { shizukuOk },
+                    "Accessibility".takeUnless { accessibilityGranted },
+                    "Modify system settings".takeUnless { writeSettingsGranted },
+                ),
                 onOpen = { settingsPage.value = it },
             )
         } else {

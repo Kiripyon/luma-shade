@@ -197,6 +197,10 @@ internal fun SettingsHome(
     tilesSummary: String,
     notificationsSummary: String,
     gesturesSummary: String,
+    selectedTheme: ShadeTheme,
+    onThemeChange: (ShadeTheme) -> Unit,
+    missingRequired: List<String>,
+    missingOptional: List<String>,
     onOpen: (String) -> Unit,
 ) {
     val context = LocalContext.current
@@ -218,80 +222,59 @@ internal fun SettingsHome(
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // Title row: wordmark + version, master switch on the right.
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text("Luma", style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold))
-                    Text(" Shade", style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Light),
-                        color = scheme.primary)
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(8.dp).clip(CircleShape)
-                        .background(if (running) Color(0xFF34C759) else scheme.outline))
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        if (running) "Running · v$appVersion" else "Off · v$appVersion",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = scheme.onSurfaceVariant,
-                    )
-                }
-            }
-            Switch(checked = running, onCheckedChange = { toggle(it) })
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        // Wordmark.
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp, start = 4.dp), verticalAlignment = Alignment.Bottom) {
+            Text("Luma", style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold))
+            Text(" Shade", style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Light),
+                color = scheme.primary)
+            Spacer(Modifier.weight(1f))
+            Text("v$appVersion", style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 6.dp, end = 4.dp))
         }
 
-        // Primary action + setup status side by side.
-        Row(Modifier.fillMaxWidth().height(56.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Button(
-                onClick = onPreviewShade,
-                shape = RoundedCornerShape(28.dp),
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-            ) {
-                Icon(Icons.Default.TouchApp, null, Modifier.size(20.dp))
-                Spacer(Modifier.width(8.dp))
-                Text("Open shade", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold))
-            }
-            val ok = readyCount >= 5
-            Surface(
-                onClick = { onOpen("system") },
-                shape = RoundedCornerShape(28.dp),
-                color = if (ok) scheme.secondaryContainer else scheme.errorContainer,
-                modifier = Modifier.fillMaxHeight(),
-            ) {
-                Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        if (ok) Icons.Default.CheckCircle else Icons.Default.Warning, null,
-                        tint = if (ok) scheme.onSecondaryContainer else scheme.onErrorContainer,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        "$readyCount/5 ready",
-                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                        color = if (ok) scheme.onSecondaryContainer else scheme.onErrorContainer,
-                    )
-                }
-            }
-        }
+        HomeHero(
+            theme = selectedTheme,
+            running = running,
+            canRun = allEssentialGranted,
+            onToggle = { toggle(it) },
+            onOpenShade = onPreviewShade,
+        )
 
+        SetupNudge(required = missingRequired, optional = missingOptional, onOpen = { onOpen("system") })
+
+        ThemeStrip(selected = selectedTheme, onSelect = { haptics?.lightTap(); onThemeChange(it) })
+
+        Text("Settings", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+            modifier = Modifier.padding(start = 4.dp, top = 4.dp))
         val categories = listOf(
             SettingsCategory("appearance", Icons.Default.Palette, Color(0xFFFF6B9A), themeLabel),
             SettingsCategory("tiles", Icons.Default.GridView, Color(0xFF4F8DFF), tilesSummary),
             SettingsCategory("notifications", Icons.Default.Notifications, Color(0xFFFF9F43), notificationsSummary),
-            SettingsCategory("live", Icons.Default.Bolt, Color(0xFFFF5C5C), "Live pills, pop-ups, codes"),
+            SettingsCategory("live", Icons.Default.Bolt, Color(0xFFFF5C5C), "Live pills, pop-ups"),
             SettingsCategory("gestures", Icons.Default.TouchApp, Color(0xFF2ED47A), gesturesSummary),
-            SettingsCategory("motion", Icons.Default.Speed, Color(0xFFA66BFF), "Animations, haptics, diagnostics"),
-            SettingsCategory("system", Icons.Default.Security, Color(0xFF1FC8C8), "$readyCount of 5 ready"),
-            SettingsCategory("about", Icons.Default.Info, Color(0xFF9AA0A6), "Version $appVersion"),
+            SettingsCategory("motion", Icons.Default.Speed, Color(0xFFA66BFF), "Animations, diagnostics"),
+            SettingsCategory("system", Icons.Default.Security, Color(0xFF1FC8C8), "$readyCount of 5 allowed"),
+            SettingsCategory("about", Icons.Default.Info, Color(0xFF9AA0A6), "Updates, backup"),
         )
-        categories.chunked(2).forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                row.forEach { c -> SettingsCategoryCard(c, Modifier.weight(1f)) { haptics?.lightTap(); onOpen(c.page) } }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            categories.chunked(2).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { c -> SettingsCategoryCard(c, Modifier.weight(1f)) { haptics?.lightTap(); onOpen(c.page) } }
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
+                }
             }
         }
     }
+}
+
+/** Short names for the home cards, so none are cut off; page headers keep the full title. */
+internal fun homeCardTitle(page: String): String = when (page) {
+    "live" -> "Now bar"
+    "motion" -> "Motion"
+    "system" -> "Permissions"
+    "about" -> "About"
+    else -> settingsPageTitle(page)
 }
 
 @Composable
@@ -301,15 +284,15 @@ internal fun SettingsCategoryCard(c: SettingsCategory, modifier: Modifier, onCli
         onClick = onClick,
         shape = RoundedCornerShape(26.dp),
         color = scheme.surfaceContainerHigh,
-        modifier = modifier.height(124.dp),
+        modifier = modifier.height(112.dp),
     ) {
-        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Box(
-                Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(c.tint.copy(alpha = 0.18f)),
+                Modifier.size(40.dp).clip(RoundedCornerShape(13.dp)).background(c.tint.copy(alpha = 0.18f)),
                 contentAlignment = Alignment.Center,
             ) { Icon(c.icon, null, tint = c.tint, modifier = Modifier.size(24.dp)) }
             Column {
-                Text(settingsPageTitle(c.page), maxLines = 1,
+                Text(homeCardTitle(c.page), maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
                 Text(c.summary, maxLines = 1,

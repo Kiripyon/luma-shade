@@ -17,6 +17,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
   names and times are kept, on the phone, for a week.
 - **Quiet hours** (Settings → Now bar & pop-ups): no pop-ups between two times, for example
   10 pm to 7 am. Calls and alarms still pop up, and notifications still arrive in the shade.
+
+### Fixed
+- **Your own name on a friend's update.** Some chat notifications (Discord status updates) carry
+  your name as the title and the friend's only on the message. Luma now shows the sender's name
+  and photo in that case.
+- The Now bar description no longer mentions downloads.
 - **Download complete card** (One UI and Glass): a file-type icon with the app's badge,
   "Download complete" as the title, the full file name and an Open button.
 

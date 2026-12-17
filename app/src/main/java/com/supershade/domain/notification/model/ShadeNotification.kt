@@ -111,6 +111,37 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         extras.containsKey(Notification.EXTRA_MESSAGES) ||
         !conversationTitle.isNullOrBlank()
 
+    // Chat-style notifications: the newest message's sender. Some apps (Discord status updates)
+    // put *your* name in the title and the friend's name only on the message, so when the title is
+    // empty or just your own name, show the sender (and their photo) instead.
+    val selfName = runCatching {
+        @Suppress("DEPRECATION")
+        (extras.getParcelable(Notification.EXTRA_MESSAGING_PERSON) as? android.app.Person)?.name?.toString()
+    }.getOrNull() ?: extras.getCharSequence("android.selfDisplayName")?.toString()
+    val lastMessage = runCatching {
+        @Suppress("DEPRECATION")
+        extras.getParcelableArray(Notification.EXTRA_MESSAGES)?.filterIsInstance<android.os.Bundle>()?.lastOrNull()
+    }.getOrNull()
+    val lastSenderPerson = runCatching {
+        @Suppress("DEPRECATION")
+        lastMessage?.getParcelable("sender_person") as? android.app.Person
+    }.getOrNull()
+    val lastSender = (lastSenderPerson?.name ?: lastMessage?.getCharSequence("sender"))?.toString()?.trim()
+    val titleIsSelf = rawTitle.isBlank() || (!selfName.isNullOrBlank() && rawTitle.trim().equals(selfName.trim(), ignoreCase = true))
+    val senderTitle = if (isMessaging && titleIsSelf && !lastSender.isNullOrBlank() &&
+        !lastSender.equals(selfName?.trim(), ignoreCase = true)
+    ) {
+        val conv = conversationTitle?.trim()
+        if (!conv.isNullOrBlank() && !conv.equals(lastSender, ignoreCase = true) && !conv.equals(selfName?.trim(), ignoreCase = true))
+            "$conv: $lastSender" else lastSender
+    } else null
+    if (isMessaging) {
+        // No names or text: only which path was taken, to check sender fixes from a report.
+        com.supershade.diagnostics.ShadeDiagnostics.event("msg_title",
+            "pkg=$packageName title_self=$titleIsSelf has_sender=${!lastSender.isNullOrBlank()} used_sender=${senderTitle != null}")
+    }
+    val messageText = if (rawText.isBlank()) lastMessage?.getCharSequence("text")?.toString().orEmpty() else rawText
+
     @Suppress("DEPRECATION")
     val customLayout = if (rawTitle.isBlank() && rawText.isBlank())
         (notification.contentView ?: notification.bigContentView) else null
@@ -125,12 +156,12 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
     return ShadeNotification(
         key = key,
         packageName = packageName,
-        title = rawTitle.trim().ifBlank { fallbackTitle },
-        text = rawText.trim(),
+        title = senderTitle ?: rawTitle.trim().ifBlank { fallbackTitle },
+        text = messageText.trim(),
         subText = rawSubText?.trim(),
         category = category,
         smallIcon = notification.smallIcon,
-        largeIcon = notification.getLargeIcon(),
+        largeIcon = notification.getLargeIcon() ?: if (senderTitle != null) lastSenderPerson?.icon else null,
         isGroupSummary = notification.flags and Notification.FLAG_GROUP_SUMMARY != 0,
         groupKey = notification.group,
         postTime = postTime,

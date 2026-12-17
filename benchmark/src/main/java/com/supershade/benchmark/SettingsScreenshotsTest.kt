@@ -61,14 +61,14 @@ class SettingsScreenshotsTest {
         shotPage("00_home", max = 3)
 
         val pages = listOf(
-            "01_system" to "Permissions & access",
+            "01_system" to "Permissions",
             "02_appearance" to "Look & feel",
             "03_tiles" to "Quick tiles",
             "04_notifications" to "Notifications",
-            "05_live" to "Now bar & pop-ups",
+            "05_live" to "Now bar",
             "06_gestures" to "Gestures",
-            "07_motion" to "Motion & performance",
-            "08_about" to "About & updates",
+            "07_motion" to "Motion",
+            "08_about" to "About",
         )
         for ((prefix, title) in pages) {
             // Scroll home back to the top, then find the category card (scroll down if needed).
@@ -92,6 +92,16 @@ class SettingsScreenshotsTest {
             runCatching { device.findObject(By.desc("Back"))?.click() } .getOrNull() ?: device.pressBack()
             device.wait(Until.gone(By.desc("Back")), 2500)
             Thread.sleep(600)
+        }
+
+        // App rules, opened the way the shade's "Luma rules for this app" does (with one app open).
+        sh("am start -W -n ${ShadeDevice.PKG}/com.supershade.MainActivity -f 0x24000000 " +
+            "--es luma_open_page apps --es luma_open_app com.android.settings")
+        if (device.wait(Until.hasObject(By.text("App rules")), 4000) == true) {
+            device.wait(Until.hasObject(By.text("Alerts")), 6000)
+            shotPage("09_apps", max = 2)
+        } else {
+            Log.w("LumaShots", "couldn't open App rules")
         }
     }
 }

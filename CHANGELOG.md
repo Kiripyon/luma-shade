@@ -11,6 +11,10 @@ Releases follow [Semantic Versioning](https://semver.org/).
 - **Letters instead of icons in open groups.** Messages with no sender photo (ChatGPT, for example)
   now show the app's icon instead of a letter.
 
+### Changed
+- **Earbuds battery card.** Notifications like "Left 96% Case 85% Right 94%" (Pixel Buds and others)
+  show a headphones icon and a coloured gauge for each part, in the One UI and Glass themes.
+
 ## [1.3.5-beta.4] — 2026-12-17
 
 ### Changed

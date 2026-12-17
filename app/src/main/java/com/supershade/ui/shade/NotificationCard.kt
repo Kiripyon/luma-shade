@@ -407,7 +407,17 @@ fun NotificationCard(
             }
 
             Column(modifier = Modifier.padding(horizontal = hPadding, vertical = vPadding)) {
-                if (shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass) {
+                val batteryParts = remember(displayText) { parseDeviceBattery(displayText) }
+                if ((shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass) &&
+                    batteryParts != null && notification.customView == null) {
+                    // Earbuds battery ("Left 96% Case 85% Right 94%"): gauges instead of a text line.
+                    DeviceBatteryRow(
+                        title = displayTitle,
+                        time = postTimeLabel,
+                        parts = batteryParts,
+                        glass = shadeTheme is ShadeTheme.Glass,
+                    )
+                } else if (shadeTheme is ShadeTheme.OneUI || shadeTheme is ShadeTheme.Glass) {
                     // One UI 8 card: big app icon (or contact photo), bold title with the time
                     // beside it, two lines of text, thumbnail + chevron on the right.
                     OneUiNotificationRow(

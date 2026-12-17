@@ -25,6 +25,7 @@ class NotificationCollector : NotificationListenerService() {
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         repository.onNotificationPosted(sbn)
+        if (!sbn.isOngoing) runCatching { com.supershade.domain.rules.RecentApps.record(this, sbn.packageName) }
     }
 
     override fun onNotificationRankingUpdate(rankingMap: RankingMap?) {

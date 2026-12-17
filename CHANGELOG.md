@@ -13,6 +13,10 @@ Releases follow [Semantic Versioning](https://semver.org/).
   to the Silent section even if they are chat apps; Hidden apps don't show in Luma. Live items in
   the Now bar (timers, calls) are never hidden. Rules are included in settings backups.
 - **"Luma rules for this app"** in a notification's long-press menu jumps straight to that app.
+- App rules lists apps that notified you in the last day first, with when they last did. Only app
+  names and times are kept, on the phone, for a week.
+- **Quiet hours** (Settings → Now bar & pop-ups): no pop-ups between two times, for example
+  10 pm to 7 am. Calls and alarms still pop up, and notifications still arrive in the shade.
 - **Download complete card** (One UI and Glass): a file-type icon with the app's badge,
   "Download complete" as the title, the full file name and an Open button.
 

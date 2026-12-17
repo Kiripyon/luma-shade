@@ -257,6 +257,7 @@ class ShadeSettings(private val context: Context) {
         private val SETUP_DONE_KEY = booleanPreferencesKey("setup_done")
         private val GROUP_BY_APP_KEY = booleanPreferencesKey("group_by_app")
         private val APP_RULES_KEY = stringPreferencesKey("app_rules")
+        private val QUIET_HOURS_KEY = stringPreferencesKey("quiet_hours")
         private val NOW_BAR_KEY = booleanPreferencesKey("now_bar_enabled")
         private val DEVICE_CONTROL_MODE_KEY = stringPreferencesKey("device_control_mode")
         private val MONET_ACCENT_STRENGTH_KEY = floatPreferencesKey("monet_accent_strength")
@@ -726,6 +727,13 @@ class ShadeSettings(private val context: Context) {
             if (rule.isDefault) rules.remove(packageName) else rules[packageName] = rule
             prefs[APP_RULES_KEY] = com.supershade.domain.rules.AppRules.encode(rules)
         }
+    }
+
+    val quietHours: Flow<com.supershade.domain.rules.QuietHours> =
+        context.dataStore.data.map { prefs -> com.supershade.domain.rules.QuietHours.decode(prefs[QUIET_HOURS_KEY]) }
+
+    suspend fun setQuietHours(q: com.supershade.domain.rules.QuietHours) {
+        context.dataStore.edit { prefs -> prefs[QUIET_HOURS_KEY] = q.encode() }
     }
 
     val groupByApp: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[GROUP_BY_APP_KEY] ?: true }

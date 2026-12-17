@@ -148,6 +148,8 @@ class ShadeService : Service() {
             popupsByUser = user
             blockingShade = block && active
         }.launchIn(scope)
+        var quietHours = com.supershade.domain.rules.QuietHours()
+        settings.quietHours.onEach { quietHours = it }.launchIn(scope)
         notificationRepo.newNotifications
             .onEach { notification ->
                 val systemPopupsSuppressed = blockingShade &&
@@ -155,10 +157,13 @@ class ShadeService : Service() {
                 val shadeOpen = shadeViewModel.state.value.isOpen
                 val rule = com.supershade.domain.rules.AppRules.of(notification.packageName).alert
                 val blockedByRule = rule != com.supershade.domain.rules.AppAlert.DEFAULT
-                val show = (popupsByUser || systemPopupsSuppressed) && !shadeOpen && !blockedByRule
+                // Quiet hours hold back pop-ups, but calls and alarms (urgent) still come through.
+                val quiet = quietHours.isActive() &&
+                    !notification.isUrgent && notification.nowKind != com.supershade.domain.notification.model.NowKind.CALL
+                val show = (popupsByUser || systemPopupsSuppressed) && !shadeOpen && !blockedByRule && !quiet
                 com.supershade.diagnostics.ShadeDiagnostics.event("popup",
                     if (show) "shown urgent=${notification.isUrgent}"
-                    else "skipped by_user=$popupsByUser blocking=$blockingShade shade_open=$shadeOpen rule=${rule.id}")
+                    else "skipped by_user=$popupsByUser blocking=$blockingShade shade_open=$shadeOpen rule=${rule.id} quiet=$quiet")
                 if (show) headsUpOverlay.show(notification)
             }
             .launchIn(scope)

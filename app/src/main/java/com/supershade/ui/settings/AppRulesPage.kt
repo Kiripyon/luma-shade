@@ -97,6 +97,10 @@ internal fun AppRulesPage(focusPackage: String?, settings: ShadeSettings = koinI
                 .map { LauncherApp(it.first, it.second) }
         }
     }
+    val recent by produceState<Map<String, Long>>(emptyMap()) {
+        value = withContext(Dispatchers.IO) { com.supershade.domain.rules.RecentApps.all(context) }
+    }
+    val dayAgo = remember { System.currentTimeMillis() - 24 * 60 * 60_000L }
     var query by remember { mutableStateOf("") }
     var open by remember { mutableStateOf(focusPackage) }
     LaunchedEffect(focusPackage) { if (focusPackage != null) open = focusPackage }
@@ -124,12 +128,14 @@ internal fun AppRulesPage(focusPackage: String?, settings: ShadeSettings = koinI
             modifier = Modifier.padding(4.dp))
         return
     }
-    // The app opened from the shade first, then apps with a rule, then everything A–Z.
+    // The app opened from the shade first, then apps with a rule, then apps that notified you in
+    // the last day (newest first), then everything A–Z.
     val shown = list
         .filter { query.isBlank() || it.label.contains(query, ignoreCase = true) || it.packageName.contains(query, ignoreCase = true) }
         .sortedWith(
             compareByDescending<LauncherApp> { it.packageName == focusPackage }
                 .thenByDescending { rules[it.packageName]?.isDefault == false }
+                .thenByDescending { (recent[it.packageName] ?: 0L).takeIf { t -> t >= dayAgo } ?: 0L }
                 .thenBy { it.label.lowercase() },
         )
 
@@ -149,6 +155,7 @@ internal fun AppRulesPage(focusPackage: String?, settings: ShadeSettings = koinI
                 AppRuleRow(
                     app = app,
                     rule = rule,
+                    lastNotified = recent[app.packageName]?.takeIf { it >= dayAgo },
                     open = isOpen,
                     onToggle = { open = if (isOpen) null else app.packageName },
                     onChange = { newRule -> scope.launch { settings.setAppRule(app.packageName, newRule) } },
@@ -163,6 +170,7 @@ internal fun AppRulesPage(focusPackage: String?, settings: ShadeSettings = koinI
 private fun AppRuleRow(
     app: LauncherApp,
     rule: AppRule,
+    lastNotified: Long?,
     open: Boolean,
     onToggle: () -> Unit,
     onChange: (AppRule) -> Unit,
@@ -188,11 +196,24 @@ private fun AppRuleRow(
             Column(Modifier.weight(1f)) {
                 Text(app.label, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(
-                    rule.summary,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (rule.isDefault) scheme.onSurfaceVariant else scheme.primary,
-                )
+                Row {
+                    Text(
+                        rule.summary,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (rule.isDefault) scheme.onSurfaceVariant else scheme.primary,
+                    )
+                    if (lastNotified != null) {
+                        Text(
+                            " · notified " + android.text.format.DateUtils.getRelativeTimeSpanString(
+                                lastNotified, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS,
+                            ).toString().replaceFirstChar { it.lowercase() },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = scheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
             }
         }
         AnimatedVisibility(open, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
@@ -264,6 +285,72 @@ internal fun AppRulesEntry(onOpen: () -> Unit, settings: ShadeSettings = koinInj
                 )
             }
             Icon(Icons.Default.ChevronRight, null, tint = scheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** Settings → Now bar & pop-ups: a time range with no pop-ups (calls and alarms still show). */
+@Composable
+internal fun QuietHoursCard(settings: ShadeSettings = koinInject()) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val q by settings.quietHours.collectAsState(initial = com.supershade.domain.rules.QuietHours())
+    val scheme = MaterialTheme.colorScheme
+    val is24h = android.text.format.DateFormat.is24HourFormat(context)
+    fun label(min: Int): String {
+        val t = java.time.LocalTime.of(min / 60, min % 60)
+        return t.format(java.time.format.DateTimeFormatter.ofPattern(if (is24h) "HH:mm" else "h:mm a"))
+    }
+    fun pick(current: Int, onPicked: (Int) -> Unit) {
+        android.app.TimePickerDialog(context, { _, h, m -> onPicked(h * 60 + m) }, current / 60, current % 60, is24h).show()
+    }
+    Surface(
+        shape = RoundedCornerShape(26.dp),
+        color = scheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                    .clickable { scope.launch { settings.setQuietHours(q.copy(enabled = !q.enabled)) } }
+                    .padding(4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text("Quiet hours", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
+                    Text(
+                        if (q.enabled) "No pop-ups from ${label(q.startMin)} to ${label(q.endMin)}. Calls and alarms still show."
+                        else "Pause pop-ups overnight. Notifications still arrive in the shade.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant,
+                    )
+                }
+                androidx.compose.material3.Switch(
+                    checked = q.enabled,
+                    onCheckedChange = { on -> scope.launch { settings.setQuietHours(q.copy(enabled = on)) } },
+                )
+            }
+            AnimatedVisibility(q.enabled) {
+                Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    TimeBox("Starts", label(q.startMin), Modifier.weight(1f)) {
+                        pick(q.startMin) { m -> scope.launch { settings.setQuietHours(q.copy(startMin = m)) } }
+                    }
+                    TimeBox("Ends", label(q.endMin), Modifier.weight(1f)) {
+                        pick(q.endMin) { m -> scope.launch { settings.setQuietHours(q.copy(endMin = m)) } }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TimeBox(title: String, value: String, modifier: Modifier, onClick: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    Surface(onClick = onClick, shape = RoundedCornerShape(18.dp), color = scheme.surfaceContainerHighest, modifier = modifier) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Text(title, style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
+            Text(value, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
         }
     }
 }

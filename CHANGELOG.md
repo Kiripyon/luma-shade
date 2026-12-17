@@ -5,6 +5,19 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.5] — 2026-12-18
+
+Stable release of everything in 1.3.5-beta.1 to beta.6.
+
+### Highlights
+- **Now bar** for timers, calls, navigation, screen recordings and Live Updates; downloads keep
+  their full card.
+- **New home screen** with a live preview of your style, a setup note and a one-tap style strip.
+- **Settings redesign**, a new "Now bar & pop-ups" page, and settings backup and restore.
+- **Groups look like single notifications**, with sender photos (or the app icon) in open groups.
+- **Earbuds battery card** with a gauge for left, case and right.
+- **Calmer list:** headings only when needed, a quiet Clear all, and one-line silent notifications.
+
 ## [1.3.5-beta.6] — 2026-12-17
 
 ### Changed

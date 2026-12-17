@@ -437,7 +437,7 @@ fun NotificationCard(
                         time = postTimeLabel,
                         picture = if (!expanded && !minimisedRow) notification.picture?.asImageBitmap() else null,
                         expanded = expanded,
-                        canExpand = notification.actions.isNotEmpty() || notification.picture != null || displayText.length > 50 || expandedText.length > displayText.length,
+                        canExpand = minimisedRow || notification.actions.isNotEmpty() || notification.picture != null || displayText.length > 50 || expandedText.length > displayText.length,
                         onToggleExpand = {
                             haptics.lightTap()
                             expanded = !expanded

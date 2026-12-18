@@ -128,12 +128,12 @@ internal fun DownloadDoneRow(
         Surface(
             onClick = onOpen,
             shape = RoundedCornerShape(50),
-            color = if (glass) Color.White.copy(alpha = 0.24f) else scheme.primary,
+            color = if (glass) Color.White.copy(alpha = 0.24f) else scheme.onSurface.copy(alpha = 0.12f),
         ) {
             Text(
                 "Open",
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                color = if (glass) Color.White else scheme.onPrimary,
+                color = if (glass) Color.White else scheme.onSurface,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
         }

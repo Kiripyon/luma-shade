@@ -127,18 +127,40 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         lastMessage?.getParcelable("sender_person") as? android.app.Person
     }.getOrNull()
     val lastSender = (lastSenderPerson?.name ?: lastMessage?.getCharSequence("sender"))?.toString()?.trim()
-    val titleIsSelf = rawTitle.isBlank() || (!selfName.isNullOrBlank() && rawTitle.trim().equals(selfName.trim(), ignoreCase = true))
-    val senderTitle = if (isMessaging && titleIsSelf && !lastSender.isNullOrBlank() &&
-        !lastSender.equals(selfName?.trim(), ignoreCase = true)
-    ) {
-        val conv = conversationTitle?.trim()
-        if (!conv.isNullOrBlank() && !conv.equals(lastSender, ignoreCase = true) && !conv.equals(selfName?.trim(), ignoreCase = true))
-            "$conv: $lastSender" else lastSender
-    } else null
+    val selfTrim = selfName?.trim().orEmpty()
+    fun isSelf(name: String?) = !name.isNullOrBlank() && selfTrim.isNotEmpty() && name.trim().equals(selfTrim, ignoreCase = true)
+    val titleIsSelf = rawTitle.isBlank() || isSelf(rawTitle)
+    val peopleNames = runCatching {
+        @Suppress("DEPRECATION")
+        (extras.getParcelableArrayList<android.os.Parcelable>(Notification.EXTRA_PEOPLE_LIST))
+            ?.filterIsInstance<android.app.Person>()?.mapNotNull { it.name?.toString()?.trim() }
+    }.getOrNull().orEmpty()
+    val conv = conversationTitle?.trim()
+    fun differs(name: String?) = !name.isNullOrBlank() && !isSelf(name) && !name.trim().equals(rawTitle.trim(), ignoreCase = true)
+    // Who the notification is really from, when the title is just your own name: the newest
+    // message's sender, else the conversation's title, else the first person attached.
+    val friend = when {
+        !isMessaging || !titleIsSelf -> null
+        differs(lastSender) -> lastSender
+        differs(conv) -> conv
+        else -> peopleNames.firstOrNull { differs(it) }
+    }
+    val senderTitle = friend?.let { f ->
+        if (f == lastSender && differs(conv) && !conv.equals(f, ignoreCase = true)) "$conv: $f" else f
+    }
     if (isMessaging) {
-        // No names or text: only which path was taken, to check sender fixes from a report.
+        // No names or text, only how fields relate, to check sender fixes from a report.
+        fun rel(name: String?) = when {
+            name.isNullOrBlank() -> "none"
+            isSelf(name) -> "self"
+            name.trim().equals(rawTitle.trim(), ignoreCase = true) -> "title"
+            else -> "other"
+        }
         com.supershade.diagnostics.ShadeDiagnostics.event("msg_title",
-            "pkg=$packageName title_self=$titleIsSelf has_sender=${!lastSender.isNullOrBlank()} used_sender=${senderTitle != null}")
+            "pkg=$packageName template=${extras.getString(Notification.EXTRA_TEMPLATE)?.substringAfterLast('$')} " +
+                "has_self=${selfTrim.isNotEmpty()} title=${rel(rawTitle)} sender=${rel(lastSender)} conv=${rel(conv)} " +
+                "people=${peopleNames.map { rel(it) }} sub=${rel(rawSubText)} big_title=${rel(extras.getCharSequence(Notification.EXTRA_TITLE_BIG)?.toString())} " +
+                "used=${senderTitle != null}")
     }
     val messageText = if (rawText.isBlank()) lastMessage?.getCharSequence("text")?.toString().orEmpty() else rawText
 
@@ -161,7 +183,7 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         subText = rawSubText?.trim(),
         category = category,
         smallIcon = notification.smallIcon,
-        largeIcon = notification.getLargeIcon() ?: if (senderTitle != null) lastSenderPerson?.icon else null,
+        largeIcon = notification.getLargeIcon() ?: if (senderTitle != null && friend == lastSender) lastSenderPerson?.icon else null,
         isGroupSummary = notification.flags and Notification.FLAG_GROUP_SUMMARY != 0,
         groupKey = notification.group,
         postTime = postTime,

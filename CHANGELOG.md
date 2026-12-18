@@ -5,6 +5,19 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.2] — 2026-12-18
+
+### Fixed
+- **Logos cut off.** Notification pictures that are logos on a see-through background (RAA,
+  Excel) now fit inside a soft circle instead of being cropped, without a duplicate app badge.
+  Contact photos are unchanged.
+- **Discord status updates showing your name**, second try: Luma also checks the conversation
+  title and the people attached to the notification. Diagnostics now record which of these hold
+  a different name (never the names themselves).
+
+### Changed
+- The download card's Open button is a dark pill, matching History and Clear all.
+
 ## [1.3.6-beta.1] — 2026-12-18
 
 ### Added

@@ -99,6 +99,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -1652,6 +1653,18 @@ private fun OneUiNotificationRow(
             }
         } else Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
             when {
+                largeIcon != null && largeIconIsLogo(largeIcon) -> {
+                    // A logo on a see-through background (RAA, Excel): fit it inside a soft circle
+                    // instead of cropping its edges, and skip the badge, which is the same logo.
+                    Box(
+                        Modifier.size(iconSize).clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
+                            .padding(iconSize * 0.16f),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Image(bitmap = largeIcon, contentDescription = null, contentScale = ContentScale.Fit)
+                    }
+                }
                 largeIcon != null -> {
                     Image(
                         bitmap = largeIcon,
@@ -1773,5 +1786,29 @@ private fun OneUiNotificationRow(
                 )
             }
         }
+    }
+}
+
+
+/**
+ * True when a notification's large icon is a logo with a see-through background rather than a
+ * photo: see-through corners *and* edge middles (a circle-cut photo has solid edge middles).
+ * Cached per bitmap; reads eight pixels.
+ */
+private val logoCache = java.util.WeakHashMap<ImageBitmap, Boolean>()
+
+internal fun largeIconIsLogo(icon: ImageBitmap): Boolean = synchronized(logoCache) {
+    logoCache.getOrPut(icon) {
+        runCatching {
+            val b = icon.asAndroidBitmap()
+            if (!b.hasAlpha()) return@runCatching false
+            val w = b.width - 1
+            val h = b.height - 1
+            fun clear(x: Int, y: Int) = android.graphics.Color.alpha(b.getPixel(x, y)) < 128
+            val corners = listOf(clear(1, 1), clear(w - 1, 1), clear(1, h - 1), clear(w - 1, h - 1)).count { it }
+            // A photo already cut into a circle has clear corners but solid edge middles.
+            val edges = listOf(clear(w / 2, 3), clear(w / 2, h - 3), clear(3, h / 2), clear(w - 3, h / 2)).count { it }
+            corners >= 2 && edges >= 2
+        }.getOrDefault(false)
     }
 }

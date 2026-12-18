@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.7] — 2026-12-18
+
+### Fixed
+- **Blurry style showing no blur.** Its blur strength (120–160) was above what some devices
+  draw (every style at 115 or less worked). It now uses 100–112 with a slightly thicker dark
+  glass, so it stays the heaviest, easiest-to-read style.
+
 ## [1.3.6-beta.6] — 2026-12-18
 
 ### Added

@@ -408,7 +408,10 @@ class ShadeWindowManager(
             BackdropTheme.TRANSPARENT -> (16 * density).toInt().coerceIn(35, 60)
             BackdropTheme.LIQUID_GLASS -> (24 * density).toInt().coerceIn(60, 95)
             BackdropTheme.FROSTED_GLASS -> (28 * density).toInt().coerceIn(75, 115)
-            BackdropTheme.BLURRY -> (45 * density).toInt().coerceIn(120, 160)
+            // Was 120–160: on some devices (a Pixel with Block system shade on) Android drew no
+            // blur at that strength while every style at 115 or less worked. Kept just under it;
+            // Blurry stays the heaviest through its thicker dark glass (ShadeRoot).
+            BackdropTheme.BLURRY -> (40 * density).toInt().coerceIn(100, 112)
             else -> ((15f + (backdropOpacity * 34f)) * density).toInt().coerceIn(35, 160)
         }
         return (radius * profile.blurIntensity).roundToInt()

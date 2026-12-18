@@ -1,0 +1,306 @@
+12-18 06:14:08.598  3526  3620 I TestRunner: started: backCloses(com.supershade.benchmark.ShadeLifecycleTest)
+12-18 06:14:08.599  3526  3620 D UiDevice: Executing shell command: appops set com.lumashade.personal SYSTEM_ALERT_WINDOW allow
+12-18 06:14:08.612  1178  1178 D SsBaseTemplateCard: No text view can be set up
+12-18 06:14:08.612  1178  1178 D SsBaseTemplateCard: Passed-in item info is null
+12-18 06:14:08.612  1178  1178 D SsBaseTemplateCard: Passed-in item info is null
+12-18 06:14:08.612  1178  1178 D SsBaseTemplateCard: Passed-in item info is null
+12-18 06:14:08.612  1178  1178 I SsBaseTemplateCard: Secondary card pane is null
+12-18 06:14:08.612  1178  1178 D SsBaseTemplateCard: No text view can be set up
+12-18 06:14:08.612  1178  1178 D SsBaseTemplateCard: Passed-in item info is null
+12-18 06:14:08.612  1178  1178 D SsBaseTemplateCard: Passed-in item info is null
+12-18 06:14:08.612  1178  1178 D SsBaseTemplateCard: Passed-in item info is null
+12-18 06:14:08.612  1178  1178 I SsBaseTemplateCard: Secondary card pane is null
+12-18 06:14:08.635  3526  3620 D UiDevice: Executing shell command: cmd notification allow_listener com.lumashade.personal/com.supershade.service.NotificationCollector
+12-18 06:14:08.646  3526  3620 D UiDevice: Executing shell command: pm grant com.lumashade.personal android.permission.POST_NOTIFICATIONS
+12-18 06:14:08.647  3526  3620 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-18 06:14:08.668  3526  3620 D UiDevice: Executing shell command: wm dismiss-keyguard
+12-18 06:14:08.695  3526  3620 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.ACTIVATE -p com.lumashade.personal
+12-18 06:14:08.721   561  1587 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.ACTIVATE flg=0x400000 pkg=com.lumashade.personal }
+12-18 06:14:08.728  3643  3643 I LumaDiag: activated
+12-18 06:14:08.729   561   583 I ActivityManager: Broadcast completed: result=0
+12-18 06:14:08.731  3526  3620 D UiDevice: Executing shell command: dumpsys activity services com.lumashade.personal
+12-18 06:14:08.772  3526  3620 D UiDevice: Executing shell command: cmd statusbar collapse
+12-18 06:14:08.785   561   832 W IPCThreadState: Sending oneway calls to frozen process.
+12-18 06:14:08.785   561   832 W IPCThreadState: Sending oneway calls to frozen process.
+12-18 06:14:08.786  3798  3844 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-18 06:14:08.787  3798  3909 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[630f7f83-2e5f]>Handler" thread_id=66 ]
+12-18 06:14:08.795  3798  3909 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=66 ]
+12-18 06:14:08.796  1207  2138 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-18 06:14:08.797  1207  2138 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-18 06:14:09.301  3526  3620 D UiDevice: Pressing home button.
+12-18 06:14:09.319   912   912 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-18 06:14:09.321   561   584 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10179, packageName = null, attributionTag = null, token = android.os.Binder@dea5c74, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-18 06:14:09.322   912  1809 D KeyguardService: setOccluded(false)
+12-18 06:14:09.322   912  1809 D KeyguardViewMediator: setOccluded(false)
+12-18 06:14:09.323   912   912 D KeyguardViewMediator: handleSetOccluded(false)
+12-18 06:14:09.323  1178  1178 W SplitSelectStateCtor: Missing session instanceIds
+12-18 06:14:09.323   912   912 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-18 06:14:09.323  1178  1178 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-18 06:14:09.324  1178  1178 D OverviewCommandHelper: clearing pending commands - size: 0
+12-18 06:14:09.324  1178  1178 D StatsLog: LAUNCHER_ONRESUME
+12-18 06:14:09.332   561  1490 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: 	... 8 more
+12-18 06:14:09.343  1178  1874 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-18 06:14:09.347  1178  1228 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-18 06:14:09.349  1434  1617 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-18 06:14:09.349  1434  1617 I AiAiEcho: EchoTargets:
+12-18 06:14:09.349  1434  1617 I AiAiEcho: Filtered by AiAi flag check:
+12-18 06:14:09.349  1434  1617 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-18 06:14:09.349  1434  1617 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-18 06:14:09.349  1434  1617 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-18 06:14:09.349  1434  1617 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-18 06:14:09.350  1178  1178 D SsBaseTemplateCard: No text view can be set up
+12-18 06:14:09.353  1178  1178 D SsBaseTemplateCard: Passed-in item info is null
+12-18 06:14:09.353  1178  1178 D SsBaseTemplateCard: Passed-in item info is null
+12-18 06:14:09.353  1178  1178 D SsBaseTemplateCard: Passed-in item info is null
+12-18 06:14:09.353  1178  1178 I SsBaseTemplateCard: Secondary card pane is null
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: query= size=15
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=dailymotion short drama,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=dailymotion short drama searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: fbc4b6ae-5cbb-4efb-b2d8-035df093ff4d
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=tossi hair care,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=tossi hair care searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 31ea9a96-ca84-44bc-bf45-14387f27919a
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=erica dugue teacher,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=erica dugue teacher searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 82b716d9-7f2b-4cef-a78b-e5a61eedfa89
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=playstation plus,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=playstation plus searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 90a20def-2527-48a1-9f3d-74b5b0cf9f49
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=indiana fever coaching candidates,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=indiana fever coaching candidates searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: f98fafb9-c49e-4656-a086-f8ce2c460fd0
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=polar vortex forecast,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=polar vortex forecast searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 1fe3f6c6-2fbb-4e9b-8cf2-73b8682b6711
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=extra_tall_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{bitmap_url=,suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=true,is_personal=false,suggest_raw_text=cactus wren,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=Cactus wren searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 6ceb96ce-03e6-403f-ade6-09b9aafa8d99
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=boat adrift rescued by ship,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=boat adrift rescued by ship searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 27e2e192-6cdb-4aa5-abf9-aedb9cdc3675
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=final jeopardy tonight,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=final jeopardy tonight searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: fa349b84-46cc-4d39-ae9d-2b505b9eedae
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=cincinnati reds,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=cincinnati reds searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 1b17c99b-9906-42da-839d-7e63f135b2af
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=stranger than heaven gameplay,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=stranger than heaven gameplay searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 3c046415-f6c0-453b-8a74-98b476c84f12
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nyc amazon delivery bill,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=nyc amazon delivery bill searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 6313d66e-939f-4757-b315-4471d8afae12
+12-18 06:14:09.356  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=cuban military,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=cuban military searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: cb384656-2465-4bec-ba79-1782e641ad2d
+12-18 06:14:09.357  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=kling 4.5 preview,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=kling 4.5 preview searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: b98b94e7-a99d-44b5-bb77-8236840ce7db
+12-18 06:14:09.357  1178  1178 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=foreign degree declaration perm stage,input_query=android.app.search.Query@185e719,group_id=web118808,response_id=16d87468-c8ea-45ee-9fc9-03e0368cf7f5,support_query_builder=false,} searchAction=foreign degree declaration perm stage searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: c01f095a-a660-49fc-8771-b06419c72c5b
+12-18 06:14:09.368  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~vhljGcehPdZQiEu__XV3dQ==/com.lumashade.personal-00RxyLc_BG6vMlU2jhUN8g==/base.apk' with 1 weak references
+12-18 06:14:09.368  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTube/YouTube.apk' with 1 weak references
+12-18 06:14:09.368  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk' with 1 weak references
+12-18 06:14:09.368  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.extservices/priv-app/GoogleExtServices@350820300/GoogleExtServices.apk' with 1 weak references
+12-18 06:14:09.369  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk' with 1 weak references
+12-18 06:14:09.369  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TelephonyProvider/TelephonyProvider.apk' with 1 weak references
+12-18 06:14:09.369  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TelephonyProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.369  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk' with 1 weak references
+12-18 06:14:09.369  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+12-18 06:14:09.369  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CalendarProvider/CalendarProvider.apk' with 1 weak references
+12-18 06:14:09.370  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk' with 1 weak references
+12-18 06:14:09.370  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GoogleExtShared/GoogleExtShared.apk' with 1 weak references
+12-18 06:14:09.370  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk' with 1 weak references
+12-18 06:14:09.370  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/HTMLViewer/HTMLViewer.apk' with 1 weak references
+12-18 06:14:09.370  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CompanionDeviceManager/CompanionDeviceManager.apk' with 1 weak references
+12-18 06:14:09.370  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProvider/DownloadProvider.apk' with 1 weak references
+12-18 06:14:09.371  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk' with 1 weak references
+12-18 06:14:09.371  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/SoundPickerPrebuilt/SoundPickerPrebuilt.apk' with 1 weak references
+12-18 06:14:09.371  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@350820300/MediaProviderGoogle.apk' with 1 weak references
+12-18 06:14:09.371  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SafetyHubPrebuilt/SafetyHubPrebuilt.apk' with 1 weak references
+12-18 06:14:09.371  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProviderUi/DownloadProviderUi.apk' with 1 weak references
+12-18 06:14:09.372  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/app/OsuLoginGoogle@350820300/OsuLoginGoogle.apk' with 1 weak references
+12-18 06:14:09.372  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PacProcessor/PacProcessor.apk' with 1 weak references
+12-18 06:14:09.372  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/SimAppDialog/SimAppDialog.apk' with 1 weak references
+12-18 06:14:09.372  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SimAppDialog__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.372  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.adservices/priv-app/AdServicesApkGoogle@350820260/AdServicesApkGoogle.apk' with 1 weak references
+12-18 06:14:09.372  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk' with 1 weak references
+12-18 06:14:09.372  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk' with 1 weak references
+12-18 06:14:09.373  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CertInstaller/CertInstaller.apk' with 1 weak references
+12-18 06:14:09.373  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+12-18 06:14:09.373  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+12-18 06:14:09.373  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk' with 1 weak references
+12-18 06:14:09.373  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Camera2/Camera2.apk' with 1 weak references
+12-18 06:14:09.373  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/EasterEgg/EasterEgg.apk' with 1 weak references
+12-18 06:14:09.374  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MtpService/MtpService.apk' with 1 weak references
+12-18 06:14:09.374  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@AE3A.240806.043/NfcNciApexGoogle.apk' with 1 weak references
+12-18 06:14:09.374  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Stk/Stk.apk' with 1 weak references
+12-18 06:14:09.374  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk' with 1 weak references
+12-18 06:14:09.374  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode2Button/NavigationBarMode2ButtonOverlay.apk' with 1 weak references
+12-18 06:14:09.374  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16.apk' with 1 weak references
+12-18 06:14:09.374  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GooglePermissionController@350820360/GooglePermissionController.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/GooglePermissionControllerOverlay.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.btservices/app/BluetoothGoogle@342010060/BluetoothGoogle.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SettingsProvider/SettingsProvider.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/LargeScreenSettingsProviderOverlay.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PrintSpooler/PrintSpooler.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BasicDreams/BasicDreams.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+12-18 06:14:09.375  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@AE3A.240806.043/DeviceLockControllerGoogle.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleDialer/GoogleDialer.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BuiltInPrintService/BuiltInPrintService.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/BuiltInPrintService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MusicFX/MusicFX.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Maps/Maps.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/ModuleMetadataGoogle/ModuleMetadataGoogle.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationEmu01/DisplayCutoutEmulationEmu01Overlay.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/AvatarPickerGoogle/AvatarPickerGoogle.apk' with 1 weak references
+12-18 06:14:09.376  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/MarkupGoogle_v2/MarkupGoogle_v2.apk' with 1 weak references
+12-18 06:14:09.377  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk' with 1 weak references
+12-18 06:14:09.377  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.rkpd/priv-app/rkpdapp.google@350820300/rkpdapp.google.apk' with 1 weak references
+12-18 06:14:09.377  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleContacts/GoogleContacts.apk' with 1 weak references
+12-18 06:14:09.377  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Telecom/Telecom.apk' with 1 weak references
+12-18 06:14:09.377  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/Telecom__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.377  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/KeyChain/KeyChain.apk' with 1 weak references
+12-18 06:14:09.377  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Rz5oVKwz_46oPMI89-Tgdg==/com.android.chrome-3tO_ecNKca5kdYUxJ1lgMw==/Chrome.apk' with 1 weak references
+12-18 06:14:09.377  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~kcFcViy02rtSD5fYm6lICA==/com.google.android.trichromelibrary_636771938-GIZxhalSbBN_ScqFVhWFHA==/TrichromeLibrary.apk' with 1 weak references
+12-18 06:14:09.377  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk' with 1 weak references
+12-18 06:14:09.378  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PixelThemesStub/PixelThemesStub.apk' with 1 weak references
+12-18 06:14:09.378  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-18 06:14:09.378  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TagGoogle/TagGoogle.apk' with 1 weak references
+12-18 06:14:09.378  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-18 06:14:09.379  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CallLogBackup/CallLogBackup.apk' with 1 weak references
+12-18 06:14:09.379  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PartnerSetupPrebuilt/PartnerSetupPrebuilt.apk' with 1 weak references
+12-18 06:14:09.379  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk' with 1 weak references
+12-18 06:14:09.379  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/NexusWallpapersStubPrebuilt2018/NexusWallpapersStubPrebuilt2018.apk' with 1 weak references
+12-18 06:14:09.379  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk' with 1 weak references
+12-18 06:14:09.379  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CarrierDefaultApp/CarrierDefaultApp.apk' with 1 weak references
+12-18 06:14:09.379  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CredentialManager/CredentialManager.apk' with 1 weak references
+12-18 06:14:09.379  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk' with 1 weak references
+12-18 06:14:09.380  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceAsWebcam/DeviceAsWebcam.apk' with 1 weak references
+12-18 06:14:09.380  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ProxyHandler/ProxyHandler.apk' with 1 weak references
+12-18 06:14:09.380  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-18 06:14:09.380  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk' with 1 weak references
+12-18 06:14:09.380  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-18 06:14:09.380  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk' with 1 weak references
+12-18 06:14:09.380  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/E2eeContactKeysProvider/E2eeContactKeysProvider.apk' with 1 weak references
+12-18 06:14:09.381  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.tethering/priv-app/ServiceConnectivityResourcesGoogle@350820300/ServiceConnectivityResourcesGoogle.apk' with 1 weak references
+12-18 06:14:09.381  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/goldfish_overlay_connectivity_google.apk' with 1 weak references
+12-18 06:14:09.381  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk' with 1 weak references
+12-18 06:14:09.381  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk' with 1 weak references
+12-18 06:14:09.381  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Photos/Photos.apk' with 1 weak references
+12-18 06:14:09.381  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+12-18 06:14:09.382  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ManagedProvisioning/ManagedProvisioning.apk' with 1 weak references
+12-18 06:14:09.382  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SoundPicker/SoundPicker.apk' with 1 weak references
+12-18 06:14:09.382  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk' with 1 weak references
+12-18 06:14:09.382  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleTelemetryTvp/PrebuiltGoogleTelemetryTvp.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/MultiDisplayProvider/MultiDisplayProvider.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceDiagnostics/DeviceDiagnostics.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/DeviceDiagnostics__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleAdservicesTvp/PrebuiltGoogleAdservicesTvp.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@350820300/HealthConnectControllerGoogle.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/KidsSupervisionStub/KidsSupervisionStub.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/StorageManager/StorageManager.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/StorageManager__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BookmarkProvider/BookmarkProvider.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk' with 1 weak references
+12-18 06:14:09.383  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.uwb/priv-app/ServiceUwbResourcesGoogle@350820300/ServiceUwbResourcesGoogle.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle@350820300/ServiceWifiResourcesGoogle.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/ThemePicker/ThemePicker.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/WallpaperPickerGoogleRelease/WallpaperPickerGoogleRelease.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/OdadPrebuilt/OdadPrebuilt.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TeleService/TeleService.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/EmergencyInfoGoogleNoUi/EmergencyInfoGoogleNoUi.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FusedLocation/FusedLocation.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.384  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicPrebuilt/YouTubeMusicPrebuilt.apk' with 1 weak references
+12-18 06:14:09.385  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BluetoothMidiService/BluetoothMidiService.apk' with 1 weak references
+12-18 06:14:09.385  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Traceur/Traceur.apk' with 1 weak references
+12-18 06:14:09.385  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@350820300/GoogleCellBroadcastApp.apk' with 1 weak references
+12-18 06:14:09.385  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ContactsProvider/ContactsProvider.apk' with 1 weak references
+12-18 06:14:09.385  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/ContactsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-18 06:14:09.385  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-18 06:14:09.385  1356  1365 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleRestorePrebuilt-v526684/GoogleRestorePrebuilt-v526684.apk' with 1 weak references
+12-18 06:14:09.722   561   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-18 06:14:09.722   561   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-18 06:14:09.722   561   832 D InetDiagMessage: Destroyed live tcp sockets for uids={10176} in 1ms
+12-18 06:14:09.723   561   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-18 06:14:09.723   561   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-18 06:14:09.723   561   832 D InetDiagMessage: Destroyed live tcp sockets for uids={20176} in 0ms
+12-18 06:14:09.792  1178  1576 D EGL_emulation: app_time_stats: avg=80.20ms min=7.67ms max=553.64ms count=15
+12-18 06:14:10.062   561   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-18 06:14:10.062   561   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-18 06:14:10.062   561   832 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 1ms
+12-18 06:14:10.063   561   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-18 06:14:10.063   561   832 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-18 06:14:10.063   561   832 D InetDiagMessage: Destroyed live tcp sockets for uids={20140} in 0ms
+12-18 06:14:10.376  3526  3620 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal --es preset balanced --ez preload true
+12-18 06:14:10.384   561  1587 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.SET_MOTION flg=0x400000 pkg=com.lumashade.personal (has extras) }
+12-18 06:14:10.391  3643  3643 I LumaDiag: motion settings applied
+12-18 06:14:10.392   561   583 I ActivityManager: Broadcast completed: result=0
+12-18 06:14:10.797  1178  1576 D EGL_emulation: app_time_stats: avg=48.31ms min=3.46ms max=716.51ms count=18
+12-18 06:14:10.995  3526  3620 D UiDevice: Executing shell command: dumpsys window windows
+12-18 06:14:11.035  3526  3620 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.action.OPEN_SHADE -n com.lumashade.personal/com.supershade.service.ShadeOpenReceiver
+12-18 06:14:11.057   561  1587 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.action.OPEN_SHADE flg=0x400000 cmp=com.lumashade.personal/com.supershade.service.ShadeOpenReceiver }
+12-18 06:14:11.067  3643  3643 I ShadeOpenReceiver: onReceive: action=com.lumashade.personal.action.OPEN_SHADE
+12-18 06:14:11.071   561   583 I ActivityManager: Broadcast completed: result=0
+12-18 06:14:11.077  3526  3620 D UiDevice: Executing shell command: dumpsys window windows
+12-18 06:14:11.093   364   409 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.04ms>
+12-18 06:14:11.096   364   409 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.02ms>
+12-18 06:14:11.096   364   409 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.02ms>
+12-18 06:14:11.098   364   409 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-18 06:14:11.163   435   435 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-18 06:14:11.163   435   435 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-18 06:14:11.163   435   435 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-18 06:14:11.163   435   435 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-18 06:14:11.163   435   435 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-18 06:14:11.217  3526  3620 D UiDevice: Executing shell command: dumpsys window windows
+12-18 06:14:11.314   561   683 I ImeTracker: com.lumashade.personal:bcf018a9: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-18 06:14:11.315   561   683 I ImeTracker: com.lumashade.personal:bcf018a9: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-18 06:14:11.316  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-18 06:14:11.320  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-18 06:14:11.320  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-18 06:14:11.321  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-18 06:14:11.321  1327  1327 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-18 06:14:11.561   413   413 I RanchuHwc: logCompositionFallbackIfChanged: layer 84 CompositionType fallback from 2 to 1
+12-18 06:14:11.561   413   413 I RanchuHwc: logCompositionFallbackIfChanged: layer 83 CompositionType fallback from 2 to 1
+12-18 06:14:11.760   561   832 W IPCThreadState: Sending oneway calls to frozen process.
+12-18 06:14:11.760   561   832 W IPCThreadState: Sending oneway calls to frozen process.
+12-18 06:14:11.761  1207  1222 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-18 06:14:11.761  1207  1222 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-18 06:14:11.763  3798  3844 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-18 06:14:11.763  3798  3909 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[630f7f83-2e5f]>Handler" thread_id=66 ]
+12-18 06:14:11.765  3798  3909 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=66 ]
+12-18 06:14:12.096  3526  3620 D UiDevice: Pressing back button.
+12-18 06:14:12.121  1327  1327 I StylusModule: StylusModule.onUpdateToolType():770 Update tool type = 0
+12-18 06:14:12.147  3526  3620 D UiDevice: Executing shell command: dumpsys window windows
+12-18 06:14:12.188  3643  3648 I ashade.personal: Background concurrent mark compact GC freed 5261KB AllocSpace bytes, 3(124KB) LOS objects, 49% free, 5572KB/10MB, paused 41us,9.239ms total 24.466ms
+12-18 06:14:12.270  3526  3620 D UiDevice: Executing shell command: dumpsys window windows
+12-18 06:14:12.389  3526  3620 D UiDevice: Executing shell command: dumpsys window windows
+12-18 06:14:12.402  3643  3712 D EGL_emulation: app_time_stats: avg=81.49ms min=5.42ms max=541.15ms count=14
+12-18 06:14:12.426   561   574 I system_server: Background concurrent mark compact GC freed 23MB AllocSpace bytes, 33(692KB) LOS objects, 46% free, 27MB/51MB, paused 1.734ms,1.373ms total 142.190ms
+12-18 06:14:12.504   435   435 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-18 06:14:12.504   435   435 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-18 06:14:12.504   435   435 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-18 06:14:12.504   435   435 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-18 06:14:12.504   435   435 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-18 06:14:12.532  3526  3620 D UiDevice: Executing shell command: dumpsys window windows
+12-18 06:14:12.535   561   683 I ImeTracker: com.google.android.apps.nexuslauncher:65496350: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-18 06:14:12.535   561   683 I ImeTracker: com.google.android.apps.nexuslauncher:65496350: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-18 06:14:12.537  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-18 06:14:12.538  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-18 06:14:12.538  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-18 06:14:12.540  1327  1327 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-18 06:14:12.540  1327  1327 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-18 06:14:12.555  1178  1576 D EGL_emulation: app_time_stats: avg=53.77ms min=2.73ms max=1216.69ms count=29
+12-18 06:14:12.590  3526  3620 D UiDevice: Executing shell command: dumpsys window windows
+12-18 06:14:12.613  3526  3620 D UiDevice: Executing shell command: dumpsys window
+12-18 06:14:12.663  3526  3620 I TestRunner: finished: backCloses(com.supershade.benchmark.ShadeLifecycleTest)

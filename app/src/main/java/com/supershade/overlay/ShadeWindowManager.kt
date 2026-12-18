@@ -59,8 +59,6 @@ import kotlin.math.roundToInt
  * All motion goes through [ShadeMotionController]; [show] and [hide] are thin wrappers
  * kept for existing callers.
  */
-/** Repaint interval for the blur keep-alive while the shade is open (about 10 frames a second). */
-private const val BLUR_KEEPALIVE_MS = 100L
 
 /**
  * Highest blur radius Luma asks for. On a Pixel (Block system shade on) Android drew no blur at
@@ -464,7 +462,7 @@ class ShadeWindowManager(
      * only draws the blur behind the shade on frames where the shade itself drew; once the open
      * shade sat still, the blur vanished, and it came back for a moment whenever something
      * redrew (a slow drag, a notification) or for good while screen recording. So while the
-     * shade is visible with a blur, draw a frame every [BLUR_KEEPALIVE_MS]. Not motion and not
+     * shade is visible with a blur, draw a frame on every vsync. Not motion and not
      * timed around animations: it only repaints the settled panel, and stops when hidden.
      */
     private val blurKeepAlive = object : Runnable {
@@ -472,7 +470,9 @@ class ShadeWindowManager(
             val v = overlayView ?: return
             if (!visible || appliedBlurRadius <= 0) { keepAliveRunning = false; return }
             v.invalidate()
-            v.postDelayed(this, BLUR_KEEPALIVE_MS)
+            // Every frame, like a finger on the brightness slider: 10 a second kept Frosted and
+            // Liquid but not Blurry. Stops as soon as the shade hides or the blur is off.
+            v.postOnAnimation(this)
         }
     }
     private var keepAliveRunning = false
@@ -481,7 +481,7 @@ class ShadeWindowManager(
         if (keepAliveRunning) return
         val v = overlayView ?: return
         keepAliveRunning = true
-        v.postDelayed(blurKeepAlive, BLUR_KEEPALIVE_MS)
+        v.postOnAnimation(blurKeepAlive)
         if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
             com.supershade.diagnostics.ShadeDiagnostics.event("blur_keepalive", "start")
         }

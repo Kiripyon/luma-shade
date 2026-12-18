@@ -5,6 +5,15 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.9] — 2026-12-19
+
+### Fixed
+- **Blurry style still see-through (try 3).** Screenshots and screen recordings make Android draw
+  the blur, so they never show the problem; on screen it only appeared while the shade kept
+  redrawing (a slow drag, the brightness slider). The open shade now redraws on every frame while
+  a blur style is on (was 10 a second), and stops as soon as it closes. Uses more battery while
+  the shade is open.
+
 ## [1.3.6-beta.8] — 2026-12-18
 
 ### Fixed

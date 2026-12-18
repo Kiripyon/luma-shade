@@ -3529,7 +3529,6 @@ fun SettingsScreen(
         // PERFORMANCE & MOTION
         // =======================================================================
         PerformanceMotionSection()
-        DiagnosticsSection()
 
         }
         if (page == "about") {
@@ -3745,6 +3744,8 @@ fun SettingsScreen(
                 }
             }
         }
+        // Diagnostics sit with Device info: they are for reporting problems, not tuning motion.
+        DiagnosticsSection()
 
         }
         Spacer(Modifier.height(16.dp))

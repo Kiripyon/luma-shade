@@ -254,9 +254,9 @@ internal fun SettingsHome(
             SettingsCategory("notifications", Icons.Default.Notifications, Color(0xFFFF9F43), notificationsSummary),
             SettingsCategory("live", Icons.Default.Bolt, Color(0xFFFF5C5C), "Live pills, pop-ups"),
             SettingsCategory("gestures", Icons.Default.TouchApp, Color(0xFF2ED47A), gesturesSummary),
-            SettingsCategory("motion", Icons.Default.Speed, Color(0xFFA66BFF), "Animations, diagnostics"),
+            SettingsCategory("motion", Icons.Default.Speed, Color(0xFFA66BFF), "Animations, speed"),
             SettingsCategory("system", Icons.Default.Security, Color(0xFF1FC8C8), "$readyCount of 5 allowed"),
-            SettingsCategory("about", Icons.Default.Info, Color(0xFF9AA0A6), "Updates, backup"),
+            SettingsCategory("about", Icons.Default.Info, Color(0xFF9AA0A6), "Updates, backup, diagnostics"),
         )
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             categories.chunked(2).forEach { row ->

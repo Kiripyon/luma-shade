@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.5] — 2026-12-18
+
+### Changed
+- **Diagnostics moved to About**, next to Device info, instead of Motion. The home cards now read
+  "Animations, speed" and "Updates, backup, diagnostics".
+
 ## [1.3.6-beta.4] — 2026-12-18
 
 ### Fixed

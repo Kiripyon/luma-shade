@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.4] — 2026-12-18
+
+### Fixed
+- **Discord status updates show who they're from.** Discord titles them with your own name and
+  puts the friend in the conversation shortcut ("Berry updated their status"). Luma now reads
+  that shortcut label, as Android's own shade does.
+
 ## [1.3.6-beta.3] — 2026-12-18
 
 ### Changed

@@ -48,6 +48,11 @@ data class ShadeNotification(
     val nowKind: NowKind? = null,
     /** Moved to Silent by the user's per-app rule (wins over the Conversations section). */
     val userSilenced: Boolean = false,
+    /**
+     * Chat notification whose title is only your own name with no other sender (Discord status
+     * updates). The repository then uses the conversation shortcut's label, as Android does.
+     */
+    val titleIsOwnName: Boolean = false,
     /** Chronometer base (epoch ms) when the app shows a running clock (timers, calls, stopwatches). */
     val chronometerBase: Long? = null,
     val chronometerCountDown: Boolean = false,
@@ -179,6 +184,7 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         key = key,
         packageName = packageName,
         title = senderTitle ?: rawTitle.trim().ifBlank { fallbackTitle },
+        titleIsOwnName = isMessaging && titleIsSelf && senderTitle == null && rawTitle.isNotBlank(),
         text = messageText.trim(),
         subText = rawSubText?.trim(),
         category = category,

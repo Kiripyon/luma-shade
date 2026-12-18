@@ -230,12 +230,33 @@ class NotificationRepository(
         return if (merged == smartReplies) this else copy(smartReplies = merged)
     }
 
+    /**
+     * Chat notifications titled with only your own name (Discord's "status update"): Android's
+     * shade names these from the conversation shortcut the app attaches ("Berry updated their
+     * status"), so Luma does the same. Shortcut labels come with the ranking; no extra permission.
+     */
+    private fun ShadeNotification.withConversationLabel(): ShadeNotification {
+        if (!titleIsOwnName || android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) return this
+        val nls = com.supershade.service.NotificationCollector.instance ?: return this
+        val label = runCatching {
+            val ranking = android.service.notification.NotificationListenerService.Ranking()
+            if (nls.currentRanking?.getRanking(key, ranking) == true) {
+                val info = ranking.conversationShortcutInfo
+                (info?.longLabel ?: info?.shortLabel)?.toString()?.trim()
+            } else null
+        }.getOrNull()
+        com.supershade.diagnostics.ShadeDiagnostics.event("msg_shortcut",
+            "pkg=$packageName found=${!label.isNullOrBlank()} same_as_title=${label.equals(title, ignoreCase = true)}")
+        if (label.isNullOrBlank() || label.equals(title, ignoreCase = true)) return this
+        return copy(title = label, titleIsOwnName = false)
+    }
+
     /** Android's suggestions often arrive a moment after the notification, in a ranking update. */
     fun onRankingUpdate() {
         _notifications.update { current ->
             var changed = false
             val updated = current.map { n ->
-                val m = n.withSystemSmartReplies()
+                val m = n.withConversationLabel().withSystemSmartReplies()
                 if (m !== n) changed = true
                 m
             }
@@ -258,7 +279,7 @@ class NotificationRepository(
         }
 
         val category = categoryEngine.categorize(sbn, currentClassificationMode, currentAppOverrides, adaptiveLoop)
-        val shade = sbn.toShadeNotification(category).withSystemSmartReplies()
+        val shade = sbn.toShadeNotification(category).withConversationLabel().withSystemSmartReplies()
 
         // Notifications with only a custom layout (the Clock app's ringing timer/alarm, many
         // call screens) have no title or text. Keep them when they matter — urgent or with

@@ -3524,6 +3524,7 @@ fun SettingsScreen(
                 }
             }
         }
+        EdgeLightingCard()
         QuietHoursCard()
         }
         if (page == "motion") {

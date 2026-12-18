@@ -57,6 +57,7 @@ class ShadeService : Service() {
 
     private val windowManager: ShadeWindowManager by inject()
     private val headsUpOverlay: HeadsUpOverlay by inject()
+    private val edgeLighting by lazy { EdgeLightingOverlay(this) }
     private var gestureOverlay: GestureOverlay? = null
 
     private val motion: com.supershade.overlay.ShadeMotionController by inject()
@@ -150,6 +151,8 @@ class ShadeService : Service() {
         }.launchIn(scope)
         var quietHours = com.supershade.domain.rules.QuietHours()
         settings.quietHours.onEach { quietHours = it }.launchIn(scope)
+        var edgeMode = EdgeLightingMode.OFF
+        settings.edgeLighting.onEach { edgeMode = it; if (it == EdgeLightingMode.OFF) edgeLighting.remove() }.launchIn(scope)
         notificationRepo.newNotifications
             .onEach { notification ->
                 val systemPopupsSuppressed = blockingShade &&
@@ -160,10 +163,15 @@ class ShadeService : Service() {
                 // Quiet hours hold back pop-ups, but calls and alarms (urgent) still come through.
                 val quiet = quietHours.isActive() &&
                     !notification.isUrgent && notification.nowKind != com.supershade.domain.notification.model.NowKind.CALL
-                val show = (popupsByUser || systemPopupsSuppressed) && !shadeOpen && !blockedByRule && !quiet
+                val allowed = !shadeOpen && !blockedByRule && !quiet
+                // Edge lighting follows the same rules; "Instead" keeps only urgent pop-ups (calls).
+                val edge = allowed && edgeMode != EdgeLightingMode.OFF
+                if (edge) edgeLighting.flash(notification.packageName)
+                val show = (popupsByUser || systemPopupsSuppressed) && allowed &&
+                    (edgeMode != EdgeLightingMode.INSTEAD || notification.isUrgent)
                 com.supershade.diagnostics.ShadeDiagnostics.event("popup",
                     if (show) "shown urgent=${notification.isUrgent}"
-                    else "skipped by_user=$popupsByUser blocking=$blockingShade shade_open=$shadeOpen rule=${rule.id} quiet=$quiet")
+                    else "skipped by_user=$popupsByUser blocking=$blockingShade shade_open=$shadeOpen rule=${rule.id} quiet=$quiet edge=${edgeMode.id}")
                 if (show) headsUpOverlay.show(notification)
             }
             .launchIn(scope)
@@ -253,6 +261,7 @@ class ShadeService : Service() {
     }
 
     override fun onDestroy() {
+        edgeLighting.remove()
         unregisterReceiver(navigationReceiver)
         try { unregisterReceiver(screenOffReceiver) } catch (_: Exception) {}
         super.onDestroy()

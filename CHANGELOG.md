@@ -5,6 +5,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.6] — 2026-12-18
+
+### Added
+- **Edge lighting** (Settings → Now bar & pop-ups): the screen's edges glow in the app's colour
+  when a notification arrives, either with pop-ups or instead of them (calls still pop up).
+  Follows quiet hours and app rules, skips silent notifications and doesn't run with the screen
+  off. "Try it" shows it straight away. Off by default.
+- **Next alarm in the header**: "⏰ 7:00 am" beside the date when an alarm is set (with the day
+  if it's more than a day away). Tap it to open your alarms.
+
 ## [1.3.6-beta.5] — 2026-12-18
 
 ### Added

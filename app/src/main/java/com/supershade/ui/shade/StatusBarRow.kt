@@ -479,9 +479,11 @@ fun StatusBarRow(
                         fontWeight = FontWeight.Medium,
                         platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false),
                     ),
-                    modifier = Modifier.weight(1f).clickable { launchCalendar(context) },
+                    modifier = Modifier.clickable { launchCalendar(context) },
                     maxLines = 1,
                 )
+                NextAlarmChip(color = headerColor.copy(alpha = 0.85f), modifier = Modifier.padding(start = 4.dp))
+                Spacer(Modifier.weight(1f))
                 // Glass: header buttons sit in small glass circles, like the Control Center.
                 val glassButton = if (shadeTheme is ShadeTheme.Glass) {
                     Modifier.padding(horizontal = 3.dp).clip(CircleShape).background(Glass.bubbleOff)
@@ -606,6 +608,7 @@ fun StatusBarRow(
                     }
                     .padding(vertical = 2.dp),
             )
+            NextAlarmChip(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13, modifier = Modifier.padding(top = 2.dp))
             val netContent = when (shadeTheme) {
                 is ShadeTheme.Cyberpunk -> {
                     val rx = if (netDown.isNotEmpty()) "RX:$netDown" else ""

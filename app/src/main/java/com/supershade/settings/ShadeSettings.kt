@@ -257,6 +257,7 @@ class ShadeSettings(private val context: Context) {
         private val SETUP_DONE_KEY = booleanPreferencesKey("setup_done")
         private val GROUP_BY_APP_KEY = booleanPreferencesKey("group_by_app")
         private val SWIPE_SENSITIVITY_KEY = stringPreferencesKey("swipe_sensitivity")
+        private val EDGE_LIGHTING_KEY = stringPreferencesKey("edge_lighting")
         private val APP_RULES_KEY = stringPreferencesKey("app_rules")
         private val QUIET_HOURS_KEY = stringPreferencesKey("quiet_hours")
         private val NOW_BAR_KEY = booleanPreferencesKey("now_bar_enabled")
@@ -735,6 +736,14 @@ class ShadeSettings(private val context: Context) {
 
     suspend fun setQuietHours(q: com.supershade.domain.rules.QuietHours) {
         context.dataStore.edit { prefs -> prefs[QUIET_HOURS_KEY] = q.encode() }
+    }
+
+    /** Edge lighting on new notifications; off by default. */
+    val edgeLighting: Flow<com.supershade.service.EdgeLightingMode> =
+        context.dataStore.data.map { prefs -> com.supershade.service.EdgeLightingMode.from(prefs[EDGE_LIGHTING_KEY]) }
+
+    suspend fun setEdgeLighting(value: com.supershade.service.EdgeLightingMode) {
+        context.dataStore.edit { prefs -> prefs[EDGE_LIGHTING_KEY] = value.id }
     }
 
     /** How deliberate a swipe must be to dismiss a notification. */

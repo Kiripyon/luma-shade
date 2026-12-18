@@ -15,6 +15,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 - **Next alarm in the header**: "⏰ 7:00 am" beside the date when an alarm is set (with the day
   if it's more than a day away). Tap it to open your alarms.
 
+### Fixed
+- **Blur disappearing once the shade settles** (seen with Block system shade on): Android only
+  drew the blur on frames where the shade redrew, so it vanished when the panel sat still and
+  came back for a moment on a slow drag, a new notification, or while screen recording. While
+  the shade is open with a blur style, Luma now repaints about 10 times a second; it stops as
+  soon as the shade closes.
+
 ## [1.3.6-beta.5] — 2026-12-18
 
 ### Added

@@ -59,6 +59,9 @@ import kotlin.math.roundToInt
  * All motion goes through [ShadeMotionController]; [show] and [hide] are thin wrappers
  * kept for existing callers.
  */
+/** Repaint interval for the blur keep-alive while the shade is open (about 10 frames a second). */
+private const val BLUR_KEEPALIVE_MS = 100L
+
 class ShadeWindowManager(
     private val context: Context,
     private val viewModel: ShadeViewModel,
@@ -269,6 +272,7 @@ class ShadeWindowManager(
         stopFrameTracking?.invoke()
         stopFrameTracking = null
         hideBlocker()
+        stopBlurKeepAlive()
         overlayView?.visibility = View.INVISIBLE
         lifecycleOwner?.suspend()
         appliedBlurRadius = -1
@@ -356,6 +360,7 @@ class ShadeWindowManager(
     }
 
     private fun destroyWindow() {
+        stopBlurKeepAlive()
         val view = overlayView ?: return
         overlayView = null
         visible = false
@@ -441,6 +446,44 @@ class ShadeWindowManager(
         }
         if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
             com.supershade.diagnostics.ShadeDiagnostics.event("blur", "radius=$radius")
+        }
+        if (radius > 0) startBlurKeepAlive() else stopBlurKeepAlive()
+    }
+
+    /**
+     * Blur keep-alive. On some devices (seen on a Pixel with "Block system shade" on) Android
+     * only draws the blur behind the shade on frames where the shade itself drew; once the open
+     * shade sat still, the blur vanished, and it came back for a moment whenever something
+     * redrew (a slow drag, a notification) or for good while screen recording. So while the
+     * shade is visible with a blur, draw a frame every [BLUR_KEEPALIVE_MS]. Not motion and not
+     * timed around animations: it only repaints the settled panel, and stops when hidden.
+     */
+    private val blurKeepAlive = object : Runnable {
+        override fun run() {
+            val v = overlayView ?: return
+            if (!visible || appliedBlurRadius <= 0) { keepAliveRunning = false; return }
+            v.invalidate()
+            v.postDelayed(this, BLUR_KEEPALIVE_MS)
+        }
+    }
+    private var keepAliveRunning = false
+
+    private fun startBlurKeepAlive() {
+        if (keepAliveRunning) return
+        val v = overlayView ?: return
+        keepAliveRunning = true
+        v.postDelayed(blurKeepAlive, BLUR_KEEPALIVE_MS)
+        if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
+            com.supershade.diagnostics.ShadeDiagnostics.event("blur_keepalive", "start")
+        }
+    }
+
+    private fun stopBlurKeepAlive() {
+        if (!keepAliveRunning) return
+        keepAliveRunning = false
+        overlayView?.removeCallbacks(blurKeepAlive)
+        if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
+            com.supershade.diagnostics.ShadeDiagnostics.event("blur_keepalive", "stop")
         }
     }
 

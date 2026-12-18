@@ -85,6 +85,9 @@ object ShadeDiagnostics {
         profileText = describe(profile)
         isRecording = true
         event("recording", "started")
+        // Re-read what's already in the shade so the report covers notifications that arrived
+        // before recording (e.g. how a chat notification's names relate). No pop-ups: none are new.
+        runCatching { com.supershade.service.NotificationCollector.instance?.refreshNotifications() }
     }
 
     /** Optional system-side baseline (e.g. gfxinfo reset via Shizuku) captured at start. */

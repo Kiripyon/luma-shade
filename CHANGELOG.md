@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.3] — 2026-12-18
+
+### Changed
+- Starting a diagnostics recording re-reads the notifications already in the shade, so reports
+  also cover ones that arrived earlier. Still no names or message text in reports.
+
 ## [1.3.6-beta.2] — 2026-12-18
 
 ### Fixed

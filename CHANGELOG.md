@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.8] — 2026-12-18
+
+### Fixed
+- **Blurry style still see-through.** On the affected Pixel the blur only drew at strength 75 or
+  below (Transparent 39, Liquid 60 and Frosted 75 worked; Blurry asked for 100+). Blurry now uses
+  70–80, and every style is capped at 80 so sharper screens don't hit the same limit. Blurry's
+  dark glass is a little thicker again to keep it the easiest to read.
+
 ## [1.3.6-beta.7] — 2026-12-18
 
 ### Fixed

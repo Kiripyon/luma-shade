@@ -62,6 +62,13 @@ import kotlin.math.roundToInt
 /** Repaint interval for the blur keep-alive while the shade is open (about 10 frames a second). */
 private const val BLUR_KEEPALIVE_MS = 100L
 
+/**
+ * Highest blur radius Luma asks for. On a Pixel (Block system shade on) Android drew no blur at
+ * 100 or more (the screen showed through unblurred) while 75 and below worked, so every style
+ * is capped here; the heavier styles get their weight from the glass tint instead.
+ */
+private const val MAX_BLUR_RADIUS = 80
+
 class ShadeWindowManager(
     private val context: Context,
     private val viewModel: ShadeViewModel,
@@ -408,13 +415,12 @@ class ShadeWindowManager(
             BackdropTheme.TRANSPARENT -> (16 * density).toInt().coerceIn(35, 60)
             BackdropTheme.LIQUID_GLASS -> (24 * density).toInt().coerceIn(60, 95)
             BackdropTheme.FROSTED_GLASS -> (28 * density).toInt().coerceIn(75, 115)
-            // Was 120–160: on some devices (a Pixel with Block system shade on) Android drew no
-            // blur at that strength while every style at 115 or less worked. Kept just under it;
-            // Blurry stays the heaviest through its thicker dark glass (ShadeRoot).
-            BackdropTheme.BLURRY -> (40 * density).toInt().coerceIn(100, 112)
+            // Blurry stays the heaviest through its thicker dark glass (ShadeRoot), not a bigger
+            // radius: see MAX_BLUR_RADIUS.
+            BackdropTheme.BLURRY -> (32 * density).toInt().coerceIn(70, 80)
             else -> ((15f + (backdropOpacity * 34f)) * density).toInt().coerceIn(35, 160)
         }
-        return (radius * profile.blurIntensity).roundToInt()
+        return (radius * profile.blurIntensity).roundToInt().coerceAtMost(MAX_BLUR_RADIUS)
     }
 
     /** 0..1 share of the full blur radius for the current motion state. */

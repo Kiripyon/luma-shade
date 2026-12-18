@@ -458,7 +458,7 @@ fun ShadeRoot(
                     val panelAlpha = when {
                         backdropTheme == BackdropTheme.OPAQUE || opacity >= 0.99f -> 1f
                         !blurAvailable -> opacity.coerceAtLeast(0.88f)
-                        backdropTheme == BackdropTheme.BLURRY -> opacity * 0.52f
+                        backdropTheme == BackdropTheme.BLURRY -> opacity * 0.58f
                         backdropTheme == BackdropTheme.LIQUID_GLASS -> opacity * 0.50f
                         backdropTheme == BackdropTheme.FROSTED_GLASS -> opacity * 0.66f
                         backdropTheme == BackdropTheme.TRANSPARENT -> opacity * 0.30f

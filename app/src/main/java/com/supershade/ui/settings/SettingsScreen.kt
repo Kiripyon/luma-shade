@@ -516,6 +516,8 @@ fun SettingsScreen(
             badge = splitGestureMode.label,
         )
 
+        SwipeSensitivityCard()
+
         Surface(
             // Same card style as the settings home (raised, no outline).
             shape = RoundedCornerShape(26.dp),

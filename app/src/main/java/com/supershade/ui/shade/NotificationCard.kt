@@ -198,6 +198,7 @@ fun NotificationCard(
         // Every card can be swiped away; non-dismissable ones are hidden in Luma instead.
         enableStartToEnd = true,
         enableEndToStart = true,
+        revealWidth = if (onSnooze != null) SnoozeRevealWidth else null,
         modifier = modifier
             .fillMaxWidth()
             .pullDownToExpand(enabled = canExpandByDrag && !expanded) {
@@ -211,6 +212,16 @@ fun NotificationCard(
             val alignment = if (currentOffset > 0f) Alignment.CenterStart else Alignment.CenterEnd
             val progress = swipeState.progress
             val isPastDismissThreshold = kotlin.math.abs(currentOffset) > swipeState.thresholdPx
+            // Short of the dismiss point: the snooze button (swipe to snooze).
+            if (onSnooze != null && !isPastDismissThreshold) {
+                SwipeSnoozeBackground(
+                    state = swipeState,
+                    shape = shapes.card,
+                    glass = shadeTheme is ShadeTheme.Glass,
+                    onSnooze = { ms -> onSnooze(ms) },
+                )
+                return@FluidSwipeToDismiss
+            }
 
             val badgeScale by animateFloatAsState(
                 targetValue = if (isPastDismissThreshold) 1.08f else (0.80f + progress * 0.40f).coerceIn(0.80f, 1.0f),

@@ -256,6 +256,7 @@ class ShadeSettings(private val context: Context) {
         private val SHOW_TAPS_WHILE_RECORDING_KEY = booleanPreferencesKey("show_taps_while_recording")
         private val SETUP_DONE_KEY = booleanPreferencesKey("setup_done")
         private val GROUP_BY_APP_KEY = booleanPreferencesKey("group_by_app")
+        private val SWIPE_SENSITIVITY_KEY = stringPreferencesKey("swipe_sensitivity")
         private val APP_RULES_KEY = stringPreferencesKey("app_rules")
         private val QUIET_HOURS_KEY = stringPreferencesKey("quiet_hours")
         private val NOW_BAR_KEY = booleanPreferencesKey("now_bar_enabled")
@@ -734,6 +735,14 @@ class ShadeSettings(private val context: Context) {
 
     suspend fun setQuietHours(q: com.supershade.domain.rules.QuietHours) {
         context.dataStore.edit { prefs -> prefs[QUIET_HOURS_KEY] = q.encode() }
+    }
+
+    /** How deliberate a swipe must be to dismiss a notification. */
+    val swipeSensitivity: Flow<com.supershade.ui.shade.SwipeSensitivity> =
+        context.dataStore.data.map { prefs -> com.supershade.ui.shade.SwipeSensitivity.from(prefs[SWIPE_SENSITIVITY_KEY]) }
+
+    suspend fun setSwipeSensitivity(value: com.supershade.ui.shade.SwipeSensitivity) {
+        context.dataStore.edit { prefs -> prefs[SWIPE_SENSITIVITY_KEY] = value.id }
     }
 
     val groupByApp: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[GROUP_BY_APP_KEY] ?: true }

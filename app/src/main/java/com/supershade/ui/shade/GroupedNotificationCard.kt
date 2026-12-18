@@ -165,6 +165,7 @@ fun GroupedNotificationCard(
     FluidSwipeToDismiss(
         state = swipeState,
         onDismissed = { onDismissGroup() },
+        revealWidth = SnoozeRevealWidth,
         modifier = modifier
             .fillMaxWidth()
             // Drag down on a collapsed group to show every notification in it.
@@ -179,6 +180,16 @@ fun GroupedNotificationCard(
             val alignment = if (currentOffset > 0f) Alignment.CenterStart else Alignment.CenterEnd
             val progress = swipeState.progress
             val isPastDismissThreshold = absF(currentOffset) > swipeState.thresholdPx
+            // Short of the dismiss point: snooze the whole group.
+            if (!isPastDismissThreshold) {
+                SwipeSnoozeBackground(
+                    state = swipeState,
+                    shape = shapes.card,
+                    glass = shadeTheme is ShadeTheme.Glass,
+                    onSnooze = { ms -> group.notifications.forEach { onSnooze(it.key, ms) } },
+                )
+                return@FluidSwipeToDismiss
+            }
 
             val badgeScale by animateFloatAsState(
                 targetValue = if (isPastDismissThreshold) 1.08f else (0.80f + progress * 0.40f).coerceIn(0.80f, 1.0f),

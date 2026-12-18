@@ -124,6 +124,10 @@ class ShadeViewModel(
             }
             .launchIn(viewModelScope)
 
+        settings.swipeSensitivity
+            .onEach { com.supershade.ui.shade.SwipeTuning.sensitivity = it }
+            .launchIn(viewModelScope)
+
         settings.groupByApp
             .onEach { com.supershade.ui.shade.NotificationGrouping.byApp = it }
             .launchIn(viewModelScope)

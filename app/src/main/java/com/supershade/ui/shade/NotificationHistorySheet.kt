@@ -326,7 +326,7 @@ fun NotificationHistorySheet(
                     var showSnoozedOnly by remember { mutableStateOf(false) }
 
                     // Search input
-                    if (history.size > 3 && !showSnoozedOnly) {
+                    if (history.isNotEmpty() && !showSnoozedOnly) {
                         val searchShape = when (theme) {
                             is ShadeTheme.Cyberpunk -> ChamferedCornerShape(6.dp)
                             is ShadeTheme.Nothing -> RoundedCornerShape(8.dp)
@@ -360,7 +360,7 @@ fun NotificationHistorySheet(
                         val searchPlaceholder = when (theme) {
                             is ShadeTheme.Cyberpunk -> "[SEARCH_LOGS...]"
                             is ShadeTheme.Nothing -> "SEARCH..."
-                            else -> "Search dismissed alerts..."
+                            else -> "Search by app, name or text"
                         }
 
                         OutlinedTextField(
@@ -458,7 +458,8 @@ fun NotificationHistorySheet(
                             val matchesQuery = searchQuery.isBlank() ||
                                 record.title.contains(searchQuery, ignoreCase = true) ||
                                 record.text.contains(searchQuery, ignoreCase = true) ||
-                                record.packageName.contains(searchQuery, ignoreCase = true)
+                                record.packageName.contains(searchQuery, ignoreCase = true) ||
+                                (AppInfoCache.cachedLabel(record.packageName)?.contains(searchQuery, ignoreCase = true) == true)
                             matchesCategory && matchesQuery
                         }
                     }

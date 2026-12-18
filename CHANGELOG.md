@@ -7,7 +7,18 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ## [1.3.6-beta.5] — 2026-12-18
 
+### Added
+- **Swipe to snooze.** A short swipe on a notification or group leaves it resting to one side
+  with a Snooze button: 15 minutes, 1 hour, or this evening (tomorrow morning once it's late).
+  Tap the card to slide it back. A longer swipe still dismisses.
+- **Swipe to dismiss sensitivity** (Settings → Gestures): Gentle, Normal or Responsive.
+
 ### Changed
+- **Harder to swipe away by accident.** Dismissing now needs a clear swipe (40% of the card on
+  Normal, was 28%), and a quick flick only counts once the card has moved a fair way, so a
+  slightly sideways scroll no longer throws a notification away. Responsive keeps the old feel.
+- History search is always there (it used to appear only after three entries) and matches app
+  names, not just package IDs.
 - **Diagnostics moved to About**, next to Device info, instead of Motion. The home cards now read
   "Animations, speed" and "Updates, backup, diagnostics".
 

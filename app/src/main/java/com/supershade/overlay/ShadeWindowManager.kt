@@ -290,7 +290,16 @@ class ShadeWindowManager(
         lifecycleOwner?.suspend()
         appliedBlurRadius = -1
         com.supershade.diagnostics.ShadeDiagnostics.onWindowHidden()
-        if (!profile.preloadOverlay) destroyWindow()
+        // A re-used window loses its blur on some devices (a Pixel): blur worked on the first
+        // opening only, and on every opening once the window was rebuilt each time. So with a
+        // blur style the window is rebuilt like "Keep shade preloaded" off; Opaque keeps it.
+        val rebuildForBlur = profile.preloadOverlay && fullBlurRadius() > 0
+        if (!profile.preloadOverlay || rebuildForBlur) {
+            if (rebuildForBlur && com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
+                com.supershade.diagnostics.ShadeDiagnostics.event("blur", "rebuild window for next opening")
+            }
+            destroyWindow()
+        }
     }
 
     // ---------------------------------------------------------------------------

@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.12] — 2026-12-19
+
+### Fixed
+- **Blur only on the first pull-down, for real this time.** Turning off "Keep shade preloaded"
+  fixed it, which showed that Android drops the blur on a re-used shade window on some devices.
+  With a blur style on, Luma now builds a fresh shade window for each opening automatically;
+  with Opaque it keeps the preloaded one. Opening may take a few milliseconds longer with blur.
+
 ## [1.3.6-beta.11] — 2026-12-19
 
 ### Fixed

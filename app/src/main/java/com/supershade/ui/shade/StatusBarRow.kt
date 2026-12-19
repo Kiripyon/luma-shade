@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
@@ -455,6 +456,14 @@ fun StatusBarRow(
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically) {
+                // Battery icon (charging bolt, or bars by level; red when low) before the percentage.
+                Icon(
+                    batteryIcon,
+                    contentDescription = null,
+                    tint = if (isCharging || batteryPct < 20) batteryTint else headerColor,
+                    modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = 90f },
+                )
+                Spacer(Modifier.width(3.dp))
                 Text("$batteryPct%" + if (isCharging) " • Charging" else "", color = headerColor,
                     style = MaterialTheme.typography.labelSmall)
             }

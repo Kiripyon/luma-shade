@@ -254,9 +254,11 @@ class ShadeWindowManager(
         showUptimeMs = SystemClock.uptimeMillis()
         lifecycleOwner?.resume()
         applyRefreshRate()
-        updateBlur()
         haptics?.attachHost(view)
+        // Visible first, then the blur: setting the blur on the still-hidden window worked on
+        // the very first opening (fresh window) but not on later ones (reused window).
         view.visibility = View.VISIBLE
+        updateBlur()
         view.requestFocus()
         showBlocker()
         com.supershade.diagnostics.ShadeDiagnostics.onWindowShown()
@@ -281,6 +283,9 @@ class ShadeWindowManager(
         stopFrameTracking = null
         hideBlocker()
         stopBlurKeepAlive()
+        // Clear the blur on the window as it hides, so the next opening sends it to Android
+        // as a real change instead of re-using a value Android may have dropped.
+        clearBlurParams()
         overlayView?.visibility = View.INVISIBLE
         lifecycleOwner?.suspend()
         appliedBlurRadius = -1
@@ -495,6 +500,20 @@ class ShadeWindowManager(
         overlayView?.removeCallbacks(blurKeepAlive)
         if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
             com.supershade.diagnostics.ShadeDiagnostics.event("blur_keepalive", "stop")
+        }
+    }
+
+    private fun clearBlurParams() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        @Suppress("DEPRECATION")
+        val hadBlur = params.flags and WindowManager.LayoutParams.FLAG_BLUR_BEHIND != 0 || params.blurBehindRadius != 0
+        if (!hadBlur) return
+        @Suppress("DEPRECATION")
+        params.flags = params.flags and WindowManager.LayoutParams.FLAG_BLUR_BEHIND.inv()
+        params.blurBehindRadius = 0
+        relayout()
+        if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
+            com.supershade.diagnostics.ShadeDiagnostics.event("blur", "cleared on hide")
         }
     }
 

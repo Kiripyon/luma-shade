@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.11] — 2026-12-19
+
+### Fixed
+- **Blur only on the first pull-down.** Luma keeps one shade window and re-uses it; the blur was
+  set on it while still hidden, and left in place when it hid, so Android could skip it on later
+  openings. The blur is now cleared as the shade hides and set again after it's visible.
+
 ## [1.3.6-beta.10] — 2026-12-19
 
 ### Changed

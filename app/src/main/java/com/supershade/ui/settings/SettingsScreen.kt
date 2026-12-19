@@ -2077,49 +2077,7 @@ fun SettingsScreen(
 
                 Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
-                // Shade Style
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = "Style",
-                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-                    )
-                    val themes = listOf(
-                        ShadeTheme.OneUI,
-                        ShadeTheme.Pixel,
-                        ShadeTheme.PureMaterial,
-                        ShadeTheme.Nothing,
-                        ShadeTheme.Cyberpunk,
-                        ShadeTheme.Glass,
-                    )
-                    val labels = listOf("One UI 8", "Pixel", "Material", "Nothing", "Cyberpunk", "Glass")
-                    // Chips wrap onto a second line instead of clipping long names.
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        themes.forEachIndexed { index, theme ->
-                            val selected = selectedTheme == theme
-                            androidx.compose.material3.FilterChip(
-                                selected = selected,
-                                onClick = { onThemeChange(theme) },
-                                label = {
-                                    Text(
-                                        text = labels[index],
-                                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
-                                        maxLines = 1,
-                                        softWrap = false,
-                                    )
-                                },
-                                leadingIcon = if (selected) {
-                                    { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
-                                } else null,
-                            )
-                        }
-                    }
-                }
-
-                Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
+                // Style is picked on the home screen's style strip (not repeated here).
 
                 // Dark Theme Mode
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -7,6 +7,10 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ## [1.3.6-beta.12] — 2026-12-19
 
+### Changed
+- **Style is picked on the home screen only.** The style strip there already switches looks in
+  one tap, so the same chips are no longer repeated in Look & feel.
+
 ### Fixed
 - **Blur coming and going between pull-downs.** It always worked while a diagnostics recording
   (or screen recording) was running. While recording, Luma asks Android to confirm each frame

@@ -5,6 +5,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.10] — 2026-12-19
+
+### Changed
+- **Blurry with Block system shade on uses thick dark glass.** On some devices Android never
+  draws the blur behind Blurry on screen in that mode (it appears in screenshots and recordings
+  only), which left it see-through. It's now a thick dark glass that's easy to read on its own.
+  Turn Block system shade off for real blur. Known limitation; Frosted and Liquid are unchanged.
+- The blur repaint while the shade is open is back to about 10 times a second (every frame
+  didn't help and cost more battery).
+
 ## [1.3.6-beta.9] — 2026-12-19
 
 ### Fixed

@@ -455,9 +455,16 @@ fun ShadeRoot(
                     // (it used to be the same ~78% grey for every style, hiding the blur). If the
                     // system has window blur off (Battery Saver, accessibility), stay readable.
                     val blurAvailable by com.supershade.overlay.CrossWindowBlur.enabled.collectAsState()
+                    // Known limitation: with Block system shade on, some devices (a Pixel) never
+                    // draw the window blur behind Blurry on screen (it shows in screenshots and
+                    // recordings only), leaving its dark glass see-through. So in that case
+                    // Blurry is a thick dark glass that's easy to read without the blur.
+                    val blockingSystemShade by org.koin.compose.koinInject<com.supershade.settings.ShadeSettings>()
+                        .blockSystemShade.collectAsState(initial = false)
                     val panelAlpha = when {
                         backdropTheme == BackdropTheme.OPAQUE || opacity >= 0.99f -> 1f
                         !blurAvailable -> opacity.coerceAtLeast(0.88f)
+                        backdropTheme == BackdropTheme.BLURRY && blockingSystemShade -> opacity.coerceAtLeast(0.6f) * 0.92f
                         backdropTheme == BackdropTheme.BLURRY -> opacity * 0.58f
                         backdropTheme == BackdropTheme.LIQUID_GLASS -> opacity * 0.50f
                         backdropTheme == BackdropTheme.FROSTED_GLASS -> opacity * 0.66f

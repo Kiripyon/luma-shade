@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.supershade.benchmark.ShadeLifecycleTest" tests="8" failures="0" errors="0" skipped="0" time="77.084" timestamp="2026-12-19T09:08:43" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":benchmark" />
+  </properties>
+  <testcase name="dragOpensAndSwipeUpCloses" classname="com.supershade.benchmark.ShadeLifecycleTest" time="11.885" />
+  <testcase name="recoversAfterOverlayPermissionRevoked" classname="com.supershade.benchmark.ShadeLifecycleTest" time="6.428" />
+  <testcase name="doesNotOpenOverKeyguard" classname="com.supershade.benchmark.ShadeLifecycleTest" time="7.451" />
+  <testcase name="rapidOpenCloseEndsHidden" classname="com.supershade.benchmark.ShadeLifecycleTest" time="22.862" />
+  <testcase name="hiddenShadeDoesNotTakeTouches" classname="com.supershade.benchmark.ShadeLifecycleTest" time="4.443" />
+  <testcase name="homeCloses" classname="com.supershade.benchmark.ShadeLifecycleTest" time="3.637" />
+  <testcase name="statusBarSwipeOpensWithAccessibilityService" classname="com.supershade.benchmark.ShadeLifecycleTest" time="15.358" />
+  <testcase name="backCloses" classname="com.supershade.benchmark.ShadeLifecycleTest" time="3.821" />
+</testsuite>

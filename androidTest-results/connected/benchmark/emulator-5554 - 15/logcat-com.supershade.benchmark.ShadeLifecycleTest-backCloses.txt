@@ -1,0 +1,179 @@
+12-19 09:08:38.409  3559  3583 I TestRunner: started: backCloses(com.supershade.benchmark.ShadeLifecycleTest)
+12-19 09:08:38.409  3559  3583 D UiDevice: Executing shell command: appops set com.lumashade.personal SYSTEM_ALERT_WINDOW allow
+12-19 09:08:38.410   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.410   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.410   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.410   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.410   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.411   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.412   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.412   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.412   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.412   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.412   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.414   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:38.416  1418  4507 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 09:08:38.416  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:38.416  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:38.416  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:38.416  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.417  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.417  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:38.417  3559  3583 D UiDevice: Executing shell command: cmd notification allow_listener com.lumashade.personal/com.supershade.service.NotificationCollector
+12-19 09:08:38.418  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:38.418   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:38.418  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:38.419  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:38.419  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:38.419  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.419  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.419  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:38.419  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:38.420  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:38.420  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.420  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.420  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.420  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:38.420  1418  4507 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 09:08:38.420  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:38.421  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:38.421  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:38.421  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.421  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.421  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:38.421  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:38.421  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:38.421  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:38.421  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.421  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.421  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:38.422  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:38.423   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:38.424  3559  3583 D UiDevice: Executing shell command: pm grant com.lumashade.personal android.permission.POST_NOTIFICATIONS
+12-19 09:08:38.424  3559  3583 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-19 09:08:38.424  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:38.430  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:38.430  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.430  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.430  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.430  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:38.442  3559  3583 D UiDevice: Executing shell command: wm dismiss-keyguard
+12-19 09:08:38.456  3559  3583 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.ACTIVATE -p com.lumashade.personal
+12-19 09:08:38.463   559  1795 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.ACTIVATE flg=0x400000 pkg=com.lumashade.personal }
+12-19 09:08:38.465  3603  3603 I LumaDiag: activated
+12-19 09:08:38.465   559   590 I ActivityManager: Broadcast completed: result=0
+12-19 09:08:38.466  3559  3583 D UiDevice: Executing shell command: dumpsys activity services com.lumashade.personal
+12-19 09:08:38.470  3559  3583 D UiDevice: Executing shell command: cmd statusbar collapse
+12-19 09:08:38.943  3559  3583 D UiDevice: Pressing home button.
+12-19 09:08:38.959   920   920 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-19 09:08:38.961   559   591 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10178, packageName = null, attributionTag = null, token = android.os.Binder@99928b0, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-19 09:08:38.962   920  2130 D KeyguardService: setOccluded(false)
+12-19 09:08:38.962   920  2130 D KeyguardViewMediator: setOccluded(false)
+12-19 09:08:38.962   920   920 D KeyguardViewMediator: handleSetOccluded(false)
+12-19 09:08:38.962   920   920 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-19 09:08:38.963  1211  1211 W SplitSelectStateCtor: Missing session instanceIds
+12-19 09:08:38.963  1211  1211 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-19 09:08:38.964  1211  1211 D OverviewCommandHelper: clearing pending commands - size: 0
+12-19 09:08:38.964  1211  1211 D StatsLog: LAUNCHER_ONRESUME
+12-19 09:08:38.966  1211  1254 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-19 09:08:38.968   559  1463 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: 	... 8 more
+12-19 09:08:38.969  1211  2045 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-19 09:08:38.971  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:38.971  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:38.971  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:38.971  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.971  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.972  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:38.972  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:38.972  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:38.972  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.972  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.972  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.972  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: query= size=15
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=sydney sweeney gundam reboot continuity,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=sydney sweeney gundam reboot continuity searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 631ec123-33e4-43b4-b51a-74855126d65e
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=noah x timex moon phase watch,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=noah x timex moon phase watch searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 0f161dca-535d-4a29-8256-ca552a936a69
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=gemini helium ai,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=gemini helium ai searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 6cdf2c12-3af0-4ce3-a3bf-71d90ddbc60a
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=us navy super hornet emergency,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=us navy super hornet emergency searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 0a325ea0-a5e7-452a-a069-b1c97cd1cf06
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=openai chatgpt ui compiler,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=openai chatgpt ui compiler searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 6a993bd4-cba5-40e3-832d-42585eeb16dc
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=melissa mccarthy ben falcone daughters,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=melissa mccarthy ben falcone daughters searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: d1c850ff-416b-4d9e-80fa-ee64cc1d268b
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=minnesota legislature easter,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=minnesota legislature easter searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 338d0e68-2a25-4302-acf8-354ff26eb7d0
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=travis kelce eric bieniemy chiefs,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=travis kelce eric bieniemy chiefs searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 2331fe14-9fc5-4a41-a310-f4be9696df3a
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=xbox game pass,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=xbox game pass searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: c0efa935-77c0-4490-9bcd-047b9348ff83
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nicole cerro blue bloods,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=nicole cerro blue bloods searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 8a444ab0-0561-4dd7-90cd-f12a8128a6cb
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=college football bowl games,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=college football bowl games searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 35be2517-b1ba-43bd-af4a-169d97888a49
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=congress passes veterans bill,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=congress passes veterans bill searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: bdcf60ae-2239-4369-846f-885726b86746
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=anthropic rattle programming language,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=anthropic rattle programming language searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: d4d7b906-22c3-4ff6-809f-62d9e606d912
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=vampire party game,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=vampire party game searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: ef065cea-338b-4028-aacf-1d554d71b105
+12-19 09:08:38.980  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=2027 chevy silverado lower beltline,input_query=android.app.search.Query@81dac23,group_id=web124421,response_id=e2086076-463c-4f60-8f00-cf3ba7b71dc0,support_query_builder=false,} searchAction=2027 chevy silverado lower beltline searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: da1d529b-1db2-47e4-b0c5-07454004a179
+12-19 09:08:39.433  1211  1718 D EGL_emulation: app_time_stats: avg=259.34ms min=4.35ms max=1433.12ms count=7
+12-19 09:08:40.015  3559  3583 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal --es preset balanced --ez preload true
+12-19 09:08:40.022   559  1782 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.SET_MOTION flg=0x400000 pkg=com.lumashade.personal (has extras) }
+12-19 09:08:40.028  3603  3603 I LumaDiag: motion settings applied
+12-19 09:08:40.028   559   590 I ActivityManager: Broadcast completed: result=0
+12-19 09:08:40.442  1211  1718 D EGL_emulation: app_time_stats: avg=50.64ms min=2.44ms max=716.40ms count=18
+12-19 09:08:40.629  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:40.657  3559  3583 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.action.OPEN_SHADE -n com.lumashade.personal/com.supershade.service.ShadeOpenReceiver
+12-19 09:08:40.669   559  1782 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.action.OPEN_SHADE flg=0x400000 cmp=com.lumashade.personal/com.supershade.service.ShadeOpenReceiver }
+12-19 09:08:40.671  3603  3603 I ShadeOpenReceiver: onReceive: action=com.lumashade.personal.action.OPEN_SHADE
+12-19 09:08:40.671   559   590 I ActivityManager: Broadcast completed: result=0
+12-19 09:08:40.684  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:40.769   430   430 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-19 09:08:40.769   430   430 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-19 09:08:40.769   430   430 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-19 09:08:40.769   430   430 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-19 09:08:40.769   430   430 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-19 09:08:40.823   407   462 I RanchuHwc: logCompositionFallbackIfChanged: layer 90 CompositionType fallback from 2 to 1
+12-19 09:08:40.823   407   462 I RanchuHwc: logCompositionFallbackIfChanged: layer 89 CompositionType fallback from 2 to 1
+12-19 09:08:40.825  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:40.892   559   688 I ImeTracker: com.lumashade.personal:d3ffc4f0: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-19 09:08:40.892   559   688 I ImeTracker: com.lumashade.personal:d3ffc4f0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 09:08:40.895  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-19 09:08:40.912  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-19 09:08:40.912  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-19 09:08:40.913  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-19 09:08:40.913  1339  1339 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-19 09:08:41.673  3559  3583 D UiDevice: Pressing back button.
+12-19 09:08:41.697  1339  1339 I StylusModule: StylusModule.onUpdateToolType():770 Update tool type = 0
+12-19 09:08:41.719  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:41.897  3603  3658 D EGL_emulation: app_time_stats: avg=52.14ms min=10.47ms max=105.27ms count=19
+12-19 09:08:41.906  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:41.959   559   581 I system_server: Background concurrent mark compact GC freed 24MB AllocSpace bytes, 35(732KB) LOS objects, 45% free, 28MB/52MB, paused 520us,1.169ms total 171.637ms
+12-19 09:08:42.042  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:42.088   430   430 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-19 09:08:42.088   430   430 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-19 09:08:42.088   430   430 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-19 09:08:42.088   430   430 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-19 09:08:42.088   430   430 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-19 09:08:42.122   559   688 I ImeTracker: com.google.android.apps.nexuslauncher:61f8d36f: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-19 09:08:42.122   559   688 I ImeTracker: com.google.android.apps.nexuslauncher:61f8d36f: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 09:08:42.123  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-19 09:08:42.124  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-19 09:08:42.124  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-19 09:08:42.124  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-19 09:08:42.124  1339  1339 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-19 09:08:42.142  1211  1718 D EGL_emulation: app_time_stats: avg=54.75ms min=3.13ms max=1115.41ms count=26
+12-19 09:08:42.166  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:42.205  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:42.235  3559  3583 D UiDevice: Executing shell command: dumpsys window
+12-19 09:08:42.254  3559  3583 I TestRunner: finished: backCloses(com.supershade.benchmark.ShadeLifecycleTest)

@@ -1,0 +1,1006 @@
+12-19 09:08:23.053  3559  3583 I TestRunner: started: statusBarSwipeOpensWithAccessibilityService(com.supershade.benchmark.ShadeLifecycleTest)
+12-19 09:08:23.054  3559  3583 D UiDevice: Executing shell command: appops set com.lumashade.personal SYSTEM_ALERT_WINDOW allow
+12-19 09:08:23.062  3559  3583 D UiDevice: Executing shell command: cmd notification allow_listener com.lumashade.personal/com.supershade.service.NotificationCollector
+12-19 09:08:23.067   360   403 I netd    : tetherGetStats() -> {[]} <0.48ms>
+12-19 09:08:23.068  3559  3583 D UiDevice: Executing shell command: pm grant com.lumashade.personal android.permission.POST_NOTIFICATIONS
+12-19 09:08:23.069  3559  3583 W UiAutomation: UiAutomation.grantRuntimePermission() is more robust and should be used instead of 'pm grant'
+12-19 09:08:23.075  3559  3583 D UiDevice: Executing shell command: wm dismiss-keyguard
+12-19 09:08:23.082  3559  3583 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.ACTIVATE -p com.lumashade.personal
+12-19 09:08:23.089   559  1786 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.ACTIVATE flg=0x400000 pkg=com.lumashade.personal }
+12-19 09:08:23.091  3603  3603 I LumaDiag: activated
+12-19 09:08:23.091   559   590 I ActivityManager: Broadcast completed: result=0
+12-19 09:08:23.092  3559  3583 D UiDevice: Executing shell command: dumpsys activity services com.lumashade.personal
+12-19 09:08:23.096  3559  3583 D UiDevice: Executing shell command: cmd statusbar collapse
+12-19 09:08:23.133  1654  1951 I A       : Running throttled refresh
+12-19 09:08:23.133  1654  1951 I A       : Running throttled refresh
+12-19 09:08:23.133  1654  1951 I A       : Running throttled refresh
+12-19 09:08:23.133  1654  1951 I A       : Running throttled refresh
+12-19 09:08:23.134  1654  1848 I A       : Running throttled refresh
+12-19 09:08:23.135  1654  1851 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HEAD_SUGGEST, configuration: GddAgsaApaHeadSuggest
+12-19 09:08:23.136  1654  1851 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_LIGHTWEIGHT_TOKENS, configuration: GddAgsaApaLightweightTokens
+12-19 09:08:23.136  1654  1852 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_BISTO, configuration: GddAgsaApaBisto
+12-19 09:08:23.136  1654  1951 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-19 09:08:23.136  1654  1848 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-19 09:08:23.137  1654  1853 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_APA_HOTWORD_MODEL, configuration: GddAgsaApaHotword
+12-19 09:08:23.138  1654  1853 I AppStateUtil: (REDACTED) getting App Capabilities %s
+12-19 09:08:23.138  1654  1850 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_AIP_TOAST_QUALITY, configuration: GddAipToastQuality
+12-19 09:08:23.138  1654  1850 I DPContextParams: Building Device Properties.
+12-19 09:08:23.140  1654  1848 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-19 09:08:23.141  1654  1951 I A       : (REDACTED) Starting batch sync for corpora: %s
+12-19 09:08:23.141  1654  1853 W A       : (REDACTED) Corpus: %s is disabled
+12-19 09:08:23.142   426  1585 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address
+12-19 09:08:23.143   426  1585 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address
+12-19 09:08:23.143   426  1585 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address
+12-19 09:08:23.143  1654  4754 I A       : The GellerConfig is not present, returning null.
+12-19 09:08:23.144  1654  4754 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-19 09:08:23.144  1654  1853 I AppStateUtil: (REDACTED) getting App Capabilities %s
+12-19 09:08:23.144  1654  1853 I DPContextParams: Building Device Properties.
+12-19 09:08:23.145  1654  4754 I A       : (REDACTED) The syncToken for corpus %s is %s.
+12-19 09:08:23.146  1654  1853 I AppStateUtil: (REDACTED) getting App Capabilities %s
+12-19 09:08:23.146  1654  1853 I DPContextParams: Building Device Properties.
+12-19 09:08:23.148  1654  4758 I A       : The GellerConfig is not present, returning null.
+12-19 09:08:23.148   360  4869 I resolv  : GetAddrInfoHandler::run: {100 262244 100 983140 10144 0}
+12-19 09:08:23.148   360  4870 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-19 09:08:23.148   360  4871 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-19 09:08:23.148   360  4870 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f3499f1e490
+12-19 09:08:23.148   360  4870 I resolv  : doQuery: rcode=0, ancount=8, return value=266
+12-19 09:08:23.148   360  4871 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f35f9f244d0
+12-19 09:08:23.148   360  4871 I resolv  : doQuery: rcode=0, ancount=8, return value=170
+12-19 09:08:23.149  1654  4758 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-19 09:08:23.150   426  1585 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address
+12-19 09:08:23.150   426  1585 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address
+12-19 09:08:23.150   426  1585 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address
+12-19 09:08:23.150  1654  4754 D TrafficStats: tagSocket(128) with statsTag=0x0, statsUid=-1
+12-19 09:08:23.151  1654  4758 I A       : (REDACTED) The syncToken for corpus %s is %s.
+12-19 09:08:23.153  1654  4758 D TrafficStats: tagSocket(129) with statsTag=0x0, statsUid=-1
+12-19 09:08:23.154   426  1585 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADSET, 00000004) address
+12-19 09:08:23.154   426  1585 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_WIRED_HEADPHONE, 00000008) address
+12-19 09:08:23.154   426  1585 W APM::HwModule: getDeviceDescriptor: could not find HW module for device  (AUDIO_DEVICE_OUT_USB_HEADSET, 04000000) address
+12-19 09:08:23.155  1654  4753 I A       : The GellerConfig is not present, returning null.
+12-19 09:08:23.155  1654  4753 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-19 09:08:23.155  1654  4753 I A       : (REDACTED) The syncToken for corpus %s is %s.
+12-19 09:08:23.156  1654  4753 D TrafficStats: tagSocket(138) with statsTag=0x0, statsUid=-1
+12-19 09:08:23.157  1654  1847 I A       : The GellerConfig is not present, returning null.
+12-19 09:08:23.157  1654  1847 I A       : (REDACTED) The GellerConfig is not present, defaulting isUploadEnabled for corpus %s to true.
+12-19 09:08:23.158  1654  2644 I A       : (REDACTED) The syncToken for corpus %s is %s.
+12-19 09:08:23.159  1654  1847 D TrafficStats: tagSocket(149) with statsTag=0x0, statsUid=-1
+12-19 09:08:23.188  1654  4757 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-19 09:08:23.188  1654  4757 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-19 09:08:23.190  1460  4154 E A       : Calling getConfiguration() before NgaConfigurationManager is initialized.
+12-19 09:08:23.190  1460  4154 E A       : com.google.common.f.w: MEDIUM
+12-19 09:08:23.190  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.engine.g.a.au.b(PG:29)
+12-19 09:08:23.190  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.api.x.r(PG:11)
+12-19 09:08:23.190  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.api.x.dispatchTransaction(PG:983)
+12-19 09:08:23.190  1460  4154 E A       : 	at com.google.android.a.b.onTransact(PG:13)
+12-19 09:08:23.190  1460  4154 E A       : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+12-19 09:08:23.190  1460  4154 E A       : 	at android.os.Binder.execTransact(Binder.java:1444)
+12-19 09:08:23.192  1654  2644 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-19 09:08:23.192  1654  2644 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-19 09:08:23.193  1460  4154 E A       : Calling getConfiguration() before NgaConfigurationManager is initialized.
+12-19 09:08:23.193  1460  4154 E A       : com.google.common.f.w: MEDIUM
+12-19 09:08:23.193  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.engine.g.a.au.b(PG:29)
+12-19 09:08:23.193  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.api.x.r(PG:11)
+12-19 09:08:23.193  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.api.x.dispatchTransaction(PG:983)
+12-19 09:08:23.193  1460  4154 E A       : 	at com.google.android.a.b.onTransact(PG:13)
+12-19 09:08:23.193  1460  4154 E A       : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+12-19 09:08:23.193  1460  4154 E A       : 	at android.os.Binder.execTransact(Binder.java:1444)
+12-19 09:08:23.195  1654  4758 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-19 09:08:23.196  1654  4758 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-19 09:08:23.201  1654  4754 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-19 09:08:23.201  1654  4754 I A       : (REDACTED) Writing metadata key: %s, corpus: %s
+12-19 09:08:23.203  1460  4154 E A       : Calling getConfiguration() before NgaConfigurationManager is initialized.
+12-19 09:08:23.203  1460  4154 E A       : com.google.common.f.w: MEDIUM
+12-19 09:08:23.203  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.engine.g.a.au.b(PG:29)
+12-19 09:08:23.203  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.api.x.r(PG:11)
+12-19 09:08:23.203  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.api.x.dispatchTransaction(PG:983)
+12-19 09:08:23.203  1460  4154 E A       : 	at com.google.android.a.b.onTransact(PG:13)
+12-19 09:08:23.203  1460  4154 E A       : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+12-19 09:08:23.203  1460  4154 E A       : 	at android.os.Binder.execTransact(Binder.java:1444)
+12-19 09:08:23.204  1211  1718 D EGL_emulation: app_time_stats: avg=127.10ms min=8.82ms max=445.36ms count=9
+12-19 09:08:23.205  1654  1951 I A       : (REDACTED) NGA Sync: MDD Task: %s done.
+12-19 09:08:23.205  1654  1848 I A       : (REDACTED) NGA Sync: MDD Task: %s done.
+12-19 09:08:23.206  1460  4154 E A       : Calling getConfiguration() before NgaConfigurationManager is initialized.
+12-19 09:08:23.206  1460  4154 E A       : com.google.common.f.w: MEDIUM
+12-19 09:08:23.206  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.engine.g.a.au.b(PG:29)
+12-19 09:08:23.206  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.api.x.r(PG:11)
+12-19 09:08:23.206  1460  4154 E A       : 	at com.google.android.apps.gsa.nga.api.x.dispatchTransaction(PG:983)
+12-19 09:08:23.206  1460  4154 E A       : 	at com.google.android.a.b.onTransact(PG:13)
+12-19 09:08:23.206  1460  4154 E A       : 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+12-19 09:08:23.206  1460  4154 E A       : 	at android.os.Binder.execTransact(Binder.java:1444)
+12-19 09:08:23.206  1654  1848 I A       : (REDACTED) NGA Sync: isNgaSyncEnabled: %s; enableFileGroupPopulator: %s; requiresMddAssets: %s
+12-19 09:08:23.207  1654  2190 W SearchServiceCore: Abort, client detached.
+12-19 09:08:23.209  1654  1951 I A       : (REDACTED) NGA Sync: isNgaSyncEnabled: %s; enableFileGroupPopulator: %s; requiresMddAssets: %s
+12-19 09:08:24.145   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:24.146   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:24.146   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={10176} in 1ms
+12-19 09:08:24.146   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:24.146   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:24.146   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={20176} in 0ms
+12-19 09:08:24.507  3559  3583 D UiDevice: Pressing home button.
+12-19 09:08:24.527   920   920 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-19 09:08:24.527   559   591 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10178, packageName = null, attributionTag = null, token = android.os.Binder@99928b0, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-19 09:08:24.528   920  1309 D KeyguardService: setOccluded(false)
+12-19 09:08:24.528  1211  1211 W SplitSelectStateCtor: Missing session instanceIds
+12-19 09:08:24.528  1211  1211 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-19 09:08:24.528  1211  1211 D OverviewCommandHelper: clearing pending commands - size: 0
+12-19 09:08:24.528  1211  1211 D StatsLog: LAUNCHER_ONRESUME
+12-19 09:08:24.529   920  1309 D KeyguardViewMediator: setOccluded(false)
+12-19 09:08:24.529   920   920 D KeyguardViewMediator: handleSetOccluded(false)
+12-19 09:08:24.530   920   920 D KeyguardViewMediator: KeyguardViewMediator queue processing message: SET_OCCLUDED
+12-19 09:08:24.541   559  1463 W AppSearchIcing: icing-search-engine.cc:321: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: AppSearch 0-state cache not available, fallback to AGA
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: java.util.concurrent.CompletionException: java.util.NoSuchElementException: No value present
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.encodeThrowable(CompletableFuture.java:308)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeThrowable(CompletableFuture.java:323)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:684)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:486)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2138)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:67)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.lambda$onResult$0(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:144)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1.$r8$lambda$CEk3q8sDAQVhU3rQwVueB8FAj_M(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:1)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at android.app.appsearch.SearchSessionUtil$1$$ExternalSyntheticLambda0.run(go/retraceme 64eee9e9f568ff45978879ad2ff83146f2618ee8a88278736fbdf5fae931976e:22)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at android.os.Looper.loop(Looper.java:317)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: Caused by: java.util.NoSuchElementException: No value present
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at java.util.Optional.get(Optional.java:143)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	at com.google.android.apps.nexuslauncher.allapps.E0.onResult(go/retraceme 31f9979659277bb965985aff1272c33e3c3c9e755b77166d20a2465454178f2c:28)
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: 	... 8 more
+12-19 09:08:24.543  1211  2045 D OneSearchSuggestProvider: Established or reuse existing binder channel authority=com.google.android.googlequicksearchbox
+12-19 09:08:24.545  1211  1254 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+12-19 09:08:24.547  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:24.547  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:24.547  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:24.547  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:24.547  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:24.547  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:24.549  1211  1718 D EGL_emulation: app_time_stats: avg=22.36ms min=2.46ms max=580.66ms count=46
+12-19 09:08:24.549  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:24.551  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:24.551  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:24.551  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:24.551  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:24.551  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:24.553  1654  1671 W earchbox:search: Missing inline cache for java.lang.Object com.google.android.libraries.search.ab.b.e.f.a.b(com.google.android.libraries.search.ab.b.t, com.google.android.libraries.search.ab.b.z, n.c.g)
+12-19 09:08:24.559   360   403 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-19 09:08:24.562  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~7w8sKn1nS6smLOfyNbK94w==/com.lumashade.personal-JmllcoM5NFpXgc3_lWPzng==/base.apk' with 1 weak references
+12-19 09:08:24.562  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTube/YouTube.apk' with 1 weak references
+12-19 09:08:24.562  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk' with 1 weak references
+12-19 09:08:24.562  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.extservices/priv-app/GoogleExtServices@350820300/GoogleExtServices.apk' with 1 weak references
+12-19 09:08:24.563  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk' with 1 weak references
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: query= size=15
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=sydney sweeney gundam reboot continuity,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=sydney sweeney gundam reboot continuity searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 5715950b-6abc-4bbb-8a95-51921ade4b7f
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=noah x timex moon phase watch,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=noah x timex moon phase watch searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 33d2d2cd-e635-4dcd-8edb-152d386ac59b
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=gemini helium ai,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=gemini helium ai searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 9e255971-ef0a-4a1e-badd-b2fba867962d
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=us navy super hornet emergency,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=us navy super hornet emergency searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 56d407d6-f9e6-4b77-8742-95d68bfa105c
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=openai chatgpt ui compiler,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=openai chatgpt ui compiler searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 1ca0485c-39ab-4fa3-b130-a25a9df1f229
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=melissa mccarthy ben falcone daughters,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=melissa mccarthy ben falcone daughters searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 493ae6bf-faae-4124-ab58-513ccfad0d70
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=minnesota legislature easter,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=minnesota legislature easter searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 0fb40018-d915-46e3-b0f1-b777aca9cde3
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=travis kelce eric bieniemy chiefs,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=travis kelce eric bieniemy chiefs searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 2542c930-97b3-4cb9-ac99-35a47af3c08d
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=xbox game pass,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=xbox game pass searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: abf2429c-39ef-470e-a9a5-9939434f5641
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=nicole cerro blue bloods,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=nicole cerro blue bloods searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 8888e956-1792-42f2-977b-cb2030d67213
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=college football bowl games,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=college football bowl games searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 34d56ba6-b43e-4fe2-9844-17ee72edd2b6
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=congress passes veterans bill,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=congress passes veterans bill searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: d3e15a6e-d083-4fc7-987f-6984c9ea6f6d
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=anthropic rattle programming language,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=anthropic rattle programming language searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 5e65768c-f6fa-4d54-b1a5-17cd95cb9bb6
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=vampire party game,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=vampire party game searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 00261294-e7a2-4339-bff9-4247026b4b98
+12-19 09:08:24.564  1211  1211 D SearchTargetUtil: layoutType=short_icon_row resultType=131072 packageName=com.google.android.googlequicksearchbox extras=Bundle{suggestion_type=33,suggest_truncate_start=false,is_answer=false,is_entity=false,is_personal=false,suggest_raw_text=2027 chevy silverado lower beltline,input_query=android.app.search.Query@7c1d119,group_id=web109986,response_id=59be5b67-3f3f-47d9-a14b-e0cf2f80ef1e,support_query_builder=false,} searchAction=2027 chevy silverado lower beltline searchActionExtras=Bundle{learn_more_url=https://support.google.com/websearch/answer/106230?hl=106230,suggestion_action_text=Report this,should_start_for_result=true,allow_pinning=true,skip_logging_in_target_handler=true,suggestion_action_rpc=2,}ParentID: null targetID: 4a57ab6c-1138-4621-a795-f3b5d1cbdc69
+12-19 09:08:24.563  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TelephonyProvider/TelephonyProvider.apk' with 1 weak references
+12-19 09:08:24.564  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TelephonyProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.564  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk' with 1 weak references
+12-19 09:08:24.564  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+12-19 09:08:24.565  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CalendarProvider/CalendarProvider.apk' with 1 weak references
+12-19 09:08:24.565  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk' with 1 weak references
+12-19 09:08:24.565  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GoogleExtShared/GoogleExtShared.apk' with 1 weak references
+12-19 09:08:24.565  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk' with 1 weak references
+12-19 09:08:24.565  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/HTMLViewer/HTMLViewer.apk' with 1 weak references
+12-19 09:08:24.565  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CompanionDeviceManager/CompanionDeviceManager.apk' with 1 weak references
+12-19 09:08:24.565  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProvider/DownloadProvider.apk' with 1 weak references
+12-19 09:08:24.565  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk' with 1 weak references
+12-19 09:08:24.565  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/SoundPickerPrebuilt/SoundPickerPrebuilt.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@350820300/MediaProviderGoogle.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SafetyHubPrebuilt/SafetyHubPrebuilt.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProviderUi/DownloadProviderUi.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/app/OsuLoginGoogle@350820300/OsuLoginGoogle.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PacProcessor/PacProcessor.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/SimAppDialog/SimAppDialog.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SimAppDialog__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.adservices/priv-app/AdServicesApkGoogle@350820260/AdServicesApkGoogle.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CertInstaller/CertInstaller.apk' with 1 weak references
+12-19 09:08:24.566  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Camera2/Camera2.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/EasterEgg/EasterEgg.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MtpService/MtpService.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@AE3A.240806.043/NfcNciApexGoogle.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Stk/Stk.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode2Button/NavigationBarMode2ButtonOverlay.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+12-19 09:08:24.567  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GooglePermissionController@350820360/GooglePermissionController.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/GooglePermissionControllerOverlay.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.btservices/app/BluetoothGoogle@342010060/BluetoothGoogle.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SettingsProvider/SettingsProvider.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/LargeScreenSettingsProviderOverlay.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PrintSpooler/PrintSpooler.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BasicDreams/BasicDreams.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@AE3A.240806.043/DeviceLockControllerGoogle.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleDialer/GoogleDialer.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BuiltInPrintService/BuiltInPrintService.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/BuiltInPrintService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MusicFX/MusicFX.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Maps/Maps.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/ModuleMetadataGoogle/ModuleMetadataGoogle.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationEmu01/DisplayCutoutEmulationEmu01Overlay.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/AvatarPickerGoogle/AvatarPickerGoogle.apk' with 1 weak references
+12-19 09:08:24.568  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/MarkupGoogle_v2/MarkupGoogle_v2.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.rkpd/priv-app/rkpdapp.google@350820300/rkpdapp.google.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleContacts/GoogleContacts.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Telecom/Telecom.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/Telecom__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/KeyChain/KeyChain.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~bvJNk9_KCyVHn5hj817FUQ==/com.android.chrome-Bv7O8Ku4Hao3rHQ1To442A==/Chrome.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~wm_XeXvcv_744TAn1oj0eg==/com.google.android.trichromelibrary_636771938-sPBMSOPqZhiuMcjNVyZZqA==/TrichromeLibrary.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PixelThemesStub/PixelThemesStub.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TagGoogle/TagGoogle.apk' with 1 weak references
+12-19 09:08:24.569  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CallLogBackup/CallLogBackup.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PartnerSetupPrebuilt/PartnerSetupPrebuilt.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/NexusWallpapersStubPrebuilt2018/NexusWallpapersStubPrebuilt2018.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CarrierDefaultApp/CarrierDefaultApp.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CredentialManager/CredentialManager.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceAsWebcam/DeviceAsWebcam.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ProxyHandler/ProxyHandler.apk' with 1 weak references
+12-19 09:08:24.570  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+12-19 09:08:24.571  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk' with 1 weak references
+12-19 09:08:24.571  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-19 09:08:24.571  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk' with 1 weak references
+12-19 09:08:24.571  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/E2eeContactKeysProvider/E2eeContactKeysProvider.apk' with 1 weak references
+12-19 09:08:24.571  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.tethering/priv-app/ServiceConnectivityResourcesGoogle@350820300/ServiceConnectivityResourcesGoogle.apk' with 1 weak references
+12-19 09:08:24.571  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/goldfish_overlay_connectivity_google.apk' with 1 weak references
+12-19 09:08:24.571  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk' with 1 weak references
+12-19 09:08:24.571  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk' with 1 weak references
+12-19 09:08:24.571  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Photos/Photos.apk' with 1 weak references
+12-19 09:08:24.571  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ManagedProvisioning/ManagedProvisioning.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SoundPicker/SoundPicker.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleTelemetryTvp/PrebuiltGoogleTelemetryTvp.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/MultiDisplayProvider/MultiDisplayProvider.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceDiagnostics/DeviceDiagnostics.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/DeviceDiagnostics__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleAdservicesTvp/PrebuiltGoogleAdservicesTvp.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@350820300/HealthConnectControllerGoogle.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/KidsSupervisionStub/KidsSupervisionStub.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/StorageManager/StorageManager.apk' with 1 weak references
+12-19 09:08:24.572  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/StorageManager__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BookmarkProvider/BookmarkProvider.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.uwb/priv-app/ServiceUwbResourcesGoogle@350820300/ServiceUwbResourcesGoogle.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle@350820300/ServiceWifiResourcesGoogle.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/ThemePicker/ThemePicker.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/WallpaperPickerGoogleRelease/WallpaperPickerGoogleRelease.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/OdadPrebuilt/OdadPrebuilt.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TeleService/TeleService.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.573  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/EmergencyInfoGoogleNoUi/EmergencyInfoGoogleNoUi.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FusedLocation/FusedLocation.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicPrebuilt/YouTubeMusicPrebuilt.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BluetoothMidiService/BluetoothMidiService.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Traceur/Traceur.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@350820300/GoogleCellBroadcastApp.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ContactsProvider/ContactsProvider.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/ContactsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+12-19 09:08:24.574  1361  1398 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleRestorePrebuilt-v526684/GoogleRestorePrebuilt-v526684.apk' with 1 weak references
+12-19 09:08:24.845   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:24.845   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:24.845   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={10203} in 1ms
+12-19 09:08:24.996   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:25.154   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:25.154   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:25.154   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={10136} in 1ms
+12-19 09:08:25.163   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:25.164   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:25.164   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={10095} in 1ms
+12-19 09:08:25.580  3559  3583 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.SET_MOTION -p com.lumashade.personal --es preset balanced --ez preload true
+12-19 09:08:25.587   559  1786 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.SET_MOTION flg=0x400000 pkg=com.lumashade.personal (has extras) }
+12-19 09:08:25.595  3603  3603 I LumaDiag: motion settings applied
+12-19 09:08:25.595   559   590 I ActivityManager: Broadcast completed: result=0
+12-19 09:08:25.663   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:25.663   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:25.663   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:25.716  1211  1718 D EGL_emulation: app_time_stats: avg=583.65ms min=450.58ms max=716.72ms count=2
+12-19 09:08:26.196  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:26.229   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.229   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.229   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.229   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.233   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.233   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.233   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.233   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.233   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.233   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.234   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.234   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.239  1418  2160 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 09:08:26.239  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.239  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.239  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.239  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.239  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.239  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.240  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.240  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.240  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.240  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.240  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.240  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.240  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:26.240  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:26.244   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:26.251  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:26.252  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.252  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.252  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.252  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:26.259   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.259   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.259   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.259   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.259   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.259   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.259   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.260   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.260   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.260   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.260   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.260   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.260  3559  3583 D UiDevice: Executing shell command: appops set com.lumashade.personal ACCESS_RESTRICTED_SETTINGS allow
+12-19 09:08:26.260  3559  3583 D UiDevice: Setting accessibility service flags: 65618
+12-19 09:08:26.260  3559  4885 V UiAutomation: Init UiAutomation@188d337[id=2, displayId=0, flags=1]
+12-19 09:08:26.269   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.270   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.270   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.270   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.270   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.271   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.272   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.272   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.273   925  1177 D AccessibilitySourceService: enabled a11y services count 0
+12-19 09:08:26.273   925  1177 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-19 09:08:26.274   559   586 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 09:08:26.275  1418  2160 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 09:08:26.277  1654  1850 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-19 09:08:26.277  1418  4507 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 09:08:26.278  1654  1850 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.281  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.281  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.281  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.281  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.281  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.283  3559  3583 D UiDevice: Executing shell command: settings put secure accessibility_enabled 0
+12-19 09:08:26.289  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:26.290  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:26.290  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:26.290  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:26.296   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:26.297   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.298  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:26.298  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.298  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.298  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.298  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:26.299  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:26.299  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.299  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.299  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.299  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:26.299   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:26.312  3559  3583 D UiDevice: Executing shell command: settings put secure enabled_accessibility_services com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService
+12-19 09:08:26.320  1418  2160 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 09:08:26.321  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.321  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.321  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.321  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.321  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.321  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.321  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.321  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.321  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.321  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.321  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.321  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.324  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:26.324  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:26.325  3559  3583 D UiDevice: Executing shell command: settings put secure accessibility_enabled 1
+12-19 09:08:26.329   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:26.334   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.334   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.334   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.334   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.340  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:26.340  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.340  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.340  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.340  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:26.343  1418  2160 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_accessibility_services
+12-19 09:08:26.343  1418  4507 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 09:08:26.346  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.346  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.346  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.346  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.346  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.346  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.347  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.347  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.347  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.347  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.347  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.347  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.347  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.347  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.347  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.347  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.347  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.347  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.347  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.347  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.347  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.347  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.347  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.347  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.351  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:26.352  1180  3893 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 111 [CONTEXT service_id=218 ]
+12-19 09:08:26.352  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:26.352  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:26.352  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:26.358   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:26.358   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:26.359  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:26.365  1418  2160 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 09:08:26.365  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.365  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.365  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.365  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.365  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.365  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.365  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.365  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.365  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.365  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.365  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.365  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.365  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:26.365  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:26.367   360   403 I netd    : tetherGetStats() -> {[]} <7.03ms>
+12-19 09:08:26.368   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.369   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.369   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.369   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.369  1418  2160 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 09:08:26.369  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.369  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.369  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.369  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.369  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.369  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.369  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:26.370  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:26.370  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:26.370  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:26.370  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.370  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:26.370  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:26.370  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:26.370   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.373  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:26.373  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.373  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.373  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.373  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:26.373  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:26.373  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.374  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.374  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.374  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:26.377   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.377   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.377   559   559 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:26.381  3603  3603 I SuperShadeA11y: onServiceConnected: initializing settings observer
+12-19 09:08:26.391  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:26.392  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.392  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.392  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.392  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:26.392  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:26.392  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.392  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.392  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:26.392  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:26.392   925  1177 D AccessibilitySourceService: enabled a11y services count 1
+12-19 09:08:26.394   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:26.394   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:26.398  1180  2688 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-19 09:08:26.398  1180  2688 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:170)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at dhwn.<init>(:com.google.android.gms@242335041@24.23.35 (190800-646585959):15)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at bpjj.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+12-19 09:08:26.398  1180  2688 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-19 09:08:26.403   925  1177 D AccessibilitySourceService: a11y source sending 1 issue to sc
+12-19 09:08:26.406  1180  2688 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 93 uptime_millis: 93 exec_start_elapsed_seconds: 111 [CONTEXT service_id=218 ]
+12-19 09:08:26.410   559  1009 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-19 09:08:26.415  3603  3603 I SuperShadeA11y: TYPE_ACCESSIBILITY_OVERLAY touch window added successfully at height 88 px
+12-19 09:08:26.509  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:26.528  3559  3583 D UiDevice: Executing shell command: dumpsys accessibility
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y: ACCESSIBILITY MANAGER (dumpsys accessibility)
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y:
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y: currentUserId=0
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y: hasMagnificationConnection=false
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y: Magnifier on display#0
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y:     MagnificationConfig[mode: 1, activated: false, scale: 1.0, centerX: 0.0, centerY: 0.0]
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y:     Magnification region=SkRegion((0,0,768,1280))
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y:     IdOfLastServiceToMagnify=-1
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y:     SupportWindowMagnification=true
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y:     WindowMagnificationConnectionState=DISCONNECTED
+12-19 09:08:26.538  3559  3583 I LumaDiag: a11y: User state[
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      attributes:{id=0, touchExplorationEnabled=false, serviceHandlesDoubleTap=false, requestMultiFingerGestures=false, requestTwoFingerPassthrough=false, sendMotionEventsEnabledfalse, displayMagnificationEnabled=false, autoclickEnabled=false, nonInteractiveUiTimeout=0, interactiveUiTimeout=0, installedServiceCount=4, magnificationModes={0=1}, magnificationCapabilities=3, audioDescriptionByDefaultEnabled=false, magnificationFollowTypingEnabled=true, alwaysOnMagnificationEnabled=true}
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      shortcut key:{}
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      button:{}
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      button target:{null}
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      qs shortcut targets:{}
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      a11y tiles in QS panel:{}
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      Bound services:{Service[label=Luma Shade, feedbackType[FEEDBACK_GENERIC], capabilities=8, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]}
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}}
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      Binding services:{}
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      Crashed services:{}
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      Client list info:{
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:           Client list callbacks: 9
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:           Client list killed: false
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:           Client list broadcasts count: -1
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:           Registered clients:{
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: [com.google.android.googlequicksearchbox][com.google.android.googlequicksearchbox][com.google.android.tts][com.google.android.as][com.google.android.apps.messaging][com.google.android.apps.nexuslauncher][com.lumashade.personal][com.google.android.inputmethod.latin][com.google.android.apps.wellbeing]}]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: Ui Automation[eventTypes=TYPES_ALL_MASK, notificationTimeout=0]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: Global Info [ Top focused display Id = 0
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      Active Window Id = 21
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      Top Focused Window Id = 21
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:      Accessibility Focused Window Id = -1 ]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: Display[0] :
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=LumaShadeA11yGestureStrip, displayId=0, id=24, taskId=-1, type=TYPE_ACCESSIBILITY_OVERLAY, layer=3, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), focused=false, active=false, pictureInPicture=false, transitionTime=111910, hasParent=false, isAnchored=false, hasChildren=false]]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: WindowInfo[WindowInfo[title=LumaShadeA11yGestureStrip, displayId=0, taskId=-1, type=2032, layer=0, token=android.os.BinderProxy@785beeb, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), parent=null, focused=false, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: ,
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=null, displayId=0, id=22, taskId=-1, type=TYPE_SYSTEM, layer=2, region=SkRegion((0,0,768,48)), bounds=Rect(0, 0 - 768, 48), focused=false, active=false, pictureInPicture=false, transitionTime=111744, hasParent=false, isAnchored=false, hasChildren=false]]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: WindowInfo[WindowInfo[title=null, displayId=0, taskId=-1, type=2000, layer=1, token=android.os.BinderProxy@31601f6, region=SkRegion((0,0,768,48)), bounds=Rect(0, 0 - 768, 48), parent=null, focused=false, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: ,
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=null, displayId=0, id=18, taskId=-1, type=TYPE_SYSTEM, layer=1, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), focused=false, active=false, pictureInPicture=false, transitionTime=111737, hasParent=false, isAnchored=false, hasChildren=false]]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: WindowInfo[WindowInfo[title=null, displayId=0, taskId=-1, type=2038, layer=2, token=android.os.BinderProxy@7d70783, region=SkRegion((0,0,768,88)), bounds=Rect(0, 0 - 768, 88), parent=null, focused=false, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: ,
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: A11yWindow[AccessibilityWindowInfo[title=Home, displayId=0, id=21, taskId=7, type=TYPE_APPLICATION, layer=0, region=SkRegion((0,0,768,1280)), bounds=Rect(0, 0 - 768, 1280), focused=true, active=true, pictureInPicture=false, transitionTime=111740, hasParent=false, isAnchored=false, hasChildren=false]]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y: WindowInfo[WindowInfo[title=Home, displayId=0, taskId=7, type=1, layer=3, token=android.os.BinderProxy@6a6db4, region=SkRegion((0,0,768,1280)), bounds=Rect(0, 0 - 768, 1280), parent=null, focused=true, children=null, accessibility anchor=9223372034707292159, pictureInPicture=false, watchOutsideTouch=false, mTransformMatrix=Matrix{[1.0, 0.0, 0.0][0.0, 1.0, 0.0][0.0, 0.0, 1.0]}, mMagnificationSpec=<scale:1.0,offsetX:0.0,offsetY:0.0>, locales=[en_US]]]
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:
+12-19 09:08:26.539  3559  3583 I LumaDiag: a11y:
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y: Window attributes:[{12=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 13=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 14=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 15=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 16=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation bar Edge PanelmLocales=[en_US]}, 17=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 18=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 19=AccessibilityWindowAttributes{mAccessibilityWindowTitle=Navigation barmLocales=[en_US]}, 20=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 21=AccessibilityWindowAttributes{mAccessibilityWindowTitle=HomemLocales=[en_US]}, 22=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 23=AccessibilityWindowAttributes{mAccessibilityWindowTitle=nullmLocales=[en_US]}, 24=AccessibilityWindowAttributes{mAccessibilityWindowTitle=LumaShadeA11yGestureStripmLocales=[en_US]}}]
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y: A11yInputFilter Info :
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y: Enabled features of Display [0] = [KeyboardInterceptor]
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y: Global client list info:{
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y:     Client list callbacks: 7
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y:     Client list killed: false
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y:     Client list broadcasts count: -1
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y:     Registered clients:{
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y: [com.android.localtransport, com.android.location.fused, com.android.dynsystem, com.android.providers.settings, com.android.settings, com.android.server.telecom, com.android.keychain, android, com.android.DeviceAsWebcam, com.android.inputdevices, com.android.emulator.multidisplay][com.google.android.gms, com.google.android.gsf][com.google.android.permissioncontroller][com.google.android.documentsui][com.android.localtransport, com.android.location.fused, com.android.dynsystem, com.android.providers.settings, com.android.settings, com.android.server.telecom, com.android.keychain, android, com.android.DeviceAsWebcam, com.android.inputdevices, com.android.emulator.multidisplay][com.android.systemui][com.google.android.googlesdksetup]
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y:
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y: Proxy manager state:
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y:     Number of proxy connections: 0
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y:     Registered proxy connections:
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y: Accessibility Display Listener:
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y:     SystemUI uid: 10181
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y:     1 valid display: 0
+12-19 09:08:26.540  3559  3583 I LumaDiag: a11y:
+12-19 09:08:26.540  3559  3583 D UiDevice: Executing shell command: appops get com.lumashade.personal
+12-19 09:08:26.549  3559  3583 I LumaDiag: a11y appops: Uid mode: COARSE_LOCATION: ignore;FINE_LOCATION: ignore;READ_CONTACTS: ignore;WRITE_CONTACTS: ignore;READ_CALL_LOG: ignore;WRITE_CALL_LOG: ignore;READ_CALENDAR: ignore;WRITE_CALENDAR: ignore;CALL_PHONE: ignore;READ_SMS: ignore;RECEIVE_SMS: ignore;RECEIVE_MMS: ignore;RECEIVE_WAP_PUSH: ignore;SEND_SMS: ignore;CAMERA: ignore;RECORD_AUDIO: ignore;READ_PHONE_STATE: ignore;ADD_VOICEMAIL: ignore;USE_SIP: ignore;PROCESS_OUTGOING_CALLS: ignore;BODY_SENSORS: ignore;READ_CELL_BROADCASTS: ignore;READ_EXTERNAL_STORAGE: ignore;WRITE_EXTERNAL_STORAGE: ignore;GET_ACCOUNTS: ignore;READ_PHONE_NUMBERS: ignore;ANSWER_PHONE_CALLS: ignore;ACCEPT_HANDOVER: ignore;BLUETOOTH_SCAN: ignore;ACTIVITY_RECOGNITION: ignore;READ_MEDIA_AUDIO: ignore;READ_MEDIA_VIDEO: ignore;READ_MEDIA_IMAGES: ignore;ACCESS_MEDIA_LOCATION: ignore;BLUETOOTH_CONNECT: ignore;UWB_RANGING: ignore;BLUETOOTH_ADVERTISE: ignore;NEARBY_WIFI_DEVICES: ignore;READ_MEDIA_VISUAL_USER_SELECTED: ignore;VIBRATE: allow; time=+8s928ms ago; duration=+101ms;SYSTEM_ALERT_WINDOW: allow; time=+43s874ms ago (running);BIND_ACCESSIBILITY_SERVICE: allow; time=+16s690ms ago;START_FOREGROUND: allow; time=+59s700ms ago (running);ACCESS_ACCESSIBILITY: allow; time=+95ms ago;ACCESS_RESTRICTED_SETTINGS: allow; time=+216ms ago;CREATE_ACCESSIBILITY_OVERLAY: allow; time=+139ms ago (running);RECEIVE_SENSITIVE_NOTIFICATIONS: ignore; rejectTime=+3s481ms ago;
+12-19 09:08:26.557  3559  3583 I LumaDiag: test: strip_window_present=true a11y=     Bound services:{Service[label=Luma Shade, feedbackType[FEEDBACK_GENERIC], capabilities=8, eventTypes=[TYPE_WINDOW_STATE_CHANGED, TYPE_WINDOWS_CHANGED], notificationTimeout=50, requestA11yBtn=false]} |      Enabled services:{{com.lumashade.personal/com.supershade.service.SuperShadeAccessibilityService}} | [com.google.android.googlequicksearchbox][com.google.android.googlequicksearchbox][com.google.android.tts][com.google.android.as][com.google.android.apps.messaging][com.google.android.apps.nexuslauncher][com.lumashade.personal][com.google.android.inputmethod.latin][com.google.android.apps.wellbeing]}] | A11yWindow[AccessibilityWindowInfo[title=LumaShadeA11yGestureStrip, displayId=0, id=24, taskId=-1, type=TYPE_ACCESSIBILITY_OVERLAY, layer=3, region=SkRegion((0,0,768,88)), bounds=Rect(
+12-19 09:08:26.557  3559  3583 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.DIAG_START -p com.lumashade.personal
+12-19 09:08:26.563   559  1009 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.DIAG_START flg=0x400000 pkg=com.lumashade.personal }
+12-19 09:08:26.575   559   590 I ActivityManager: Broadcast completed: result=0
+12-19 09:08:26.729   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:26.730   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:26.730   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 1ms
+12-19 09:08:26.730   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:26.730   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:26.730   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={20140} in 0ms
+12-19 09:08:27.076  3559  3583 D UiDevice: Swiping from (384, 8) to (384, 768) in 40 steps.
+12-19 09:08:27.128   430   430 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-19 09:08:27.128   430   430 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-19 09:08:27.128   430   430 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-19 09:08:27.128   430   430 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-19 09:08:27.128   430   430 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-19 09:08:27.158   559   688 I ImeTracker: com.lumashade.personal:c981147b: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-19 09:08:27.158   559   688 I ImeTracker: com.lumashade.personal:c981147b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 09:08:27.174  1211  1718 D EGL_emulation: app_time_stats: avg=28.77ms min=4.38ms max=672.83ms count=46
+12-19 09:08:27.175  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-19 09:08:27.177  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-19 09:08:27.177  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-19 09:08:27.177  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-19 09:08:27.178  1339  1339 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-19 09:08:27.304  1211  1718 D EGL_emulation: app_time_stats: avg=34842.63ms min=34842.63ms max=34842.63ms count=1
+12-19 09:08:27.476   920   920 D ZenModeController: Added callback class com.android.systemui.qs.tiles.DndTile$3
+12-19 09:08:27.480   430   430 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-19 09:08:27.480   407   462 I RanchuHwc: logCompositionFallbackIfChanged: layer 78 CompositionType fallback from 2 to 1
+12-19 09:08:27.480   407   462 I RanchuHwc: logCompositionFallbackIfChanged: layer 77 CompositionType fallback from 2 to 1
+12-19 09:08:27.504   920   920 D ZenModeController: Removed callback class com.android.systemui.qs.tiles.DndTile$3
+12-19 09:08:27.827   920  1057 D EGL_emulation: app_time_stats: avg=4982.09ms min=4982.09ms max=4982.09ms count=1
+12-19 09:08:27.839   920   920 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@ffe649b
+12-19 09:08:27.839   920   920 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@cda4038
+12-19 09:08:27.839   920   920 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@bce9811
+12-19 09:08:27.839   920   920 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@7721d76
+12-19 09:08:27.839   920   920 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@fd4af77
+12-19 09:08:27.839   920   920 D DLObserver: add listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@80f27e4
+12-19 09:08:27.839   920   920 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-19 09:08:27.839   920   920 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-19 09:08:27.839   920   920 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-19 09:08:27.839   920   920 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-19 09:08:27.839   920   920 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-19 09:08:27.839   920   920 D BiometricsRepositoryImpl: currentUser authFlags changed, new value: AuthenticationFlags(userId=0, flag=0)
+12-19 09:08:27.840   920  1058 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+12-19 09:08:27.841   920  1058 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+12-19 09:08:27.847   920  1058 D ControlsListingControllerImpl: Subscribing callback, service count: 0
+12-19 09:08:27.910   920   920 D DLObserver: onDockEvent mDockState = 0
+12-19 09:08:27.910   920   920 D DLObserver: onDockEvent mDockState = 0
+12-19 09:08:27.910   920   920 D DLObserver: onDockEvent mDockState = 0
+12-19 09:08:27.910   920   920 D DLObserver: onDockEvent mDockState = 0
+12-19 09:08:27.910   920   920 D DLObserver: onDockEvent mDockState = 0
+12-19 09:08:27.910   920   920 D DLObserver: onDockEvent mDockState = 0
+12-19 09:08:27.920   920  1058 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-19 09:08:27.952   920  1058 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-19 09:08:27.957   920  1058 E QuickAccessWalletKeyguardQuickAffordanceConfig: Wallet card retrieval error, message: "null"
+12-19 09:08:28.150  3603  3658 D EGL_emulation: app_time_stats: avg=68.73ms min=15.53ms max=144.07ms count=13
+12-19 09:08:28.256   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:28.406  1211  1718 D EGL_emulation: app_time_stats: avg=107.64ms min=7.10ms max=503.38ms count=9
+12-19 09:08:28.492   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:28.492   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:28.492   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:28.519   920  1057 D EGL_emulation: app_time_stats: avg=108.75ms min=11.21ms max=558.18ms count=8
+12-19 09:08:28.762   559   840 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:28.762   559   840 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:28.797  3711  3758 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-19 09:08:28.798  1180  1189 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-19 09:08:28.799  1180  1189 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 09:08:28.799  3711  3813 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[15c13219-00d6]>Handler" thread_id=68 ]
+12-19 09:08:28.809  3711  3813 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=68 ]
+12-19 09:08:29.161   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:29.161   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:29.161   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={10176} in 1ms
+12-19 09:08:29.177   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:29.211  3603  3658 D EGL_emulation: app_time_stats: avg=90.13ms min=14.39ms max=170.63ms count=10
+12-19 09:08:29.330   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:29.330   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:29.330   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:29.578   920  1057 D EGL_emulation: app_time_stats: avg=85.98ms min=10.26ms max=239.19ms count=10
+12-19 09:08:29.773   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:29.775  1211  1718 D EGL_emulation: app_time_stats: avg=590.06ms min=7.27ms max=2044.58ms count=4
+12-19 09:08:29.884   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:29.884   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:29.884   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={10200} in 1ms
+12-19 09:08:30.198  1211  1718 D EGL_emulation: app_time_stats: avg=336.36ms min=16.22ms max=1458.90ms count=5
+12-19 09:08:30.268  3603  3658 D EGL_emulation: app_time_stats: avg=98.92ms min=29.47ms max=267.72ms count=10
+12-19 09:08:30.401  1349  1349 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-19 09:08:30.612   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:30.618   920  1057 D EGL_emulation: app_time_stats: avg=46.78ms min=8.79ms max=101.60ms count=14
+12-19 09:08:31.293  3603  3658 D EGL_emulation: app_time_stats: avg=86.28ms min=14.18ms max=173.30ms count=10
+12-19 09:08:31.678   920  1057 D EGL_emulation: app_time_stats: avg=116.91ms min=14.19ms max=527.50ms count=7
+12-19 09:08:31.680   920   920 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-19 09:08:31.730   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:31.730   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:31.730   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 0ms
+12-19 09:08:31.780   559   840 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:31.780   559   840 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:31.787  3711  3758 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-19 09:08:31.797  3711  3813 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[15c13219-00d6]>Handler" thread_id=68 ]
+12-19 09:08:31.808  3711  3813 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=68 ]
+12-19 09:08:31.855  1180  1189 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-19 09:08:31.859  1180  1189 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 09:08:31.861   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:31.895   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:32.073   920  1330 I HWUI    : Davey! duration=729ms; Flags=0, FrameTimelineVsyncId=44779, IntendedVsync=116636938030, Vsync=117136938010, InputEventId=0, HandleInputStart=117137537789, AnimationStart=117140128012, PerformTraversalsStart=117140624292, DrawStart=117140945421, FrameDeadline=117270271338, FrameInterval=117137222208, FrameStartTime=16666666, SyncQueued=117144783406, SyncStart=117239455162, IssueDrawCommandsStart=117239677764, SwapBuffers=117359038049, FrameCompleted=117460737919, DequeueBufferDuration=3665, QueueBufferDuration=216192, GpuCompleted=117460737919, SwapBuffersCompleted=117404971180, DisplayPresentTime=0, CommandSubmissionCompleted=117359038049,
+12-19 09:08:32.221  1211  1718 D EGL_emulation: app_time_stats: avg=157.66ms min=4.02ms max=1241.37ms count=11
+12-19 09:08:32.304  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:32.301  3603  3658 D EGL_emulation: app_time_stats: avg=91.58ms min=16.28ms max=156.61ms count=9
+12-19 09:08:32.508   559   581 I system_server: Background concurrent mark compact GC freed 25MB AllocSpace bytes, 42(904KB) LOS objects, 47% free, 26MB/50MB, paused 3.272ms,1.168ms total 148.639ms
+12-19 09:08:32.510   559   583 W system_server: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~7w8sKn1nS6smLOfyNbK94w==/com.lumashade.personal-JmllcoM5NFpXgc3_lWPzng==/base.apk' with 1 weak references
+12-19 09:08:32.688   920  1057 D EGL_emulation: app_time_stats: avg=58.14ms min=11.44ms max=255.61ms count=16
+12-19 09:08:32.863  1211  1718 D EGL_emulation: app_time_stats: avg=427.72ms min=30.24ms max=2728.38ms count=7
+12-19 09:08:33.169   920   920 D ZenModeController: Added callback class com.android.systemui.qs.tiles.DndTile$3
+12-19 09:08:33.187  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:33.207  3559  3583 D UiDevice: Executing shell command: dumpsys window
+12-19 09:08:33.218  3559  3583 I LumaDiag: test: focus_before_back=mCurrentFocus=Window{70466a3 u0 NotificationShade}
+12-19 09:08:33.340  3603  3658 D EGL_emulation: app_time_stats: avg=103.50ms min=24.60ms max=160.30ms count=10
+12-19 09:08:33.574   360  2386 I resolv  :  SSL_connect returned -1 with mark 0xf0064
+12-19 09:08:33.574   360  2386 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-19 09:08:33.574   360  2386 W resolv  : TLS Handshake failed
+12-19 09:08:33.574   360  2386 W resolv  : query failed
+12-19 09:08:33.574   360  2386 W resolv  : validateDnsTlsServer returned 0 for {10.0.2.3/}
+12-19 09:08:33.574   360  2386 W resolv  : Validation failed
+12-19 09:08:33.667  3559  3583 D UiDevice: Pressing back button.
+12-19 09:08:33.711   920  1057 D EGL_emulation: app_time_stats: avg=52.96ms min=9.37ms max=528.88ms count=18
+12-19 09:08:33.722  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:33.743   559   688 I ImeTracker: com.lumashade.personal:2d8fdf67: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+12-19 09:08:33.745   559   688 I ImeTracker: com.lumashade.personal:2d8fdf67: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 09:08:33.759  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-19 09:08:33.767  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-19 09:08:33.767  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.lumashade.personal, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-19 09:08:33.778  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-19 09:08:33.778  1339  1339 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-19 09:08:33.884  1211  1718 D EGL_emulation: app_time_stats: avg=84.49ms min=1.49ms max=697.27ms count=11
+12-19 09:08:33.899  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:33.930   430   430 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-19 09:08:34.103  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:34.281  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:34.291   920  1057 D EGL_emulation: app_time_stats: avg=6464.52ms min=6464.52ms max=6464.52ms count=1
+12-19 09:08:34.315   407   462 I RanchuHwc: logCompositionFallbackIfChanged: layer 80 CompositionType fallback from 2 to 1
+12-19 09:08:34.315   407   462 I RanchuHwc: logCompositionFallbackIfChanged: layer 81 CompositionType fallback from 2 to 1
+12-19 09:08:34.315   407   462 I RanchuHwc: logCompositionFallbackIfChanged: layer 82 CompositionType fallback from 2 to 1
+12-19 09:08:34.315   407   462 I RanchuHwc: logCompositionFallbackIfChanged: layer 83 CompositionType fallback from 2 to 1
+12-19 09:08:34.334   920   920 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.systemui.back.domain.interactor.BackActionInteractor$callback$2@89d40dc
+12-19 09:08:34.361   920   920 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@ffe649b
+12-19 09:08:34.362   920   920 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@cda4038
+12-19 09:08:34.362   920   920 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@bce9811
+12-19 09:08:34.371   360   403 I netd    : tetherGetStats() -> {[]} <1.65ms>
+12-19 09:08:34.374   920   920 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@7721d76
+12-19 09:08:34.375   920   920 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@fd4af77
+12-19 09:08:34.376   920   920 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@80f27e4
+12-19 09:08:34.377   920   920 D ZenModeController: Removed callback class com.android.systemui.qs.tiles.DndTile$3
+12-19 09:08:34.378   920  1058 D ControlsListingControllerImpl: Unsubscribing callback
+12-19 09:08:34.378   920  1058 D ControlsListingControllerImpl: Unsubscribing callback
+12-19 09:08:34.378   920  1058 D ControlsListingControllerImpl: Unsubscribing callback
+12-19 09:08:34.386  3603  3658 D EGL_emulation: app_time_stats: avg=99.65ms min=67.50ms max=155.22ms count=10
+12-19 09:08:34.422  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:34.423  1211  1718 D EGL_emulation: app_time_stats: avg=79.43ms min=3.23ms max=1407.94ms count=24
+12-19 09:08:34.547  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:34.560   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-19 09:08:34.561   559   840 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-19 09:08:34.561   559   840 D InetDiagMessage: Destroyed live tcp sockets for uids={10142} in 2ms
+12-19 09:08:34.697  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:34.793   559   840 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:34.793   559   840 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:34.797  3711  3758 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=60 ]
+12-19 09:08:34.816  3711  3813 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[15c13219-00d6]>Handler" thread_id=68 ]
+12-19 09:08:34.818  1180  1189 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-19 09:08:34.822  1180  1189 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-19 09:08:34.826  3711  3813 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=68 ]
+12-19 09:08:34.836  1349  1349 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.mdd.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }
+12-19 09:08:34.891   559   581 I system_server: Background concurrent mark compact GC freed 25MB AllocSpace bytes, 17(340KB) LOS objects, 48% free, 25MB/49MB, paused 523us,1.019ms total 112.286ms
+12-19 09:08:34.899  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:34.919  1180  1180 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.tapandpay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-19 09:08:35.023  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:35.159  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:35.296  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:35.407  3603  3658 D EGL_emulation: app_time_stats: avg=102.07ms min=81.45ms max=130.04ms count=10
+12-19 09:08:35.417  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:35.534  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:35.646  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:35.757  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:35.869  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:35.984  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:36.099  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:36.222  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:36.247   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:36.275   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:36.276   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:36.311   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:36.335   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:36.335   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:36.337  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:36.364   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:36.368   559   602 W IPCThreadState: Sending oneway calls to frozen process.
+12-19 09:08:36.407  3603  3658 D EGL_emulation: app_time_stats: avg=99.99ms min=98.09ms max=101.34ms count=10
+12-19 09:08:36.449  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:36.552  1211  1718 D EGL_emulation: app_time_stats: avg=84.81ms min=3.71ms max=1365.27ms count=22
+12-19 09:08:36.560  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:36.700  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:36.851  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:36.887  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:36.913  3559  3583 D UiDevice: Executing shell command: dumpsys window
+12-19 09:08:37.059  3559  3583 I LumaDiag: test: first Back swallowed, focus=mCurrentFocus=Window{65f77cf u0 LumaShade}
+12-19 09:08:37.060  3559  3583 D UiDevice: Pressing back button.
+12-19 09:08:37.111  1339  1339 I StylusModule: StylusModule.onUpdateToolType():770 Update tool type = 0
+12-19 09:08:37.198   559   581 I system_server: Background concurrent mark compact GC freed 26MB AllocSpace bytes, 20(400KB) LOS objects, 48% free, 25MB/49MB, paused 837us,16.980ms total 289.755ms
+12-19 09:08:37.250   407   462 I RanchuHwc: logCompositionFallbackIfChanged: layer 87 CompositionType fallback from 2 to 1
+12-19 09:08:37.334  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:37.412  3603  3658 D EGL_emulation: app_time_stats: avg=100.56ms min=33.26ms max=165.09ms count=10
+12-19 09:08:37.418  3559  3564 I shade.benchmark: Background concurrent mark compact GC freed 828KB AllocSpace bytes, 32(1444KB) LOS objects, 49% free, 2194KB/4388KB, paused 112us,8.001ms total 53.770ms
+12-19 09:08:37.481  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:37.497  3559  3583 D UiDevice: Executing shell command: am broadcast -a com.lumashade.personal.debug.DIAG_STOP -p com.lumashade.personal
+12-19 09:08:37.507   430   430 I RefreshRateSelector: Display 4619827259835644672 policy changed
+12-19 09:08:37.507   430   430 I RefreshRateSelector: Previous: {defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-19 09:08:37.507   430   430 I RefreshRateSelector: Current:  DisplayManagerPolicy{defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, inf Hz], render=[0.00 Hz, inf Hz]} idleScreenConfig=nullptr}
+12-19 09:08:37.507   430   430 I RefreshRateSelector: 0 mode changes were performed under the previous policy
+12-19 09:08:37.507   430   430 D DisplayModeController: setDesiredMode 4619827259835644672 {mode={fps=60.00 Hz, modePtr={id=0, vsyncRate=60.00 Hz, peakRefreshRate=60.00 Hz}}, emitEvent=true, force=false}
+12-19 09:08:37.519   559  1795 I ActivityManager: Broadcasting: Intent { act=com.lumashade.personal.debug.DIAG_STOP flg=0x400000 pkg=com.lumashade.personal }
+12-19 09:08:37.522   559   688 I ImeTracker: com.google.android.apps.nexuslauncher:dac0f17a: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-19 09:08:37.523   559   688 I ImeTracker: com.google.android.apps.nexuslauncher:dac0f17a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 09:08:37.525  3603  3615 W ashade.personal: Missing inline cache for java.lang.String com.supershade.diagnostics.ShadeDiagnostics.buildReport(android.content.Context, java.lang.String)
+12-19 09:08:37.526  3603  3615 W ashade.personal: Missing inline cache for java.lang.String com.supershade.diagnostics.ShadeDiagnostics.buildReport(android.content.Context, java.lang.String)
+12-19 09:08:37.527  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157
+12-19 09:08:37.527  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-19 09:08:37.527  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-19 09:08:37.528  1339  1339 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-19 09:08:37.528  1339  1339 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-19 09:08:37.549  3603  3603 I LumaDiag: # Luma Shade performance report
+12-19 09:08:37.549  3603  3603 I LumaDiag: format=1
+12-19 09:08:37.549  3603  3603 I LumaDiag: app_version=1.1.0 (63)
+12-19 09:08:37.549  3603  3603 I LumaDiag: device=Google sdk_gphone64_x86_64
+12-19 09:08:37.549  3603  3603 I LumaDiag: android=15 (API 35)
+12-19 09:08:37.549  3603  3603 I LumaDiag: recording_seconds=11.0
+12-19 09:08:37.550  3603  3603 I LumaDiag: motion_profile=preset=balanced customised=true duration=1.0 blur=0.75 preload=true high_refresh=true reduced_motion=false
+12-19 09:08:37.550  3603  3603 I LumaDiag:
+12-19 09:08:37.550  3603  3603 I LumaDiag: ## Gesture capture status [MEASURED (app)]
+12-19 09:08:37.550  3603  3603 I LumaDiag: a11y_service_running=true
+12-19 09:08:37.550  3603  3603 I LumaDiag: a11y_service_enabled_in_settings=true
+12-19 09:08:37.550  3603  3603 I LumaDiag: a11y_service=connected
+12-19 09:08:37.550  3603  3603 I LumaDiag: a11y_strip=attached top=0px height=88px (status bar should start at 0)
+12-19 09:08:37.550  3603  3603 I LumaDiag: a11y_strip_visible=true
+12-19 09:08:37.550  3603  3603 I LumaDiag: below_bar_strip=attached top=0px height=88px
+12-19 09:08:37.550  3603  3603 I LumaDiag:
+12-19 09:08:37.550  3603  3603 I LumaDiag: ## Display / foldable configuration [MEASURED (app)]
+12-19 09:08:37.550  3603  3603 I LumaDiag: config: 384x640dp sw=384dp density=320 orientation=1
+12-19 09:08:37.550  3603  3603 I LumaDiag: display 0: 768x1280 current=60Hz available=[60] state=2 rotation=0
+12-19 09:08:37.550  3603  3603 I LumaDiag:
+12-19 09:08:37.550  3603  3603 I LumaDiag: ## Frames [vsync -> frame submitted to compositor; MEASURED (app) timestamps]
+12-19 09:08:37.550  3603  3603 I LumaDiag: note: excludes GPU completion and display scan-out; deadline = one refresh period after vsync
+12-19 09:08:37.550  3603  3603 I LumaDiag: all_frames: n=107 median=157.7 p90=244.6 p95=271.9 p99=300.8 max=309.8 (ms)
+12-19 09:08:37.550  3603  3603 I LumaDiag: all_frames missed_deadline_estimate=107 (100.0%) [ESTIMATE]
+12-19 09:08:37.550  3603  3603 I LumaDiag: frames_during_motion: n=16 median=134.5 p90=254.0 p95=254.0 p99=273.2 max=273.2 (ms)
+12-19 09:08:37.550  3603  3603 I LumaDiag: frames_during_motion missed_deadline_estimate=16 (100.0%) [ESTIMATE]
+12-19 09:08:37.550  3603  3603 I LumaDiag: frames_during_motion skipped_vsyncs_estimate=26 [ESTIMATE]
+12-19 09:08:37.550  3603  3603 I LumaDiag: frames_static: n=91 median=157.8 p90=243.8 p95=271.9 p99=300.8 max=309.8 (ms)
+12-19 09:08:37.550  3603  3603 I LumaDiag: frames_static missed_deadline_estimate=91 (100.0%) [ESTIMATE]
+12-19 09:08:37.550  3603  3603 I LumaDiag: frames_recorded=107 (cap 30000)
+12-19 09:08:37.550  3603  3603 I LumaDiag:
+12-19 09:08:37.550  3603  3603 I LumaDiag: ## Gesture & overlay latency [MEASURED (app), ms]
+12-19 09:08:37.550  3603  3603 I LumaDiag: touch_down_to_drag_recognised: n=1 median=28.0 p90=28.0 p95=28.0 p99=28.0 max=28.0
+12-19 09:08:37.550  3603  3603 I LumaDiag: drag_input_event_to_first_frame_submitted: n=1 median=47.2 p90=47.2 p95=47.2 p99=47.2 max=47.2
+12-19 09:08:37.550  3603  3603 I LumaDiag: overlay_visible_to_first_frame_submitted: n=1 median=37.2 p90=37.2 p95=37.2 p99=37.2 max=37.2
+12-19 09:08:37.550  3603  3603 I LumaDiag: dismiss_request_to_overlay_hidden: n=1 median=347.8 p90=347.8 p95=347.8 p99=347.8 max=347.8
+12-19 09:08:37.550  3603  3603 I LumaDiag: note: input event times are kernel timestamps of the touch event; touch-sensor and display latency are not included
+12-19 09:08:37.550  3603  3603 I LumaDiag:
+12-19 09:08:37.550  3603  3603 I LumaDiag: ## Memory [MEASURED (app)]
+12-19 09:08:37.550  3603  3603 I LumaDiag: at_start: pss=36.0MB java_heap_used=7.7MB native_heap=18.7MB low_ram_device=false
+12-19 09:08:37.550  3603  3603 I LumaDiag: at_stop: pss=38.6MB java_heap_used=9.9MB native_heap=18.8MB low_ram_device=false
+12-19 09:08:37.550  3603  3603 I LumaDiag:
+12-19 09:08:37.550  3603  3603 I LumaDiag: ## System frame metrics [MEASURED (system): dumpsys gfxinfo via Shizuku]
+12-19 09:08:37.550  3603  3603 I LumaDiag: unavailable (Shizuku not connected)
+12-19 09:08:37.550  3603  3603 I LumaDiag:
+12-19 09:08:37.550  3603  3603 I LumaDiag: ## Events (overlay lifecycle, dismissal sources, refresh rate, errors)
+12-19 09:08:37.550  3603  3603 I LumaDiag: +9ms recording started
+12-19 09:08:37.550  3603  3603 I LumaDiag: +9ms notif_posted new=false urgent=false ongoing=true promoted=false template=none custom=false title=true text=true actions=0 summary=false channel_hidden=false now=none category=none chrono=false silent=false
+12-19 09:08:37.550  3603  3603 I LumaDiag: +9ms notif_dropped empty
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10ms notif_posted new=false urgent=false ongoing=false promoted=false template=none custom=false title=true text=true actions=0 summary=false channel_hidden=false now=none category=none chrono=false silent=false
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10ms notif_posted new=false urgent=false ongoing=true promoted=false template=none custom=false title=true text=true actions=0 summary=false channel_hidden=false now=none category=none chrono=false silent=false
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10ms notif_posted new=false urgent=false ongoing=true promoted=false template=BigTextStyle custom=false title=true text=true actions=0 summary=false channel_hidden=false now=none category=none chrono=false silent=false
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10ms system_metrics unavailable (no Shizuku)
+12-19 09:08:37.550  3603  3603 I LumaDiag: +525ms strip_down LumaShadeA11yGestureStrip y=8 phase=HIDDEN
+12-19 09:08:37.550  3603  3603 I LumaDiag: +526ms overlay prewarm
+12-19 09:08:37.550  3603  3603 I LumaDiag: +548ms phase DRAGGING
+12-19 09:08:37.550  3603  3603 I LumaDiag: +548ms overlay visible
+12-19 09:08:37.550  3603  3603 I LumaDiag: +549ms refresh_rate requested=60 actual_at_show=60
+12-19 09:08:37.550  3603  3603 I LumaDiag: +585ms strip_cancel LumaShadeA11yGestureStrip mode=DRAG
+12-19 09:08:37.550  3603  3603 I LumaDiag: +585ms system_shade_chase takeover blocked=false
+12-19 09:08:37.550  3603  3603 I LumaDiag: +586ms system_takeover completing open dragging=true phase=DRAGGING
+12-19 09:08:37.550  3603  3603 I LumaDiag: +586ms phase OPENING
+12-19 09:08:37.550  3603  3603 I LumaDiag: +658ms blur radius=37
+12-19 09:08:37.550  3603  3603 I LumaDiag: +658ms blur_keepalive start
+12-19 09:08:37.550  3603  3603 I LumaDiag: +738ms blur radius=56
+12-19 09:08:37.550  3603  3603 I LumaDiag: +1129ms phase OPEN
+12-19 09:08:37.550  3603  3603 I LumaDiag: +1130ms blur_reassert radius=56
+12-19 09:08:37.550  3603  3603 I LumaDiag: +1147ms focus_lost_ignored system shade after top swipe
+12-19 09:08:37.550  3603  3603 I LumaDiag: +1894ms display changed 0 768x1280 60Hz state=2
+12-19 09:08:37.550  3603  3603 I LumaDiag: +3037ms system_shade_chase done collapses=14 still_visible=false
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10554ms dismiss BACK
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10554ms phase CLOSING
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10554ms dismiss_ignored PROGRAMMATIC (already closing)
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10554ms dismiss_ignored PROGRAMMATIC (already closing)
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10744ms blur radius=0
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10744ms blur_keepalive stop
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10901ms phase HIDDEN
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10902ms overlay hidden
+12-19 09:08:37.550  3603  3603 I LumaDiag: +10957ms recording stopped
+12-19 09:08:37.550  3603  3603 I LumaDiag:
+12-19 09:08:37.550  3603  3603 I LumaDiag: ## Window blur [MEASURED (app/system)]
+12-19 09:08:37.550  3603  3603 I LumaDiag: backdrop_style=frosted opacity=0.78
+12-19 09:08:37.550  3603  3603 I LumaDiag: shade_theme=OneUI
+12-19 09:08:37.550  3603  3603 I LumaDiag: luma_thinks_blur_enabled=true
+12-19 09:08:37.550  3603  3603 I LumaDiag: android_isCrossWindowBlurEnabled=true
+12-19 09:08:37.550  3603  3603 I LumaDiag: battery_saver=false
+12-19 09:08:37.550  3603  3603 I LumaDiag: thermal_status=0 (0=none … 6=shutdown)
+12-19 09:08:37.550  3603  3603 I LumaDiag: (Shizuku not connected: system blur settings not read)
+12-19 09:08:37.551  3603  3603 I LumaDiag:
+12-19 09:08:37.551  3603  3603 I LumaDiag: END_OF_REPORT
+12-19 09:08:37.552   559   590 I ActivityManager: Broadcast completed: result=0
+12-19 09:08:37.569  1211  1718 D EGL_emulation: app_time_stats: avg=32.28ms min=5.72ms max=152.47ms count=24
+12-19 09:08:38.362  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:38.373  3559  3583 D UiDevice: Executing shell command: dumpsys window windows
+12-19 09:08:38.383  3559  3583 D UiDevice: Executing shell command: dumpsys window
+12-19 09:08:38.393  3559  3583 D UiDevice: Executing shell command: settings put secure enabled_accessibility_services ''
+12-19 09:08:38.399  1418  4507 I AiAiEcho: Settings changed for uri: content://settings/secure/enabled_accessibility_services
+12-19 09:08:38.399  3559  3583 D UiDevice: Executing shell command: settings put secure accessibility_enabled 0
+12-19 09:08:38.399  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:38.399  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:38.399  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:38.399  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.400  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.400  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:38.400  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 09:08:38.400  1418  1689 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-19 09:08:38.400  1418  1689 I AiAiEcho: EchoTargets:
+12-19 09:08:38.400  1418  1689 I AiAiEcho: Filtered by AiAi flag check:
+12-19 09:08:38.400  1418  1689 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.400  1418  1689 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-19 09:08:38.400  1418  1689 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-19 09:08:38.400  1418  1689 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 09:08:38.402   559   559 W InputManager-JNI: Input channel object '8e01448 LumaShadeA11yGestureStrip (client)' was disposed without first being removed with the input manager!
+12-19 09:08:38.402  3603  3603 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ViewRootImpl$$ExternalSyntheticLambda11@27453b9
+12-19 09:08:38.403  1211  1211 D SsBaseTemplateCard: No text view can be set up
+12-19 09:08:38.403  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.403  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.403  1211  1211 D SsBaseTemplateCard: Passed-in item info is null
+12-19 09:08:38.403  1211  1211 I SsBaseTemplateCard: Secondary card pane is null
+12-19 09:08:38.405   920   920 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-19 09:08:38.408   360   403 I netd    : tetherGetStats() -> {[]} <0.43ms>
+12-19 09:08:38.408  3559  3583 I TestRunner: finished: statusBarSwipeOpensWithAccessibilityService(com.supershade.benchmark.ShadeLifecycleTest)

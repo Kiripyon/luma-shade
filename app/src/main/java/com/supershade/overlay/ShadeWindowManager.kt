@@ -484,11 +484,29 @@ class ShadeWindowManager(
     }
     private var keepAliveRunning = false
 
+    /**
+     * What diagnostics recording does, and the blur always worked while it ran (it also works
+     * while screen recording): a Choreographer callback on every vsync, and a frame-commit
+     * callback after each drawn frame, which changes how the frame is handed to Android. Neither
+     * draws anything. Mirrored here while the shade is open with a blur.
+     */
+    private val blurVsync = object : android.view.Choreographer.FrameCallback {
+        override fun doFrame(frameTimeNanos: Long) {
+            if (keepAliveRunning) android.view.Choreographer.getInstance().postFrameCallback(this)
+        }
+    }
+    private val blurCommitOnDraw = android.view.ViewTreeObserver.OnDrawListener {
+        val v = overlayView
+        if (keepAliveRunning && v != null) v.viewTreeObserver.registerFrameCommitCallback { }
+    }
+
     private fun startBlurKeepAlive() {
         if (keepAliveRunning) return
         val v = overlayView ?: return
         keepAliveRunning = true
         v.postDelayed(blurKeepAlive, BLUR_KEEPALIVE_MS)
+        android.view.Choreographer.getInstance().postFrameCallback(blurVsync)
+        runCatching { v.viewTreeObserver.addOnDrawListener(blurCommitOnDraw) }
         if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
             com.supershade.diagnostics.ShadeDiagnostics.event("blur_keepalive", "start")
         }
@@ -498,6 +516,8 @@ class ShadeWindowManager(
         if (!keepAliveRunning) return
         keepAliveRunning = false
         overlayView?.removeCallbacks(blurKeepAlive)
+        android.view.Choreographer.getInstance().removeFrameCallback(blurVsync)
+        overlayView?.let { v -> runCatching { v.viewTreeObserver.removeOnDrawListener(blurCommitOnDraw) } }
         if (com.supershade.diagnostics.ShadeDiagnostics.isRecording) {
             com.supershade.diagnostics.ShadeDiagnostics.event("blur_keepalive", "stop")
         }

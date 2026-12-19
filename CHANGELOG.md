@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.12] — 2026-12-19
+
+### Fixed
+- **Blur coming and going between pull-downs.** It always worked while a diagnostics recording
+  (or screen recording) was running. While recording, Luma asks Android to confirm each frame
+  reaching the screen, which changes how frames are handed over. Luma now does the same whenever
+  the shade is open with a blur style. Nothing extra is drawn, and it stops when the shade closes.
+
 ## [1.3.6-beta.11] — 2026-12-19
 
 ### Fixed

@@ -112,6 +112,8 @@ internal fun AppRulesPage(focusPackage: String?, settings: ShadeSettings = koinI
         modifier = Modifier.padding(horizontal = 4.dp),
     )
 
+    if (rules.values.any { it.alert == com.supershade.domain.rules.AppAlert.DIGEST }) DigestTimesCard(settings)
+
     OutlinedTextField(
         value = query,
         onValueChange = { query = it },
@@ -351,6 +353,37 @@ private fun TimeBox(title: String, value: String, modifier: Modifier, onClick: (
         Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
             Text(title, style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
             Text(value, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold))
+        }
+    }
+}
+
+/** When digest apps' notifications are shown (two times a day). */
+@Composable
+private fun DigestTimesCard(settings: ShadeSettings) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val times by settings.digestTimes.collectAsState(initial = listOf(12 * 60, 18 * 60))
+    val is24h = android.text.format.DateFormat.is24HourFormat(context)
+    fun label(min: Int): String = java.time.LocalTime.of(min / 60, min % 60)
+        .format(java.time.format.DateTimeFormatter.ofPattern(if (is24h) "HH:mm" else "h:mm a"))
+    val slots = (times + listOf(12 * 60, 18 * 60)).take(2)
+    Surface(shape = RoundedCornerShape(26.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Digest times", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                modifier = Modifier.padding(horizontal = 4.dp))
+            Text("Apps set to Digest wait quietly and appear together at these times.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 4.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                slots.forEachIndexed { i, m ->
+                    TimeBox(if (i == 0) "First" else "Second", label(m), Modifier.weight(1f)) {
+                        android.app.TimePickerDialog(context, { _, h, min ->
+                            val updated = slots.toMutableList().also { it[i] = h * 60 + min }
+                            scope.launch { settings.setDigestTimes(updated) }
+                        }, m / 60, m % 60, is24h).show()
+                    }
+                }
+            }
         }
     }
 }

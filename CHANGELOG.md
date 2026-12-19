@@ -13,6 +13,9 @@ Releases follow [Semantic Versioning](https://semver.org/).
   time. Tap it to open the shade. On phones with a camera hole at the top centre it wraps around
   it. Hidden on the lock screen, while an app hides the status bar, and when nothing is live.
   Settings → Now bar & pop-ups → Show on the status bar (on by default).
+- **Notification digest.** A new "Digest" choice in App rules: that app's notifications wait
+  quietly (no pop-up, not in the shade) and all appear together at your digest times, 12 pm and
+  6 pm by default, changeable at the top of App rules. Live items like timers are never held.
 
 ## [1.3.6-beta.12] — 2026-12-19
 

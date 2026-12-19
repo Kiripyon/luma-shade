@@ -9,6 +9,7 @@ enum class AppAlert(val id: String, val label: String, val description: String) 
     DEFAULT("default", "Default", "Follows your pop-up and section settings"),
     NO_POPUPS("no_popups", "No pop-ups", "Still in the shade, never pops up"),
     SILENT("silent", "Silent", "Goes to Silent and never pops up"),
+    DIGEST("digest", "Digest", "Held quietly and shown together at your digest times"),
     HIDDEN("hidden", "Hidden", "Not shown in Luma at all");
 
     companion object {

@@ -260,6 +260,7 @@ class ShadeSettings(private val context: Context) {
         private val EDGE_LIGHTING_KEY = stringPreferencesKey("edge_lighting")
         private val APP_RULES_KEY = stringPreferencesKey("app_rules")
         private val QUIET_HOURS_KEY = stringPreferencesKey("quiet_hours")
+        private val DIGEST_TIMES_KEY = stringPreferencesKey("digest_times")
         private val NOW_BAR_KEY = booleanPreferencesKey("now_bar_enabled")
         private val NOW_PILL_KEY = booleanPreferencesKey("now_pill_enabled")
         private val DEVICE_CONTROL_MODE_KEY = stringPreferencesKey("device_control_mode")
@@ -737,6 +738,14 @@ class ShadeSettings(private val context: Context) {
             if (rule.isDefault) rules.remove(packageName) else rules[packageName] = rule
             prefs[APP_RULES_KEY] = com.supershade.domain.rules.AppRules.encode(rules)
         }
+    }
+
+    /** Digest release times, minutes after midnight (default 12:00 and 18:00). */
+    val digestTimes: Flow<List<Int>> =
+        context.dataStore.data.map { prefs -> com.supershade.domain.rules.Digest.decode(prefs[DIGEST_TIMES_KEY]) }
+
+    suspend fun setDigestTimes(times: List<Int>) {
+        context.dataStore.edit { prefs -> prefs[DIGEST_TIMES_KEY] = com.supershade.domain.rules.Digest.encode(times) }
     }
 
     val quietHours: Flow<com.supershade.domain.rules.QuietHours> =

@@ -115,6 +115,25 @@ class ShadeViewModel(
             }
             .launchIn(viewModelScope)
 
+        // Digest times; at each one, re-filter so held notifications appear together.
+        settings.digestTimes
+            .onEach { t ->
+                com.supershade.domain.rules.Digest.times = t
+                _state.update { current ->
+                    current.copy(visibleNotifications = filterFor(current.allNotifications, current.selectedCategory))
+                }
+            }
+            .launchIn(viewModelScope)
+        viewModelScope.launch {
+            while (true) {
+                val wait = (com.supershade.domain.rules.Digest.nextRelease() - System.currentTimeMillis()).coerceIn(1_000L, 6 * 60 * 60_000L)
+                kotlinx.coroutines.delay(wait + 500L)
+                _state.update { current ->
+                    current.copy(visibleNotifications = filterFor(current.allNotifications, current.selectedCategory))
+                }
+            }
+        }
+
         settings.appRules
             .onEach { rules ->
                 com.supershade.domain.rules.AppRules.current = rules
@@ -1045,6 +1064,9 @@ class ShadeViewModel(
         val ruled = if (rules.isEmpty()) notifications else notifications.mapNotNull { n ->
             when (rules[n.packageName]?.alert) {
                 com.supershade.domain.rules.AppAlert.HIDDEN -> if (n.nowKind != null) n else null
+                // Digest apps: hidden until the next digest time after they arrived.
+                com.supershade.domain.rules.AppAlert.DIGEST ->
+                    if (n.nowKind != null || !com.supershade.domain.rules.Digest.isHeld(n.postTime)) n else null
                 com.supershade.domain.rules.AppAlert.SILENT ->
                     if (n.nowKind != null) n else n.copy(category = ShadeCategory.Silent, userSilenced = true)
                 else -> n

@@ -531,19 +531,21 @@ fun GroupedNotificationCard(
                                         is ShadeTheme.Cyberpunk -> Color(0xFF00F0FF).copy(alpha = 0.20f)
                                         is ShadeTheme.Nothing -> Color(0xFFD71920)
                                         is ShadeTheme.Pixel -> MaterialTheme.colorScheme.secondaryContainer
-                                        // Solid accent with its own text colour: readable on any wallpaper palette.
-                                        is ShadeTheme.Glass -> Color.White.copy(alpha = 0.9f)
+                                        // Quiet grey count, matching the collapsed group's pill.
+                                        is ShadeTheme.Glass -> Color.White.copy(alpha = 0.22f)
+                                        is ShadeTheme.OneUI -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
                                         else -> MaterialTheme.colorScheme.primary
                                     }
                                     val countBadgeTextColor = when (shadeTheme) {
                                         is ShadeTheme.Cyberpunk -> Color(0xFF00F0FF)
                                         is ShadeTheme.Nothing -> Color.White
                                         is ShadeTheme.Pixel -> MaterialTheme.colorScheme.onSecondaryContainer
-                                        is ShadeTheme.Glass -> Color.Black.copy(alpha = 0.85f)
+                                        is ShadeTheme.Glass -> Color.White
+                                        is ShadeTheme.OneUI -> MaterialTheme.colorScheme.onSurface
                                         else -> MaterialTheme.colorScheme.onPrimary
                                     }
                                     val badgeText = when (shadeTheme) {
-                                        is ShadeTheme.OneUI -> if (compact) "${group.notifications.size}" else "${group.notifications.size} new"
+                                        is ShadeTheme.OneUI -> "${group.notifications.size}"
                                         is ShadeTheme.Cyberpunk -> "[${group.notifications.size}]"
                                         else -> "${group.notifications.size}"
                                     }
@@ -865,7 +867,13 @@ fun GroupedNotificationCard(
                                 .groupBy { it.channelId ?: "" }
                                 .entries.toList()
                         }
-                        val multiChannel = byChannel.size > 1
+                        // Channel headings only in the stylised themes, and only when every channel ID
+                        // reads like words: these are IDs, not names, and apps like Messenger use
+                        // codes ("orca_700_other@<uuid>"). One UI and Glass never show them.
+                        val readableIds = byChannel.all { (id, _) ->
+                            id.isBlank() || (id.length <= 32 && !id.contains('@') && !Regex("""\d{3,}|[0-9a-f]{8}-""").containsMatchIn(id))
+                        }
+                        val multiChannel = byChannel.size > 1 && !plainRows && readableIds
 
                         byChannel.forEachIndexed { channelIdx, (channelId, channelNotifs) ->
                             // ── Channel sub-header (only shown when > 1 channel present) ──────

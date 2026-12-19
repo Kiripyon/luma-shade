@@ -8,6 +8,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 ## [1.3.6-beta.9] — 2026-12-19
 
 ### Fixed
+- **Code-like headings in open groups** ("Messenger Orca 700 Other@…"). These were apps'
+  internal channel IDs. One UI and Glass no longer show channel headings in open groups; the
+  other themes skip them when an ID looks like a code.
+- The count on an open group is now the same quiet grey pill as on a closed one, instead of a
+  bright "2 new" chip.
 - **Blurry style still see-through (try 3).** Screenshots and screen recordings make Android draw
   the blur, so they never show the problem; on screen it only appeared while the shade kept
   redrawing (a slow drag, the brightness slider). The open shade now redraws on every frame while

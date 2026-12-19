@@ -3468,6 +3468,7 @@ fun SettingsScreen(
                 }
             }
         }
+        NowPillCard()
         EdgeLightingCard()
         QuietHoursCard()
         }

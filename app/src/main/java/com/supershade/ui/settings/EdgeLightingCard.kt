@@ -64,3 +64,29 @@ internal fun EdgeLightingCard(settings: ShadeSettings = koinInject()) {
         }
     }
 }
+
+/** Settings → Now bar & pop-ups: the status-bar pill for live items. */
+@Composable
+internal fun NowPillCard(settings: ShadeSettings = koinInject()) {
+    val scope = rememberCoroutineScope()
+    val on by settings.nowPillEnabled.collectAsState(initial = true)
+    val scheme = MaterialTheme.colorScheme
+    Surface(
+        onClick = { scope.launch { settings.setNowPillEnabled(!on) } },
+        shape = RoundedCornerShape(26.dp),
+        color = scheme.surfaceContainerHigh,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Show on the status bar", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
+                Text(
+                    "A small pill at the top for calls, recordings, timers and navigation while the shade is closed. Tap it to open the shade.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                )
+            }
+            androidx.compose.material3.Switch(checked = on, onCheckedChange = { v -> scope.launch { settings.setNowPillEnabled(v) } })
+        }
+    }
+}

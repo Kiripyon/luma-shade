@@ -261,6 +261,7 @@ class ShadeSettings(private val context: Context) {
         private val APP_RULES_KEY = stringPreferencesKey("app_rules")
         private val QUIET_HOURS_KEY = stringPreferencesKey("quiet_hours")
         private val NOW_BAR_KEY = booleanPreferencesKey("now_bar_enabled")
+        private val NOW_PILL_KEY = booleanPreferencesKey("now_pill_enabled")
         private val DEVICE_CONTROL_MODE_KEY = stringPreferencesKey("device_control_mode")
         private val MONET_ACCENT_STRENGTH_KEY = floatPreferencesKey("monet_accent_strength")
         private val AMBIENT_MEDIA_WIDGET_KEY = booleanPreferencesKey("ambient_media_widget_enabled")
@@ -712,6 +713,13 @@ class ShadeSettings(private val context: Context) {
     val setupDone: Flow<Boolean?> = context.dataStore.data.map { prefs -> prefs[SETUP_DONE_KEY] }
 
     /** Live items as pills above the notifications (Now bar). */
+    /** Now bar pill on the status bar while the shade is closed. */
+    val nowPillEnabled: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[NOW_PILL_KEY] ?: true }
+
+    suspend fun setNowPillEnabled(on: Boolean) {
+        context.dataStore.edit { prefs -> prefs[NOW_PILL_KEY] = on }
+    }
+
     val nowBarEnabled: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[NOW_BAR_KEY] ?: true }
 
     suspend fun setNowBarEnabled(on: Boolean) {

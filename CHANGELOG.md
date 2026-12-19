@@ -5,6 +5,15 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.13] — 2026-12-19
+
+### Added
+- **Now bar on the status bar.** While the shade is closed, a small black pill at the top shows
+  the most important live item (call, screen recording, timer, then navigation) with a ticking
+  time. Tap it to open the shade. On phones with a camera hole at the top centre it wraps around
+  it. Hidden on the lock screen, while an app hides the status bar, and when nothing is live.
+  Settings → Now bar & pop-ups → Show on the status bar (on by default).
+
 ## [1.3.6-beta.12] — 2026-12-19
 
 ### Changed

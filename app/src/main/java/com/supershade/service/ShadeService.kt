@@ -83,7 +83,19 @@ class ShadeService : Service() {
             if (intent?.action == Intent.ACTION_SCREEN_OFF) {
                 motion.dismiss(com.supershade.overlay.DismissReason.SCREEN_OFF, animate = false)
             }
+            // Locked/unlocked: the status-bar pill hides on the lock screen.
+            refreshNowPill()
         }
+    }
+
+    private val nowPill by lazy { StatusBarNowPill(this) { motion.animateOpen() } }
+    private var nowPillWanted = true
+    private var nowBarOn = true
+
+    private fun refreshNowPill() {
+        val st = shadeViewModel.state.value
+        val item = if (nowPillWanted && nowBarOn && !st.isOpen) StatusBarNowPill.pick(st.allNotifications) else null
+        nowPill.update(item)
     }
 
     companion object {
@@ -104,7 +116,7 @@ class ShadeService : Service() {
             ContextCompat.RECEIVER_EXPORTED,
         )
         ContextCompat.registerReceiver(
-            this, screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF),
+            this, screenOffReceiver, IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_USER_PRESENT) },
             ContextCompat.RECEIVER_NOT_EXPORTED,
         )
         createNotificationChannel()
@@ -149,6 +161,15 @@ class ShadeService : Service() {
             popupsByUser = user
             blockingShade = block && active
         }.launchIn(scope)
+        // Now bar on the status bar: follows live items and hides while the shade is open.
+        combine(settings.nowPillEnabled, settings.nowBarEnabled) { pill, bar -> pill to bar }
+            .onEach { (pill, bar) -> nowPillWanted = pill; nowBarOn = bar; refreshNowPill() }
+            .launchIn(scope)
+        shadeViewModel.state
+            .map { st -> Triple(st.isOpen, StatusBarNowPill.pick(st.allNotifications)?.let { it.key to it.chronometerBase }, st.allNotifications.size) }
+            .distinctUntilChanged()
+            .onEach { refreshNowPill() }
+            .launchIn(scope)
         var quietHours = com.supershade.domain.rules.QuietHours()
         settings.quietHours.onEach { quietHours = it }.launchIn(scope)
         var edgeMode = EdgeLightingMode.OFF
@@ -262,6 +283,7 @@ class ShadeService : Service() {
 
     override fun onDestroy() {
         edgeLighting.remove()
+        nowPill.hide()
         unregisterReceiver(navigationReceiver)
         try { unregisterReceiver(screenOffReceiver) } catch (_: Exception) {}
         super.onDestroy()

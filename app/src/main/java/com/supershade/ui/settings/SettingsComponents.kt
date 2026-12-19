@@ -172,7 +172,8 @@ internal fun SectionHeader(
         "System Integration", "Gestures & Controls", "Appearance", "Quick Tiles & Grid",
         "Notifications", "Performance & Motion", "About",
     )
-    if (repeatsPageName && badge == null) return
+    // The page title already names it, and the floating summary pill only repeated the page.
+    if (repeatsPageName) return
     Row(
         modifier = Modifier
             .fillMaxWidth()

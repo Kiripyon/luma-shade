@@ -2125,28 +2125,7 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
-                            ) {
-                                Text(
-                                    text = backdropTheme.label,
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                    color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                )
-                            }
-                            Surface(
-                                shape = RoundedCornerShape(8.dp),
-                                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f),
-                            ) {
-                                Text(
-                                    text = "${(backdropOpacity * 100).roundToInt()}%",
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = MaterialTheme.colorScheme.secondary,
-                                    modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
-                                )
-                            }
+                            // Style and strength show on the chips and slider below.
                         }
                     }
                     Text(
@@ -2161,10 +2140,10 @@ fun SettingsScreen(
                             context.getSystemService(android.view.WindowManager::class.java)?.isCrossWindowBlurEnabled == true
                         }.getOrDefault(false)
                     }
-                    Surface(
+                    // Only worth saying when something's wrong.
+                    if (!windowBlurOn) Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = if (windowBlurOn) MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
-                            else MaterialTheme.colorScheme.errorContainer,
+                        color = MaterialTheme.colorScheme.errorContainer,
                     ) {
                         Text(
                             text = if (windowBlurOn) "Window blur is on — styles blur what's behind the shade"
@@ -2183,27 +2162,34 @@ fun SettingsScreen(
                         BackdropTheme.OPAQUE,
                         BackdropTheme.TRANSPARENT,
                     )
-                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                        backdropOptions.forEachIndexed { index, option ->
-                            SegmentedButton(
-                                selected = backdropTheme == option,
+                    // Chips wrap instead of cutting names off ("Frost…", "Opaq…").
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        backdropOptions.forEach { option ->
+                            val selected = backdropTheme == option
+                            androidx.compose.material3.FilterChip(
+                                selected = selected,
                                 onClick = { onBackdropThemeChange(option) },
-                                shape = SegmentedButtonDefaults.itemShape(index, backdropOptions.size),
-                                icon = {},
-                            ) {
-                                Text(
-                                    text = when (option) {
-                                        BackdropTheme.FROSTED_GLASS -> "Frosted"
-                                        BackdropTheme.LIQUID_GLASS -> "Liquid"
-                                        BackdropTheme.BLURRY -> "Blurry"
-                                        BackdropTheme.OPAQUE -> "Opaque"
-                                        BackdropTheme.TRANSPARENT -> "Clear"
-                                    },
-                                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
+                                label = {
+                                    Text(
+                                        text = when (option) {
+                                            BackdropTheme.FROSTED_GLASS -> "Frosted"
+                                            BackdropTheme.LIQUID_GLASS -> "Liquid"
+                                            BackdropTheme.BLURRY -> "Blurry"
+                                            BackdropTheme.OPAQUE -> "Opaque"
+                                            BackdropTheme.TRANSPARENT -> "Clear"
+                                        },
+                                        style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
+                                        maxLines = 1,
+                                    )
+                                },
+                                leadingIcon = if (selected) {
+                                    { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                                } else null,
+                            )
                         }
                     }
 
@@ -3500,11 +3486,6 @@ fun SettingsScreen(
 
         SectionHeader(title = "About")
 
-        androidx.compose.material3.OutlinedButton(
-            onClick = { onSetupDone(false); settingsPage.value = null },
-            modifier = Modifier.fillMaxWidth(),
-        ) { Text("Run the setup guide again") }
-
         // Save Luma's settings to a file, or load them (new phone, reinstall).
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             androidx.compose.material3.FilledTonalButton(onClick = onBackupSettings, modifier = Modifier.weight(1f)) {
@@ -3707,6 +3688,11 @@ fun SettingsScreen(
         }
         // Diagnostics sit with Device info: they are for reporting problems, not tuning motion.
         DiagnosticsSection()
+        // Rarely needed, so a quiet button at the end rather than the first thing on the page.
+        androidx.compose.material3.TextButton(
+            onClick = { onSetupDone(false); settingsPage.value = null },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text("Run the setup guide again") }
 
         }
         Spacer(Modifier.height(16.dp))

@@ -10,6 +10,10 @@ Releases follow [Semantic Versioning](https://semver.org/).
 ### Changed
 - **Style is picked on the home screen only.** The style strip there already switches looks in
   one tap, so the same chips are no longer repeated in Look & feel.
+- **Tidier settings pages.** The summary pill floating at the top right of each page (it repeated
+  what the page shows) is gone. Background styles are chips that no longer get cut off
+  ("Frost…", "Opaq…"), without the duplicate style and percentage tags; the "Window blur is on"
+  note only appears when blur is off. "Run the setup guide again" moved to the bottom of About.
 
 ### Fixed
 - **Blur coming and going between pull-downs.** It always worked while a diagnostics recording

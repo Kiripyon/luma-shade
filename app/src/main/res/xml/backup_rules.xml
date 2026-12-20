@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older (android:fullBackupContent). Settings are not restored from a device
+     backup: the raw store carries is_active and setup_done, which would skip the setup guide on a
+     phone that has none of the permissions. Use Settings > Backup and restore (JSON) instead. -->
+<full-backup-content>
+    <exclude domain="file" path="datastore/supershade_prefs.preferences_pb" />
+</full-backup-content>

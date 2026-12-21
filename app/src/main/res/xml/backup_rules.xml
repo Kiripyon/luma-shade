@@ -4,4 +4,5 @@
      phone that has none of the permissions. Use Settings > Backup and restore (JSON) instead. -->
 <full-backup-content>
     <exclude domain="file" path="datastore/supershade_prefs.preferences_pb" />
+    <exclude domain="file" path="dismissed_history.json" />
 </full-backup-content>

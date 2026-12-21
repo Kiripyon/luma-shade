@@ -2743,6 +2743,7 @@ fun SettingsScreen(
 
         AppRulesEntry(onOpen = { appRulesFocus = null; settingsPage.value = "apps" })
         KeywordRulesEntry(onOpen = { settingsPage.value = "keywords" })
+        HistorySettingsCard()
 
         Surface(
             // Same card style as the settings home (raised, no outline).

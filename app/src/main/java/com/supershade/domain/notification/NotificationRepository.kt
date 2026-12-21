@@ -41,6 +41,9 @@ class NotificationRepository(
 ) {
 
     companion object {
+        /** How many dismissed notifications the history keeps (in memory and, if enabled, on disk). */
+        const val HISTORY_CAP = 200
+
         /**
          * Packages for voice recorder and audio recording tools.
          * Their ongoing recording notifications are routed to the Media Card instead of the feed.
@@ -366,7 +369,7 @@ class NotificationRepository(
                 removalReason = reason,
             )
             _dismissedHistory.update { current ->
-                (listOf(record) + current.filter { it.key != key }).take(60)
+                (listOf(record) + current.filter { it.key != key }).take(HISTORY_CAP)
             }
         }
         _notifications.update { current -> current.filter { it.key != key } }
@@ -418,7 +421,7 @@ class NotificationRepository(
             )
         }
         _dismissedHistory.update { current ->
-            (newRecords + current).distinctBy { it.key }.take(60)
+            (newRecords + current).distinctBy { it.key }.take(HISTORY_CAP)
         }
         dismissible.forEach { note ->
             adaptiveLoop?.recordInteraction(note.packageName, note.channelId, NotificationInteractionType.CLEAR_ALL)
@@ -450,6 +453,14 @@ class NotificationRepository(
     fun clearAll() {
         val pinned = _pinnedKeys.value
         _notifications.update { current -> current.filter { it.key in pinned } }
+    }
+
+    /** Adds history read back from disk (newest first, no duplicates, live entries win). */
+    fun restoreHistory(saved: List<DismissedNotificationRecord>) {
+        if (saved.isEmpty()) return
+        _dismissedHistory.update { current ->
+            (current + saved).distinctBy { it.key }.sortedByDescending { it.dismissedTime }.take(HISTORY_CAP)
+        }
     }
 
     fun clearDismissedHistory() {

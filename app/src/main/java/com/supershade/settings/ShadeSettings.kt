@@ -260,6 +260,8 @@ class ShadeSettings(private val context: Context) {
         private val EDGE_LIGHTING_KEY = stringPreferencesKey("edge_lighting")
         private val APP_RULES_KEY = stringPreferencesKey("app_rules")
         private val KEYWORD_RULES_KEY = stringPreferencesKey("keyword_rules")
+        private val HISTORY_PERSIST_KEY = booleanPreferencesKey("history_persist")
+        private val HISTORY_RETENTION_KEY = androidx.datastore.preferences.core.intPreferencesKey("history_retention_days")
         private val QUIET_HOURS_KEY = stringPreferencesKey("quiet_hours")
         private val DIGEST_TIMES_KEY = stringPreferencesKey("digest_times")
         private val NOW_BAR_KEY = booleanPreferencesKey("now_bar_enabled")
@@ -739,6 +741,25 @@ class ShadeSettings(private val context: Context) {
             if (rule.isDefault) rules.remove(packageName) else rules[packageName] = rule
             prefs[APP_RULES_KEY] = com.supershade.domain.rules.AppRules.encode(rules)
         }
+    }
+
+    /** Remember dismissed notifications across restarts. Off by default: the list holds notification text. */
+    val historyPersist: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[HISTORY_PERSIST_KEY] ?: false }
+
+    suspend fun setHistoryPersist(on: Boolean) {
+        context.dataStore.edit { prefs -> prefs[HISTORY_PERSIST_KEY] = on }
+    }
+
+    /** How many days the saved history is kept. */
+    val historyRetentionDays: Flow<Int> = context.dataStore.data.map { prefs ->
+        (prefs[HISTORY_RETENTION_KEY] ?: 3).coerceIn(
+            com.supershade.domain.notification.DismissedHistoryCodec.MIN_DAYS,
+            com.supershade.domain.notification.DismissedHistoryCodec.MAX_DAYS,
+        )
+    }
+
+    suspend fun setHistoryRetentionDays(days: Int) {
+        context.dataStore.edit { prefs -> prefs[HISTORY_RETENTION_KEY] = days }
     }
 
     /** Keyword rules (hide / silent / no pop-ups when a notification contains a word); see [com.supershade.domain.rules.KeywordRules]. */

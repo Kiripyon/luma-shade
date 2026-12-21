@@ -3,8 +3,10 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="datastore/supershade_prefs.preferences_pb" />
+        <exclude domain="file" path="dismissed_history.json" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="datastore/supershade_prefs.preferences_pb" />
+        <exclude domain="file" path="dismissed_history.json" />
     </device-transfer>
 </data-extraction-rules>

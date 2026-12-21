@@ -34,11 +34,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ShadeViewModel(
     private val context: Context,
@@ -142,6 +145,8 @@ class ShadeViewModel(
                 }
             }
             .launchIn(viewModelScope)
+
+        startHistoryPersistence()
 
         settings.keywordRules
             .onEach { rules ->
@@ -943,6 +948,33 @@ class ShadeViewModel(
 
     fun clearDismissedHistory() {
         notificationRepo.clearDismissedHistory()
+    }
+
+    // Lazy: the init block above starts the persistence collector before this line is reached.
+    private val historyStore by lazy {
+        com.supershade.domain.notification.DismissedHistoryStore(java.io.File(context.filesDir, "dismissed_history.json"))
+    }
+
+    /**
+     * Optional: keep the dismissed list across restarts. Off by default. Turning it off deletes
+     * the file at once; while on, the list is written a second after it last changed.
+     */
+    @OptIn(kotlinx.coroutines.FlowPreview::class)
+    private fun startHistoryPersistence() {
+        viewModelScope.launch {
+            combine(settings.historyPersist, settings.historyRetentionDays) { on, days -> on to days }
+                .collectLatest { (on, days) ->
+                    if (!on) {
+                        withContext(Dispatchers.IO) { historyStore.delete() }
+                        return@collectLatest
+                    }
+                    val saved = withContext(Dispatchers.IO) { historyStore.load(days) }
+                    notificationRepo.restoreHistory(saved)
+                    notificationRepo.dismissedHistory.debounce(1_000).collect { list ->
+                        withContext(Dispatchers.IO) { historyStore.save(list, days) }
+                    }
+                }
+        }
     }
 
     // --- Power & Security actions ---

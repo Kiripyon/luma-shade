@@ -19,6 +19,7 @@ enum class TileDetailType {
     SOUND_MODE,
     DND,
     HOTSPOT,
+    EXTRA_DIM,
 }
 
 data class TileDetailState(
@@ -49,6 +50,7 @@ data class TileDetailState(
     val dndDurationMinutes: Int = 0, // 0 = until turned off
     val hotspotSsid: String? = null,
     val hotspotBand: String? = null,
+    val extraDimLevel: Int = 25, // 0..100, how strongly Extra Dim darkens the screen
     val settingsAction: String? = null,
 )
 

@@ -526,6 +526,23 @@ class ShadeViewModel(
                     )
                 }
             }
+            id.contains("reducebright") || id.contains("extradim") || id.contains("extra_dim") -> {
+                val level = runCatching {
+                    android.provider.Settings.Secure.getInt(context.contentResolver, "reduce_bright_colors_level", 25)
+                }.getOrDefault(25).coerceIn(0, 100)
+                _state.update {
+                    it.copy(
+                        activeTileDetail = TileDetailState(
+                            type = TileDetailType.EXTRA_DIM,
+                            title = "Extra Dim",
+                            subtitle = if (tile.isActive) "On • $level%" else "Off",
+                            isActive = tile.isActive,
+                            extraDimLevel = level,
+                            settingsAction = tile.settingsAction,
+                        )
+                    )
+                }
+            }
             id.contains("wifi") || id.contains("internet") -> {
                 val wm = context.getSystemService(WifiManager::class.java)
                 val cm = context.getSystemService(ConnectivityManager::class.java)
@@ -790,6 +807,40 @@ class ShadeViewModel(
                     )
                 )
             } else current
+        }
+    }
+
+    fun setExtraDimLevel(level: Int) {
+        tileToggler.setExtraDimLevel(level)
+        _state.update { current ->
+            val detail = current.activeTileDetail ?: return@update current
+            if (detail.type == TileDetailType.EXTRA_DIM) {
+                current.copy(
+                    activeTileDetail = detail.copy(
+                        extraDimLevel = level,
+                        subtitle = if (detail.isActive) "On • $level%" else "Off",
+                    )
+                )
+            } else current
+        }
+    }
+
+    fun toggleExtraDimInDetail() {
+        val currentDetail = _state.value.activeTileDetail ?: return
+        val newActive = !currentDetail.isActive
+        val dimTile = _state.value.tiles.firstOrNull {
+            val t = it.id.lowercase()
+            t.contains("reducebright") || t.contains("extradim") || t.contains("extra_dim")
+        }
+        if (dimTile != null) toggleTile(dimTile)
+        _state.update { current ->
+            val detail = current.activeTileDetail ?: return@update current
+            current.copy(
+                activeTileDetail = detail.copy(
+                    isActive = newActive,
+                    subtitle = if (newActive) "On • ${detail.extraDimLevel}%" else "Off",
+                )
+            )
         }
     }
 

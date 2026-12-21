@@ -48,6 +48,7 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material.icons.filled.Wifi
+import androidx.compose.material.icons.filled.BrightnessLow
 import androidx.compose.material.icons.filled.WifiTethering
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -106,6 +107,8 @@ fun QuickTileDetailSheet(
     onToggleDnd: () -> Unit = {},
     onSetDndDuration: (Int) -> Unit = {},
     onToggleHotspot: () -> Unit = {},
+    onToggleExtraDim: () -> Unit = {},
+    onSetExtraDimLevel: (Int) -> Unit = {},
 ) {
     val context = LocalContext.current
     val haptics = LocalSuperHaptics.current ?: remember(context) { SuperHaptics(context) }
@@ -197,6 +200,7 @@ fun QuickTileDetailSheet(
                         }
                         TileDetailType.DND -> Icons.Default.DoNotDisturbOn
                         TileDetailType.HOTSPOT -> Icons.Default.WifiTethering
+                        TileDetailType.EXTRA_DIM -> Icons.Default.BrightnessLow
                     }
                     val iconTint by animateColorAsState(
                         targetValue = if (detailState.isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -317,6 +321,20 @@ fun QuickTileDetailSheet(
                         onSetDuration = onSetDndDuration,
                     )
                 }
+                TileDetailType.EXTRA_DIM -> {
+                    ExtraDimDetailContent(
+                        isActive = detailState.isActive,
+                        level = detailState.extraDimLevel,
+                        onToggle = {
+                            if (!detailState.isActive) haptics.tileToggleOn() else haptics.tileToggleOff()
+                            onToggleExtraDim()
+                        },
+                        onLevelChange = { level ->
+                            haptics.sliderTick()
+                            onSetExtraDimLevel(level)
+                        },
+                    )
+                }
                 TileDetailType.HOTSPOT -> {
                     HotspotDetailContent(
                         isActive = detailState.isActive,
@@ -331,6 +349,62 @@ fun QuickTileDetailSheet(
             Spacer(Modifier.height(12.dp))
         }
     }
+    }
+}
+
+@Composable
+private fun ExtraDimDetailContent(
+    isActive: Boolean,
+    level: Int,
+    onToggle: () -> Unit,
+    onLevelChange: (Int) -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        border = getCardBorder(alpha = 0.30f),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column {
+                    Text(
+                        text = "Extra Dim",
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                    )
+                    Text(
+                        text = if (isActive) "Screen is dimmed below its minimum brightness" else "Off",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(checked = isActive, onCheckedChange = { onToggle() })
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = "Strength $level%",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Slider(
+                value = level.toFloat(),
+                onValueChange = {
+                    val newLevel = it.toInt()
+                    if (newLevel != level) onLevelChange(newLevel)
+                },
+                valueRange = 0f..100f,
+                enabled = isActive,
+                colors = SliderDefaults.colors(
+                    thumbColor = MaterialTheme.colorScheme.primary,
+                    activeTrackColor = MaterialTheme.colorScheme.primary,
+                    inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                ),
+            )
+        }
     }
 }
 

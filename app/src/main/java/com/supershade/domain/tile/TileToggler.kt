@@ -373,6 +373,14 @@ class TileToggler(
         } catch (_: Exception) {}
     }
 
+    /** Extra Dim strength (0..100) via the secure setting the system tile uses; needs Shizuku. */
+    fun setExtraDimLevel(level: Int) {
+        if (!governor.canRunPrivileged) return
+        coroutineScope.launch {
+            governor.putSetting("secure", "reduce_bright_colors_level", level.coerceIn(0, 100).toString())
+        }
+    }
+
     fun setTorchStrength(level: Int) {
         preferredTorchLevel = level
         settings?.let { s ->

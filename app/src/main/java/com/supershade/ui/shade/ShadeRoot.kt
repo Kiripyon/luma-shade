@@ -1364,6 +1364,8 @@ fun ShadeRoot(
                         onToggleDnd = { viewModel.toggleDndInDetail() },
                         onSetDndDuration = { viewModel.setDndDuration(it) },
                         onToggleHotspot = { viewModel.toggleHotspotInDetail() },
+                        onToggleExtraDim = { viewModel.toggleExtraDimInDetail() },
+                        onSetExtraDimLevel = { viewModel.setExtraDimLevel(it) },
                     )
                 }
             }

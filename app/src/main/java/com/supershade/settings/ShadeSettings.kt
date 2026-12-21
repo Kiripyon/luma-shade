@@ -260,6 +260,7 @@ class ShadeSettings(private val context: Context) {
         private val EDGE_LIGHTING_KEY = stringPreferencesKey("edge_lighting")
         private val APP_RULES_KEY = stringPreferencesKey("app_rules")
         private val KEYWORD_RULES_KEY = stringPreferencesKey("keyword_rules")
+        private val LAYOUT_PRESETS_KEY = stringPreferencesKey("layout_presets")
         private val HISTORY_PERSIST_KEY = booleanPreferencesKey("history_persist")
         private val HISTORY_RETENTION_KEY = androidx.datastore.preferences.core.intPreferencesKey("history_retention_days")
         private val QUIET_HOURS_KEY = stringPreferencesKey("quiet_hours")
@@ -876,6 +877,69 @@ class ShadeSettings(private val context: Context) {
             }
         }
         return count
+    }
+
+    // ── Layout presets ──
+    // A preset is the look and layout settings below, captured with the same typed JSON entries as
+    // the backup. Behaviour (rules, pop-ups, quiet hours, permissions) is not part of a preset.
+
+    private val lookKeys = setOf(
+        "theme", "dark_mode", "accent_color", "tile_shape", "tile_size", "tile_columns", "show_wide_cards",
+        "card_border_width", "show_panel_switcher_pill", "notification_density", "backdrop_theme",
+        "backdrop_opacity", "monet_accent_strength", "show_category_bar", "enabled_tiles", "group_by_app",
+    )
+
+    val layoutPresets: Flow<List<com.supershade.domain.rules.LayoutPreset>> =
+        context.dataStore.data.map { prefs -> com.supershade.domain.rules.LayoutPresets.decode(prefs[LAYOUT_PRESETS_KEY]) }
+
+    private suspend fun captureLook(): String {
+        val all = org.json.JSONObject(exportBackup()).getJSONObject("settings")
+        val look = org.json.JSONObject()
+        lookKeys.forEach { k -> all.optJSONObject(k)?.let { look.put(k, it) } }
+        return look.toString()
+    }
+
+    suspend fun saveLayoutPreset(name: String) {
+        val look = captureLook()
+        context.dataStore.edit { prefs ->
+            val current = com.supershade.domain.rules.LayoutPresets.decode(prefs[LAYOUT_PRESETS_KEY])
+            val next = com.supershade.domain.rules.LayoutPresets.upsert(
+                current, com.supershade.domain.rules.LayoutPreset(name, look),
+            )
+            prefs[LAYOUT_PRESETS_KEY] = com.supershade.domain.rules.LayoutPresets.encode(next)
+        }
+    }
+
+    suspend fun deleteLayoutPreset(name: String) {
+        context.dataStore.edit { prefs ->
+            val next = com.supershade.domain.rules.LayoutPresets.remove(
+                com.supershade.domain.rules.LayoutPresets.decode(prefs[LAYOUT_PRESETS_KEY]), name,
+            )
+            if (next.isEmpty()) prefs.remove(LAYOUT_PRESETS_KEY)
+            else prefs[LAYOUT_PRESETS_KEY] = com.supershade.domain.rules.LayoutPresets.encode(next)
+        }
+    }
+
+    /** Switches to a saved preset. Returns false if there is no preset with that name. */
+    suspend fun applyLayoutPreset(name: String): Boolean {
+        val preset = layoutPresets.first().firstOrNull { it.name.equals(name, ignoreCase = true) } ?: return false
+        applyLook(preset.data)
+        return true
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private suspend fun applyLook(data: String) {
+        val look = org.json.JSONObject(data)
+        val filtered = org.json.JSONObject()
+        look.keys().forEach { k -> if (k in lookKeys) filtered.put(k, look.getJSONObject(k)) }
+        // A setting at its default isn't stored, so the preset has no entry for it: clear those so
+        // applying the preset really resets them.
+        context.dataStore.edit { prefs ->
+            prefs.asMap().keys
+                .filter { it.name in lookKeys && !filtered.has(it.name) }
+                .forEach { k -> prefs.remove(k as androidx.datastore.preferences.core.Preferences.Key<Any>) }
+        }
+        importBackup(org.json.JSONObject().put("app", "luma-shade").put("settings", filtered).toString())
     }
 
     suspend fun setSetupDone(done: Boolean) {

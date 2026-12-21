@@ -44,6 +44,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Snooze
@@ -951,6 +952,31 @@ fun NotificationCard(
                     // the shade under a still-open (invisible) menu.
                     properties = androidx.compose.ui.window.PopupProperties(focusable = false, dismissOnClickOutside = true),
                 ) {
+                    if (notification.title.isNotBlank() || notification.text.isNotBlank() || notification.bigText.isNotBlank()) {
+                        DropdownMenuItem(
+                            text = { Text("Copy text", style = MaterialTheme.typography.bodyMedium) },
+                            leadingIcon = {
+                                Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(20.dp))
+                            },
+                            onClick = {
+                                showSettingsMenu = false
+                                val body = notification.bigText.ifBlank { notification.text }
+                                val copied = listOf(notification.title, body).filter { it.isNotBlank() }.joinToString("\n")
+                                runCatching {
+                                    val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
+                                        as android.content.ClipboardManager
+                                    val clip = android.content.ClipData.newPlainText("Notification", copied)
+                                    // A one-time code is marked sensitive so the system hides it in the clipboard preview.
+                                    if (com.supershade.domain.notification.OtpDetector.extractOtp(notification.title, body) != null) {
+                                        clip.description.extras = android.os.PersistableBundle().apply {
+                                            putBoolean("android.content.extra.IS_SENSITIVE", true)
+                                        }
+                                    }
+                                    clipboard.setPrimaryClip(clip)
+                                }
+                            },
+                        )
+                    }
                     DropdownMenuItem(
                         text = { Text("Notification settings", style = MaterialTheme.typography.bodyMedium) },
                         leadingIcon = {

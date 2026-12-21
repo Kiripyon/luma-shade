@@ -43,6 +43,25 @@ class QuietHoursTest {
     }
 
     @Test
+    fun dndFlagRoundTripsAndOldThreeFieldValuesStillLoad() {
+        val withDnd = overnight.copy(dnd = true)
+        assertEquals(withDnd, QuietHours.decode(withDnd.encode()))
+        val old = QuietHours.decode("1,1320,420")
+        assertEquals(overnight, old)
+        assertFalse(old.dnd)
+    }
+
+    @Test
+    fun millisUntilNextChange() {
+        val hour = 3_600_000L
+        val d = java.time.LocalDate.of(2026, 12, 20)
+        assertEquals(1 * hour, overnight.millisUntilChange(d.atTime(21, 0)))
+        assertEquals(8 * hour, overnight.millisUntilChange(d.atTime(23, 0)))
+        assertEquals(15 * hour, overnight.millisUntilChange(d.atTime(7, 0)))
+        assertEquals(2 * hour, overnight.millisUntilChange(d.atTime(5, 0)))
+    }
+
+    @Test
     fun badInputFallsBackToDefaults() {
         assertEquals(QuietHours(), QuietHours.decode(null))
         assertEquals(QuietHours(), QuietHours.decode(""))

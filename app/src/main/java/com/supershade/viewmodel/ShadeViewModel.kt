@@ -147,6 +147,7 @@ class ShadeViewModel(
             .launchIn(viewModelScope)
 
         startHistoryPersistence()
+        startQuietHoursDnd()
 
         settings.keywordRules
             .onEach { rules ->
@@ -948,6 +949,25 @@ class ShadeViewModel(
 
     fun clearDismissedHistory() {
         notificationRepo.clearDismissedHistory()
+    }
+
+    private val quietDnd by lazy { com.supershade.domain.rules.QuietHoursDnd(context) }
+
+    /** Quiet hours can also switch Do Not Disturb on for the window (opt-in, see QuietHoursDnd). */
+    private fun startQuietHoursDnd() {
+        viewModelScope.launch {
+            settings.quietHours.collectLatest { q ->
+                if (!q.enabled || !q.dnd) {
+                    quietDnd.release()
+                    return@collectLatest
+                }
+                while (true) {
+                    quietDnd.update(q.isActive())
+                    // Sleep until the window changes; recheck at least every 15 minutes in case the clock moves.
+                    kotlinx.coroutines.delay(minOf(q.millisUntilChange() + 1_000L, 15 * 60_000L))
+                }
+            }
+        }
     }
 
     // Lazy: the init block above starts the persistence collector before this line is reached.

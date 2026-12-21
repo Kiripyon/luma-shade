@@ -333,12 +333,62 @@ internal fun QuietHoursCard(settings: ShadeSettings = koinInject()) {
                 )
             }
             AnimatedVisibility(q.enabled) {
-                Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    TimeBox("Starts", label(q.startMin), Modifier.weight(1f)) {
-                        pick(q.startMin) { m -> scope.launch { settings.setQuietHours(q.copy(startMin = m)) } }
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        TimeBox("Starts", label(q.startMin), Modifier.weight(1f)) {
+                            pick(q.startMin) { m -> scope.launch { settings.setQuietHours(q.copy(startMin = m)) } }
+                        }
+                        TimeBox("Ends", label(q.endMin), Modifier.weight(1f)) {
+                            pick(q.endMin) { m -> scope.launch { settings.setQuietHours(q.copy(endMin = m)) } }
+                        }
                     }
-                    TimeBox("Ends", label(q.endMin), Modifier.weight(1f)) {
-                        pick(q.endMin) { m -> scope.launch { settings.setQuietHours(q.copy(endMin = m)) } }
+                    val notifManager = context.getSystemService(android.app.NotificationManager::class.java)
+                    var dndAccess by remember { mutableStateOf(notifManager?.isNotificationPolicyAccessGranted == true) }
+                    val lifecycle = androidx.compose.ui.platform.LocalLifecycleOwner.current.lifecycle
+                    androidx.compose.runtime.DisposableEffect(lifecycle) {
+                        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+                            if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                                dndAccess = notifManager?.isNotificationPolicyAccessGranted == true
+                            }
+                        }
+                        lifecycle.addObserver(observer)
+                        onDispose { lifecycle.removeObserver(observer) }
+                    }
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                            .clickable { scope.launch { settings.setQuietHours(q.copy(dnd = !q.dnd)) } }
+                            .padding(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Also turn on Do Not Disturb", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
+                            Text(
+                                "Priority only for the same hours, switched off again at the end. Luma leaves it alone if it was already on.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = scheme.onSurfaceVariant,
+                            )
+                        }
+                        androidx.compose.material3.Switch(
+                            checked = q.dnd,
+                            onCheckedChange = { on -> scope.launch { settings.setQuietHours(q.copy(dnd = on)) } },
+                        )
+                    }
+                    if (q.dnd && !dndAccess) {
+                        Text(
+                            "Luma needs Do Not Disturb access to do this.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = scheme.onSurfaceVariant,
+                        )
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = {
+                                runCatching {
+                                    context.startActivity(
+                                        Intent(android.provider.Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
+                                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                                    )
+                                }
+                            },
+                        ) { Text("Allow access") }
                     }
                 }
             }

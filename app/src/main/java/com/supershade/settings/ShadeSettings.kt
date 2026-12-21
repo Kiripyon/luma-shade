@@ -259,6 +259,7 @@ class ShadeSettings(private val context: Context) {
         private val SWIPE_SENSITIVITY_KEY = stringPreferencesKey("swipe_sensitivity")
         private val EDGE_LIGHTING_KEY = stringPreferencesKey("edge_lighting")
         private val APP_RULES_KEY = stringPreferencesKey("app_rules")
+        private val KEYWORD_RULES_KEY = stringPreferencesKey("keyword_rules")
         private val QUIET_HOURS_KEY = stringPreferencesKey("quiet_hours")
         private val DIGEST_TIMES_KEY = stringPreferencesKey("digest_times")
         private val NOW_BAR_KEY = booleanPreferencesKey("now_bar_enabled")
@@ -737,6 +738,18 @@ class ShadeSettings(private val context: Context) {
             val rules = com.supershade.domain.rules.AppRules.decode(prefs[APP_RULES_KEY]).toMutableMap()
             if (rule.isDefault) rules.remove(packageName) else rules[packageName] = rule
             prefs[APP_RULES_KEY] = com.supershade.domain.rules.AppRules.encode(rules)
+        }
+    }
+
+    /** Keyword rules (hide / silent / no pop-ups when a notification contains a word); see [com.supershade.domain.rules.KeywordRules]. */
+    val keywordRules: Flow<List<com.supershade.domain.rules.KeywordRule>> =
+        context.dataStore.data.map { prefs -> com.supershade.domain.rules.KeywordRules.decode(prefs[KEYWORD_RULES_KEY]) }
+
+    suspend fun setKeywordRules(rules: List<com.supershade.domain.rules.KeywordRule>) {
+        context.dataStore.edit { prefs ->
+            val cleaned = com.supershade.domain.rules.KeywordRules.clean(rules)
+            if (cleaned.isEmpty()) prefs.remove(KEYWORD_RULES_KEY)
+            else prefs[KEYWORD_RULES_KEY] = com.supershade.domain.rules.KeywordRules.encode(cleaned)
         }
     }
 

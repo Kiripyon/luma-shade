@@ -180,7 +180,13 @@ class ShadeService : Service() {
                     runCatching { rikka.shizuku.Shizuku.pingBinder() }.getOrDefault(false)
                 val shadeOpen = shadeViewModel.state.value.isOpen
                 val rule = com.supershade.domain.rules.AppRules.of(notification.packageName).alert
-                val blockedByRule = rule != com.supershade.domain.rules.AppAlert.DEFAULT
+                // Keyword rules: any match (hide, silent or no pop-ups) keeps it from popping up.
+                // Calls, alarms and other live items are never blocked.
+                val blockedByKeyword = !notification.isUrgent && notification.nowKind == null &&
+                    com.supershade.domain.rules.KeywordRules.matchCurrent(
+                        notification.packageName, notification.title, notification.text,
+                    ) != null
+                val blockedByRule = rule != com.supershade.domain.rules.AppAlert.DEFAULT || blockedByKeyword
                 // Quiet hours hold back pop-ups, but calls and alarms (urgent) still come through.
                 val quiet = quietHours.isActive() &&
                     !notification.isUrgent && notification.nowKind != com.supershade.domain.notification.model.NowKind.CALL

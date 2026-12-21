@@ -143,6 +143,15 @@ class ShadeViewModel(
             }
             .launchIn(viewModelScope)
 
+        settings.keywordRules
+            .onEach { rules ->
+                com.supershade.domain.rules.KeywordRules.current = rules
+                _state.update { current ->
+                    current.copy(visibleNotifications = filterFor(current.allNotifications, current.selectedCategory))
+                }
+            }
+            .launchIn(viewModelScope)
+
         settings.swipeSensitivity
             .onEach { com.supershade.ui.shade.SwipeTuning.sensitivity = it }
             .launchIn(viewModelScope)
@@ -1072,7 +1081,18 @@ class ShadeViewModel(
                 else -> n
             }
         }
-        val byOngoing = ruled
+        // Keyword rules: a matching word hides the notification or sends it to Silent. Live items
+        // (calls, timers, navigation) are never touched, same as for app rules.
+        val keywords = com.supershade.domain.rules.KeywordRules.current
+        val keyed = if (keywords.isEmpty()) ruled else ruled.mapNotNull { n ->
+            if (n.nowKind != null || n.isUrgent) return@mapNotNull n
+            when (com.supershade.domain.rules.KeywordRules.match(keywords, n.packageName, n.title, n.text)) {
+                com.supershade.domain.rules.KeywordAction.HIDE -> null
+                com.supershade.domain.rules.KeywordAction.SILENT -> n.copy(category = ShadeCategory.Silent, userSilenced = true)
+                else -> n
+            }
+        }
+        val byOngoing = keyed
             .filter { !it.isMediaStyle }
             .filter { n ->
                 n.nowKind != null ||

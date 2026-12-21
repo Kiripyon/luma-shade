@@ -176,6 +176,7 @@ internal fun settingsPageTitle(page: String): String = when (page) {
     "system" -> "Permissions & access"
     "about" -> "About & updates"
     "apps" -> "App rules"
+    "keywords" -> "Keyword rules"
     else -> "Settings"
 }
 
@@ -314,6 +315,7 @@ internal fun settingsPageIcon(page: String): Pair<ImageVector, Color> = when (pa
     "motion" -> Icons.Default.Speed to Color(0xFFA66BFF)
     "system" -> Icons.Default.Security to Color(0xFF1FC8C8)
     "apps" -> Icons.Default.Tune to Color(0xFFFF9F43)
+    "keywords" -> Icons.Default.Tune to Color(0xFFFF9F43)
     else -> Icons.Default.Info to Color(0xFF9AA0A6)
 }
 

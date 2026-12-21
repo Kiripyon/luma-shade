@@ -267,7 +267,7 @@ fun SettingsScreen(
     // Home grid → one page per category (back returns to the grid).
     val settingsPage = androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     // App rules sits under Notifications, so Back returns there.
-    val parentOf: (String?) -> String? = { p -> if (p == "apps") "notifications" else null }
+    val parentOf: (String?) -> String? = { p -> if (p == "apps" || p == "keywords") "notifications" else null }
     var appRulesFocus by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     androidx.activity.compose.BackHandler(enabled = settingsPage.value != null) { settingsPage.value = parentOf(settingsPage.value) }
     // Opened from the shade ("Rules for this app"): jump to that page and app.
@@ -2729,6 +2729,9 @@ fun SettingsScreen(
         if (page == "apps") {
             AppRulesPage(focusPackage = appRulesFocus)
         }
+        if (page == "keywords") {
+            KeywordRulesPage()
+        }
         if (page == "notifications") {
         // =======================================================================
         // 6. NOTIFICATIONS
@@ -2739,6 +2742,7 @@ fun SettingsScreen(
         )
 
         AppRulesEntry(onOpen = { appRulesFocus = null; settingsPage.value = "apps" })
+        KeywordRulesEntry(onOpen = { settingsPage.value = "keywords" })
 
         Surface(
             // Same card style as the settings home (raised, no outline).

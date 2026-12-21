@@ -1,8 +1,12 @@
 package com.supershade.domain.rules
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
 
 /** What a matching keyword rule does. Ordered strongest first: a hidden match beats a silent one. */
 enum class KeywordAction(val id: String, val label: String, val description: String) {
@@ -37,7 +41,7 @@ object KeywordRules {
     const val MAX_RULES = 50
     const val MAX_TEXT = 60
 
-    var current: List<KeywordRule> by androidx.compose.runtime.mutableStateOf(emptyList())
+    var current: List<KeywordRule> by mutableStateOf(emptyList())
 
     private val json = Json { ignoreUnknownKeys = true }
 

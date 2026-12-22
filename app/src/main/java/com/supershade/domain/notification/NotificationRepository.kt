@@ -102,6 +102,13 @@ class NotificationRepository(
     private val _newNotifications = MutableSharedFlow<ShadeNotification>(extraBufferCapacity = 16)
     val newNotifications: SharedFlow<ShadeNotification> = _newNotifications.asSharedFlow()
 
+    /** Keys of notifications that just went away (hung-up call, cancelled by the app, resynced). */
+    private val _removedKeys = MutableSharedFlow<String>(extraBufferCapacity = 32)
+    val removedKeys: SharedFlow<String> = _removedKeys.asSharedFlow()
+
+    /** True while Android still lists this notification as posted. */
+    fun isActive(key: String): Boolean = activeSbns.containsKey(key)
+
     // Pinned notifications: user-selected alerts anchored at top of feed, immune to Clear all
     private val _pinnedKeys = MutableStateFlow<Set<String>>(emptySet())
     val pinnedKeys: StateFlow<Set<String>> = _pinnedKeys.asStateFlow()
@@ -373,6 +380,24 @@ class NotificationRepository(
             }
         }
         _notifications.update { current -> current.filter { it.key != key } }
+        _removedKeys.tryEmit(key)
+    }
+
+    /**
+     * Drops anything we still show that Android no longer lists. A removal event can be missed
+     * (listener reconnecting, process restarts), which left a hung-up call's card on screen.
+     * Called with the full active list, so it never removes something that is really there.
+     */
+    fun reconcile(activeKeys: Set<String>) {
+        val gone = _notifications.value.map { it.key }.filter { it !in activeKeys }
+        activeSbns.keys.filter { it !in activeKeys }.forEach { activeSbns.remove(it) }
+        hiddenUnclearable.removeAll { it !in activeKeys }
+        if (_voiceRecorderNotification.value?.let { it.key !in activeKeys } == true) _voiceRecorderNotification.value = null
+        if (gone.isEmpty()) return
+        com.supershade.diagnostics.ShadeDiagnostics.event("notif_reconciled", "removed=${gone.size}")
+        gone.forEach { urgentPopped.remove(it) }
+        _notifications.update { current -> current.filter { it.key in activeKeys } }
+        gone.forEach { _removedKeys.tryEmit(it) }
     }
 
     fun cancelAndRemove(key: String) {

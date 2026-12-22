@@ -163,6 +163,8 @@ class HeadsUpOverlay(
     private var currentLifecycleOwner: HeadsUpLifecycleOwner? = null
     private var currentDismissToken: Any? = null
     private var currentExitSignal: androidx.compose.runtime.MutableState<Boolean>? = null
+    /** Key of the notification the visible pop-up is for (null for media or none). */
+    private var currentKey: String? = null
 
     private val params = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,
@@ -194,6 +196,7 @@ class HeadsUpOverlay(
             currentLifecycleOwner = owner
             val exitSignal = androidx.compose.runtime.mutableStateOf(false)
             currentExitSignal = exitSignal
+            currentKey = notification.key
             val thisView = arrayOfNulls<ComposeView>(1)
 
             val view = ComposeView(context).apply {
@@ -278,6 +281,16 @@ class HeadsUpOverlay(
     /** Ask the visible pop-up to animate away (e.g. when the shade opens). */
     fun requestHide() {
         handler.post { currentExitSignal?.value = true }
+    }
+
+    /**
+     * The notification [key] is gone (a call was hung up or screened, the app cancelled it): close
+     * its pop-up. Urgent pop-ups have no timeout, so without this a finished call's card, with its
+     * hang-up button, stayed on screen. Goes through the same handler as [show], so a removal
+     * that arrives right after a show is applied after it.
+     */
+    fun dismissFor(key: String) {
+        handler.post { if (currentKey == key) currentExitSignal?.value = true }
     }
 
     /** The pop-up window only takes focus while the inline reply field is open. */
@@ -408,6 +421,7 @@ class HeadsUpOverlay(
         currentLifecycleOwner?.destroy()
         currentLifecycleOwner = null
         currentExitSignal = null
+        currentKey = null
         PopupVisibility.showing.value = false
         setFocusable(false, apply = false)
     }

@@ -199,9 +199,11 @@ class ShadeService : Service() {
                 com.supershade.diagnostics.ShadeDiagnostics.event("popup",
                     if (show) "shown urgent=${notification.isUrgent}"
                     else "skipped by_user=$popupsByUser blocking=$blockingShade shade_open=$shadeOpen rule=${rule.id} quiet=$quiet edge=${edgeMode.id}")
-                if (show) headsUpOverlay.show(notification)
+                // A call can be hung up or screened out before its pop-up gets to show.
+                if (show && notificationRepo.isActive(notification.key)) headsUpOverlay.show(notification)
             }
             .launchIn(scope)
+        notificationRepo.removedKeys.onEach { key -> headsUpOverlay.dismissFor(key) }.launchIn(scope)
 
         // Show ambient media card when track changes and shade is closed
         var lastMediaKey: Pair<String, String>? = null

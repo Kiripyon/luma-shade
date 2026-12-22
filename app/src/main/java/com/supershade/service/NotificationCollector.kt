@@ -85,6 +85,7 @@ class NotificationCollector : NotificationListenerService() {
         try {
             val current = activeNotifications ?: return
             current.forEach { repository.onNotificationPosted(it) }
+            repository.reconcile(current.map { it.key }.toSet())
         } catch (_: Exception) {}
     }
 }

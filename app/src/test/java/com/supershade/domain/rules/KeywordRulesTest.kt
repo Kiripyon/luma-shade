@@ -33,6 +33,15 @@ class KeywordRulesTest {
     }
 
     @Test
+    fun matchingRuleReturnsTheStrongestOrFirstOfEqualStrength() {
+        val a = KeywordRule("alpha", KeywordAction.SILENT.id)
+        val b = KeywordRule("beta", KeywordAction.SILENT.id)
+        assertEquals(a, KeywordRules.matchingRule(listOf(a, b), "x", "alpha beta", ""))
+        assertEquals(sale, KeywordRules.matchingRule(listOf(a, sale), "x", "alpha sale", ""))
+        assertNull(KeywordRules.matchingRule(listOf(a, b), "x", "gamma", ""))
+    }
+
+    @Test
     fun emptyRulesNeverMatch() {
         assertNull(KeywordRules.match(emptyList(), "a", "sale", "sale"))
     }

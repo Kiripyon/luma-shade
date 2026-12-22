@@ -5,6 +5,13 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.20] — 2026-12-23
+
+### Changed
+- Pinned and snoozed notifications are remembered when Luma restarts. Only their keys and snooze
+  times are saved, not their text, and they are left out of device backups.
+- Swiping away or opening a pinned notification that clears also removes its pin (Undo restores it).
+
 ## [1.3.6-beta.19] — 2026-12-23
 
 ### Fixed

@@ -89,5 +89,9 @@ class NotificationCollector : NotificationListenerService() {
             current.forEach { repository.onNotificationPosted(it) }
             repository.reconcile(current.map { it.key }.toSet())
         } catch (_: Exception) {}
+        // Separate, so a failure here can't stop the list above from loading.
+        try {
+            snoozedNotifications?.let { repository.restoreSnoozed(it.toList()) }
+        } catch (_: Exception) {}
     }
 }

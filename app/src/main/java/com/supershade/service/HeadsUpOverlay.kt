@@ -250,7 +250,9 @@ class HeadsUpOverlay(
                                 timeoutMs = autoDismissMs,
                                 exitRequested = exitSignal,
                                 onOpen = {
-                                    com.supershade.util.PendingIntents.openNotification(context, notification.contentIntent, notification.packageName)
+                                    if (com.supershade.util.PendingIntents.openNotification(context, notification.contentIntent, notification.packageName)) {
+                                        notificationRepo?.onOpened(notification)
+                                    }
                                 },
                                 onClear = { notificationRepo?.cancelAndRemove(notification.key) },
                                 onSnooze = { durationMs -> notificationRepo?.snooze(notification.key, durationMs) },

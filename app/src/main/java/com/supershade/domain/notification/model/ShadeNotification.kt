@@ -19,6 +19,8 @@ data class ShadeNotification(
     val postTime: Long,
     val actions: List<NotificationAction>,
     val isClearable: Boolean,
+    /** The app asked for it to go away once opened (FLAG_AUTO_CANCEL). */
+    val autoCancel: Boolean = false,
     val contentIntent: android.app.PendingIntent? = null,
     val isConversation: Boolean = false,
     val conversationTitle: String? = null,
@@ -202,6 +204,7 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
             ) else null
         } ?: emptyList(),
         isClearable = isClearable,
+        autoCancel = notification.flags and Notification.FLAG_AUTO_CANCEL != 0,
         smartReplies = notification.actions
             ?.firstOrNull { a -> a.remoteInputs?.any { it.allowFreeFormInput || !it.choices.isNullOrEmpty() } == true }
             ?.remoteInputs?.firstOrNull()?.choices?.map { it.toString() }?.filter { it.isNotBlank() }

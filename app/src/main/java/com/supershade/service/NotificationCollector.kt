@@ -63,11 +63,11 @@ class NotificationCollector : NotificationListenerService() {
                 android.util.Log.w(TAG, "snoozeNotification failed for $key", e)
             }
         }
-        repository.clearAller = {
+        repository.clearAller = { keys ->
             try {
-                cancelAllNotifications()
+                cancelNotifications(keys.toTypedArray())
             } catch (e: Exception) {
-                android.util.Log.w(TAG, "cancelAllNotifications failed", e)
+                android.util.Log.w(TAG, "cancelNotifications failed", e)
             }
         }
         refreshNotifications()
@@ -79,6 +79,8 @@ class NotificationCollector : NotificationListenerService() {
         repository.canceller = null
         repository.snoozer = null
         repository.clearAller = null
+        // Without this, swipes only hide cards until something else reconnects the listener.
+        runCatching { requestRebind(android.content.ComponentName(this, NotificationCollector::class.java)) }
     }
 
     fun refreshNotifications() {

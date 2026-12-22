@@ -904,6 +904,7 @@ class ShadeViewModel(
             "has_intent=${notification.contentIntent != null}")
         val ok = com.supershade.util.PendingIntents.openNotification(context, notification.contentIntent, notification.packageName)
         com.supershade.diagnostics.ShadeDiagnostics.event("notif_open", if (ok) "sent" else "failed")
+        if (ok) notificationRepo.onOpened(notification)
         close()
     }
 

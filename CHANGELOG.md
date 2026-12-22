@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.21] — 2026-12-23
+
+### Fixed
+- Luma could crash while starting (betas 17 to 20), because of the quiet hours Do Not Disturb change.
+
 ## [1.3.6-beta.20] — 2026-12-23
 
 ### Changed

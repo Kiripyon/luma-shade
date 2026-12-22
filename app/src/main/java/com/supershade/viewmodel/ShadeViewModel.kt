@@ -62,6 +62,13 @@ class ShadeViewModel(
     private var positionTickerJob: Job? = null
     private var brightnessJob: Job? = null
 
+    // These must stay above init: its collectors can run at once, and even a lazy property
+    // is null until the constructor reaches its line.
+    private val quietDnd by lazy { com.supershade.domain.rules.QuietHoursDnd(context) }
+    private val historyStore by lazy {
+        com.supershade.domain.notification.DismissedHistoryStore(java.io.File(context.filesDir, "dismissed_history.json"))
+    }
+
     init {
         brightnessRepo.brightness
             .onEach { b -> _state.update { it.copy(brightness = b) } }
@@ -1003,8 +1010,6 @@ class ShadeViewModel(
         notificationRepo.clearDismissedHistory()
     }
 
-    private val quietDnd by lazy { com.supershade.domain.rules.QuietHoursDnd(context) }
-
     /** Quiet hours can also switch Do Not Disturb on for the window (opt-in, see QuietHoursDnd). */
     private fun startQuietHoursDnd() {
         viewModelScope.launch {
@@ -1020,11 +1025,6 @@ class ShadeViewModel(
                 }
             }
         }
-    }
-
-    // Lazy: the init block above starts the persistence collector before this line is reached.
-    private val historyStore by lazy {
-        com.supershade.domain.notification.DismissedHistoryStore(java.io.File(context.filesDir, "dismissed_history.json"))
     }
 
     /**

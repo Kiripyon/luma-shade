@@ -59,23 +59,32 @@ object KeywordRules {
         return runCatching { clean(json.decodeFromString<List<KeywordRule>>(raw)) }.getOrDefault(emptyList())
     }
 
+    /**
+     * The rule that decides what happens to this notification: the matching rule with the
+     * strongest action (the first listed one if several are equally strong), or null if none matches.
+     */
+    fun matchingRule(
+        rules: List<KeywordRule>,
+        packageName: String,
+        title: String,
+        text: String,
+    ): KeywordRule? {
+        var best: KeywordRule? = null
+        for (r in rules) {
+            if (r.packageName != null && r.packageName != packageName) continue
+            if (!title.contains(r.text, ignoreCase = true) && !text.contains(r.text, ignoreCase = true)) continue
+            if (best == null || r.keywordAction.ordinal < best.keywordAction.ordinal) best = r
+        }
+        return best
+    }
+
     /** The strongest action of any rule that matches this notification, or null if none does. */
     fun match(
         rules: List<KeywordRule>,
         packageName: String,
         title: String,
         text: String,
-    ): KeywordAction? {
-        if (rules.isEmpty()) return null
-        var best: KeywordAction? = null
-        for (r in rules) {
-            if (r.packageName != null && r.packageName != packageName) continue
-            if (!title.contains(r.text, ignoreCase = true) && !text.contains(r.text, ignoreCase = true)) continue
-            val a = r.keywordAction
-            if (best == null || a.ordinal < best.ordinal) best = a
-        }
-        return best
-    }
+    ): KeywordAction? = matchingRule(rules, packageName, title, text)?.keywordAction
 
     fun matchCurrent(packageName: String, title: String, text: String): KeywordAction? =
         match(current, packageName, title, text)

@@ -14,9 +14,17 @@ A smooth, One UI–style notification shade for Android. No root needed.
 ## What it does
 
 - **Swipe down from the top** and Luma opens instead of Android's shade, following your finger.
-- **Quick Settings, notifications and media** in one panel, with themes: One UI, Glass, Pixel and more.
-- **Notifications** that group by app, with one-tap replies, pop-ups and swipe to dismiss.
-- **Tiles that work:** Wi-Fi, mobile data, camera and mic access, screen recording with sound, and other apps' tiles.
+- **Quick Settings, notifications and media** in one panel, with themes: One UI, Glass, Pixel, Material, Nothing and Cyberpunk.
+- **Notifications** that group by app, with one-tap replies, pop-ups, snooze and swipe to dismiss. Long-press one to copy its text.
+- **Your rules, your shade:**
+  - *App rules* per app: no pop-ups, silent, hidden, or a **digest** that holds an app's notifications and shows them together at set times.
+  - *Keyword rules* that hide or silence anything containing a word, in every app or just one, with a box to try them out.
+  - *Quiet hours* with no pop-ups overnight, and an option to switch Do Not Disturb on for the same hours.
+- **Now bar:** a small pill at the top for the most important live item (call, screen recording, timer, navigation).
+- **Tiles that work:** Wi-Fi, mobile data, camera and mic access, screen recording with sound, Extra Dim with its own strength slider, and other apps' tiles.
+- **Layout presets:** save a look (theme, colours, tiles, density) under a name and switch back to it.
+- **Remembers what you dismissed**, if you turn it on: the history list is off by default, kept only on your phone, and never saves one-time codes.
+- **Back up and restore** your settings as a readable file.
 - **Foldable-friendly:** notifications and Quick Settings side by side on the big screen.
 
 ## Install

@@ -5,6 +5,68 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.18] — 2026-12-22
+
+### Added
+- **Keyword rules can be limited to one app.** In Settings → Notifications → Keyword rules, "Applies
+  to" picks Any app or a single app; each rule in the list shows which.
+- **Try it.** A box under your keyword rules: type a sample notification and it says which rule
+  would catch it, and what that rule does. Pick an app first to test an app-specific rule.
+
+### Changed
+- README brought up to date with the 1.3 features.
+
+## [1.3.6-beta.17] — 2026-12-22
+
+### Fixed
+- **A call's pop-up stayed after the call ended.** The pop-up for a call (or alarm) has no timeout,
+  and nothing told it when Android removed the notification, so after you hung up, or a call was
+  screened out, the card with its hang-up button stayed on screen. It now closes as soon as the
+  call notification goes, and is skipped if the call is already over before it would appear.
+- **Ghost notifications after a missed update.** Each time the shade opens, Luma now checks its
+  list against the notifications Android actually has and drops any that have gone, in the shade
+  and in the Now bar. These are not added to the dismissed history.
+
+## [1.3.6-beta.16] — 2026-12-21
+
+### Added
+- **Copy text.** Long-press a notification → Copy text copies its title and body. A one-time code
+  is marked sensitive so Android hides it in the clipboard preview.
+- **Quiet hours can switch on Do Not Disturb.** An opt-in switch under Quiet hours sets priority-only
+  Do Not Disturb for the same hours and turns it off again at the end. Luma only turns off what it
+  turned on: Do Not Disturb that was already on, or that you change yourself, is left alone. Needs
+  Do Not Disturb access, which the card links to.
+- **Extra Dim strength.** Long-press the Extra Dim tile for a 0–100% slider next to the switch.
+  Needs Shizuku, like the toggle.
+- **Layout presets.** Settings → Appearance → Layout presets saves your theme, colours, tile shape,
+  size and columns, density, backdrop, category bar, enabled tiles and grouping under a name (up
+  to 10) and switches back to it later. Rules, pop-ups, quiet hours and permissions are not part
+  of a preset.
+
+## [1.3.6-beta.15] — 2026-12-21
+
+### Added
+- **Remember dismissed notifications (off by default).** Settings → Notifications keeps the history
+  list after a restart for 1, 3 or 7 days. It is saved only in Luma's private storage, left out of
+  backups, the settings export and diagnostics, and notifications containing a one-time code are
+  never saved. Turning it off, or Clear history now, deletes it at once.
+
+### Changed
+- The dismissed history now holds up to 200 entries (was 60).
+
+## [1.3.6-beta.14] — 2026-12-21
+
+### Added
+- **Keyword rules.** Settings → Notifications → Keyword rules: hide, silence or stop the pop-up of
+  notifications whose title or text contains a word or phrase, in any capitalisation. Hide beats
+  Silent beats No pop-ups. Calls, alarms and live items are never affected. Up to 50 rules; they
+  are part of the settings backup.
+
+### Changed
+- **Device backups no longer restore Luma's settings.** The raw settings file also holds the
+  on/off and setup-done flags, so restoring it onto a new phone would skip the setup guide before
+  any permission was granted. Use Settings → Back up settings (JSON) to move your settings.
+
 ## [1.3.6-beta.13] — 2026-12-19
 
 ### Added

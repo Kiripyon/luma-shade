@@ -124,7 +124,10 @@ class NotificationRepository(
     // Set by NotificationCollector when the listener service is connected.
     var canceller: ((String) -> Unit)? = null
     var snoozer: ((String, Long) -> Unit)? = null
-    var clearAller: (() -> Unit)? = null
+    var clearAller: ((List<String>) -> Unit)? = null
+
+    // Cards put back by Undo/unsnooze that Android may not list; reconcile must leave them.
+    private val restoredKeys = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
 
     // key → timestamp when snooze expires; in-memory only, reset on service restart
     private val snoozedUntil = mutableMapOf<String, Long>()
@@ -186,6 +189,7 @@ class NotificationRepository(
         snoozedUntil.remove(key)
         _snoozedRecords.update { it.filter { r -> r.key != key } }
         if (record?.shadeNotification != null) {
+            restoredKeys.add(key)
             _notifications.update { current ->
                 sortNotifications(listOf(record.shadeNotification) + current.filter { it.key != key })
             }
@@ -207,6 +211,7 @@ class NotificationRepository(
     fun undoLastDismiss() {
         val note = _lastDismissed.value ?: return
         _lastDismissed.value = null
+        restoredKeys.add(note.key)
         _dismissedHistory.update { current -> current.filter { it.key != note.key } }
         _notifications.update { current ->
             sortNotifications(listOf(note) + current.filter { it.key != note.key })
@@ -276,6 +281,7 @@ class NotificationRepository(
 
     fun onNotificationPosted(sbn: StatusBarNotification) {
         activeSbns[sbn.key] = sbn
+        restoredKeys.remove(sbn.key)
         if (sbn.key in hiddenUnclearable) return
 
         // Apps like Samsung Voice Recorder post an ongoing MediaStyle service notification
@@ -304,7 +310,11 @@ class NotificationRepository(
         val isNew = _notifications.value.none { it.key == shade.key }
 
         _notifications.update { current ->
-            val without = current.filter { it.key != shade.key }
+            // A child arriving after its summary replaces the summary.
+            val without = current.filter {
+                it.key != shade.key && !(!shade.isGroupSummary && shade.groupKey != null &&
+                    it.isGroupSummary && it.packageName == shade.packageName && it.groupKey == shade.groupKey)
+            }
             // If this is a group summary and we already have child notifications for
             // this group, omit the summary — children carry all the visible content.
             if (shade.isGroupSummary && without.any {
@@ -355,6 +365,7 @@ class NotificationRepository(
 
     fun onNotificationRemoved(key: String, reason: Int = 0) {
         activeSbns.remove(key)
+        restoredKeys.remove(key)
         // Removed by the app/system (not by our own swipe): forget the local hide.
         if (reason != android.service.notification.NotificationListenerService.REASON_CANCEL) hiddenUnclearable.remove(key)
         urgentPopped.remove(key)
@@ -389,14 +400,15 @@ class NotificationRepository(
      * Called with the full active list, so it never removes something that is really there.
      */
     fun reconcile(activeKeys: Set<String>) {
-        val gone = _notifications.value.map { it.key }.filter { it !in activeKeys }
+        val kept = activeKeys + restoredKeys
+        val gone = _notifications.value.map { it.key }.filter { it !in kept }
         activeSbns.keys.filter { it !in activeKeys }.forEach { activeSbns.remove(it) }
         hiddenUnclearable.removeAll { it !in activeKeys }
         if (_voiceRecorderNotification.value?.let { it.key !in activeKeys } == true) _voiceRecorderNotification.value = null
         if (gone.isEmpty()) return
         com.supershade.diagnostics.ShadeDiagnostics.event("notif_reconciled", "removed=${gone.size}")
         gone.forEach { urgentPopped.remove(it) }
-        _notifications.update { current -> current.filter { it.key in activeKeys } }
+        _notifications.update { current -> current.filter { it.key in kept } }
         gone.forEach { _removedKeys.tryEmit(it) }
     }
 
@@ -424,7 +436,37 @@ class NotificationRepository(
             android.util.Log.w("Luma Shade/Repo", "Dismiss of $key while the notification listener is disconnected")
         }
         cancel?.invoke(key)
+        val group = groupOf(key)
         onNotificationRemoved(key, android.service.notification.NotificationListenerService.REASON_CANCEL)
+        cancelOrphanSummaries(setOfNotNull(group))
+    }
+
+    /** After a tap opened it: clear it if the app asked for that, as Android's own shade does. */
+    fun onOpened(note: ShadeNotification) {
+        if (!note.autoCancel || !note.isClearable) return
+        canceller?.invoke(note.key)
+        val group = groupOf(note.key)
+        onNotificationRemoved(note.key, android.service.notification.NotificationListenerService.REASON_CLICK)
+        cancelOrphanSummaries(setOfNotNull(group))
+    }
+
+    private fun groupOf(key: String): String? = activeSbns[key]?.takeIf { it.notification.group != null }?.groupKey
+
+    /** A group summary left without children would come back as its own card on the next refresh. */
+    private fun cancelOrphanSummaries(groups: Set<String>) {
+        if (groups.isEmpty()) return
+        val members = activeSbns.values.filter { it.notification.group != null }.map {
+            GroupMember(
+                key = it.key,
+                group = it.groupKey,
+                isSummary = it.notification.flags and android.app.Notification.FLAG_GROUP_SUMMARY != 0,
+                isClearable = it.isClearable,
+            )
+        }
+        orphanSummaryKeys(groups, members).forEach { key ->
+            canceller?.invoke(key)
+            onNotificationRemoved(key, android.service.notification.NotificationListenerService.REASON_CANCEL)
+        }
     }
 
     fun cancelAll() {
@@ -451,12 +493,13 @@ class NotificationRepository(
         dismissible.forEach { note ->
             adaptiveLoop?.recordInteraction(note.packageName, note.channelId, NotificationInteractionType.CLEAR_ALL)
         }
-        if (clearAller != null) {
-            clearAller?.invoke()
-        } else {
-            dismissible.forEach { note -> canceller?.invoke(note.key) }
-        }
+        // Only these keys: cancelAllNotifications() would also take the pinned ones.
+        val keys = dismissible.map { it.key }
+        val groups = keys.mapNotNull { groupOf(it) }.toSet()
+        if (keys.isNotEmpty()) clearAller?.invoke(keys)
+        keys.forEach { activeSbns.remove(it); restoredKeys.remove(it); _removedKeys.tryEmit(it) }
         _notifications.update { current -> current.filter { !it.isClearable || it.key in pinned } }
+        cancelOrphanSummaries(groups)
     }
 
     fun recordLaunch(note: ShadeNotification) {

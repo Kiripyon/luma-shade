@@ -5,6 +5,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6-beta.19] — 2026-12-23
+
+### Fixed
+- Tapping a notification now clears it when the app asks for that, as Android's own shade does.
+- A swiped card could freeze part-way or stay put.
+- Dismissed grouped notifications could come back as a leftover group card.
+- Clear all no longer removes pinned notifications from the system.
+- Undone and unsnoozed cards no longer vanish the next time the shade opens.
+- Luma asks Android to reconnect its notification listener if it drops.
+
 ## [1.3.6-beta.18] — 2026-12-22
 
 ### Added

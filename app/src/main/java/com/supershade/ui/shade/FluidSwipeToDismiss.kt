@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.supershade.haptics.LocalSuperHaptics
 import com.supershade.haptics.SuperHaptics
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -76,6 +77,9 @@ class FluidSwipeState internal constructor(
 ) {
     internal val offset = Animatable(0f)
     internal var widthPx by mutableFloatStateOf(1f)
+
+    /** Where the finger has put the card; several moves can arrive before a frame is drawn. */
+    internal var dragTarget = 0f
 
     /** Current horizontal translation in px (positive = to the right). */
     val offsetPx: Float get() = offset.value
@@ -142,11 +146,14 @@ fun FluidSwipeToDismiss(
     fun allowed(dir: Float) = if (dir > 0f) allowStart else allowEnd
 
     val draggableState = rememberDraggableState { delta ->
-        val cur = state.offset.value
+        val cur = state.dragTarget
         val dir = if (cur != 0f) sign(cur) else sign(delta)
         // Rubber-band when the direction is disabled.
         val effective = if (allowed(if (delta != 0f) sign(cur + delta) else dir)) delta else delta * 0.18f
-        state.scope.launch { state.offset.snapTo(cur + effective) }
+        state.dragTarget = cur + effective
+        val target = state.dragTarget
+        // Undispatched: a snap still queued at release would cancel the exit animation.
+        state.scope.launch(start = CoroutineStart.UNDISPATCHED) { state.offset.snapTo(target) }
     }
 
     Box(modifier = modifier) {
@@ -161,8 +168,12 @@ fun FluidSwipeToDismiss(
                 .draggable(
                     orientation = Orientation.Horizontal,
                     state = draggableState,
+                    onDragStarted = {
+                        state.offset.stop()
+                        state.dragTarget = state.offset.value
+                    },
                     onDragStopped = { velocity ->
-                        val o = state.offset.value
+                        val o = state.dragTarget
                         val dir = sign(o)
                         val flung = abs(velocity) > flingVelocityPx && sign(velocity) == dir &&
                             abs(o) > state.widthPx * tuning.flingMinFraction
@@ -177,14 +188,20 @@ fun FluidSwipeToDismiss(
                         } else if (commit) {
                             state.revealedDir = 0f
                             haptics.notificationDismissCommit()
-                            state.offset.animateTo(
-                                dir * state.widthPx * 1.2f,
-                                spring(Spring.DampingRatioNoBouncy, 420f),
-                                initialVelocity = velocity,
-                            )
-                            currentOnDismissed(dir > 0f)
-                            // If the item survives (e.g. dismissal rejected), glide back.
-                            state.offset.animateTo(0f, spring(0.8f, 300f))
+                            state.scope.launch {
+                                try {
+                                    state.offset.animateTo(
+                                        dir * state.widthPx * 1.2f,
+                                        spring(Spring.DampingRatioNoBouncy, 420f),
+                                        initialVelocity = velocity,
+                                    )
+                                } finally {
+                                    // A touch or scroll-away mid-exit must not lose the dismissal.
+                                    currentOnDismissed(dir > 0f)
+                                }
+                                // If the item survives (e.g. dismissal rejected), glide back.
+                                state.offset.animateTo(0f, spring(0.8f, 300f))
+                            }
                         } else {
                             state.revealedDir = 0f
                             state.offset.animateTo(

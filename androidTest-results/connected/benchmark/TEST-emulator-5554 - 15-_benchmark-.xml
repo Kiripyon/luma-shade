@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.supershade.benchmark.ShadeLifecycleTest" tests="8" failures="2" errors="0" skipped="0" time="132.89" timestamp="2026-12-22T22:30:45" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":benchmark" />
+  </properties>
+  <testcase name="dragOpensAndSwipeUpCloses" classname="com.supershade.benchmark.ShadeLifecycleTest" time="7.454">
+    <failure>java.lang.AssertionError: drag did not open the shade
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at com.supershade.benchmark.ShadeLifecycleTest.dragOpensAndSwipeUpCloses(ShadeLifecycleTest.kt:49)
+</failure>
+  </testcase>
+  <testcase name="recoversAfterOverlayPermissionRevoked" classname="com.supershade.benchmark.ShadeLifecycleTest" time="69.041">
+    <failure>java.lang.AssertionError
+at org.junit.Assert.fail(Assert.java:87)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at org.junit.Assert.assertTrue(Assert.java:53)
+at com.supershade.benchmark.ShadeLifecycleTest.recoversAfterOverlayPermissionRevoked(ShadeLifecycleTest.kt:183)
+</failure>
+  </testcase>
+  <testcase name="doesNotOpenOverKeyguard" classname="com.supershade.benchmark.ShadeLifecycleTest" time="6.046" />
+  <testcase name="rapidOpenCloseEndsHidden" classname="com.supershade.benchmark.ShadeLifecycleTest" time="21.109" />
+  <testcase name="hiddenShadeDoesNotTakeTouches" classname="com.supershade.benchmark.ShadeLifecycleTest" time="4.221" />
+  <testcase name="homeCloses" classname="com.supershade.benchmark.ShadeLifecycleTest" time="3.784" />
+  <testcase name="statusBarSwipeOpensWithAccessibilityService" classname="com.supershade.benchmark.ShadeLifecycleTest" time="15.96" />
+  <testcase name="backCloses" classname="com.supershade.benchmark.ShadeLifecycleTest" time="3.875" />
+</testsuite>

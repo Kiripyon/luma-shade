@@ -5,4 +5,5 @@
 <full-backup-content>
     <exclude domain="file" path="datastore/supershade_prefs.preferences_pb" />
     <exclude domain="file" path="dismissed_history.json" />
+    <exclude domain="sharedpref" path="luma_pins_snoozes.xml" />
 </full-backup-content>

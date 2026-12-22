@@ -38,6 +38,7 @@ data class SnoozeRecord(
 
 class NotificationRepository(
     val adaptiveLoop: AdaptivePriorityLoop? = null,
+    private val store: PinSnoozeStore? = null,
 ) {
 
     companion object {
@@ -110,7 +111,7 @@ class NotificationRepository(
     fun isActive(key: String): Boolean = activeSbns.containsKey(key)
 
     // Pinned notifications: user-selected alerts anchored at top of feed, immune to Clear all
-    private val _pinnedKeys = MutableStateFlow<Set<String>>(emptySet())
+    private val _pinnedKeys = MutableStateFlow(store?.loadPins() ?: emptySet())
     val pinnedKeys: StateFlow<Set<String>> = _pinnedKeys.asStateFlow()
 
     // Accidental dismiss undo buffer (holds last user-dismissed notification for instant restore)
@@ -130,7 +131,49 @@ class NotificationRepository(
     private val restoredKeys = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
 
     // key → timestamp when snooze expires; in-memory only, reset on service restart
-    private val snoozedUntil = mutableMapOf<String, Long>()
+    private val snoozedUntil = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+    /** A pin removed by the last dismiss, so Undo can put it back. */
+    private var unpinnedByDismiss: String? = null
+
+    init {
+        // Only keys and times are saved; titles come back from Android in restoreSnoozed().
+        store?.loadSnoozes(System.currentTimeMillis())?.forEach { (key, until) ->
+            snoozedUntil[key] = until
+            _snoozedRecords.update { it + SnoozeRecord(key, PinSnoozeCodec.packageOf(key), "", "", until) }
+        }
+    }
+
+    private fun saveSnoozes() { store?.saveSnoozes(snoozedUntil.toMap()) }
+
+    private fun unpinDismissed(key: String) {
+        unpinnedByDismiss = null
+        if (key !in _pinnedKeys.value) return
+        unpinnedByDismiss = key
+        _pinnedKeys.update { it - key }
+        store?.savePins(_pinnedKeys.value)
+    }
+
+    /**
+     * Refills cards for snoozes saved before a restart from Android's own snoozed list, and drops
+     * the ones Android no longer holds.
+     */
+    fun restoreSnoozed(snoozed: List<StatusBarNotification>) {
+        val byKey = snoozed.associateBy { it.key }
+        val now = System.currentTimeMillis()
+        _snoozedRecords.update { records ->
+            records.mapNotNull { record ->
+                if (record.shadeNotification != null) return@mapNotNull record
+                val sbn = byKey[record.key]
+                if (sbn == null || record.untilTimestamp <= now) return@mapNotNull null
+                val category = categoryEngine.categorize(sbn, currentClassificationMode, currentAppOverrides, adaptiveLoop)
+                val note = sbn.toShadeNotification(category)
+                record.copy(title = note.title, text = note.text, shadeNotification = note)
+            }
+        }
+        val listed = _snoozedRecords.value.map { it.key }.toSet()
+        if (snoozedUntil.keys.removeAll { it !in listed && it !in byKey }) saveSnoozes()
+    }
 
     private fun sortNotifications(list: List<ShadeNotification>): List<ShadeNotification> {
         val pinned = _pinnedKeys.value
@@ -145,6 +188,7 @@ class NotificationRepository(
         _pinnedKeys.update { current ->
             if (key in current) current - key else current + key
         }
+        store?.savePins(_pinnedKeys.value)
         _notifications.update { sortNotifications(it) }
         val note = _notifications.value.find { it.key == key }
         if (note != null) {
@@ -161,6 +205,7 @@ class NotificationRepository(
     fun snooze(key: String, delayMs: Long) {
         val until = System.currentTimeMillis() + delayMs
         snoozedUntil[key] = until
+        saveSnoozes()
         val note = _notifications.value.find { it.key == key }
         if (note != null) {
             adaptiveLoop?.recordInteraction(
@@ -187,6 +232,7 @@ class NotificationRepository(
     fun unsnooze(key: String) {
         val record = _snoozedRecords.value.find { it.key == key }
         snoozedUntil.remove(key)
+        saveSnoozes()
         _snoozedRecords.update { it.filter { r -> r.key != key } }
         if (record?.shadeNotification != null) {
             restoredKeys.add(key)
@@ -203,6 +249,7 @@ class NotificationRepository(
         return if (System.currentTimeMillis() < until) true
         else {
             snoozedUntil.remove(key)
+            saveSnoozes()
             _snoozedRecords.update { it.filter { r -> r.key != key } }
             false
         }
@@ -212,6 +259,11 @@ class NotificationRepository(
         val note = _lastDismissed.value ?: return
         _lastDismissed.value = null
         restoredKeys.add(note.key)
+        if (unpinnedByDismiss == note.key) {
+            unpinnedByDismiss = null
+            _pinnedKeys.update { it + note.key }
+            store?.savePins(_pinnedKeys.value)
+        }
         _dismissedHistory.update { current -> current.filter { it.key != note.key } }
         _notifications.update { current ->
             sortNotifications(listOf(note) + current.filter { it.key != note.key })
@@ -436,6 +488,7 @@ class NotificationRepository(
             android.util.Log.w("Luma Shade/Repo", "Dismiss of $key while the notification listener is disconnected")
         }
         cancel?.invoke(key)
+        unpinDismissed(key)
         val group = groupOf(key)
         onNotificationRemoved(key, android.service.notification.NotificationListenerService.REASON_CANCEL)
         cancelOrphanSummaries(setOfNotNull(group))
@@ -445,6 +498,7 @@ class NotificationRepository(
     fun onOpened(note: ShadeNotification) {
         if (!note.autoCancel || !note.isClearable) return
         canceller?.invoke(note.key)
+        unpinDismissed(note.key)
         val group = groupOf(note.key)
         onNotificationRemoved(note.key, android.service.notification.NotificationListenerService.REASON_CLICK)
         cancelOrphanSummaries(setOfNotNull(group))

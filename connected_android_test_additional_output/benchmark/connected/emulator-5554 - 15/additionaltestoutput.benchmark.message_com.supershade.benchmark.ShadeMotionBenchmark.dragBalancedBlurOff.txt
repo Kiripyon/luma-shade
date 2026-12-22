@@ -1,0 +1,1 @@
+    [Trace with processing error: Observed no renderthread slices in trace - verify...](file://ShadeMotionBenchmark_dragBalancedBlurOff_iter000_2026-12-22-22-48-39.perfetto-trace)

@@ -1205,8 +1205,9 @@ fun SettingsScreen(
                                                     is ShadeTheme.Pixel -> ShadeTheme.PureMaterial
                                                     is ShadeTheme.PureMaterial -> ShadeTheme.Nothing
                                                     is ShadeTheme.Nothing -> ShadeTheme.Cyberpunk
-                                                    is ShadeTheme.Cyberpunk -> ShadeTheme.Glass
-                                                    is ShadeTheme.Glass -> ShadeTheme.OneUI
+                                                    is ShadeTheme.Cyberpunk -> ShadeTheme.Glass.Frosted
+                                                    is ShadeTheme.Glass.Frosted -> ShadeTheme.Glass.Dark
+                                                    is ShadeTheme.Glass.Dark -> ShadeTheme.OneUI
                                                 }
                                                 onThemeChange(nextTheme)
                                             },
@@ -1218,7 +1219,8 @@ fun SettingsScreen(
                                                 is ShadeTheme.PureMaterial -> "Material ↻"
                                                 is ShadeTheme.Nothing -> "Nothing ↻"
                                                 is ShadeTheme.Cyberpunk -> "Cyberpunk ↻"
-                                                is ShadeTheme.Glass -> "Glass ↻"
+                                                is ShadeTheme.Glass.Frosted -> "Glass ↻"
+                                                is ShadeTheme.Glass.Dark -> "Dark Glass ↻"
                                             },
                                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, fontWeight = FontWeight.SemiBold),
                                             color = activeAccent,

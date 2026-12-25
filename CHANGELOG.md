@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.1] — 2026-12-26
+
+### Added
+- Dark Glass style: smoky dark modules, rounded-square tiles, a media volume bar beside brightness
+  (the torch moves to the small tiles), stronger blur, and a larger player on long-press.
+
 ## [1.3.6] — 2026-12-26
 
 Stable release of the 1.3.6 betas; the details are in the beta entries below.

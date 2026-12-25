@@ -121,7 +121,16 @@ private fun miniPalette(theme: ShadeTheme): MiniPalette = when (theme) {
         cardShape = ChamferedCornerShape(10.dp, 0.dp, 10.dp, 0.dp),
         tileBorder = Color(0xFF00F0FF).copy(alpha = 0.6f), mono = true,
     )
-    is ShadeTheme.Glass -> MiniPalette(
+    is ShadeTheme.Glass.Dark -> MiniPalette(
+        background = Brush.linearGradient(listOf(Color(0xFF7A3FB8), Color(0xFF2B2FB0), Color(0xFF6FA8FF))),
+        tileOn = Color.White, iconOn = Color(0xFF1C1C1E),
+        tileOff = Color(0xFF0B0B1E).copy(alpha = 0.55f), iconOff = Color.White,
+        slider = Color.White, track = Color(0xFF0B0B1E).copy(alpha = 0.55f),
+        card = Color(0xFF0B0B1E).copy(alpha = 0.55f), text = Color.White,
+        tileShape = RoundedCornerShape(8.dp), cardShape = RoundedCornerShape(16.dp),
+        tileBorder = Color.White.copy(alpha = 0.14f),
+    )
+    is ShadeTheme.Glass.Frosted -> MiniPalette(
         background = Brush.linearGradient(listOf(Color(0xFF4F6BFF), Color(0xFF9B5CF6), Color(0xFFFF8A5C))),
         tileOn = Color.White, iconOn = Color(0xFF1C1C1E),
         tileOff = Color.White.copy(alpha = 0.26f), iconOff = Color.White,
@@ -302,7 +311,7 @@ internal fun SetupNudge(required: List<String>, optional: List<String>, onOpen: 
 internal fun ThemeStrip(selected: ShadeTheme, onSelect: (ShadeTheme) -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val themes = listOf(
-        ShadeTheme.OneUI, ShadeTheme.Glass, ShadeTheme.Pixel,
+        ShadeTheme.OneUI, ShadeTheme.Glass.Frosted, ShadeTheme.Glass.Dark, ShadeTheme.Pixel,
         ShadeTheme.PureMaterial, ShadeTheme.Nothing, ShadeTheme.Cyberpunk,
     )
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -90,6 +90,7 @@ class ShadeWindowManager(
     private var profile = MotionProfile()
     private var backdrop: BackdropTheme = BackdropTheme.FROSTED_GLASS
     private var backdropOpacity = 0.78f
+    private var darkGlass = false
     private var appliedBlurRadius = -1
     private var prewarmed = false
     private var removingWindow = false
@@ -141,9 +142,10 @@ class ShadeWindowManager(
         }
         scope.launch {
             viewModel.state
-                .map { it.backdropTheme to it.backdropOpacity }
+                .map { Triple(it.backdropTheme, it.backdropOpacity, it.theme is com.supershade.ui.theme.ShadeTheme.Glass.Dark) }
                 .distinctUntilChanged()
-                .collect { (b, o) ->
+                .collect { (b, o, dark) ->
+                    darkGlass = dark
                     backdrop = b
                     backdropOpacity = o
                     updateBlur()
@@ -426,7 +428,9 @@ class ShadeWindowManager(
             BackdropTheme.BLURRY -> (32 * density).toInt().coerceIn(70, 80)
             else -> ((15f + (backdropOpacity * 34f)) * density).toInt().coerceIn(35, 160)
         }
-        return (radius * profile.blurIntensity).roundToInt().coerceAtMost(MAX_BLUR_RADIUS)
+        // Dark Glass relies on the wallpaper melting into soft colour: use the full allowance.
+        val wanted = if (darkGlass) maxOf(radius, MAX_BLUR_RADIUS) else radius
+        return (wanted * profile.blurIntensity).roundToInt().coerceAtMost(MAX_BLUR_RADIUS)
     }
 
     /** 0..1 share of the full blur radius for the current motion state. */

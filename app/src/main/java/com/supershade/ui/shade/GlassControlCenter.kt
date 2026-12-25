@@ -24,6 +24,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.platform.LocalContext
+import com.supershade.domain.audio.AudioRepository
+import com.supershade.ui.theme.LocalShadeTheme
+import com.supershade.ui.theme.ShadeTheme
+import kotlin.math.roundToInt
 import androidx.compose.material.icons.filled.DoNotDisturbOn
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Speaker
@@ -71,15 +84,22 @@ import com.supershade.haptics.LocalSuperHaptics
 
 /** Frosted module colours: translucent white over the blurred shade background. */
 internal object Glass {
-    val module = Color.White.copy(alpha = 0.20f)
+    /** True while the Dark Glass style is selected. */
+    val dark: Boolean
+        @Composable @ReadOnlyComposable get() = LocalShadeTheme.current is ShadeTheme.Glass.Dark
+
+    private val smoke = Color(0xFF0B0B1E)
+    val module: Color
+        @Composable @ReadOnlyComposable get() = if (dark) smoke.copy(alpha = 0.55f) else Color.White.copy(alpha = 0.20f)
     val moduleBorder = Color.White.copy(alpha = 0.10f)
-    val bubbleOff = Color.White.copy(alpha = 0.24f)
+    val bubbleOff: Color
+        @Composable @ReadOnlyComposable get() = Color.White.copy(alpha = if (dark) 0.14f else 0.24f)
 
     /**
      * Thin specular rim: bright at the top-left, almost gone through the middle, a soft
      * catch-light at the bottom-right. This edge is most of what makes the glass look crisp.
      */
-    val rim = androidx.compose.ui.graphics.Brush.linearGradient(
+    private val frostedRim = androidx.compose.ui.graphics.Brush.linearGradient(
         listOf(
             Color.White.copy(alpha = 0.62f),
             Color.White.copy(alpha = 0.14f),
@@ -87,7 +107,16 @@ internal object Glass {
             Color.White.copy(alpha = 0.30f),
         ),
     )
+    private val darkRim = androidx.compose.ui.graphics.Brush.linearGradient(
+        listOf(Color.White.copy(alpha = 0.16f), Color.White.copy(alpha = 0.03f), Color.White.copy(alpha = 0.08f)),
+    )
+    val rim: androidx.compose.ui.graphics.Brush
+        @Composable @ReadOnlyComposable get() = if (dark) darkRim else frostedRim
     val capsule = RoundedCornerShape(percent = 50)
+    val tileShape: androidx.compose.ui.graphics.Shape
+        @Composable @ReadOnlyComposable get() = if (dark) RoundedCornerShape(percent = 28) else CircleShape
+    val barShape: androidx.compose.ui.graphics.Shape
+        @Composable @ReadOnlyComposable get() = if (dark) RoundedCornerShape(22.dp) else capsule
     val onOff = Color.White
     val activeLight = Color.White
     val onActiveLight = Color(0xFF1C1C1E)
@@ -118,6 +147,7 @@ internal object Glass {
     }
 }
 
+@Composable
 private fun Modifier.glassModule(shape: androidx.compose.ui.graphics.Shape = Glass.shape) =
     this.clip(shape).background(Glass.module).border(1.dp, Glass.rim, shape)
 
@@ -143,9 +173,18 @@ fun GlassControlCenter(
     val cast = find("cast")
     val dnd = find("dnd")
     val torch = find("flashlight")
-    val used = setOfNotNull(airplane, cell, wifi, bt, rotation, cast, dnd, torch).map { it.id }.toSet()
+    val dark = Glass.dark
+    // In Dark Glass the volume bar takes the torch's place; torch joins the small tiles.
+    val used = setOfNotNull(airplane, cell, wifi, bt, rotation, cast, dnd, torch.takeUnless { dark }).map { it.id }.toSet()
     val rest = tiles.filter { it.id !in used }
     val gap = 12.dp
+    var mediaExpanded by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val audio = remember { AudioRepository(context.applicationContext) }
+    val volumeState by remember(audio) { audio.musicVolume }.collectAsState(initial = null)
+    val volumeMax = (volumeState?.max ?: 15).coerceAtLeast(1)
+    val volume = (volumeState?.current ?: 0).toFloat() / volumeMax
+    val setVolume: (Float) -> Unit = { audio.setMusicVolume((it * volumeMax).roundToInt()) }
 
     Column(
         modifier
@@ -153,21 +192,26 @@ fun GlassControlCenter(
             .padding(horizontal = 16.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(gap),
     ) {
-        // Row 1: connectivity square | media square
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
-            Box(Modifier.weight(1f).aspectRatio(1f).glassModule().padding(14.dp)) {
-                Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        GlassBubble(airplane, Glass.orange, onTileClick, onTileLongClick)
-                        GlassBubble(cell, Glass.green, onTileClick, onTileLongClick)
-                    }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        GlassBubble(wifi, Glass.blue, onTileClick, onTileLongClick)
-                        GlassBubble(bt, Glass.blue, onTileClick, onTileLongClick)
+        if (dark && mediaExpanded) {
+            GlassMediaExpanded(media, volume, setVolume, onPlayPause, onNext, onPrevious) { mediaExpanded = false }
+        } else {
+            // Row 1: connectivity square | media square
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                Box(Modifier.weight(1f).aspectRatio(1f).glassModule().padding(14.dp)) {
+                    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            GlassBubble(airplane, Glass.orange, onTileClick, onTileLongClick)
+                            GlassBubble(cell, Glass.green, onTileClick, onTileLongClick)
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            GlassBubble(wifi, Glass.blue, onTileClick, onTileLongClick)
+                            GlassBubble(bt, Glass.blue, onTileClick, onTileLongClick)
+                        }
                     }
                 }
+                GlassMedia(media, onPlayPause, onNext, onPrevious, Modifier.weight(1f).aspectRatio(1f),
+                    onExpand = if (dark) ({ mediaExpanded = true }) else null)
             }
-            GlassMedia(media, onPlayPause, onNext, onPrevious, Modifier.weight(1f).aspectRatio(1f))
         }
 
         // Row 2: [rotation][cast] / [Do Not Disturb pill]  |  [brightness][torch]
@@ -180,8 +224,17 @@ fun GlassControlCenter(
                 GlassFocusPill(dnd, onTileClick, onTileLongClick)
             }
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(gap)) {
-                GlassBrightness(brightness, onBrightnessChange, Modifier.weight(1f))
-                GlassSquareTile(torch, Glass.activeLight, onTileClick, onTileLongClick, Modifier.weight(1f), tall = true)
+                GlassSlider(
+                    value = (brightness - 1) / 254f,
+                    onChange = { onBrightnessChange((1f + it * 254f).toInt().coerceIn(1, 255)) },
+                    icon = Icons.Default.WbSunny, label = "Brightness", activeIconTint = Glass.orange,
+                    modifier = Modifier.weight(1f),
+                )
+                if (dark) {
+                    GlassSlider(volume, setVolume, Icons.AutoMirrored.Filled.VolumeUp, "Media volume", Glass.blue, Modifier.weight(1f))
+                } else {
+                    GlassSquareTile(torch, Glass.activeLight, onTileClick, onTileLongClick, Modifier.weight(1f), tall = true)
+                }
             }
         }
 
@@ -246,12 +299,13 @@ private fun GlassSquareTile(
     val color = if (activeColor == Glass.activeLight) Glass.activeColorFor(tile) else activeColor
     val bg by animateColorAsState(if (tile.isActive) color else Glass.module, label = "square")
     val fg = if (tile.isActive && color == Glass.activeLight) Glass.onActiveLight else Glass.onOff
+    val shape = if (tall) Glass.barShape else Glass.tileShape
     Box(
         modifier
             .aspectRatio(if (tall) 0.48f else 1f)
-            .clip(if (tall) Glass.capsule else CircleShape)
+            .clip(shape)
             .background(bg)
-            .border(1.dp, Glass.rim, if (tall) Glass.capsule else CircleShape)
+            .border(1.dp, Glass.rim, shape)
             .combinedClickable(
                 onClick = { haptics?.lightTap(); onClick(tile) },
                 onLongClick = { haptics?.sheetDetent(); onLongClick(tile) },
@@ -276,7 +330,7 @@ private fun GlassFocusPill(
         Modifier
             .fillMaxWidth()
             .height(64.dp)
-            .glassModule(Glass.capsule)
+            .glassModule(Glass.barShape)
             .background(if (active) Glass.indigo.copy(alpha = 0.85f) else Color.Transparent)
             .then(
                 if (tile != null) Modifier.combinedClickable(
@@ -306,17 +360,29 @@ private fun GlassFocusPill(
 
 /** Tall vertical brightness slider: drag anywhere on it, the fill follows the finger. */
 @Composable
-private fun GlassBrightness(brightness: Int, onChange: (Int) -> Unit, modifier: Modifier = Modifier) {
-    var frac by remember { mutableFloatStateOf(((brightness - 1) / 254f).coerceIn(0f, 1f)) }
+private fun GlassSlider(
+    value: Float,
+    onChange: (Float) -> Unit,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    label: String,
+    activeIconTint: Color,
+    modifier: Modifier = Modifier,
+) {
+    // The gesture block outlives recompositions, so it must call the latest callback.
+    val latestOnChange by rememberUpdatedState(onChange)
+    var frac by remember { mutableFloatStateOf(value.coerceIn(0f, 1f)) }
     var dragging by remember { mutableFloatStateOf(0f) }
-    if (dragging == 0f) frac = ((brightness - 1) / 254f).coerceIn(0f, 1f)
+    if (dragging == 0f) frac = value.coerceIn(0f, 1f)
     val haptics = LocalSuperHaptics.current
+    val shape = Glass.barShape
+    val rim = Glass.rim
+    val module = Glass.module
     Box(
         modifier
             .aspectRatio(0.48f)
-            .clip(Glass.capsule)
-            .background(Glass.module)
-            .border(1.dp, Glass.rim, Glass.capsule)
+            .clip(shape)
+            .background(module)
+            .border(1.dp, rim, shape)
             .pointerInput(Unit) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
@@ -331,20 +397,82 @@ private fun GlassBrightness(brightness: Int, onChange: (Int) -> Unit, modifier: 
                         val newFrac = (frac - dy / size.height).coerceIn(0f, 1f)
                         if ((newFrac == 0f || newFrac == 1f) && newFrac != frac) haptics?.segmentTick()
                         frac = newFrac
-                        onChange((1f + frac * 254f).toInt().coerceIn(1, 255))
+                        latestOnChange(frac)
                         c.consume()
                     }
                     dragging = 0f
                 }
             }
-            .semantics { contentDescription = "Brightness"; stateDescription = "${(frac * 100).toInt()}%" },
+            .semantics { contentDescription = label; stateDescription = "${(frac * 100).toInt()}%" },
         contentAlignment = Alignment.BottomCenter,
     ) {
         Box(Modifier.fillMaxWidth().fillMaxHeight(frac.coerceAtLeast(0.001f)).background(Color.White.copy(alpha = 0.96f)))
         Icon(
-            Icons.Default.WbSunny, null,
-            tint = if (frac > 0.12f) Glass.orange else Color.White,
+            icon, null,
+            tint = if (frac > 0.12f) activeIconTint else Color.White,
             modifier = Modifier.padding(bottom = 18.dp).size(26.dp),
+        )
+    }
+}
+
+/** Large player shown after long-pressing the media card in Dark Glass. */
+@Composable
+private fun GlassMediaExpanded(
+    media: MediaState?,
+    volume: Float,
+    onVolume: (Float) -> Unit,
+    onPlayPause: () -> Unit,
+    onNext: () -> Unit,
+    onPrevious: () -> Unit,
+    onCollapse: () -> Unit,
+) {
+    val haptics = LocalSuperHaptics.current
+    Column(
+        Modifier.fillMaxWidth().glassModule().padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            val art = remember(media?.albumArt) { media?.albumArt?.asImageBitmap() }
+            if (art != null) {
+                Image(art, null, contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(72.dp).clip(RoundedCornerShape(14.dp)))
+            } else {
+                Box(Modifier.size(72.dp).clip(RoundedCornerShape(14.dp)).background(Glass.bubbleOff),
+                    contentAlignment = Alignment.Center) {
+                    Icon(Icons.Default.MusicNote, null, tint = Color.White, modifier = Modifier.size(32.dp))
+                }
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(media?.title?.ifBlank { null } ?: "Not Playing", color = Color.White, maxLines = 2,
+                    overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
+                if (!media?.artist.isNullOrBlank()) {
+                    Text(media!!.artist, color = Color.White.copy(alpha = 0.7f), maxLines = 1,
+                        overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            Box(
+                Modifier.size(40.dp).clip(CircleShape).background(Glass.bubbleOff)
+                    .clickable { haptics?.lightTap(); onCollapse() },
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Default.Close, "Close player", tint = Color.White, modifier = Modifier.size(20.dp)) }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically) {
+            val enabled = media != null
+            GlassMediaButton(Icons.Default.SkipPrevious, "Previous", enabled) { haptics?.lightTap(); onPrevious() }
+            GlassMediaButton(if (media?.isPlaying == true) Icons.Default.Pause else Icons.Default.PlayArrow,
+                if (media?.isPlaying == true) "Pause" else "Play", enabled, big = true) { haptics?.lightTap(); onPlayPause() }
+            GlassMediaButton(Icons.Default.SkipNext, "Next", enabled) { haptics?.lightTap(); onNext() }
+        }
+        Slider(
+            value = volume,
+            onValueChange = onVolume,
+            modifier = Modifier.semantics { contentDescription = "Media volume" },
+            colors = SliderDefaults.colors(
+                thumbColor = Color.White, activeTrackColor = Color.White,
+                inactiveTrackColor = Color.White.copy(alpha = 0.2f),
+            ),
         )
     }
 }
@@ -356,10 +484,19 @@ private fun GlassMedia(
     onNext: () -> Unit,
     onPrevious: () -> Unit,
     modifier: Modifier = Modifier,
+    onExpand: (() -> Unit)? = null,
 ) {
     val haptics = LocalSuperHaptics.current
     Column(
-        modifier.glassModule().padding(14.dp),
+        modifier.glassModule()
+            .then(
+                if (onExpand != null) Modifier.combinedClickable(
+                    onClick = {},
+                    onLongClickLabel = "Expand player",
+                    onLongClick = { haptics?.sheetDetent(); onExpand() },
+                ) else Modifier,
+            )
+            .padding(14.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

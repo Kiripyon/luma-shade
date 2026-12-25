@@ -163,7 +163,8 @@ internal fun themeDisplayName(theme: ShadeTheme): String = when (theme) {
     is ShadeTheme.PureMaterial -> "Material"
     is ShadeTheme.Nothing -> "Nothing"
     is ShadeTheme.Cyberpunk -> "Cyberpunk"
-    is ShadeTheme.Glass -> "Glass"
+    is ShadeTheme.Glass.Frosted -> "Glass"
+    is ShadeTheme.Glass.Dark -> "Dark Glass"
 }
 
 internal fun settingsPageTitle(page: String): String = when (page) {

@@ -667,7 +667,7 @@ fun ShadeRoot(
                                     .verticalScroll(togetherScroll, enabled = !isEditingTiles),
                                 verticalArrangement = Arrangement.spacedBy(2.dp),
                             ) {
-                                if (state.theme == ShadeTheme.Glass) {
+                                if (state.theme is ShadeTheme.Glass) {
                                     // ── Glass: Control Center-style modules ──
                                     GlassControlCenter(
                                         tiles = state.tiles,
@@ -1022,7 +1022,7 @@ fun ShadeRoot(
                                         .verticalScroll(qsPageScroll),
                                     verticalArrangement = Arrangement.spacedBy(4.dp),
                                 ) {
-                                    if (state.theme == ShadeTheme.Glass && !isEditingTiles) {
+                                    if (state.theme is ShadeTheme.Glass && !isEditingTiles) {
                                         // Glass in Separate mode: the same Control Center modules.
                                         GlassControlCenter(
                                             tiles = state.tiles,

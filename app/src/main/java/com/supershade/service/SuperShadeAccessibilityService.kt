@@ -69,20 +69,24 @@ class SuperShadeAccessibilityService : AccessibilityService() {
 
     private var stripFullHeightPx = 0
     private var stripBarOnlyHeightPx = 0
+    private var popupShowing = false
+    private var appIsFullscreen = false
 
     /**
-     * While a pop-up is showing, shrink the strip to the status bar itself: the pop-up sits
-     * just below it and stays tappable, and a swipe from the status bar still opens the shade.
-     * (Switching the strip off instead blocked the shade for as long as an alarm pop-up stayed.)
+     * The strip shrinks while a pop-up is showing (to the status bar, so the pop-up below stays
+     * tappable) and while an app is full screen (to the very edge, so its buttons stay tappable).
+     * It is never switched off, so a swipe from the top still opens the shade.
      */
-    private fun setStripPassThrough(popupShowing: Boolean) {
+    private fun resizeStrip() {
         val v = touchCaptureView ?: return
         val p = touchCaptureParams ?: return
         if (stripFullHeightPx <= 0 || stripBarOnlyHeightPx <= 0) return
-        val h = if (popupShowing) stripBarOnlyHeightPx else stripFullHeightPx
+        val normal = if (popupShowing) stripBarOnlyHeightPx else stripFullHeightPx
+        val h = com.supershade.overlay.CaptureStrip.height(normal, appIsFullscreen, resources.displayMetrics.density)
         if (p.height == h) return
         p.height = h
         runCatching { (getSystemService(WINDOW_SERVICE) as WindowManager).updateViewLayout(v, p) }
+        com.supershade.diagnostics.ShadeDiagnostics.event("a11y_strip", "height=$h fullscreen=$appIsFullscreen")
     }
     @Volatile private var isSuperShadeActive = false
     @Volatile private var isBlockingSystemShade = false
@@ -91,7 +95,10 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     @Volatile private var lastShadeOpenTimeMs = 0L
 
     override fun onServiceConnected() {
-        PopupVisibility.showing.onEach { setStripPassThrough(it) }.launchIn(scope)
+        PopupVisibility.showing.onEach {
+            popupShowing = it
+            resizeStrip()
+        }.launchIn(scope)
         super.onServiceConnected()
         instance = this
         android.util.Log.i("SuperShadeA11y", "onServiceConnected: initializing settings observer")
@@ -231,6 +238,12 @@ class SuperShadeAccessibilityService : AccessibilityService() {
 
         touchCaptureView = view
         touchCaptureParams = params
+        com.supershade.overlay.CaptureStrip.watchFullscreen(view) { hidden ->
+            if (hidden != appIsFullscreen) {
+                appIsFullscreen = hidden
+                view.post { resizeStrip() }
+            }
+        }
         try {
             wm.addView(view, params)
             android.util.Log.i("SuperShadeA11y", "TYPE_ACCESSIBILITY_OVERLAY touch window added successfully at height $statusBarHeightPx px")

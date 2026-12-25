@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.2] — 2026-12-26
+
+### Fixed
+- Buttons along the top of games and other full-screen apps can be tapped again. While the status
+  bar is hidden, Luma's swipe area shrinks to the very edge of the screen.
+
 ## [1.3.7-beta.1] — 2026-12-26
 
 ### Added

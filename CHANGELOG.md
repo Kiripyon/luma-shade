@@ -5,6 +5,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.6] — 2026-12-26
+
+Stable release of the 1.3.6 betas; the details are in the beta entries below.
+
+### Highlights
+- App rules and keyword rules, quiet hours (with optional Do Not Disturb), notification digest, Now bar.
+- Optional dismissed history, layout presets, copy text, Extra Dim strength.
+- Pinned and snoozed notifications are remembered across restarts.
+- Fixes for hanging call pop-ups, stuck swipes, tapped notifications staying and leftover group cards.
+
 ## [1.3.6-beta.21] — 2026-12-23
 
 ### Fixed

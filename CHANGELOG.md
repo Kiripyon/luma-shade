@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.4] — 2026-12-26
+
+### Added
+- The shade's top bar shows the Wi-Fi generation of the current connection (4, 5, 6, 6E or 7).
+
 ## [1.3.7-beta.3] — 2026-12-26
 
 ### Fixed

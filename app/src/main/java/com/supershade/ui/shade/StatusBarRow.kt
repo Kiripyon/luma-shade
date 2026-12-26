@@ -6,6 +6,9 @@ import android.content.IntentFilter
 import android.net.TrafficStats
 import android.os.BatteryManager
 import android.provider.AlarmClock
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.material.icons.filled.Wifi
 import android.provider.Settings
 import androidx.compose.foundation.BorderStroke
 import com.supershade.ui.theme.getCardBorder
@@ -116,6 +119,27 @@ private fun currentWifiLabel(context: Context): String? {
         info?.let { com.supershade.util.wifiGenerationLabel(it.wifiStandard, it.frequency) }
     } catch (_: Exception) {
         null
+    }
+}
+
+/** The Wi-Fi symbol with the generation ("6", "6E", "7") tucked into its lower right corner. */
+@Composable
+private fun WifiGenerationIcon(label: String, color: Color) {
+    Row(
+        verticalAlignment = Alignment.Bottom,
+        modifier = Modifier.clearAndSetSemantics { contentDescription = label },
+    ) {
+        Icon(Icons.Default.Wifi, null, tint = color, modifier = Modifier.size(17.dp))
+        Text(
+            label.removePrefix("Wi-Fi "),
+            color = color,
+            style = androidx.compose.ui.text.TextStyle(
+                fontSize = 9.sp,
+                fontWeight = FontWeight.Bold,
+                platformStyle = androidx.compose.ui.text.PlatformTextStyle(includeFontPadding = false),
+            ),
+            modifier = Modifier.offset(x = (-2).dp),
+        )
     }
 }
 
@@ -482,7 +506,7 @@ fun StatusBarRow(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically) {
                 wifiLabel?.let {
-                    Text(it, color = headerColor, style = MaterialTheme.typography.labelSmall)
+                    WifiGenerationIcon(it, headerColor)
                     Spacer(Modifier.width(8.dp))
                 }
                 // Battery icon (charging bolt, or bars by level; red when low) before the percentage.
@@ -648,7 +672,7 @@ fun StatusBarRow(
             )
             NextAlarmChip(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13, modifier = Modifier.padding(top = 2.dp))
             wifiLabel?.let {
-                Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
+                WifiGenerationIcon(it, MaterialTheme.colorScheme.onSurfaceVariant)
             }
             val netContent = when (shadeTheme) {
                 is ShadeTheme.Cyberpunk -> {

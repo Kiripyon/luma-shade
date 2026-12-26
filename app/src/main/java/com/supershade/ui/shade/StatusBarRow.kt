@@ -103,6 +103,22 @@ private fun formatNetSpeed(bytesPerSec: Long): String = when {
     else                              -> "%.1f MB/s".format(bytesPerSec / 1_048_576.0)
 }
 
+/** "Wi-Fi 6" and so on for the connected network. Needs no location permission. */
+private fun currentWifiLabel(context: Context): String? {
+    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) return null
+    return try {
+        val cm = context.getSystemService(android.net.ConnectivityManager::class.java)
+        val onWifi = cm?.getNetworkCapabilities(cm.activeNetwork)
+            ?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true
+        if (!onWifi) return null
+        @Suppress("DEPRECATION")
+        val info = context.applicationContext.getSystemService(android.net.wifi.WifiManager::class.java)?.connectionInfo
+        info?.let { com.supershade.util.wifiGenerationLabel(it.wifiStandard, it.frequency) }
+    } catch (_: Exception) {
+        null
+    }
+}
+
 private fun launchClock(context: Context) {
     val intents = listOf(
         Intent(AlarmClock.ACTION_SHOW_ALARMS),
@@ -405,6 +421,15 @@ fun StatusBarRow(
     }
     val isCharging = statusBar.isCharging
 
+    // Wi-Fi generation of the current connection; null when not on Wi-Fi.
+    var wifiLabel by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            wifiLabel = currentWifiLabel(context)
+            delay(3_000L)
+        }
+    }
+
     // Network speed: computed from TrafficStats delta every second.
     var netDown by remember { mutableStateOf("") }
     var netUp   by remember { mutableStateOf("") }
@@ -456,6 +481,10 @@ fun StatusBarRow(
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically) {
+                wifiLabel?.let {
+                    Text(it, color = headerColor, style = MaterialTheme.typography.labelSmall)
+                    Spacer(Modifier.width(8.dp))
+                }
                 // Battery icon (charging bolt, or bars by level; red when low) before the percentage.
                 Icon(
                     batteryIcon,
@@ -618,6 +647,9 @@ fun StatusBarRow(
                     .padding(vertical = 2.dp),
             )
             NextAlarmChip(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13, modifier = Modifier.padding(top = 2.dp))
+            wifiLabel?.let {
+                Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
+            }
             val netContent = when (shadeTheme) {
                 is ShadeTheme.Cyberpunk -> {
                     val rx = if (netDown.isNotEmpty()) "RX:$netDown" else ""

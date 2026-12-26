@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.5] — 2026-12-26
+
+### Changed
+- The Wi-Fi generation is now shown as a small number on a Wi-Fi icon.
+
 ## [1.3.7-beta.4] — 2026-12-26
 
 ### Added

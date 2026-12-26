@@ -27,7 +27,6 @@ class GestureOverlay(
 
     private val windowManager = context.getSystemService(WindowManager::class.java)
     private var overlayView: View? = null
-    private var fullscreen = false
     private val tracker = ShadeDragTracker(context, motion, splitGestureMode, onBrightnessSwipe)
 
     private fun captureHeight(): Int {
@@ -46,7 +45,7 @@ class GestureOverlay(
 
     private fun buildParams() = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,
-        CaptureStrip.height(captureHeight(), fullscreen, context.resources.displayMetrics.density),
+        captureHeight(),
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
             WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
@@ -62,13 +61,6 @@ class GestureOverlay(
         if (overlayView != null) return
         val view = View(context).apply { setOnTouchListener(tracker) }
         overlayView = view
-        CaptureStrip.watchFullscreen(view) { hidden ->
-            if (hidden != fullscreen) {
-                fullscreen = hidden
-                // Posted: resizing a window from inside its own insets pass is not safe.
-                view.post { onConfigurationChanged() }
-            }
-        }
         try {
             windowManager?.addView(view, buildParams())
             view.post {

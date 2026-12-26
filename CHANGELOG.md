@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.3] — 2026-12-26
+
+### Fixed
+- Swipe-down stopped working in beta.2. The full-screen change from that build is removed, so
+  taps along the top of games are blocked again until there is a better fix.
+
 ## [1.3.7-beta.2] — 2026-12-26
 
 ### Fixed

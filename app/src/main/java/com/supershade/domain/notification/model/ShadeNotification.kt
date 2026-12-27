@@ -187,7 +187,7 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         packageName = packageName,
         title = senderTitle ?: rawTitle.trim().ifBlank { fallbackTitle },
         titleIsOwnName = isMessaging && titleIsSelf && senderTitle == null && rawTitle.isNotBlank(),
-        text = messageText.trim(),
+        text = com.supershade.util.cleanNotificationText(messageText),
         subText = rawSubText?.trim(),
         category = category,
         smallIcon = notification.smallIcon,
@@ -223,7 +223,7 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         customView = customLayout,
         isMediaStyle = extras.containsKey(Notification.EXTRA_MEDIA_SESSION) ||
             extras.getString(Notification.EXTRA_TEMPLATE)?.endsWith("MediaStyle") == true,
-        bigText = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
+        bigText = com.supershade.util.cleanNotificationText(extras.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString()
             ?: extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.joinToString("\n")
             ?: "").trim(),
         nowKind = nowKindOf(packageName, notification, extras, progressMax, isProgressStyle),

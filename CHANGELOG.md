@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.7] — 2026-12-27
+
+### Fixed
+- Emails padded with blank or invisible characters no longer stretch their card when expanded.
+
 ## [1.3.7-beta.6] — 2026-12-27
 
 ### Fixed

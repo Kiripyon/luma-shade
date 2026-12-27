@@ -1018,6 +1018,8 @@ private fun CollapsedGroupRow(
     val preview = group.preview
     val largeIcon = rememberLargeIcon(preview.key, preview.postTime, preview.largeIcon)
     val time by androidx.compose.runtime.produceState(relativeTime(preview.postTime), preview.postTime) {
+        // A repost changes postTime, but produceState keeps the old label: refresh it now.
+        value = relativeTime(preview.postTime)
         while (true) {
             kotlinx.coroutines.delay(60_000L)
             value = relativeTime(preview.postTime)

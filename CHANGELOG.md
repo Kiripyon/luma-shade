@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.6] — 2026-12-27
+
+### Fixed
+- A notification card updated by a new message no longer keeps the old message's time.
+
 ## [1.3.7-beta.5] — 2026-12-26
 
 ### Changed

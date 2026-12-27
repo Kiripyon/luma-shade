@@ -171,6 +171,8 @@ fun NotificationCard(
         initialValue = relativeTime(notification.postTime),
         key1 = notification.postTime,
     ) {
+        // A repost changes postTime, but produceState keeps the old label: refresh it now.
+        value = relativeTime(notification.postTime)
         while (true) {
             delay(60_000L)
             value = relativeTime(notification.postTime)

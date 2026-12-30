@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.8] — 2026-12-30
+
+### Fixed
+- A new message or media card no longer replaces the pop-up for a ringing call or alarm.
+
 ## [1.3.7-beta.7] — 2026-12-27
 
 ### Fixed

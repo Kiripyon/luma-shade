@@ -165,6 +165,8 @@ class HeadsUpOverlay(
     private var currentExitSignal: androidx.compose.runtime.MutableState<Boolean>? = null
     /** Key of the notification the visible pop-up is for (null for media or none). */
     private var currentKey: String? = null
+    /** True while the visible pop-up is a call or alarm: nothing less urgent may replace it. */
+    private var currentUrgent = false
 
     private val params = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,
@@ -191,12 +193,14 @@ class HeadsUpOverlay(
      */
     fun show(notification: ShadeNotification, autoDismissMs: Long = 6_000L) {
         handler.post {
+            if (urgentShowing() && !notification.isUrgent) return@post
             dismissCurrent()
             val owner = HeadsUpLifecycleOwner()
             currentLifecycleOwner = owner
             val exitSignal = androidx.compose.runtime.mutableStateOf(false)
             currentExitSignal = exitSignal
             currentKey = notification.key
+            currentUrgent = notification.isUrgent
             val thisView = arrayOfNulls<ComposeView>(1)
 
             val view = ComposeView(context).apply {
@@ -323,6 +327,7 @@ class HeadsUpOverlay(
         autoDismissMs: Long = 6_000L,
     ) {
         handler.post {
+            if (urgentShowing()) return@post
             dismissCurrent()
             val owner = HeadsUpLifecycleOwner()
             currentLifecycleOwner = owner
@@ -413,6 +418,9 @@ class HeadsUpOverlay(
         dismissCurrent()
     }
 
+    /** A call or alarm card is up and not already on its way out. */
+    private fun urgentShowing() = currentView != null && currentUrgent && currentExitSignal?.value != true
+
     private fun dismissCurrent() {
         currentView?.let { view ->
             try {
@@ -424,6 +432,7 @@ class HeadsUpOverlay(
         currentLifecycleOwner = null
         currentExitSignal = null
         currentKey = null
+        currentUrgent = false
         PopupVisibility.showing.value = false
         setFocusable(false, apply = false)
     }

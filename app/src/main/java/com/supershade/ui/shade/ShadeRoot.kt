@@ -1354,19 +1354,33 @@ fun ShadeRoot(
                 exit = slideOutVertically(tween(180)) { it } + fadeOut(tween(140)),
             ) {
                 state.activeTileDetail?.let { detail ->
-                    QuickTileDetailSheet(
-                        detailState = detail,
-                        onDismiss = { viewModel.closeTileDetail() },
-                        onSetTorchStrength = { viewModel.setTorchStrength(it) },
-                        onToggleTorch = { viewModel.toggleTorchInDetail() },
-                        onSetRingerMode = { viewModel.setRingerModeInDetail(it) },
-                        onSetStreamVolume = { stream, vol -> viewModel.setStreamVolumeInDetail(stream, vol) },
-                        onToggleDnd = { viewModel.toggleDndInDetail() },
-                        onSetDndDuration = { viewModel.setDndDuration(it) },
-                        onToggleHotspot = { viewModel.toggleHotspotInDetail() },
-                        onToggleExtraDim = { viewModel.toggleExtraDimInDetail() },
-                        onSetExtraDimLevel = { viewModel.setExtraDimLevel(it) },
-                    )
+                    // Anything the panel opens (Wi-Fi settings, etc.) closes the shade behind it.
+                    val base = androidx.compose.ui.platform.LocalContext.current
+                    val launching = remember(base) {
+                        object : android.content.ContextWrapper(base) {
+                            override fun startActivity(intent: android.content.Intent) {
+                                super.startActivity(intent)
+                                motion.dismiss(DismissReason.LAUNCH)
+                            }
+                        }
+                    }
+                    androidx.compose.runtime.CompositionLocalProvider(
+                        androidx.compose.ui.platform.LocalContext provides launching,
+                    ) {
+                        QuickTileDetailSheet(
+                            detailState = detail,
+                            onDismiss = { viewModel.closeTileDetail() },
+                            onSetTorchStrength = { viewModel.setTorchStrength(it) },
+                            onToggleTorch = { viewModel.toggleTorchInDetail() },
+                            onSetRingerMode = { viewModel.setRingerModeInDetail(it) },
+                            onSetStreamVolume = { stream, vol -> viewModel.setStreamVolumeInDetail(stream, vol) },
+                            onToggleDnd = { viewModel.toggleDndInDetail() },
+                            onSetDndDuration = { viewModel.setDndDuration(it) },
+                            onToggleHotspot = { viewModel.toggleHotspotInDetail() },
+                            onToggleExtraDim = { viewModel.toggleExtraDimInDetail() },
+                            onSetExtraDimLevel = { viewModel.setExtraDimLevel(it) },
+                        )
+                    }
                 }
             }
 

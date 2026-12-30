@@ -417,7 +417,8 @@ class ShadeViewModel(
     }
 
     fun close() {
-        _state.update { it.copy(isOpen = false, isQsExpanded = false) }
+        // The long-press panel doesn't carry over to the next time the shade opens.
+        _state.update { it.copy(isOpen = false, isQsExpanded = false, activeTileDetail = null) }
         positionTickerJob?.cancel()
         positionTickerJob = null
         brightnessJob?.cancel()

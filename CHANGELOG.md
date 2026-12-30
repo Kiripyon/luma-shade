@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.9] — 2026-12-30
+
+### Fixed
+- The long-press panel (Wi-Fi, Bluetooth and so on) is closed the next time the shade opens.
+- Opening full settings from that panel closes the shade.
+
 ## [1.3.7-beta.8] — 2026-12-30
 
 ### Fixed

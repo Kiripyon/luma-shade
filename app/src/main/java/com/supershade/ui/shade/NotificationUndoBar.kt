@@ -59,7 +59,7 @@ fun NotificationUndoBar(
 
     LaunchedEffect(lastDismissed) {
         if (lastDismissed != null) {
-            delay(3500L)
+            delay(6000L)
             onClearUndo()
         }
     }

@@ -3559,7 +3559,7 @@ fun SettingsScreen(
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         )
                         Text(
-                            text = "Version $appVersion • Modern One UI 8 / Android 16",
+                            text = "Version $appVersion • Android ${android.os.Build.VERSION.RELEASE}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

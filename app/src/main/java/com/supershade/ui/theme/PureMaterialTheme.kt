@@ -12,6 +12,7 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
@@ -115,6 +116,8 @@ fun PureMaterialShadeTheme(
         val c = Color(accentColor.hex)
         rawScheme.copy(
             primary = c,
+            // Must follow the accent: the wallpaper scheme's onPrimary is unreadable on it.
+            onPrimary = if (c.luminance() > 0.5f) Color.Black else Color.White,
             primaryContainer = c.copy(alpha = 0.35f),
         )
     } else {

@@ -66,6 +66,9 @@ object ShadeDiagnostics {
     private var memoryStart = ""
     private var profileText = ""
     private var systemGfxStart: String? = null
+    /** When the current recording began; survives leaving and reopening the settings page. */
+    val recordingStartedAt: Long get() = startWallMs
+
     var lastReport: String? = null
         private set
 

@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.12] — 2027-01-01
+
+### Fixed
+- The shade now shows over Android Settings and permission screens (needs the accessibility service).
+
 ## [1.3.7-beta.11] — 2027-01-01
 
 ### Fixed

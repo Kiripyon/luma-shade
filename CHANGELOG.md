@@ -5,6 +5,15 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.10] — 2027-01-01
+
+### Fixed
+- One Back press now leaves tile editing.
+- Material theme: text and icons on active tiles are readable with a chosen accent colour.
+- The diagnostics recording timer stays correct after leaving the page.
+- About shows the phone's real Android version.
+- Pixel theme no longer shows a made-up temperature; the pill just says Weather.
+
 ## [1.3.7-beta.9] — 2026-12-30
 
 ### Fixed

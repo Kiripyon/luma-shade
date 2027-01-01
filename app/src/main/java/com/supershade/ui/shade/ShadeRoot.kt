@@ -402,6 +402,9 @@ fun ShadeRoot(
             viewModel.closeHistorySheet()
         } else if (state.activeTileDetail != null) {
             viewModel.closeTileDetail()
+        } else if (isEditingTiles) {
+            haptics.sheetDetent()
+            isEditingTiles = false
         } else if (isTogether && state.isQsExpanded) {
             haptics.sheetDetent()
             viewModel.setQsExpanded(false)

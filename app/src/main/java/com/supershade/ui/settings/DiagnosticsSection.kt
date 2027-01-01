@@ -49,12 +49,11 @@ fun DiagnosticsSection(
     val enabled by settings.diagnosticsEnabled.collectAsState(initial = false)
     var recording by remember { mutableStateOf(ShadeDiagnostics.isRecording) }
     var report by remember { mutableStateOf(ShadeDiagnostics.lastReport) }
-    var startedAt by remember { mutableLongStateOf(0L) }
     var elapsed by remember { mutableLongStateOf(0L) }
 
     LaunchedEffect(recording) {
         while (recording) {
-            elapsed = (System.currentTimeMillis() - startedAt) / 1000
+            elapsed = (System.currentTimeMillis() - ShadeDiagnostics.recordingStartedAt) / 1000
             delay(1000)
         }
     }
@@ -93,7 +92,6 @@ fun DiagnosticsSection(
                         Button(onClick = {
                             scope.launch {
                                 controller.start()
-                                startedAt = System.currentTimeMillis()
                                 recording = true
                             }
                         }, modifier = Modifier.fillMaxWidth()) { Text("Start recording") }

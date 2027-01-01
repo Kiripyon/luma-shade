@@ -184,7 +184,12 @@ fun NotificationCard(
         notification.text.isNotBlank() -> appName
         else -> appName
     }
+    // Timers that send no text (Android 17 MetricStyle) show their ticking time instead.
+    val clock = rememberLiveClock(
+        notification.chronometerBase.takeIf { notification.text.isBlank() }, notification.chronometerCountDown,
+    )
     val displayText = when {
+        clock != null -> clock
         notification.title.isNotBlank() -> notification.text
         else -> ""
     }

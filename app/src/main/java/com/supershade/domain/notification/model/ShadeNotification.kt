@@ -182,6 +182,7 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
         notification.category == "stopwatch" -> "Stopwatch"
         else -> ""
     }
+    val metric = metricClock(extras)
     return ShadeNotification(
         key = key,
         packageName = packageName,
@@ -227,8 +228,9 @@ fun StatusBarNotification.toShadeNotification(category: ShadeCategory): ShadeNot
             ?: extras.getCharSequenceArray(Notification.EXTRA_TEXT_LINES)?.joinToString("\n")
             ?: "").trim(),
         nowKind = nowKindOf(packageName, notification, extras, progressMax, isProgressStyle),
-        chronometerBase = if (extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER) && notification.`when` > 0) notification.`when` else null,
-        chronometerCountDown = extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN),
+        chronometerBase = metric?.base
+            ?: if (extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER) && notification.`when` > 0) notification.`when` else null,
+        chronometerCountDown = metric?.countDown ?: extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN),
         isUrgent = notification.fullScreenIntent != null ||
             notification.category == Notification.CATEGORY_CALL ||
             (notification.category == Notification.CATEGORY_ALARM &&

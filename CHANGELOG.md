@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.13] — 2027-01-01
+
+### Fixed
+- Beta.12 couldn't detect that Android Settings was open, so the shade still didn't show there.
+
 ## [1.3.7-beta.12] — 2027-01-01
 
 ### Fixed

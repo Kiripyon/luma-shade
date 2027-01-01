@@ -70,6 +70,12 @@ private const val MAX_BLUR_RADIUS = 80
 /** Repaint interval for the blur keep-alive while the shade is open (about 10 frames a second). */
 private const val BLUR_KEEPALIVE_MS = 100L
 
+private val OVERLAY_HIDING_PACKAGES = setOf(
+    "com.android.settings",
+    "com.android.permissioncontroller",
+    "com.google.android.permissioncontroller",
+)
+
 class ShadeWindowManager(
     private val context: Context,
     private val viewModel: ShadeViewModel,
@@ -79,7 +85,10 @@ class ShadeWindowManager(
     private val settings: ShadeSettings? = null,
 ) : ShadeMotionController.Host {
 
-    private val windowManager: WindowManager = context.getSystemService()!!
+    private val appWindowManager: WindowManager = context.getSystemService()!!
+    /** The window manager the current window was added with (the accessibility one over Settings). */
+    private var windowManager: WindowManager = appWindowManager
+    private var trusted = false
     private var overlayView: ComposeView? = null
     private var statusBarBlockerView: View? = null
     private var blockerParams: WindowManager.LayoutParams? = null
@@ -249,6 +258,8 @@ class ShadeWindowManager(
     override fun ensureVisible() {
         if (visible) return
         Trace.beginSection("LumaShade:ensureVisible")
+        // Rebuild if the app underneath needs the other kind of window.
+        if (overlayView != null && trusted != needsTrustedWindow()) destroyWindow()
         val view = ensureAttached() ?: run { Trace.endSection(); return }
         visible = true
         prewarmed = false
@@ -302,6 +313,7 @@ class ShadeWindowManager(
     private fun ensureAttached(): ComposeView? {
         overlayView?.let { return it }
         Trace.beginSection("LumaShade:createOverlay")
+        configureWindowType()
         val owner = ShadeLifecycleOwner().also { lifecycleOwner = it }
         owner.create()
         val view = ComposeView(context).apply {
@@ -372,6 +384,38 @@ class ShadeWindowManager(
         view.requestApplyInsets()
         Trace.endSection()
         return view
+    }
+
+    /**
+     * Android Settings and permission screens hide ordinary app overlays, so the shade would
+     * open invisibly there. Accessibility overlays stay visible.
+     */
+    private fun needsTrustedWindow(): Boolean {
+        val service = com.supershade.service.SuperShadeAccessibilityService.instance ?: return false
+        val front = runCatching { service.rootInActiveWindow?.packageName?.toString() }.getOrNull()
+        // The shade's own window (or nothing readable) keeps the current kind.
+        if (front == null || front == context.packageName) return trusted
+        return front in OVERLAY_HIDING_PACKAGES
+    }
+
+    /**
+     * An accessibility window is used only where needed: it sits above the navigation bar and
+     * keyboard, so it is also laid out to stop short of the navigation bar.
+     */
+    private fun configureWindowType() {
+        val service = com.supershade.service.SuperShadeAccessibilityService.instance
+        trusted = service != null && needsTrustedWindow()
+        windowManager = if (trusted) service!!.getSystemService(WindowManager::class.java) else appWindowManager
+        params.type = if (trusted) WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
+            else WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            params.fitInsetsTypes = if (trusted) WindowInsets.Type.navigationBars() else 0
+        }
+        params.flags = if (trusted) {
+            params.flags and WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS.inv()
+        } else {
+            params.flags or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+        }
     }
 
     private fun destroyWindow() {
@@ -593,7 +637,7 @@ class ShadeWindowManager(
         val p = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
             statusBarHeight(),
-            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            params.type,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,

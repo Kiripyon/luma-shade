@@ -313,7 +313,7 @@ internal fun ColorPaletteSwatch(
                 Icon(
                     imageVector = Icons.Default.Check,
                     contentDescription = null,
-                    tint = androidx.compose.ui.graphics.Color.White,
+                    tint = if (accent == AccentColor.WHITE) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color.White,
                     modifier = Modifier.size(18.dp),
                 )
             } else if (accent == AccentColor.MONET) {
@@ -334,6 +334,7 @@ internal fun ColorPaletteSwatch(
                 AccentColor.AMBER -> "Amber"
                 AccentColor.CORAL -> "Coral"
                 AccentColor.MONET -> "Monet"
+                AccentColor.WHITE -> "White"
             },
             style = MaterialTheme.typography.labelSmall.copy(
                 fontSize = 11.sp,

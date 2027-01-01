@@ -9,6 +9,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -162,11 +163,11 @@ fun NothingShadeTheme(
 
     // By default Nothing uses iconic glyph red. If user picked custom accent, adapt gracefully
     val colorScheme = if (accentColor != com.supershade.settings.AccentColor.MONET) {
-        val c = Color(accentColor.hex)
+        val c = Color(accentColor.hexFor(isDark))
         base.copy(
             primary = c,
             primaryContainer = c.copy(alpha = if (isDark) 0.30f else 0.18f),
-            onPrimary = Color.White,
+            onPrimary = if (c.luminance() > 0.5f) Color(0xFF303036) else Color.White,
             onPrimaryContainer = if (isDark) Color.White else c,
         )
     } else {

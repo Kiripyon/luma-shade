@@ -2580,6 +2580,7 @@ fun SettingsScreen(
                         text = when (tileColumns) {
                             TileGridColumns.COMFORTABLE -> "3 per row: large and easy to reach"
                             TileGridColumns.COMPACT -> "5 per row: fits the most"
+                            TileGridColumns.SIX -> "6 per row. In One UI: 6 closed, 4 opened"
                             else -> "4 per row: the usual layout"
                         },
                         style = MaterialTheme.typography.bodySmall,
@@ -2589,6 +2590,7 @@ fun SettingsScreen(
                         TileGridColumns.COMFORTABLE to "3",
                         TileGridColumns.STANDARD to "4",
                         TileGridColumns.COMPACT to "5",
+                        TileGridColumns.SIX to "6",
                     )
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                         colsList.forEachIndexed { index, (colOption, label) ->

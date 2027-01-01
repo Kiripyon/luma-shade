@@ -106,7 +106,9 @@ fun SuperShadeAppTheme(
     }
 
     val colorScheme = if (accentColor != com.supershade.settings.AccentColor.MONET) {
-        val c = Color(accentColor.hex)
+        // Luma's own screens stay blue when the shade's accent is White.
+        val accent = if (accentColor == com.supershade.settings.AccentColor.WHITE) com.supershade.settings.AccentColor.GALAXY_BLUE else accentColor
+        val c = Color(accent.hex)
         baseScheme.copy(
             primary = c,
             primaryContainer = c.copy(alpha = 0.35f),

@@ -57,7 +57,9 @@ enum class TileSize(
 enum class TileGridColumns(val id: String, val label: String, val count: Int) {
     COMFORTABLE("comfortable", "Comfortable (3)", 3),
     STANDARD("standard", "Standard (4)", 4),
-    COMPACT("compact", "Compact (5)", 5);
+    COMPACT("compact", "Compact (5)", 5),
+    /** One UI: six across when closed, four when opened. */
+    SIX("six", "Six (6)", 6);
 }
 
 enum class NotificationDensity(
@@ -146,7 +148,11 @@ enum class AccentColor(val label: String, val hex: Long) {
     VIOLET("Violet", 0xFF8B5CF6),
     AMBER("Amber", 0xFFF59E0B),
     CORAL("Coral", 0xFFF43F5E),
+    WHITE("White", 0xFFF3F1F0),
     MONET("Dynamic", 0L);
+
+    /** White turns to charcoal on light backgrounds so it stays visible. */
+    fun hexFor(isDark: Boolean): Long = if (this == WHITE && !isDark) 0xFF34343A else hex
 }
 
 enum class SplitGestureMode(
@@ -406,7 +412,9 @@ class ShadeSettings(private val context: Context) {
             "amber" -> AccentColor.AMBER
             "coral" -> AccentColor.CORAL
             "monet" -> AccentColor.MONET
-            else -> AccentColor.GALAXY_BLUE
+            "white" -> AccentColor.WHITE
+            "galaxy_blue" -> AccentColor.GALAXY_BLUE
+            else -> if (isOneUi(prefs[THEME_KEY])) AccentColor.WHITE else AccentColor.GALAXY_BLUE
         }
     }
 
@@ -438,6 +446,10 @@ class ShadeSettings(private val context: Context) {
         }
     }
 
+    /** One UI is also what an unset or unknown theme falls back to. */
+    private fun isOneUi(theme: String?): Boolean =
+        theme !in setOf("pixel", "material", "nothing", "cyberpunk", "glass", "dark_glass")
+
     val tileShape: Flow<TileShape> = context.dataStore.data.map { prefs ->
         when (prefs[TILE_SHAPE_KEY]) {
             "rounded" -> TileShape.ROUNDED
@@ -446,7 +458,10 @@ class ShadeSettings(private val context: Context) {
             "soft" -> TileShape.SOFT
             "leaf" -> TileShape.LEAF
             "sharp" -> TileShape.SHARP
-            else -> TileShape.SQUIRCLE
+            "squircle" -> TileShape.SQUIRCLE
+            "clover" -> TileShape.CLOVER
+            "burst" -> TileShape.BURST
+            else -> if (isOneUi(prefs[THEME_KEY])) TileShape.CIRCLE else TileShape.SQUIRCLE
         }
     }
 
@@ -466,7 +481,9 @@ class ShadeSettings(private val context: Context) {
         when (prefs[TILE_COLUMNS_KEY]) {
             "comfortable" -> TileGridColumns.COMFORTABLE
             "compact" -> TileGridColumns.COMPACT
-            else -> TileGridColumns.STANDARD
+            "six" -> TileGridColumns.SIX
+            "standard" -> TileGridColumns.STANDARD
+            else -> if (isOneUi(prefs[THEME_KEY])) TileGridColumns.SIX else TileGridColumns.STANDARD
         }
     }
 
@@ -547,6 +564,7 @@ class ShadeSettings(private val context: Context) {
                 AccentColor.AMBER -> "amber"
                 AccentColor.CORAL -> "coral"
                 AccentColor.MONET -> "monet"
+                AccentColor.WHITE -> "white"
                 AccentColor.GALAXY_BLUE -> "galaxy_blue"
             }
         }

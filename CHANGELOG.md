@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.20] — 2027-01-01
+
+### Fixed
+- The snooze confirmation now shows inside the shade instead of behind it.
+
 ## [1.3.7-beta.19] — 2027-01-01
 
 ### Fixed

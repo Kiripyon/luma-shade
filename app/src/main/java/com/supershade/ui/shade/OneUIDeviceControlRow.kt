@@ -76,6 +76,7 @@ fun OneUIDeviceControlRow(
     onChangeMode: ((DeviceControlMode) -> Unit)? = null,
     onDismissShade: () -> Unit = {},
     modifier: Modifier = Modifier,
+    tileShape: com.supershade.settings.TileShape = com.supershade.settings.TileShape.CIRCLE,
 ) {
     // When not editing, adhere strictly to mode and expanded visibility
     if (!isEditing) {
@@ -236,6 +237,7 @@ fun OneUIDeviceControlRow(
                     icon = Icons.Outlined.Cast,
                     label = if (isSamsung) "Smart View" else "Screen cast",
                     subtitle = "Mirror screen",
+                    iconShape = oneUiOutline(tileShape),
                     modifier = Modifier.weight(1f),
                     onClick = {
                         haptics.lightTap()
@@ -249,6 +251,7 @@ fun OneUIDeviceControlRow(
                     label = "Modes",
                     subtitle = if (dndOn) "Do Not Disturb on" else null,
                     active = dndOn,
+                    iconShape = oneUiOutline(tileShape),
                     modifier = Modifier.weight(1f),
                     onClick = {
                         haptics.lightTap()
@@ -274,6 +277,7 @@ private fun OneUIBigCard(
     subtitle: String?,
     modifier: Modifier = Modifier,
     active: Boolean = false,
+    iconShape: androidx.compose.ui.graphics.Shape = CircleShape,
     onClick: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
@@ -289,11 +293,12 @@ private fun OneUIBigCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                Modifier.size(42.dp).clip(CircleShape)
-                    .background(if (active) scheme.primary else scheme.onSurface.copy(alpha = 0.85f)),
+                // Dim when off, like the tiles; a solid white circle looked switched on.
+                Modifier.size(42.dp).clip(iconShape)
+                    .background(if (active) scheme.primary else scheme.onSurface.copy(alpha = 0.23f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(icon, null, tint = if (active) scheme.onPrimary else scheme.surface, modifier = Modifier.size(22.dp))
+                Icon(icon, null, tint = if (active) scheme.onPrimary else scheme.onSurface, modifier = Modifier.size(22.dp))
             }
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {

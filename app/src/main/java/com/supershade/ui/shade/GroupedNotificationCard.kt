@@ -312,7 +312,7 @@ fun GroupedNotificationCard(
         val cardBorder = when (shadeTheme) {
             is ShadeTheme.Cyberpunk -> BorderStroke(1.dp, Color(0xFF00F0FF).copy(alpha = 0.45f))
             is ShadeTheme.Nothing -> BorderStroke(1.dp, Color.White.copy(alpha = 0.16f))
-            is ShadeTheme.OneUI -> BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
+            is ShadeTheme.OneUI -> if (com.supershade.ui.theme.LocalCardBorderWidth.current == com.supershade.settings.CardBorderWidth.NONE) null else BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
             is ShadeTheme.Pixel -> null
             is ShadeTheme.Glass -> BorderStroke(1.dp, Glass.rim)
             else -> getCardBorder(alpha = 0.25f)
@@ -339,7 +339,7 @@ fun GroupedNotificationCard(
             val ghostBorder = when (shadeTheme) {
                 is ShadeTheme.Cyberpunk -> BorderStroke(1.dp, Color(0xFF00F0FF).copy(alpha = 0.20f))
                 is ShadeTheme.Nothing -> BorderStroke(1.dp, Color.White.copy(alpha = 0.10f))
-                is ShadeTheme.OneUI -> BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
+                is ShadeTheme.OneUI -> if (com.supershade.ui.theme.LocalCardBorderWidth.current == com.supershade.settings.CardBorderWidth.NONE) null else BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
                 else -> null
             }
             val ghostLowestBg = when (shadeTheme) {

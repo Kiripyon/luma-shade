@@ -1,5 +1,8 @@
 package com.supershade.ui.shade.nothing
 
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -165,8 +168,18 @@ fun DotMatrixClockDisplay(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        // Shrink the whole clock when space is short, instead of squashing the last digit.
+        modifier = modifier.layout { measurable, constraints ->
+            val full = measurable.measure(constraints.copy(minWidth = 0, maxWidth = Constraints.Infinity))
+            val scale = if (full.width > constraints.maxWidth) constraints.maxWidth.toFloat() / full.width else 1f
+            layout((full.width * scale).toInt(), (full.height * scale).toInt()) {
+                full.placeWithLayer(0, 0) {
+                    scaleX = scale
+                    scaleY = scale
+                    transformOrigin = TransformOrigin(0f, 0f)
+                }
+            }
+        },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         timeString.forEach { ch ->

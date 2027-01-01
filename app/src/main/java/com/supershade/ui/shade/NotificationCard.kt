@@ -374,7 +374,7 @@ fun NotificationCard(
         val cardBorder = when (shadeTheme) {
             is ShadeTheme.Cyberpunk -> BorderStroke(1.dp, Color(0xFF00F0FF).copy(alpha = 0.45f))
             is ShadeTheme.Nothing -> BorderStroke(1.dp, Color.White.copy(alpha = 0.16f))
-            is ShadeTheme.OneUI -> BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
+            is ShadeTheme.OneUI -> if (com.supershade.ui.theme.LocalCardBorderWidth.current == com.supershade.settings.CardBorderWidth.NONE) null else BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
             is ShadeTheme.Pixel -> null
             // Same bright specular rim as the Glass Control Center modules.
             is ShadeTheme.Glass -> BorderStroke(1.dp, Glass.rim)
@@ -629,7 +629,9 @@ fun NotificationCard(
                                     )
                                 }
                                 Text(
-                                    text = if (shadeTheme is ShadeTheme.Cyberpunk) "[TIME // $postTimeLabel]" else postTimeLabel,
+                                    text = if (shadeTheme is ShadeTheme.Cyberpunk) "[$postTimeLabel]" else postTimeLabel,
+                                    maxLines = 1,
+                                    softWrap = false,
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontFamily = if (shadeTheme is ShadeTheme.Cyberpunk) FontFamily.Monospace else FontFamily.Default,
                                         fontSize = if (compact) 10.sp else 11.sp,
@@ -1228,7 +1230,7 @@ fun NotificationCard(
                                 is ShadeTheme.Cyberpunk -> BorderStroke(1.dp, Color(0xFF00F0FF).copy(alpha = 0.40f))
                                 is ShadeTheme.Nothing -> BorderStroke(1.dp, Color.White.copy(alpha = 0.20f))
                                 is ShadeTheme.Pixel -> null
-                                is ShadeTheme.OneUI -> BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
+                                is ShadeTheme.OneUI -> if (com.supershade.ui.theme.LocalCardBorderWidth.current == com.supershade.settings.CardBorderWidth.NONE) null else BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))
                                 else -> getCardBorder(alpha = 0.35f)
                             }
                             val actionBg = when (shadeTheme) {

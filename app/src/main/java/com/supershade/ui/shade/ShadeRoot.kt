@@ -394,6 +394,14 @@ fun ShadeRoot(
         }
     }
 
+    val snoozeContext = LocalContext.current
+    val confirmedSnooze: (String, Long) -> Unit = { key, delayMs ->
+        viewModel.snoozeNotification(key, delayMs)
+        val minutes = delayMs / 60_000L
+        val length = if (minutes >= 60 && minutes % 60 == 0L) "${minutes / 60} h" else "$minutes min"
+        android.widget.Toast.makeText(snoozeContext.applicationContext, "Snoozed for $length", android.widget.Toast.LENGTH_SHORT).show()
+    }
+
     val shapeScheme = remember(state.theme, state.tileShape) {
         ShadeShapeScheme.forTheme(state.theme, state.tileShape)
     }
@@ -850,6 +858,7 @@ fun ShadeRoot(
                                         exit = shrinkVertically(tween(160)) + fadeOut(tween(120)),
                                     ) {
                                         OneUIDeviceControlRow(
+                                            tileShape = state.tileShape,
                                             mode = state.deviceControlMode,
                                             isExpanded = isQsExpanded,
                                             isEditing = isEditingTiles,
@@ -919,7 +928,7 @@ fun ShadeRoot(
                                             viewModel.launchNotification(notification)
                                             onDismiss()
                                         },
-                                        onSnooze = { key, delayMs -> viewModel.snoozeNotification(key, delayMs) },
+                                        onSnooze = confirmedSnooze,
                                         onHideChannel = { pkg, ch -> viewModel.hideNotificationChannel(pkg, ch) },
                                         onOpenHistory = { viewModel.openHistorySheet() },
                                         pinnedKeys = state.pinnedKeys,
@@ -1012,7 +1021,7 @@ fun ShadeRoot(
                                                 viewModel.launchNotification(notification)
                                                 onDismiss()
                                             },
-                                            onSnooze = { key, delayMs -> viewModel.snoozeNotification(key, delayMs) },
+                                            onSnooze = confirmedSnooze,
                                             onHideChannel = { pkg, ch -> viewModel.hideNotificationChannel(pkg, ch) },
                                             onOpenHistory = { viewModel.openHistorySheet() },
                                             pinnedKeys = state.pinnedKeys,
@@ -1102,6 +1111,7 @@ fun ShadeRoot(
 
                                         if (state.theme == ShadeTheme.OneUI) {
                                             OneUIDeviceControlRow(
+                                                tileShape = state.tileShape,
                                                 mode = state.deviceControlMode,
                                                 isExpanded = true,
                                                 isEditing = isEditingTiles,

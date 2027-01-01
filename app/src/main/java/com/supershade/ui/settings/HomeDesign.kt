@@ -81,7 +81,7 @@ private data class MiniPalette(
 private fun miniPalette(theme: ShadeTheme): MiniPalette = when (theme) {
     is ShadeTheme.OneUI -> MiniPalette(
         background = Brush.verticalGradient(listOf(Color(0xFF2A3140), Color(0xFF151922))),
-        tileOn = Color(0xFF3E91FF), iconOn = Color.White,
+        tileOn = Color(0xFFF3F1F0), iconOn = Color(0xFF303036),
         tileOff = Color.White.copy(alpha = 0.14f), iconOff = Color.White.copy(alpha = 0.85f),
         slider = Color(0xFF3E91FF), track = Color.White.copy(alpha = 0.14f),
         card = Color.White.copy(alpha = 0.10f), text = Color.White,

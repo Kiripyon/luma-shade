@@ -113,7 +113,7 @@ fun PureMaterialShadeTheme(
 
     val rawScheme = if (isAmoled && isDark) baseScheme.toAmoled() else baseScheme
     val colorScheme = if (accentColor != com.supershade.settings.AccentColor.MONET) {
-        val c = Color(accentColor.hex)
+        val c = Color(accentColor.hexFor(isDark))
         rawScheme.copy(
             primary = c,
             // Must follow the accent: the wallpaper scheme's onPrimary is unreadable on it.

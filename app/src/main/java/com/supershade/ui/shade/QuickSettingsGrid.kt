@@ -134,10 +134,11 @@ fun QuickSettingsGrid(
     val context = LocalContext.current
     val haptics = LocalSuperHaptics.current ?: remember(context) { SuperHaptics(context) }
     if (theme is ShadeTheme.OneUI && !isEditing) {
-        PhotoOneUiGrid(tiles, isExpanded, showWideCards, tileColumns.count, tileShape, onTileClick, onTileLongClick)
+        PhotoOneUiGrid(tiles, isExpanded, showWideCards, tileColumns, tileShape, onTileClick, onTileLongClick)
         return
     }
-    val colCount = tileColumns.count
+    // The tile editor stays at four across for One UI's six, so names stay readable.
+    val colCount = if (theme is ShadeTheme.OneUI && tileColumns == com.supershade.settings.TileGridColumns.SIX) 4 else tileColumns.count
     val showOneUiIslandCards = !isEditing && isExpanded && showWideCards
     val wifiTile = if (showOneUiIslandCards) tiles.firstOrNull { it.id == "wifi" || it.id == "internet" } else null
     val btTile   = if (showOneUiIslandCards) tiles.firstOrNull { it.id == "bt"   || it.id == "bluetooth" } else null
@@ -1091,13 +1092,15 @@ private fun ConnectivityWideCard(
 @Composable
 private fun PhotoOneUiGrid(
     tiles: List<TileDefinition>, expanded: Boolean, wide: Boolean,
-    columns: Int, shape: TileShape,
+    tileColumns: TileGridColumns, shape: TileShape,
     onClick: (TileDefinition) -> Unit, onLongClick: ((TileDefinition) -> Unit)?,
 ) {
     val wifi = tiles.firstOrNull { it.id == "wifi" || it.id == "internet" }
     val bt = tiles.firstOrNull { it.id == "bt" || it.id == "bluetooth" }
     val cluster = expanded && wide && wifi != null && bt != null
     val remaining = if (cluster) tiles.filter { it.id != wifi?.id && it.id != bt?.id } else tiles
+    val six = tileColumns == TileGridColumns.SIX
+    val columns = if (six && expanded) 4 else tileColumns.count
     // All tiles, in pages you can swipe through sideways: one row collapsed, two expanded,
     // with the column count chosen in Settings. Order follows the tile editor (pencil).
     val perPage = if (expanded) columns * 2 else columns

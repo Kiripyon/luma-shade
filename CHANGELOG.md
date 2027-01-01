@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.17] — 2027-01-01
+
+### Added
+- White accent and 6 tiles per row.
+
+### Changed
+- Until you pick your own, One UI uses round white tiles, 6 across when closed and 4 when opened.
+
 ## [1.3.7-beta.16] — 2027-01-01
 
 ### Fixed

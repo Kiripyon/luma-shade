@@ -162,11 +162,11 @@ fun CyberpunkShadeTheme(
     }
 
     val colorScheme = if (accentColor != com.supershade.settings.AccentColor.MONET) {
-        val c = Color(accentColor.hex)
+        val c = Color(accentColor.hexFor(isDark))
         base.copy(
             primary = c,
             primaryContainer = c.copy(alpha = if (isDark) 0.35f else 0.22f),
-            onPrimary = Color.Black,
+            onPrimary = if (accentColor == com.supershade.settings.AccentColor.WHITE && !isDark) Color.White else Color.Black,
             onPrimaryContainer = if (isDark) Color.White else c,
         )
     } else {

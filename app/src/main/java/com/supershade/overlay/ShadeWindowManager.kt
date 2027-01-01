@@ -123,9 +123,6 @@ class ShadeWindowManager(
         softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
     }
 
-    /** What the window fits by default, restored after an accessibility window. */
-    private val defaultFitTypes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) params.fitInsetsTypes else 0
-
     private val focusListener = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
         if (hasFocus) {
             hadFocusSinceShow = true
@@ -414,7 +411,9 @@ class ShadeWindowManager(
         params.type = if (trusted) WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
             else WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            params.fitInsetsTypes = if (trusted) 0 else defaultFitTypes
+            // Fit only the keyboard: fitting the bars left a strip of wallpaper at the top.
+            // The content pads for the status and navigation bars itself.
+            params.fitInsetsTypes = if (trusted) 0 else WindowInsets.Type.ime()
         }
         params.flags = if (trusted) {
             params.flags and WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS.inv()

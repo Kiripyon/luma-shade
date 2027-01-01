@@ -91,11 +91,25 @@ class ShadeService : Service() {
 
     private val nowPill by lazy { StatusBarNowPill(this) { motion.animateOpen() } }
     private var nowPillWanted = true
+    private var frontAppJob: kotlinx.coroutines.Job? = null
     private var nowBarOn = true
+
+    /** The app on screen, tracked only during a call. Null until first checked. */
+    private var frontApp: String? = null
+
+    /** Android gives apps no "Home pressed" event, so ask which app is in front while on a call. */
+    private suspend fun readFrontApp(): String {
+        val line = governor.runShellOutput("sh", "-c", "dumpsys activity activities | grep -m1 topResumedActivity")
+        return Regex("\\su\\d+\\s([\\w.]+)/").find(line)?.groupValues?.get(1)
+            ?: SuperShadeAccessibilityService.instance?.frontAppPackage
+            ?: "" // can't tell: show the pill rather than hide it for the whole call
+    }
 
     private fun refreshNowPill() {
         val st = shadeViewModel.state.value
-        val item = if (nowPillWanted && nowBarOn && !st.isOpen) StatusBarNowPill.pick(st.allNotifications) else null
+        // A call gets no pill while its own call screen is what you're looking at.
+        val items = st.allNotifications.filterNot { it.isOngoingCall && (frontApp == null || frontApp == it.packageName) }
+        val item = if (nowPillWanted && nowBarOn && !st.isOpen) StatusBarNowPill.pick(items) else null
         nowPill.update(item)
     }
 
@@ -171,6 +185,28 @@ class ShadeService : Service() {
             .distinctUntilChanged()
             .onEach { refreshNowPill() }
             .launchIn(scope)
+        // Drop a ringing call's pop-up once it has been answered.
+        notificationRepo.notifications
+            .map { list -> list.filter { it.isOngoingCall }.map { it.key } }
+            .distinctUntilChanged()
+            .onEach { keys -> keys.forEach { headsUpOverlay.dismissFor(it) } }
+            .launchIn(scope)
+        shadeViewModel.state
+            .map { st -> st.allNotifications.any { it.isOngoingCall } && !st.isOpen }
+            .distinctUntilChanged()
+            .onEach { onCall ->
+                frontAppJob?.cancel()
+                frontApp = null
+                refreshNowPill()
+                if (onCall) frontAppJob = scope.launch {
+                    while (true) {
+                        val now = readFrontApp()
+                        if (now != frontApp) { frontApp = now; refreshNowPill() }
+                        kotlinx.coroutines.delay(1_500L)
+                    }
+                }
+            }
+            .launchIn(scope)
         var quietHours = com.supershade.domain.rules.QuietHours()
         settings.quietHours.onEach { quietHours = it }.launchIn(scope)
         var edgeMode = EdgeLightingMode.OFF
@@ -201,7 +237,9 @@ class ShadeService : Service() {
                     if (show) "shown urgent=${notification.isUrgent}"
                     else "skipped by_user=$popupsByUser blocking=$blockingShade shade_open=$shadeOpen rule=${rule.id} quiet=$quiet edge=${edgeMode.id}")
                 // A call can be hung up or screened out before its pop-up gets to show.
-                if (show && notificationRepo.isActive(notification.key)) headsUpOverlay.show(notification)
+                if (show && !notification.isOngoingCall && notificationRepo.isActive(notification.key)) {
+                    headsUpOverlay.show(notification)
+                }
             }
             .launchIn(scope)
         notificationRepo.removedKeys.onEach { key -> headsUpOverlay.dismissFor(key) }.launchIn(scope)

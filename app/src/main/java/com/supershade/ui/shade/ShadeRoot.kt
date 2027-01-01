@@ -336,8 +336,11 @@ fun ShadeRoot(
     }
 
     val hasQsPages = isTogether && state.theme !is ShadeTheme.Glass
-    val nestedScrollConnection = remember(hasQsPages, isTogether, isQsExpanded, activePanel, isEditingTiles) {
+    val nestedScrollConnection = remember(hasQsPages, isTogether, isQsExpanded, activePanel, isEditingTiles, state.theme) {
         object : NestedScrollConnection {
+            // Glass: set once the list has moved, so the same swipe doesn't go on to close.
+            private var listScrolled = false
+
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 if (isEditingTiles) return Offset.Zero
                 val dy = available.y
@@ -359,6 +362,8 @@ fun ShadeRoot(
             override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
                 if (isEditingTiles) return Offset.Zero
                 val dy = available.y
+                if (consumed.y < 0f && state.theme is ShadeTheme.Glass) listScrolled = true
+                if (dy < 0f && listScrolled && !motion.isDragging) return Offset.Zero
                 // Pulled down past the top of the list in Together mode: second step,
                 // expand Quick Settings once the pull is deliberate.
                 if (dy > 0f && hasQsPages && !isQsExpanded && source == NestedScrollSource.UserInput) {
@@ -376,6 +381,7 @@ fun ShadeRoot(
             }
 
             override suspend fun onPreFling(available: Velocity): Velocity {
+                listScrolled = false
                 if (motion.isDragging) {
                     qsPull.reset()
                     motion.endDrag(available.y)

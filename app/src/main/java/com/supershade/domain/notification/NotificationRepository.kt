@@ -438,7 +438,9 @@ class NotificationRepository(
         }
         val removed = _notifications.value.find { it.key == key }
         // A card only hidden in Luma (Android won't clear it) is still showing: not history.
-        if (removed != null && removed.packageName != com.supershade.BuildConfig.APPLICATION_ID && key !in hiddenUnclearable) {
+        if (removed != null && removed.packageName != com.supershade.BuildConfig.APPLICATION_ID && key !in hiddenUnclearable &&
+            // Android's own fixed notices come and go on their own; they were never dismissed.
+            !(removed.packageName == "android" && !removed.isClearable)) {
             val record = DismissedNotificationRecord(
                 key = removed.key,
                 packageName = removed.packageName,

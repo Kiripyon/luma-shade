@@ -1030,17 +1030,20 @@ private fun ConnectivityWideCard(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(5.dp),
                         ) {
+                            // Shrink a long name before cutting it off.
+                            var fit by remember(formattedConnLabel) { mutableFloatStateOf(1f) }
                             Text(
                                 text = formattedConnLabel,
                                 style = MaterialTheme.typography.titleSmall.copy(
                                     fontWeight = if (theme is ShadeTheme.Nothing) FontWeight.Bold else FontWeight.SemiBold,
-                                    fontSize = 14.sp,
+                                    fontSize = 14.sp * fit,
                                     fontFamily = if (theme is ShadeTheme.Cyberpunk) androidx.compose.ui.text.font.FontFamily.Monospace else null,
                                     letterSpacing = if (theme is ShadeTheme.Nothing) 0.8.sp else 0.sp,
                                 ),
                                 color = contentColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
+                                onTextLayout = { r -> if (r.isLineEllipsized(0) && fit > 0.65f) fit -= 0.07f },
                             )
                             if (theme is ShadeTheme.Nothing && tile.isActive) {
                                 Box(

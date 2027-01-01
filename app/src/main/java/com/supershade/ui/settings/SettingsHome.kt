@@ -258,7 +258,7 @@ internal fun SettingsHome(
             SettingsCategory("gestures", Icons.Default.TouchApp, Color(0xFF2ED47A), gesturesSummary),
             SettingsCategory("motion", Icons.Default.Speed, Color(0xFFA66BFF), "Animations, speed"),
             SettingsCategory("system", Icons.Default.Security, Color(0xFF1FC8C8), "$readyCount of 5 allowed"),
-            SettingsCategory("about", Icons.Default.Info, Color(0xFF9AA0A6), "Updates, backup, diagnostics"),
+            SettingsCategory("about", Icons.Default.Info, Color(0xFF9AA0A6), "Updates, backup, logs"),
         )
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             categories.chunked(2).forEach { row ->

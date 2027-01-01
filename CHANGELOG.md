@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.8-beta.2] — 2027-01-01
+
+### Fixed
+- Notifications that draw their own layout (Uber) no longer show as empty cards.
+- No call pop-up once you're on a call, and the call pill appears only after you leave the call screen.
+- Material: Circle tiles keep their names inside the circle.
+- No strip of wallpaper above the shade.
+
 ## [1.3.8-beta.1] — 2027-01-01
 
 ### Fixed

@@ -23,7 +23,12 @@ val appModule = module {
     single { ShizukuPlusConnector(androidContext()) }
     single { StatusBarGovernor(androidContext(), get()) }
     single { com.supershade.domain.notification.AdaptivePriorityLoop(androidContext()) }
-    single { NotificationRepository(get(), com.supershade.domain.notification.PinSnoozeStore(androidContext())) }
+    single {
+        val context = androidContext()
+        NotificationRepository(get(), com.supershade.domain.notification.PinSnoozeStore(context)) {
+            com.supershade.domain.notification.readCustomLayoutText(context, it)
+        }
+    }
     single { com.supershade.domain.system.SystemStatusRepository(androidContext()) }
     single { com.supershade.domain.audio.AudioRepository(androidContext()) }
     single { TileRepository(androidContext(), get(), get()) }

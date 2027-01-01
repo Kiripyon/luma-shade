@@ -41,6 +41,8 @@ data class SnoozeRecord(
 class NotificationRepository(
     val adaptiveLoop: AdaptivePriorityLoop? = null,
     private val store: PinSnoozeStore? = null,
+    /** Text drawn by a notification's own layout; null if there's no way to read it. */
+    private val readCustomLayout: ((android.widget.RemoteViews) -> List<String>)? = null,
 ) {
 
     companion object {
@@ -359,11 +361,25 @@ class NotificationRepository(
         }
 
         val category = categoryEngine.categorize(sbn, currentClassificationMode, currentAppOverrides, adaptiveLoop)
-        val shade = sbn.toShadeNotification(category).withConversationLabel().withSystemSmartReplies()
+        var shade = sbn.toShadeNotification(category).withConversationLabel().withSystemSmartReplies()
 
         // Notifications with only a custom layout (the Clock app's ringing timer/alarm, many
         // call screens) have no title or text. Keep them when they matter — urgent or with
         // buttons — and give them a readable title; drop only truly empty ones.
+        // Some apps (Uber) draw their own layout, which came out as an empty card. Show the
+        // words from it as a normal card instead; calls and timers keep their own layout.
+        val layout = shade.customView
+        if (layout != null && readCustomLayout != null && !shade.isUrgent && shade.chronometerBase == null &&
+            shade.nowKind != com.supershade.domain.notification.model.NowKind.CALL &&
+            shade.nowKind != com.supershade.domain.notification.model.NowKind.TIMER
+        ) {
+            val lines = readCustomLayout.invoke(layout)
+            shade = shade.copy(
+                title = lines.firstOrNull().orEmpty(),
+                text = lines.drop(1).joinToString("\n"),
+                customView = null,
+            )
+        }
         if (shade.title.isBlank() && shade.text.isBlank() && !shade.isUrgent && shade.actions.isEmpty() && shade.customView == null) {
             com.supershade.diagnostics.ShadeDiagnostics.event("notif_dropped", "empty")
             return

@@ -266,7 +266,8 @@ fun TileCard(
     val cardHeight = tileSize.heightDp.dp
     val rawIconSize = if (columns >= 5) (tileSize.iconSizeDp - 2).coerceAtLeast(18) else tileSize.iconSizeDp
     val iconSize = rawIconSize.dp
-    val horizPadding = if (columns >= 5) (shapeScheme.tilePaddingHorizontal - 2.dp).coerceAtLeast(4.dp) else shapeScheme.tilePaddingHorizontal
+    val round = tileShape == TileShape.CIRCLE && theme !is ShadeTheme.Cyberpunk && theme !is ShadeTheme.Nothing
+    val horizPadding = if (round) 10.dp else if (columns >= 5) (shapeScheme.tilePaddingHorizontal - 2.dp).coerceAtLeast(4.dp) else shapeScheme.tilePaddingHorizontal
     val vertPadding = when (tileSize) {
         TileSize.COMPACT    -> (shapeScheme.tilePaddingVertical - 3.dp).coerceAtLeast(4.dp)
         TileSize.COMFORTABLE -> shapeScheme.tilePaddingVertical + 2.dp
@@ -354,11 +355,13 @@ fun TileCard(
                     .fillMaxSize()
                     .then(clickModifier)
                     .padding(horizontal = horizPadding, vertical = vertPadding),
-                verticalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = if (round) Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
+                    else Arrangement.SpaceBetween,
+                horizontalAlignment = if (round) Alignment.CenterHorizontally else Alignment.Start,
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = if (round) Arrangement.Center else Arrangement.SpaceBetween,
                 ) {
                     val resolvedIcon = tileIcon(tile.id, tile.isActive, tile.subtitle)
                     if (resolvedIcon != Icons.Filled.Widgets) {
@@ -465,6 +468,8 @@ fun TileCard(
                             letterSpacing = if (theme is ShadeTheme.Nothing) 0.8.sp else 0.sp,
                         ),
                         color = contentColor,
+                        textAlign = if (round) androidx.compose.ui.text.style.TextAlign.Center else null,
+                        modifier = if (round) Modifier.fillMaxWidth() else Modifier,
                         // A single long word is cut with "…" rather than split mid-word.
                         maxLines = if (tileSize == TileSize.COMPACT || formattedSubtitle != null || ' ' !in formattedLabel) 1 else 2,
                         overflow = TextOverflow.Ellipsis,
@@ -484,6 +489,8 @@ fun TileCard(
                                 letterSpacing = if (theme is ShadeTheme.Nothing) 0.6.sp else 0.sp,
                             ),
                             color = contentColor.copy(alpha = 0.65f),
+                            textAlign = if (round) androidx.compose.ui.text.style.TextAlign.Center else null,
+                            modifier = if (round) Modifier.fillMaxWidth() else Modifier,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )

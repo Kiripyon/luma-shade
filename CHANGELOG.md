@@ -5,6 +5,22 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.16] — 2027-01-01
+
+### Fixed
+- One UI: Tile shape, Tile columns and the Galaxy Blue accent now apply.
+- Tile names shrink to fit before being cut off; Cyberpunk drops the ON/OFF line so names get two lines.
+- Wi-Fi panel shows the network name.
+- Glass and Dark Glass previews match the real shade.
+
+### Added
+- Optional Location permission in Settings, only for the Wi-Fi name.
+
+## [1.3.7-beta.15] — 2027-01-01
+
+### Fixed
+- Glass and Dark Glass scrolling and Back, snoozed cards returning, One UI pins and times, History entries, brightness restore, layout fixes.
+
 ## [1.3.7-beta.14] — 2027-01-01
 
 ### Added

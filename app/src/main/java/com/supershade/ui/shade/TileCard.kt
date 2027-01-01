@@ -464,7 +464,8 @@ fun TileCard(
                             letterSpacing = if (theme is ShadeTheme.Nothing) 0.8.sp else 0.sp,
                         ),
                         color = contentColor,
-                        maxLines = if (tileSize == TileSize.COMPACT || formattedSubtitle != null) 1 else 2,
+                        // A single long word is cut with "…" rather than split mid-word.
+                        maxLines = if (tileSize == TileSize.COMPACT || formattedSubtitle != null || ' ' !in formattedLabel) 1 else 2,
                         overflow = TextOverflow.Ellipsis,
                         softWrap = true,
                     )

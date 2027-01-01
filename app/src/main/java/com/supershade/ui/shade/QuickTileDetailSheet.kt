@@ -629,7 +629,8 @@ private fun WifiDetailContent(
                     icon = Icons.Default.Router,
                     label = "IP Address",
                     value = ip,
-                    modifier = Modifier.weight(1f),
+                    // An IPv4 address needs more room than the other two.
+                    modifier = Modifier.weight(1.6f),
                 )
                 if (rssi != 0 && rssi != -127) {
                     Spacer(Modifier.width(8.dp))

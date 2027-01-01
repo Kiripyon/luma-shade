@@ -335,7 +335,8 @@ fun ShadeRoot(
         qsPull.reset()
     }
 
-    val nestedScrollConnection = remember(isTogether, isQsExpanded, activePanel, isEditingTiles) {
+    val hasQsPages = isTogether && state.theme !is ShadeTheme.Glass
+    val nestedScrollConnection = remember(hasQsPages, isTogether, isQsExpanded, activePanel, isEditingTiles) {
         object : NestedScrollConnection {
             override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
                 if (isEditingTiles) return Offset.Zero
@@ -348,7 +349,7 @@ fun ShadeRoot(
                 }
                 // Swiping UP in Together mode while Quick Settings is expanded collapses
                 // it first (after a deliberate pull), before the list or panel moves.
-                if (dy < 0f && isTogether && isQsExpanded && source == NestedScrollSource.UserInput) {
+                if (dy < 0f && hasQsPages && isQsExpanded && source == NestedScrollSource.UserInput) {
                     qsPullBy(dy, expanded = true)
                     return Offset(0f, dy)
                 }
@@ -360,7 +361,7 @@ fun ShadeRoot(
                 val dy = available.y
                 // Pulled down past the top of the list in Together mode: second step,
                 // expand Quick Settings once the pull is deliberate.
-                if (dy > 0f && isTogether && !isQsExpanded && source == NestedScrollSource.UserInput) {
+                if (dy > 0f && hasQsPages && !isQsExpanded && source == NestedScrollSource.UserInput) {
                     qsPullBy(dy, expanded = false)
                     return Offset(0f, dy)
                 }
@@ -381,7 +382,7 @@ fun ShadeRoot(
                     return available
                 }
                 val consumedByQs = qsPull.dragging
-                if (isTogether) qsPullRelease(available.y, isQsExpanded) else qsPull.reset()
+                if (hasQsPages) qsPullRelease(available.y, isQsExpanded) else qsPull.reset()
                 return if (consumedByQs) available else Velocity.Zero
             }
         }
@@ -405,7 +406,7 @@ fun ShadeRoot(
         } else if (isEditingTiles) {
             haptics.sheetDetent()
             isEditingTiles = false
-        } else if (isTogether && state.isQsExpanded) {
+        } else if (isTogether && state.isQsExpanded && state.theme !is ShadeTheme.Glass) {
             haptics.sheetDetent()
             viewModel.setQsExpanded(false)
         } else {
@@ -537,7 +538,7 @@ fun ShadeRoot(
                                     if (!motion.isDragging) {
                                         // Together mode: pulls on the open shade's header first
                                         // serve the two-step Quick Settings gesture.
-                                        if (isTogether && motion.isSettledOpen && qsPullBy(delta, isQsExpanded)) {
+                                        if (hasQsPages && motion.isSettledOpen && qsPullBy(delta, isQsExpanded)) {
                                             return@rememberDraggableState
                                         }
                                         motion.beginCloseDrag()

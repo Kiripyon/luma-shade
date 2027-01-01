@@ -27,6 +27,8 @@ data class DismissedNotificationRecord(
     val removalReason: Int = 0,
 )
 
+private const val SNOOZE_GRACE_MS = 30_000L
+
 data class SnoozeRecord(
     val key: String,
     val packageName: String,
@@ -244,6 +246,16 @@ class NotificationRepository(
         }
     }
 
+    /**
+     * Brings back cards whose snooze ended a while ago without Android reposting them
+     * (the same thing "Wake now" does).
+     */
+    fun wakeOverdueSnoozes(now: Long = System.currentTimeMillis()) {
+        _snoozedRecords.value
+            .filter { it.shadeNotification != null && now - it.untilTimestamp > SNOOZE_GRACE_MS }
+            .forEach { unsnooze(it.key) }
+    }
+
     private fun isSnoozed(key: String): Boolean {
         val until = snoozedUntil[key] ?: return false
         return if (System.currentTimeMillis() < until) true
@@ -425,7 +437,8 @@ class NotificationRepository(
             _voiceRecorderNotification.value = null
         }
         val removed = _notifications.value.find { it.key == key }
-        if (removed != null && removed.packageName != com.supershade.BuildConfig.APPLICATION_ID) {
+        // A card only hidden in Luma (Android won't clear it) is still showing: not history.
+        if (removed != null && removed.packageName != com.supershade.BuildConfig.APPLICATION_ID && key !in hiddenUnclearable) {
             val record = DismissedNotificationRecord(
                 key = removed.key,
                 packageName = removed.packageName,

@@ -44,7 +44,7 @@ class UpdateRepository(
     }
 
     suspend fun checkForUpdate(): UpdateCheckResult {
-        return UpdateCheckResult.Error("Luma Shade is a separate fork. Install updates from your own builds.")
+        return UpdateCheckResult.Error("New versions are published on Luma Shade's GitHub releases page.")
     }
 
     fun showWhatsNewManual() {

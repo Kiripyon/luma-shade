@@ -899,6 +899,11 @@ class ShadeViewModel(
 
     fun snoozeNotification(key: String, delayMs: Long) {
         notificationRepo.snooze(key, delayMs)
+        // Android normally reposts it; this and opening the shade cover the times it doesn't.
+        viewModelScope.launch {
+            kotlinx.coroutines.delay(delayMs + 35_000L)
+            notificationRepo.wakeOverdueSnoozes()
+        }
         viewModelScope.launch {
             delay(delayMs)
             notificationRepo.refresh()

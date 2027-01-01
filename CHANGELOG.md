@@ -5,6 +5,14 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.8-beta.1] — 2027-01-01
+
+### Fixed
+- Navigation buttons stay visible and working over Android Settings and afterwards.
+- Nothing: the clock is readable and no longer cut off.
+- Card outline "None" now works in every style.
+- Beta users are now offered the finished release.
+
 ## [1.3.7] — 2027-01-01
 
 Everything from the 1.3.7 betas.

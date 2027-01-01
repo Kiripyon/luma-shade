@@ -587,7 +587,8 @@ fun StatusBarRow(
             // Two-part clock: large digits + smaller AM/PM — One UI style
             Row(
                 modifier = Modifier
-                    .clip(shapes.chip)
+                    // A pill shape slices the corners off Nothing's dot-matrix digits.
+                    .clip(if (shadeTheme is ShadeTheme.Nothing) androidx.compose.foundation.shape.RoundedCornerShape(4.dp) else shapes.chip)
                     .combinedClickable(
                         onClick = {
                             haptics.lightTap()

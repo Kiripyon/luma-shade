@@ -181,6 +181,8 @@ fun DotMatrixClockDisplay(
             }
         },
         verticalAlignment = Alignment.CenterVertically,
+        // Wider than the gap between dots, so each digit reads on its own.
+        horizontalArrangement = Arrangement.spacedBy(dotSpacing * 3),
     ) {
         timeString.forEach { ch ->
             when (ch) {

@@ -394,12 +394,19 @@ fun ShadeRoot(
         }
     }
 
-    val snoozeContext = LocalContext.current
+    // Shown inside the shade: a system Toast would sit behind the overlay.
+    var snoozeNotice by remember { mutableStateOf<String?>(null) }
     val confirmedSnooze: (String, Long) -> Unit = { key, delayMs ->
         viewModel.snoozeNotification(key, delayMs)
         val minutes = delayMs / 60_000L
         val length = if (minutes >= 60 && minutes % 60 == 0L) "${minutes / 60} h" else "$minutes min"
-        android.widget.Toast.makeText(snoozeContext.applicationContext, "Snoozed for $length", android.widget.Toast.LENGTH_SHORT).show()
+        snoozeNotice = "Snoozed for $length"
+    }
+    LaunchedEffect(snoozeNotice) {
+        if (snoozeNotice != null) {
+            kotlinx.coroutines.delay(2500L)
+            snoozeNotice = null
+        }
     }
 
     val shapeScheme = remember(state.theme, state.tileShape) {
@@ -1351,6 +1358,19 @@ fun ShadeRoot(
                                     .clip(CircleShape)
                                     .background(handleColor),
                             )
+                        }
+                    }
+
+                    snoozeNotice?.let { notice ->
+                        androidx.compose.material3.Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.inverseSurface,
+                            contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .padding(bottom = 96.dp),
+                        ) {
+                            androidx.compose.material3.Text(notice, modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp))
                         }
                     }
 

@@ -492,6 +492,11 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     @Volatile var frontAppPackage: String? = null
         private set
 
+    /** Home or Recents: whatever was in front no longer is, even if no event says so. */
+    fun forgetFrontApp() {
+        frontAppPackage = null
+    }
+
     private fun noteFrontApp(event: AccessibilityEvent) {
         if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val pkg = event.packageName?.toString()?.takeIf { it.isNotEmpty() } ?: return

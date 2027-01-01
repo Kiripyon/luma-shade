@@ -318,7 +318,7 @@ internal fun QuietHoursCard(settings: ShadeSettings = koinInject()) {
                     .padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f).padding(end = 12.dp)) {
                     Text("Quiet hours", style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
                     Text(
                         if (q.enabled) "No pop-ups from ${label(q.startMin)} to ${label(q.endMin)}. Calls and alarms still show."

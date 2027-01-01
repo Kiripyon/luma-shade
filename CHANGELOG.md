@@ -5,6 +5,16 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.18] — 2027-01-01
+
+### Fixed
+- The shade no longer covers the navigation buttons over Android Settings or afterwards.
+- Glass and Dark Glass: swiping up scrolls to notifications without closing the shade.
+- Glass previews in Look & feel; readable icons with the White accent.
+- Long Wi-Fi and Bluetooth names shrink to fit; Wi-Fi speed no longer cut off.
+- Android's own fixed notices are no longer listed in History.
+- Readable button and selected-option text in Settings; small spacing fixes.
+
 ## [1.3.7-beta.17] — 2027-01-01
 
 ### Added

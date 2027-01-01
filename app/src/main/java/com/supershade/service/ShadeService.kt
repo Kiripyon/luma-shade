@@ -74,6 +74,7 @@ class ShadeService : Service() {
                 else -> return
             }
             motion.dismiss(dismissReason)
+            SuperShadeAccessibilityService.instance?.forgetFrontApp()
         }
     }
 

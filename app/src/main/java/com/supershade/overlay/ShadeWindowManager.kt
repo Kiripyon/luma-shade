@@ -235,6 +235,11 @@ class ShadeWindowManager(
             applyRefreshRate()
             updateBlockerHeight()
         }
+        // The Settings-screen window has a fixed size, so it must be re-measured on rotation.
+        if (trusted && overlayView != null) {
+            if (!visible) destroyWindow()
+            else if (needsTrustedWindow()) { configureWindowType(); relayout() }
+        }
     }
 
     // ---------------------------------------------------------------------------
@@ -409,12 +414,24 @@ class ShadeWindowManager(
         params.type = if (trusted) WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
             else WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            params.fitInsetsTypes = if (trusted) WindowInsets.Type.navigationBars() else defaultFitTypes
+            params.fitInsetsTypes = if (trusted) 0 else defaultFitTypes
         }
         params.flags = if (trusted) {
             params.flags and WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS.inv()
         } else {
             params.flags or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+        }
+        // An accessibility window draws above the navigation bar, so size it to stop short of it.
+        params.x = 0
+        params.y = 0
+        params.width = WindowManager.LayoutParams.MATCH_PARENT
+        params.height = WindowManager.LayoutParams.MATCH_PARENT
+        if (trusted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val metrics = windowManager.currentWindowMetrics
+            val nav = metrics.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.navigationBars())
+            params.x = nav.left
+            params.width = metrics.bounds.width() - nav.left - nav.right
+            params.height = metrics.bounds.height() - nav.bottom
         }
     }
 

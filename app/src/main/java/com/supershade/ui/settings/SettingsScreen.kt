@@ -1,5 +1,6 @@
 package com.supershade.ui.settings
 
+import androidx.compose.ui.graphics.luminance
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -616,7 +617,7 @@ fun SettingsScreen(
                             Text(
                                 text = "Together",
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold, fontSize = 13.sp),
-                                color = if (isTogether) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
                                 text = "Tiles on top, notifications below, in one panel",
@@ -964,7 +965,7 @@ fun SettingsScreen(
                                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                                 fontSize = 13.sp,
                                             ),
-                                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                            color = MaterialTheme.colorScheme.onSurface,
                                         )
                                         Text(
                                             text = mode.subtitle,
@@ -1104,6 +1105,8 @@ fun SettingsScreen(
                 val previewShapeScheme = remember(selectedTheme, tileShape) {
                     com.supershade.ui.theme.ShadeShapeScheme.forTheme(selectedTheme, tileShape)
                 }
+                // White accent needs dark icons on the active tiles.
+                val onAccent = if (activeAccent.luminance() > 0.5f) Color(0xFF303036) else Color.White
                 val previewTileShape = previewShapeScheme.tile
 
                 var previewWifiActive by remember { mutableStateOf(true) }
@@ -1299,7 +1302,7 @@ fun SettingsScreen(
                                                     Icon(
                                                         imageVector = Icons.Default.Wifi,
                                                         contentDescription = null,
-                                                        tint = if (previewWifiActive) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                        tint = if (previewWifiActive) onAccent else MaterialTheme.colorScheme.onSurface,
                                                         modifier = Modifier.size(14.dp),
                                                     )
                                                 }
@@ -1307,20 +1310,20 @@ fun SettingsScreen(
                                                     Text(
                                                         text = "Wi-Fi",
                                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.Bold),
-                                                        color = if (previewWifiActive) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                        color = if (previewWifiActive) onAccent else MaterialTheme.colorScheme.onSurface,
                                                         maxLines = 1,
                                                     )
                                                     Text(
                                                         text = if (previewWifiActive) "Connected" else "Off",
                                                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 8.sp),
-                                                        color = (if (previewWifiActive) Color.White else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f),
+                                                        color = (if (previewWifiActive) onAccent else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f),
                                                         maxLines = 1,
                                                     )
                                                 }
                                                 Icon(
                                                     imageVector = Icons.Default.ChevronRight,
                                                     contentDescription = null,
-                                                    tint = (if (previewWifiActive) Color.White else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.6f),
+                                                    tint = (if (previewWifiActive) onAccent else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.6f),
                                                     modifier = Modifier.size(13.dp),
                                                 )
                                             }
@@ -1355,7 +1358,7 @@ fun SettingsScreen(
                                                     Icon(
                                                         imageVector = Icons.Default.Bluetooth,
                                                         contentDescription = null,
-                                                        tint = if (previewBtActive) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                        tint = if (previewBtActive) onAccent else MaterialTheme.colorScheme.onSurface,
                                                         modifier = Modifier.size(14.dp),
                                                     )
                                                 }
@@ -1363,20 +1366,20 @@ fun SettingsScreen(
                                                     Text(
                                                         text = "Bluetooth",
                                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontWeight = FontWeight.Bold),
-                                                        color = if (previewBtActive) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                        color = if (previewBtActive) onAccent else MaterialTheme.colorScheme.onSurface,
                                                         maxLines = 1,
                                                     )
                                                     Text(
                                                         text = if (previewBtActive) "Active" else "Off",
                                                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 8.sp),
-                                                        color = (if (previewBtActive) Color.White else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f),
+                                                        color = (if (previewBtActive) onAccent else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f),
                                                         maxLines = 1,
                                                     )
                                                 }
                                                 Icon(
                                                     imageVector = Icons.Default.ChevronRight,
                                                     contentDescription = null,
-                                                    tint = (if (previewBtActive) Color.White else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.6f),
+                                                    tint = (if (previewBtActive) onAccent else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.6f),
                                                     modifier = Modifier.size(13.dp),
                                                 )
                                             }
@@ -1443,13 +1446,13 @@ fun SettingsScreen(
                                                     Icon(
                                                         imageVector = item.icon,
                                                         contentDescription = null,
-                                                        tint = if (item.active) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                        tint = if (item.active) onAccent else MaterialTheme.colorScheme.onSurface,
                                                         modifier = Modifier.size(14.dp),
                                                     )
                                                     Text(
                                                         text = item.label,
                                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp, fontWeight = if (item.active) FontWeight.Bold else FontWeight.Normal),
-                                                        color = if (item.active) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                        color = if (item.active) onAccent else MaterialTheme.colorScheme.onSurface,
                                                         maxLines = 1,
                                                     )
                                                 }
@@ -1505,14 +1508,14 @@ fun SettingsScreen(
                                                     Icon(
                                                         imageVector = Icons.Default.BrightnessMedium,
                                                         contentDescription = null,
-                                                        tint = if (previewBrightnessFraction > 0.20f) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                        tint = if (previewBrightnessFraction > 0.20f) onAccent else MaterialTheme.colorScheme.onSurface,
                                                         modifier = Modifier.size(12.dp),
                                                     )
                                                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                                         Text(
                                                             text = "${(previewBrightnessFraction * 100).roundToInt()}%",
                                                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.5.sp, fontWeight = FontWeight.Bold),
-                                                            color = if (previewBrightnessFraction > 0.80f) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                            color = if (previewBrightnessFraction > 0.80f) onAccent else MaterialTheme.colorScheme.onSurface,
                                                         )
                                                         Box(
                                                             modifier = Modifier
@@ -1571,13 +1574,13 @@ fun SettingsScreen(
                                                     Icon(
                                                         imageVector = Icons.AutoMirrored.Filled.VolumeUp,
                                                         contentDescription = null,
-                                                        tint = if (previewVolumeFraction > 0.20f) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                        tint = if (previewVolumeFraction > 0.20f) onAccent else MaterialTheme.colorScheme.onSurface,
                                                         modifier = Modifier.size(12.dp),
                                                     )
                                                     Text(
                                                         text = "${(previewVolumeFraction * 100).roundToInt()}%",
                                                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.5.sp, fontWeight = FontWeight.Bold),
-                                                        color = if (previewVolumeFraction > 0.80f) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                        color = if (previewVolumeFraction > 0.80f) onAccent else MaterialTheme.colorScheme.onSurface,
                                                     )
                                                 }
                                             }
@@ -1653,11 +1656,11 @@ fun SettingsScreen(
                                                             .background(if (previewWifiActive) Color.White.copy(alpha = 0.20f) else MaterialTheme.colorScheme.surfaceContainerHigh),
                                                         contentAlignment = Alignment.Center,
                                                     ) {
-                                                        Icon(Icons.Default.Wifi, contentDescription = null, tint = if (previewWifiActive) Color.White else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(13.dp))
+                                                        Icon(Icons.Default.Wifi, contentDescription = null, tint = if (previewWifiActive) onAccent else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(13.dp))
                                                     }
                                                     Column {
-                                                        Text("Internet", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.Bold), color = if (previewWifiActive) Color.White else MaterialTheme.colorScheme.onSurface)
-                                                        Text(if (previewWifiActive) "Connected" else "Off", style = MaterialTheme.typography.bodySmall.copy(fontSize = 7.5.sp), color = (if (previewWifiActive) Color.White else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f))
+                                                        Text("Internet", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.Bold), color = if (previewWifiActive) onAccent else MaterialTheme.colorScheme.onSurface)
+                                                        Text(if (previewWifiActive) "Connected" else "Off", style = MaterialTheme.typography.bodySmall.copy(fontSize = 7.5.sp), color = (if (previewWifiActive) onAccent else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f))
                                                     }
                                                 }
                                             }
@@ -1685,11 +1688,11 @@ fun SettingsScreen(
                                                             .background(if (previewBtActive) Color.White.copy(alpha = 0.20f) else MaterialTheme.colorScheme.surfaceContainerHigh),
                                                         contentAlignment = Alignment.Center,
                                                     ) {
-                                                        Icon(Icons.Default.Bluetooth, contentDescription = null, tint = if (previewBtActive) Color.White else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(13.dp))
+                                                        Icon(Icons.Default.Bluetooth, contentDescription = null, tint = if (previewBtActive) onAccent else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(13.dp))
                                                     }
                                                     Column {
-                                                        Text("Bluetooth", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.Bold), color = if (previewBtActive) Color.White else MaterialTheme.colorScheme.onSurface)
-                                                        Text(if (previewBtActive) "Active" else "Off", style = MaterialTheme.typography.bodySmall.copy(fontSize = 7.5.sp), color = (if (previewBtActive) Color.White else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f))
+                                                        Text("Bluetooth", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.Bold), color = if (previewBtActive) onAccent else MaterialTheme.colorScheme.onSurface)
+                                                        Text(if (previewBtActive) "Active" else "Off", style = MaterialTheme.typography.bodySmall.copy(fontSize = 7.5.sp), color = (if (previewBtActive) onAccent else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f))
                                                     }
                                                 }
                                             }
@@ -1720,11 +1723,11 @@ fun SettingsScreen(
                                                             .background(if (previewTorchActive) Color.White.copy(alpha = 0.20f) else MaterialTheme.colorScheme.surfaceContainerHigh),
                                                         contentAlignment = Alignment.Center,
                                                     ) {
-                                                        Icon(Icons.Default.FlashOn, contentDescription = null, tint = if (previewTorchActive) Color.White else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(13.dp))
+                                                        Icon(Icons.Default.FlashOn, contentDescription = null, tint = if (previewTorchActive) onAccent else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(13.dp))
                                                     }
                                                     Column {
-                                                        Text("Flashlight", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.Bold), color = if (previewTorchActive) Color.White else MaterialTheme.colorScheme.onSurface)
-                                                        Text(if (previewTorchActive) "On" else "Off", style = MaterialTheme.typography.bodySmall.copy(fontSize = 7.5.sp), color = (if (previewTorchActive) Color.White else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f))
+                                                        Text("Flashlight", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.Bold), color = if (previewTorchActive) onAccent else MaterialTheme.colorScheme.onSurface)
+                                                        Text(if (previewTorchActive) "On" else "Off", style = MaterialTheme.typography.bodySmall.copy(fontSize = 7.5.sp), color = (if (previewTorchActive) onAccent else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f))
                                                     }
                                                 }
                                             }
@@ -1752,11 +1755,11 @@ fun SettingsScreen(
                                                             .background(if (previewSoundActive) Color.White.copy(alpha = 0.20f) else MaterialTheme.colorScheme.surfaceContainerHigh),
                                                         contentAlignment = Alignment.Center,
                                                     ) {
-                                                        Icon(Icons.Default.DoNotDisturb, contentDescription = null, tint = if (previewSoundActive) Color.White else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(13.dp))
+                                                        Icon(Icons.Default.DoNotDisturb, contentDescription = null, tint = if (previewSoundActive) onAccent else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(13.dp))
                                                     }
                                                     Column {
-                                                        Text("Do Not Disturb", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.Bold), color = if (previewSoundActive) Color.White else MaterialTheme.colorScheme.onSurface)
-                                                        Text(if (previewSoundActive) "Active" else "Off", style = MaterialTheme.typography.bodySmall.copy(fontSize = 7.5.sp), color = (if (previewSoundActive) Color.White else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f))
+                                                        Text("Do Not Disturb", style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.5.sp, fontWeight = FontWeight.Bold), color = if (previewSoundActive) onAccent else MaterialTheme.colorScheme.onSurface)
+                                                        Text(if (previewSoundActive) "Active" else "Off", style = MaterialTheme.typography.bodySmall.copy(fontSize = 7.5.sp), color = (if (previewSoundActive) onAccent else MaterialTheme.colorScheme.onSurface).copy(alpha = 0.7f))
                                                     }
                                                 }
                                             }
@@ -1802,13 +1805,13 @@ fun SettingsScreen(
                                                 Icon(
                                                     imageVector = Icons.Default.BrightnessMedium,
                                                     contentDescription = null,
-                                                    tint = if (previewBrightnessFraction > 0.15f) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                    tint = if (previewBrightnessFraction > 0.15f) onAccent else MaterialTheme.colorScheme.onSurface,
                                                     modifier = Modifier.size(13.dp),
                                                 )
                                                 Text(
                                                     text = "${(previewBrightnessFraction * 100).roundToInt()}%",
                                                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp, fontWeight = FontWeight.Bold),
-                                                    color = if (previewBrightnessFraction > 0.85f) Color.White else MaterialTheme.colorScheme.onSurface,
+                                                    color = if (previewBrightnessFraction > 0.85f) onAccent else MaterialTheme.colorScheme.onSurface,
                                                 )
                                             }
                                         }
@@ -2053,6 +2056,13 @@ fun SettingsScreen(
                                     }
                                 }
 
+                                // Glass has no mock-up of its own here; use the same drawing as the home page.
+                                is ShadeTheme.Glass -> ThemeMiniPreview(
+                                    selectedTheme,
+                                    Modifier.fillMaxWidth().height(204.dp).clip(RoundedCornerShape(22.dp)),
+                                    detailed = true,
+                                )
+
                                 else -> {
                                     // Pure Material 3: 4 Toggles + Dual Sliders + M3 Notification Card
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2069,8 +2079,8 @@ fun SettingsScreen(
                                                 modifier = Modifier.weight(1f).height(42.dp),
                                             ) {
                                                 Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                                                    Icon(icon, contentDescription = null, tint = if (active) Color.White else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(15.dp))
-                                                    Text(label, style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.5.sp), color = if (active) Color.White else MaterialTheme.colorScheme.onSurface)
+                                                    Icon(icon, contentDescription = null, tint = if (active) onAccent else MaterialTheme.colorScheme.onSurface, modifier = Modifier.size(15.dp))
+                                                    Text(label, style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.5.sp), color = if (active) onAccent else MaterialTheme.colorScheme.onSurface)
                                                 }
                                             }
                                         }
@@ -2728,10 +2738,7 @@ fun SettingsScreen(
                                         fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                         fontSize = 10.sp,
                                     ),
-                                    color = if (isSelected)
-                                        MaterialTheme.colorScheme.primary
-                                    else
-                                        MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = MaterialTheme.colorScheme.onSurface,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                                     modifier = Modifier
                                         .fillMaxWidth()

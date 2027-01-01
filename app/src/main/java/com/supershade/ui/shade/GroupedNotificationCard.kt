@@ -309,7 +309,8 @@ fun GroupedNotificationCard(
             baseThemeShape
         }
 
-        val cardBorder = when (shadeTheme) {
+        // "None" means none in every style.
+        val cardBorder = if (com.supershade.ui.theme.LocalCardBorderWidth.current == com.supershade.settings.CardBorderWidth.NONE) null else when (shadeTheme) {
             is ShadeTheme.Cyberpunk -> BorderStroke(1.dp, Color(0xFF00F0FF).copy(alpha = 0.45f))
             is ShadeTheme.Nothing -> BorderStroke(1.dp, Color.White.copy(alpha = 0.16f))
             is ShadeTheme.OneUI -> if (com.supershade.ui.theme.LocalCardBorderWidth.current == com.supershade.settings.CardBorderWidth.NONE) null else BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f))

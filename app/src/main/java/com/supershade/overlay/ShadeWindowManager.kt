@@ -421,6 +421,9 @@ class ShadeWindowManager(
         } else {
             params.flags or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
         }
+        // Touches outside the window (the navigation buttons) must reach what is under them.
+        params.flags = if (trusted) params.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+            else params.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL.inv()
         // An accessibility window draws above the navigation bar, so size it to stop short of it.
         params.x = 0
         params.y = 0
@@ -505,7 +508,7 @@ class ShadeWindowManager(
 
     private fun updateBlur() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
-        val radius = if (!visible) 0 else (fullBlurRadius() * blurFractionFor(motion.progress, motion.phase)).roundToInt()
+        val radius = if (!visible || trusted) 0 else (fullBlurRadius() * blurFractionFor(motion.progress, motion.phase)).roundToInt()
         if (radius == appliedBlurRadius) return
         appliedBlurRadius = radius
         @Suppress("DEPRECATION")

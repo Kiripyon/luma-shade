@@ -8,7 +8,12 @@ data class UpdateInfo(
     val releasePageUrl: String,
 ) {
     val isUpdateAvailable: Boolean
-        get() = parseVersion(latestVersion) > parseVersion(currentVersion)
+        get() {
+            val latest = parseVersion(latestVersion)
+            val current = parseVersion(currentVersion)
+            // The finished release counts as newer than its own betas.
+            return latest > current || (latest == current && '-' in currentVersion && '-' !in latestVersion)
+        }
 }
 
 private fun parseVersion(v: String): Triple<Int, Int, Int> {

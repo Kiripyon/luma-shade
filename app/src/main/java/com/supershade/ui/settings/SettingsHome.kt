@@ -298,7 +298,7 @@ internal fun SettingsCategoryCard(c: SettingsCategory, modifier: Modifier, onCli
                 Text(homeCardTitle(c.page), maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold))
-                Text(c.summary, maxLines = 1,
+                Text(c.summary, maxLines = 2,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
             }

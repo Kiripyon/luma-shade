@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.font.FontWeight
@@ -477,6 +478,7 @@ fun NotificationCard(
                         },
                         compact = compact,
                         customView = notification.customView,
+                        isPinned = isPinned,
                     )
                 } else {
                 // One UI / Multi-Theme notification row: Left icon badge + right content column
@@ -634,14 +636,6 @@ fun NotificationCard(
                                     ),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                                 )
-                                if (notification.isOngoing) {
-                                    Icon(
-                                        imageVector = Icons.Default.PushPin,
-                                        contentDescription = "Ongoing",
-                                        tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.70f),
-                                        modifier = Modifier.size(if (compact) 9.dp else 11.dp),
-                                    )
-                                }
                                 if (isPinned) {
                                     Surface(
                                         shape = when (shadeTheme) {
@@ -1660,6 +1654,7 @@ private fun OneUiNotificationRow(
     onToggleExpand: () -> Unit,
     compact: Boolean = false,
     customView: android.widget.RemoteViews? = null,
+    isPinned: Boolean = false,
 ) {
     // Inside an expanded group the header already shows the app, so each message shows just the
     // sender: their photo, or the app icon when the app sends no photo.
@@ -1773,7 +1768,7 @@ private fun OneUiNotificationRow(
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.widthIn(max = 200.dp),
                 )
                 if (text.isNotBlank()) {
                     Text(
@@ -1784,7 +1779,16 @@ private fun OneUiNotificationRow(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
+                } else {
+                    Spacer(Modifier.weight(1f))
                 }
+                if (isPinned) OneUiPinMark()
+                Text(
+                    text = "  $time",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                )
             }
         } else
         Column(Modifier.weight(1f)) {
@@ -1798,6 +1802,7 @@ private fun OneUiNotificationRow(
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 Spacer(Modifier.width(8.dp))
+                if (isPinned) OneUiPinMark()
                 Text(
                     text = time,
                     style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp),
@@ -1836,6 +1841,16 @@ private fun OneUiNotificationRow(
     }
 }
 
+
+@Composable
+private fun OneUiPinMark() {
+    Icon(
+        imageVector = Icons.Default.PushPin,
+        contentDescription = "Pinned",
+        tint = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(end = 4.dp).size(12.dp),
+    )
+}
 
 /**
  * True when a notification's large icon is a logo with a see-through background rather than a

@@ -92,6 +92,9 @@ fun BrightnessSlider(
         )
     }
 
+    // The level set by hand, put back when auto is switched off again.
+    var manualLevel by remember { mutableStateOf<Int?>(null) }
+
     fun toggleAuto() {
         val newMode = if (isAuto)
             Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL
@@ -105,6 +108,7 @@ fun BrightnessSlider(
                     newMode,
                 )
                 isAuto = !isAuto
+                if (isAuto) manualLevel = brightness else manualLevel?.let(onBrightnessChange)
                 if (isAuto) haptics.tileToggleOn() else haptics.tileToggleOff()
             } catch (_: SecurityException) {}
         } else {
@@ -320,7 +324,8 @@ fun BrightnessSlider(
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = 4.dp),
+                        // Stop short of the percentage so no tick runs through it.
+                        .padding(start = 4.dp, end = 110.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

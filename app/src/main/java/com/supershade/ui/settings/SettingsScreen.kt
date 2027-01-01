@@ -277,8 +277,11 @@ fun SettingsScreen(
         appRulesFocus = req.second
         SettingsNav.request = null
     }
-    val pageScroll = rememberScrollState()
-    LaunchedEffect(settingsPage.value) { pageScroll.scrollTo(0) }
+    // The main page keeps its place; sub-pages start at the top.
+    val homeScroll = rememberScrollState()
+    val subPageScroll = rememberScrollState()
+    val pageScroll = if (settingsPage.value == null) homeScroll else subPageScroll
+    LaunchedEffect(settingsPage.value) { subPageScroll.scrollTo(0) }
 
     CompositionLocalProvider(
         LocalBackdropTheme provides backdropTheme,

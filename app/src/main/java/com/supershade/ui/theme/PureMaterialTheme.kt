@@ -119,6 +119,7 @@ fun PureMaterialShadeTheme(
             // Must follow the accent: the wallpaper scheme's onPrimary is unreadable on it.
             onPrimary = if (c.luminance() > 0.5f) Color.Black else Color.White,
             primaryContainer = c.copy(alpha = 0.35f),
+            onPrimaryContainer = if (isDark) Color.White else c,
         )
     } else {
         rawScheme

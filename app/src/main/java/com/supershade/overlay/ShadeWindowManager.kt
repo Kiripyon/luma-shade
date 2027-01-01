@@ -123,6 +123,9 @@ class ShadeWindowManager(
         softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
     }
 
+    /** What the window fits by default, restored after an accessibility window. */
+    private val defaultFitTypes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) params.fitInsetsTypes else 0
+
     private val focusListener = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
         if (hasFocus) {
             hadFocusSinceShow = true
@@ -392,10 +395,7 @@ class ShadeWindowManager(
      */
     private fun needsTrustedWindow(): Boolean {
         val service = com.supershade.service.SuperShadeAccessibilityService.instance ?: return false
-        val front = runCatching { service.rootInActiveWindow?.packageName?.toString() }.getOrNull()
-        // The shade's own window (or nothing readable) keeps the current kind.
-        if (front == null || front == context.packageName) return trusted
-        return front in OVERLAY_HIDING_PACKAGES
+        return service.frontAppPackage in OVERLAY_HIDING_PACKAGES
     }
 
     /**
@@ -409,7 +409,7 @@ class ShadeWindowManager(
         params.type = if (trusted) WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
             else WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            params.fitInsetsTypes = if (trusted) WindowInsets.Type.navigationBars() else 0
+            params.fitInsetsTypes = if (trusted) WindowInsets.Type.navigationBars() else defaultFitTypes
         }
         params.flags = if (trusted) {
             params.flags and WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS.inv()

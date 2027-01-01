@@ -262,6 +262,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (!isSuperShadeActive || event == null) return
+        noteFrontApp(event)
 
         when (event.eventType) {
             // Real system shade expansion updates the window list.
@@ -486,6 +487,20 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     }
 
     @Volatile private var foregroundPkgAtOpen: String? = null
+
+    /** The app last seen coming to the front, from event names alone (no window content is read). */
+    @Volatile var frontAppPackage: String? = null
+        private set
+
+    private fun noteFrontApp(event: AccessibilityEvent) {
+        if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
+        val pkg = event.packageName?.toString()?.takeIf { it.isNotEmpty() } ?: return
+        // Our own shade and pop-ups don't count, but Luma's settings screen does.
+        val ownScreen = pkg == packageName && event.className?.toString()?.endsWith("Activity") == true
+        if (ownScreen || pkg == "com.android.permissioncontroller" || pkg !in ignoredForegroundPackages()) {
+            frontAppPackage = pkg
+        }
+    }
     private var imePackages: Set<String>? = null
 
     private fun ignoredForegroundPackages(): Set<String> {

@@ -142,8 +142,11 @@ fun QuickSettingsGrid(
     val showOneUiIslandCards = !isEditing && isExpanded && showWideCards
     val wifiTile = if (showOneUiIslandCards) tiles.firstOrNull { it.id == "wifi" || it.id == "internet" } else null
     val btTile   = if (showOneUiIslandCards) tiles.firstOrNull { it.id == "bt"   || it.id == "bluetooth" } else null
-    val airplaneTile = if (showOneUiIslandCards) tiles.firstOrNull { it.id == "airplane" } else null
-    val hotspotTile = if (showOneUiIslandCards) tiles.firstOrNull { it.id == "hotspot" || it.id.contains("tether") } else null
+    val airplaneFound = if (showOneUiIslandCards) tiles.firstOrNull { it.id == "airplane" } else null
+    val hotspotFound = if (showOneUiIslandCards) tiles.firstOrNull { it.id == "hotspot" || it.id.contains("tether") } else null
+    // Airplane and Hotspot get their own row only as a pair; one alone stays in the grid.
+    val airplaneTile = airplaneFound.takeIf { hotspotFound != null }
+    val hotspotTile = hotspotFound.takeIf { airplaneFound != null }
     val hasCluster = wifiTile != null && btTile != null
 
     // One UI shows Wi-Fi and Bluetooth as their own cards, so they're not offered in the
@@ -837,7 +840,8 @@ private fun ConnectivityWideCard(
     )
 
     val borderStroke = when {
-        theme is ShadeTheme.OneUI -> BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.22f))
+        theme is ShadeTheme.OneUI -> if (com.supershade.ui.theme.LocalCardBorderWidth.current == com.supershade.settings.CardBorderWidth.NONE) null
+            else BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.22f))
         theme is ShadeTheme.Cyberpunk -> BorderStroke(
             1.2.dp,
             if (tile.isActive) Color(0xFF00F0FF) else Color(0xFF00F0FF).copy(alpha = 0.35f),
@@ -916,7 +920,7 @@ private fun ConnectivityWideCard(
                     modifier = Modifier
                         .size(44.dp)
                         .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
-                        .clip(CircleShape)
+                        .clip(if (theme is ShadeTheme.OneUI) oneUiOutline(tileShape) else CircleShape)
                         .background(
                             if (theme is ShadeTheme.OneUI && tile.isActive)
                                 MaterialTheme.colorScheme.primary
@@ -1115,7 +1119,7 @@ private fun PhotoOneUiGrid(
         if (cluster && wifi != null && bt != null) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(wifi, bt).forEach { tile ->
-                    ConnectivityWideCard(tile, ShadeTheme.OneUI, onClick = { onClick(tile) },
+                    ConnectivityWideCard(tile, ShadeTheme.OneUI, tileShape = shape, onClick = { onClick(tile) },
                         onLongClick = onLongClick?.let { cb -> { cb(tile) } }, modifier = Modifier.weight(1f))
                 }
             }
@@ -1127,7 +1131,8 @@ private fun PhotoOneUiGrid(
         val handleSlop = with(androidx.compose.ui.platform.LocalDensity.current) { 36.dp.toPx() }
         Surface(shape = RoundedCornerShape(28.dp),
             color = if (expanded) scheme.surfaceContainer.copy(alpha = 0.58f) else Color.Transparent,
-            border = if (expanded) BorderStroke(1.dp, scheme.onSurface.copy(alpha = 0.20f)) else null,
+            border = if (expanded && com.supershade.ui.theme.LocalCardBorderWidth.current != com.supershade.settings.CardBorderWidth.NONE)
+                BorderStroke(1.dp, scheme.onSurface.copy(alpha = 0.20f)) else null,
             modifier = Modifier
                 .animateContentSize(spring(dampingRatio = 0.9f, stiffness = 500f))
                 .then(if (!expanded) Modifier else Modifier.pointerInput(Unit) {
@@ -1239,6 +1244,18 @@ private fun PhotoOneUiGrid(
 }
 
 
+/** The chosen tile shape, for One UI's round buttons of any size. */
+internal fun oneUiOutline(shape: TileShape): androidx.compose.ui.graphics.Shape = when (shape) {
+    TileShape.CIRCLE, TileShape.PILL -> CircleShape
+    TileShape.SQUIRCLE -> RoundedCornerShape(34)
+    TileShape.ROUNDED -> RoundedCornerShape(26)
+    TileShape.SOFT -> RoundedCornerShape(20)
+    TileShape.SHARP -> RoundedCornerShape(10)
+    TileShape.LEAF -> RoundedCornerShape(50, 16, 50, 16)
+    TileShape.CLOVER -> com.supershade.ui.theme.M3ExpressiveShapes.Clover4.toComposeShape()
+    TileShape.BURST -> com.supershade.ui.theme.M3ExpressiveShapes.SoftBurst8.toComposeShape()
+}
+
 @Composable
 private fun OneUiTileCircle(
     tile: TileDefinition,
@@ -1248,16 +1265,7 @@ private fun OneUiTileCircle(
     onLongClick: ((TileDefinition) -> Unit)?,
 ) {
     val scheme = MaterialTheme.colorScheme
-    val outline = when (shape) {
-        TileShape.CIRCLE, TileShape.PILL -> CircleShape
-        TileShape.SQUIRCLE -> RoundedCornerShape(34)
-        TileShape.ROUNDED -> RoundedCornerShape(26)
-        TileShape.SOFT -> RoundedCornerShape(20)
-        TileShape.SHARP -> RoundedCornerShape(10)
-        TileShape.LEAF -> RoundedCornerShape(50, 16, 50, 16)
-        TileShape.CLOVER -> com.supershade.ui.theme.M3ExpressiveShapes.Clover4.toComposeShape()
-        TileShape.BURST -> com.supershade.ui.theme.M3ExpressiveShapes.SoftBurst8.toComposeShape()
-    }
+    val outline = oneUiOutline(shape)
     Box(
         Modifier.size(size).clip(outline)
             .background(if (tile.isActive) scheme.primary else scheme.onSurface.copy(alpha = 0.23f))

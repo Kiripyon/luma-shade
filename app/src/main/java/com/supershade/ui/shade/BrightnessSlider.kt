@@ -1,5 +1,6 @@
 package com.supershade.ui.shade
 
+import androidx.compose.ui.graphics.luminance
 import android.provider.Settings
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
@@ -200,6 +201,10 @@ fun BrightnessSlider(
     val primaryColor = MaterialTheme.colorScheme.primary
     val secondaryColor = MaterialTheme.colorScheme.secondary
 
+    // Icon and percentage sit on the fill: dark on a light fill (White accent), else white.
+    val onFill = if (shadeTheme is ShadeTheme.Glass ||
+        (shadeTheme !is ShadeTheme.OneUI && primaryColor.luminance() > 0.5f)
+    ) Color(0xFF303036) else Color.White
     val fillGradient = remember(shadeTheme, primaryColor, secondaryColor, isAuto) {
         val baseColors = when (shadeTheme) {
             is ShadeTheme.Cyberpunk -> listOf(primaryColor, secondaryColor)
@@ -370,7 +375,7 @@ fun BrightnessSlider(
                 Icon(
                     imageVector = sunIcon,
                     contentDescription = null,
-                    tint = if (fraction > 0.18f) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (fraction > 0.18f) onFill else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
                         .size(20.dp)
                         .graphicsLayer {
@@ -398,7 +403,7 @@ fun BrightnessSlider(
                             fontFamily = if (shadeTheme is ShadeTheme.Cyberpunk) FontFamily.Monospace else null,
                             letterSpacing = if (shadeTheme is ShadeTheme.Nothing) 1.sp else 0.sp,
                         ),
-                        color = if (fraction > 0.82f) Color.White else MaterialTheme.colorScheme.onSurface,
+                        color = if (fraction > 0.82f) onFill else MaterialTheme.colorScheme.onSurface,
                     )
 
                     // One UI 8.5/9 Integrated "A" Squircle Badge inside the track

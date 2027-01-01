@@ -5,6 +5,18 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.19] — 2027-01-01
+
+### Fixed
+- One UI: Wi-Fi, Bluetooth, Screen cast and Modes icons follow the tile shape; Screen cast and Modes no longer look switched on.
+- Card outline "None" now removes One UI's outlines.
+- Nothing: the clock is no longer clipped and the brightness icon is visible.
+- Cyberpunk: the card time stays on one line.
+- Airplane mode no longer sits alone on a full-width row.
+
+### Added
+- A short confirmation when you snooze a notification.
+
 ## [1.3.7-beta.18] — 2027-01-01
 
 ### Fixed

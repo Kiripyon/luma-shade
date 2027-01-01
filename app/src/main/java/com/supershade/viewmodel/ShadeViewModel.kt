@@ -557,7 +557,9 @@ class ShadeViewModel(
                 val info = try { wm?.connectionInfo } catch (_: Exception) { null }
                 val rawSsid = info?.ssid?.trim('"')
                 val ssid = if (rawSsid == "<unknown ssid>" || rawSsid.isNullOrBlank()) {
-                    if (tile.isActive) "Connected Wi-Fi" else "Wi-Fi Disconnected"
+                    // The tile already knows the name through Shizuku, no location needed.
+                    tile.subtitle?.takeUnless { it == "Connected" || it == "On" || it == "Off" }?.takeIf { tile.isActive }
+                        ?: if (tile.isActive) "Connected Wi-Fi" else "Wi-Fi Disconnected"
                 } else rawSsid
 
                 val freq = info?.frequency ?: 0

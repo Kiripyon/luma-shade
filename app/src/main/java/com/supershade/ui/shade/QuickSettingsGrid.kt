@@ -82,6 +82,7 @@ import com.supershade.haptics.SuperHaptics
 import com.supershade.domain.tile.TileDefinition
 import com.supershade.settings.TileGridColumns
 import com.supershade.settings.TileShape
+import com.supershade.ui.theme.toComposeShape
 import com.supershade.settings.TileSize
 import com.supershade.ui.theme.ShadeTheme
 import com.supershade.ui.theme.ChamferedCornerShape
@@ -133,7 +134,7 @@ fun QuickSettingsGrid(
     val context = LocalContext.current
     val haptics = LocalSuperHaptics.current ?: remember(context) { SuperHaptics(context) }
     if (theme is ShadeTheme.OneUI && !isEditing) {
-        PhotoOneUiGrid(tiles, isExpanded, showWideCards, onTileClick, onTileLongClick)
+        PhotoOneUiGrid(tiles, isExpanded, showWideCards, tileColumns.count, tileShape, onTileClick, onTileLongClick)
         return
     }
     val colCount = tileColumns.count
@@ -1090,16 +1091,16 @@ private fun ConnectivityWideCard(
 @Composable
 private fun PhotoOneUiGrid(
     tiles: List<TileDefinition>, expanded: Boolean, wide: Boolean,
+    columns: Int, shape: TileShape,
     onClick: (TileDefinition) -> Unit, onLongClick: ((TileDefinition) -> Unit)?,
 ) {
     val wifi = tiles.firstOrNull { it.id == "wifi" || it.id == "internet" }
     val bt = tiles.firstOrNull { it.id == "bt" || it.id == "bluetooth" }
     val cluster = expanded && wide && wifi != null && bt != null
     val remaining = if (cluster) tiles.filter { it.id != wifi?.id && it.id != bt?.id } else tiles
-    val columns = if (expanded) 4 else 6
-    // All tiles, in pages you can swipe through sideways: 6 per page collapsed (one row),
-    // 8 per page expanded (two rows of four). Order follows the tile editor (pencil).
-    val perPage = if (expanded) 8 else 6
+    // All tiles, in pages you can swipe through sideways: one row collapsed, two expanded,
+    // with the column count chosen in Settings. Order follows the tile editor (pencil).
+    val perPage = if (expanded) columns * 2 else columns
     val pages = remaining.chunked(perPage).ifEmpty { listOf(emptyList()) }
     val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { pages.size })
     val scheme = MaterialTheme.colorScheme
@@ -1156,13 +1157,13 @@ private fun PhotoOneUiGrid(
             Column(Modifier.fillMaxWidth().padding(top = if (expanded) 14.dp else 2.dp, bottom = if (expanded) 6.dp else 2.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (showAll) {
-                    // Every tile, four per row, with its name underneath.
+                    // Every tile, in rows, with its name underneath.
                     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        remaining.chunked(4).forEach { row ->
+                        remaining.chunked(columns).forEach { row ->
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                                 row.forEach { tile ->
                                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                                        OneUiTileCircle(tile, 48.dp, onClick, onLongClick)
+                                        OneUiTileCircle(tile, 48.dp, shape, onClick, onLongClick)
                                         Spacer(Modifier.height(6.dp))
                                         Text(
                                             tile.label,
@@ -1180,7 +1181,7 @@ private fun PhotoOneUiGrid(
                                         }
                                     }
                                 }
-                                repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
                     }
@@ -1195,7 +1196,7 @@ private fun PhotoOneUiGrid(
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     row.forEach { tile ->
                                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                                            OneUiTileCircle(tile, if (expanded) 48.dp else 40.dp, onClick, onLongClick)
+                                            OneUiTileCircle(tile, if (expanded) 48.dp else 40.dp, shape, onClick, onLongClick)
                                         }
                                     }
                                     repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -1236,12 +1237,23 @@ private fun PhotoOneUiGrid(
 private fun OneUiTileCircle(
     tile: TileDefinition,
     size: androidx.compose.ui.unit.Dp,
+    shape: TileShape,
     onClick: (TileDefinition) -> Unit,
     onLongClick: ((TileDefinition) -> Unit)?,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val outline = when (shape) {
+        TileShape.CIRCLE, TileShape.PILL -> CircleShape
+        TileShape.SQUIRCLE -> RoundedCornerShape(34)
+        TileShape.ROUNDED -> RoundedCornerShape(26)
+        TileShape.SOFT -> RoundedCornerShape(20)
+        TileShape.SHARP -> RoundedCornerShape(10)
+        TileShape.LEAF -> RoundedCornerShape(50, 16, 50, 16)
+        TileShape.CLOVER -> com.supershade.ui.theme.M3ExpressiveShapes.Clover4.toComposeShape()
+        TileShape.BURST -> com.supershade.ui.theme.M3ExpressiveShapes.SoftBurst8.toComposeShape()
+    }
     Box(
-        Modifier.size(size).clip(CircleShape)
+        Modifier.size(size).clip(outline)
             .background(if (tile.isActive) scheme.primary else scheme.onSurface.copy(alpha = 0.23f))
             .combinedClickable(onClick = { onClick(tile) },
                 onLongClick = onLongClick?.let { cb -> { cb(tile) } }, role = Role.Switch)

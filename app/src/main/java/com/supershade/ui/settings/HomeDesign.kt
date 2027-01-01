@@ -122,17 +122,19 @@ private fun miniPalette(theme: ShadeTheme): MiniPalette = when (theme) {
         tileBorder = Color(0xFF00F0FF).copy(alpha = 0.6f), mono = true,
     )
     is ShadeTheme.Glass.Dark -> MiniPalette(
-        background = Brush.linearGradient(listOf(Color(0xFF7A3FB8), Color(0xFF2B2FB0), Color(0xFF6FA8FF))),
-        tileOn = Color.White, iconOn = Color(0xFF1C1C1E),
+        // Real glass takes its colour from what is behind it, usually reading as grey.
+        background = Brush.verticalGradient(listOf(Color(0xFF55555C), Color(0xFF2A2A30))),
+        tileOn = Color(0xFF0A84FF), iconOn = Color.White,
         tileOff = Color(0xFF0B0B1E).copy(alpha = 0.55f), iconOff = Color.White,
         slider = Color.White, track = Color(0xFF0B0B1E).copy(alpha = 0.55f),
         card = Color(0xFF0B0B1E).copy(alpha = 0.55f), text = Color.White,
-        tileShape = RoundedCornerShape(8.dp), cardShape = RoundedCornerShape(16.dp),
+        tileShape = RoundedCornerShape(28), cardShape = RoundedCornerShape(16.dp),
         tileBorder = Color.White.copy(alpha = 0.14f),
     )
     is ShadeTheme.Glass.Frosted -> MiniPalette(
-        background = Brush.linearGradient(listOf(Color(0xFF4F6BFF), Color(0xFF9B5CF6), Color(0xFFFF8A5C))),
-        tileOn = Color.White, iconOn = Color(0xFF1C1C1E),
+        // Real glass takes its colour from what is behind it, usually reading as grey.
+        background = Brush.verticalGradient(listOf(Color(0xFF8A8A92), Color(0xFF55555E))),
+        tileOn = Color(0xFF0A84FF), iconOn = Color.White,
         tileOff = Color.White.copy(alpha = 0.26f), iconOff = Color.White,
         slider = Color.White, track = Color.White.copy(alpha = 0.26f),
         card = Color.White.copy(alpha = 0.24f), text = Color.White,

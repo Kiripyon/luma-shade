@@ -1,5 +1,7 @@
 package com.supershade.ui.shade
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableFloatStateOf
 import android.content.Intent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
@@ -443,9 +445,6 @@ fun TileCard(
                         is ShadeTheme.Nothing -> displaySubtitle.uppercase()
                         else -> displaySubtitle
                     }
-                    theme is ShadeTheme.Cyberpunk && tileSize != TileSize.COMPACT && !isEditing -> {
-                        if (tile.isActive) "// ON" else "// OFF"
-                    }
                     else -> null
                 }
                 val titleFontSize = when {
@@ -454,12 +453,14 @@ fun TileCard(
                     else -> baseSize
                 }
                 Column(modifier = Modifier.fillMaxWidth()) {
+                    // Shrink a name that does not fit (down to 70%) before letting it be cut.
+                    var fit by remember(formattedLabel, columns, tileSize) { mutableFloatStateOf(1f) }
                     Text(
                         text = formattedLabel,
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = if (theme is ShadeTheme.Nothing) FontWeight.SemiBold else FontWeight.Medium,
-                            fontSize = titleFontSize,
-                            lineHeight = (titleFontSize.value + 2).sp,
+                            fontSize = titleFontSize * fit,
+                            lineHeight = (titleFontSize.value * fit + 2).sp,
                             fontFamily = if (theme is ShadeTheme.Cyberpunk) FontFamily.Monospace else null,
                             letterSpacing = if (theme is ShadeTheme.Nothing) 0.8.sp else 0.sp,
                         ),
@@ -468,6 +469,10 @@ fun TileCard(
                         maxLines = if (tileSize == TileSize.COMPACT || formattedSubtitle != null || ' ' !in formattedLabel) 1 else 2,
                         overflow = TextOverflow.Ellipsis,
                         softWrap = true,
+                        onTextLayout = { r ->
+                            val cut = r.hasVisualOverflow || r.isLineEllipsized(r.lineCount - 1)
+                            if (cut && fit > 0.7f) fit -= 0.08f
+                        },
                     )
                     if (formattedSubtitle != null && tileSize != TileSize.COMPACT && !isEditing) {
                         Text(

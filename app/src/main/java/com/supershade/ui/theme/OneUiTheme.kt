@@ -156,13 +156,11 @@ fun OneUiShadeTheme(
     }
 
     val colorScheme = if (accentColor != com.supershade.settings.AccentColor.MONET) {
-        val c = if (accentColor == com.supershade.settings.AccentColor.GALAXY_BLUE) {
-            if (isDark) Color(0xFFF3F1F0) else Color(0xFF34343A)
-        } else Color(accentColor.hex)
+        val c = Color(accentColor.hex)
         base.copy(
             primary = c,
             primaryContainer = c.copy(alpha = if (isDark) 0.35f else 0.20f),
-            onPrimary = if (accentColor == com.supershade.settings.AccentColor.GALAXY_BLUE && isDark) Color(0xFF303036) else Color.White,
+            onPrimary = Color.White,
             onPrimaryContainer = if (isDark) Color.White else c,
         )
     } else {

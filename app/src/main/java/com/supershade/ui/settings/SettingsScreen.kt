@@ -468,6 +468,35 @@ fun SettingsScreen(
 
                         Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
 
+                        // Location (optional): Android only tells apps the Wi-Fi name with it.
+                        var locationGranted by remember {
+                            mutableStateOf(
+                                context.checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) ==
+                                    android.content.pm.PackageManager.PERMISSION_GRANTED,
+                            )
+                        }
+                        val askLocation = androidx.activity.compose.rememberLauncherForActivityResult(
+                            androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions(),
+                        ) { result -> locationGranted = result[android.Manifest.permission.ACCESS_FINE_LOCATION] == true }
+                        PermissionRow(
+                            icon = Icons.Default.Wifi,
+                            title = "Location",
+                            subtitle = "Only used to show your Wi-Fi network name",
+                            isGranted = locationGranted,
+                            isRequired = false,
+                            actionText = "Allow",
+                            onClick = {
+                                askLocation.launch(
+                                    arrayOf(
+                                        android.Manifest.permission.ACCESS_FINE_LOCATION,
+                                        android.Manifest.permission.ACCESS_COARSE_LOCATION,
+                                    ),
+                                )
+                            },
+                        )
+
+                        Spacer(Modifier.height(2.dp))
+
                         // 4. Modify System Settings (Recommended)
                         PermissionRow(
                             icon = Icons.Default.BrightnessMedium,

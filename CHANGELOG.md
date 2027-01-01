@@ -5,6 +5,24 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7] — 2027-01-01
+
+Everything from the 1.3.7 betas.
+
+### Added
+- Dark Glass style.
+- Wi-Fi generation icon, White accent, 6 tiles per row, and an optional Location permission for the Wi-Fi name.
+- A switch to stop apps being moved to Silent automatically, and a snooze confirmation.
+
+### Changed
+- Until you pick your own, One UI uses round white tiles, 6 across when closed and 4 when opened.
+
+### Fixed
+- The shade now shows over Android Settings and permission screens (needs the accessibility service).
+- Glass and Dark Glass scrolling and Back.
+- Notification times, call pop-ups, Android 17 timers and the long-press panel.
+- Many theme, layout and readability fixes.
+
 ## [1.3.7-beta.20] — 2027-01-01
 
 ### Fixed

@@ -3272,8 +3272,28 @@ fun SettingsScreen(
                     )
                 }
 
+                val priorityLoop = org.koin.compose.koinInject<com.supershade.domain.notification.AdaptivePriorityLoop>()
+                var autoSilence by remember { mutableStateOf(priorityLoop.enabled) }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text(
+                            text = "Quiet apps automatically",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                        )
+                        Text(
+                            text = "Move apps you often swipe away to Silent.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    androidx.compose.material3.Switch(checked = autoSilence, onCheckedChange = {
+                        autoSilence = it
+                        priorityLoop.enabled = it
+                    })
+                }
+
                 // Apps Luma quieted automatically (after you kept swiping their notifications away)
-                if (autoSilencedApps.isNotEmpty()) {
+                if (autoSilence && autoSilencedApps.isNotEmpty()) {
                     Spacer(Modifier.height(2.dp)) // rows separated by space, not lines
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
@@ -3433,7 +3453,7 @@ fun SettingsScreen(
                         )
                         Text(
                             text = if (blockSystemShade)
-                                "Always on while Block system shade is on"
+                                "Always on while Block Android's pull-down is on"
                             else
                                 "Luma's own pop-ups for new notifications",
                             style = MaterialTheme.typography.bodySmall,

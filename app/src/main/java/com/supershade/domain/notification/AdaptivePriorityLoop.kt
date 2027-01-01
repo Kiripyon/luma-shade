@@ -80,12 +80,19 @@ class AdaptivePriorityLoop(
         interactionChannel.tryEmit(InteractionEvent(packageName, channelId, type))
     }
 
+    private val options = context.getSharedPreferences("luma_auto_silence", Context.MODE_PRIVATE)
+
+    /** Whether apps you keep swiping away are moved to Silent by themselves. */
+    var enabled: Boolean
+        get() = options.getBoolean("enabled", true)
+        set(value) = options.edit().putBoolean("enabled", value).apply()
+
     fun getAffinity(packageName: String): Float = localScores[packageName] ?: 0f
 
     fun isAutoSilent(packageName: String): Boolean {
         val score = localScores[packageName] ?: 0f
         val count = interactionCounts[packageName] ?: 0
-        return score <= AUTO_SILENT_SCORE && count >= AUTO_SILENT_MIN_INTERACTIONS
+        return enabled && score <= AUTO_SILENT_SCORE && count >= AUTO_SILENT_MIN_INTERACTIONS
     }
 
     /** Apps currently quieted automatically (shown in Settings with a Restore button). */

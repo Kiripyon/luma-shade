@@ -5,6 +5,18 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.14] — 2027-01-01
+
+### Added
+- A switch to stop apps being moved to Silent automatically.
+
+### Fixed
+- Undo stays for 6 seconds.
+- Long-press menu no longer lists notification settings twice.
+- Link to Windows has a computer icon instead of a microphone.
+- Dark Glass volume icon stays visible at low levels.
+- What's New shows notes for this version.
+
 ## [1.3.7-beta.13] — 2027-01-01
 
 ### Fixed

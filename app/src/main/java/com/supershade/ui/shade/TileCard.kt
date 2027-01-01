@@ -537,6 +537,8 @@ fun tileIcon(id: String, isActive: Boolean, subtitle: String?): ImageVector {
         key.contains("battery") || key.contains("saver") -> Icons.Default.Battery5Bar
         key.contains("chargi")                          -> Icons.Default.BatteryChargingFull
         key.contains("camera")                          -> Icons.Default.CameraAlt
+        // Before "mic": Link to Windows comes from a com.microsoft package.
+        key.contains("microsoft") || key.contains("windows") -> Icons.Default.DesktopWindows
         key.contains("mic")                             -> Icons.Default.Mic
         key.contains("qr")                              -> Icons.Default.QrCodeScanner
         key.contains("wallet") || key.contains("cashiro") || key.contains("transaction") || key.contains("subscription") -> Icons.Default.AccountBalanceWallet

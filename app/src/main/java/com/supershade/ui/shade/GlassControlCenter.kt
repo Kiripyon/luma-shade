@@ -56,6 +56,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -406,12 +408,20 @@ private fun GlassSlider(
             .semantics { contentDescription = label; stateDescription = "${(frac * 100).toInt()}%" },
         contentAlignment = Alignment.BottomCenter,
     ) {
-        Box(Modifier.fillMaxWidth().fillMaxHeight(frac.coerceAtLeast(0.001f)).background(Color.White.copy(alpha = 0.96f)))
-        Icon(
-            icon, null,
-            tint = if (frac > 0.12f) activeIconTint else Color.White,
-            modifier = Modifier.padding(bottom = 18.dp).size(26.dp),
-        )
+        // White icon on the dark part; the fill draws a tinted copy over it, clipped to its height,
+        // so the icon stays visible at every level.
+        Icon(icon, null, tint = Color.White, modifier = Modifier.padding(bottom = 18.dp).size(26.dp))
+        Box(
+            Modifier.fillMaxWidth().fillMaxHeight(frac.coerceAtLeast(0.001f))
+                .clipToBounds().background(Color.White.copy(alpha = 0.96f)),
+            contentAlignment = Alignment.BottomCenter,
+        ) {
+            Icon(
+                icon, null, tint = activeIconTint,
+                modifier = Modifier.wrapContentHeight(Alignment.Bottom, unbounded = true)
+                    .padding(bottom = 18.dp).size(26.dp),
+            )
+        }
     }
 }
 

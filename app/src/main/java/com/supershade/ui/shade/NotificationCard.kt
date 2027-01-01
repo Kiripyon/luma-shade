@@ -984,22 +984,25 @@ fun NotificationCard(
                             },
                         )
                     }
-                    DropdownMenuItem(
-                        text = { Text("Notification settings", style = MaterialTheme.typography.bodyMedium) },
-                        leadingIcon = {
-                            Icon(Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(20.dp))
-                        },
-                        onClick = {
-                            showSettingsMenu = false
-                            try {
-                                val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                                    putExtra(Settings.EXTRA_APP_PACKAGE, notification.packageName)
-                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                }
-                                context.startActivity(intent)
-                            } catch (_: Exception) {}
-                        },
-                    )
+                    // With a channel there is an "Open notification settings" entry below.
+                    if (notification.channelId == null) {
+                        DropdownMenuItem(
+                            text = { Text("Notification settings", style = MaterialTheme.typography.bodyMedium) },
+                            leadingIcon = {
+                                Icon(Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(20.dp))
+                            },
+                            onClick = {
+                                showSettingsMenu = false
+                                try {
+                                    val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                                        putExtra(Settings.EXTRA_APP_PACKAGE, notification.packageName)
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
+                                    context.startActivity(intent)
+                                } catch (_: Exception) {}
+                            },
+                        )
+                    }
                     DropdownMenuItem(
                         text = { Text("Luma rules for this app", style = MaterialTheme.typography.bodyMedium) },
                         leadingIcon = {

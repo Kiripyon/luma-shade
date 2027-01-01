@@ -51,53 +51,20 @@ import com.supershade.haptics.SuperHaptics
 import kotlinx.coroutines.launch
 
 val RELEASE_VERSIONS: List<String> = listOf(
-    "1.9.33",
-    "1.9.32",
-    "1.9.31",
-    "1.9.30",
-    "1.9.29",
-    "1.9.28",
-    "1.9.27",
-    "1.9.26",
-    "1.9.25",
-    "1.9.24",
-    "1.9.23",
-    "1.9.22",
-    "1.9.21",
-    "1.9.20",
-    "1.9.19",
-    "1.9.18",
-    "1.9.17",
-    "1.9.16",
-    "1.9.15",
-    "1.9.14",
-    "1.9.13",
-    "1.9.12",
-    "1.9.11",
-    "1.9.10",
-    "1.9.9",
-    "1.9.8",
-    "1.9.7",
-    "1.9.6",
-    "1.9.5",
-    "1.9.4",
-    "1.9.3",
-    "1.9.2",
-    "1.9.1",
-    "1.9.0",
-    "1.8.0",
-    "1.7.0",
-    "1.6.0",
-    "1.5.0",
-    "1.4.0",
-    "1.3.0",
-    "1.2.0",
-    "1.1.0",
+    "1.3.7",
 )
 
 private fun localReleaseNotes(version: String): String {
     val cleanVersion = version.removeSuffix("-debug").removePrefix("v").trim()
     return when (cleanVersion) {
+        "1.3.7" -> """
+        ✨ Dark Glass, Wi-Fi generation and fixes
+        • Dark Glass: a new smoky Control Center style with a media volume bar
+        • Wi-Fi generation: a small number on the Wi-Fi icon at the top of the shade
+        • Android Settings: the shade now opens there too
+        • Timers: Android 17 Clock timers show their running time
+        • Auto-silencing: you can now switch it off under Notifications
+        """.trimIndent()
         "1.9.33" -> """
         ✨ Rock-Solid Top Swipe Interception, Native Shade Suppression & Tile Icon Fix
         • Flawless Top Swipe Pull-Down: Completely resolved swipe-down gesture capture from status bar with optimized angle detection (>46°) and relaxed edge margins, ensuring Luma Shade reliably opens just like the native system shade
@@ -578,7 +545,7 @@ fun WhatsNewSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
 
-    val cleanCurrent = BuildConfig.VERSION_NAME.removeSuffix("-debug").removePrefix("v").trim()
+    val cleanCurrent = BuildConfig.VERSION_NAME.removePrefix("v").substringBefore("-").trim()
     val cleanPrev = previousVersion?.removeSuffix("-debug")?.removePrefix("v")?.trim()
 
     val versions = remember { RELEASE_VERSIONS }

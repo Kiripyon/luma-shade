@@ -192,12 +192,7 @@ private fun NowPill(
 
 /** Short pill label: a ticking clock where the app shows one, else the most useful line. */
 private fun pillText(n: ShadeNotification, now: Long): String {
-    val clock = n.chronometerBase?.let { base ->
-        val ms = if (n.chronometerCountDown) (base - now) else (now - base)
-        val s = (kotlin.math.abs(ms) / 1000).toInt()
-        val text = if (s >= 3600) "%d:%02d:%02d".format(s / 3600, s / 60 % 60, s % 60) else "%d:%02d".format(s / 60, s % 60)
-        if (ms < 0 && n.chronometerCountDown) "-$text" else text
-    }
+    val clock = n.chronometerBase?.let { com.supershade.util.clockText(it, n.chronometerCountDown, now) }
     val title = n.title.ifBlank { n.text }
     return when (n.nowKind) {
         NowKind.CALL -> listOfNotNull(title.ifBlank { "Call" }, clock).joinToString("  ")

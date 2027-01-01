@@ -392,9 +392,13 @@ internal fun LumaHeadsUpCard(
                                         overflow = TextOverflow.Ellipsis,
                                     )
                                 }
-                                if (notification.text.isNotBlank()) {
+                                val clock = com.supershade.ui.shade.rememberLiveClock(
+                                    notification.chronometerBase.takeIf { notification.text.isBlank() },
+                                    notification.chronometerCountDown,
+                                )
+                                if (clock != null || notification.text.isNotBlank()) {
                                     Text(
-                                        notification.text,
+                                        clock ?: notification.text,
                                         style = MaterialTheme.typography.bodyMedium.copy(fontFamily = mono, lineHeight = 19.sp),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = if (expanded) 10 else 2,

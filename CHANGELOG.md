@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.7-beta.11] — 2027-01-01
+
+### Fixed
+- Android 17 Clock timers and stopwatches show their running time on cards, pop-ups and pills.
+
 ## [1.3.7-beta.10] — 2027-01-01
 
 ### Fixed

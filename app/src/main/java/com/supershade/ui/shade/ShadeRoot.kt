@@ -129,6 +129,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.layout.onSizeChanged
 import com.supershade.overlay.DismissReason
@@ -212,9 +213,10 @@ fun ShadeRoot(
     // Reading the phase here recomposes only on phase changes (a few per open/close);
     // per-frame progress is read in draw/layer lambdas below.
     val isSettled = motion.phase == ShadePhase.OPEN
-    val isWideScreen = LocalConfiguration.current.screenWidthDp >= 720
+    val isWideScreen = LocalConfiguration.current.screenWidthDp >= 600
     // Unfolded foldables and tablets: notifications and Quick Settings side by side.
-    val twoPane = LocalConfiguration.current.screenWidthDp >= 600
+    // Judged by the shortest side, so a phone held sideways stays one centred column.
+    val twoPane = LocalConfiguration.current.smallestScreenWidthDp >= 600
 
     val pagerState = rememberPagerState(
         initialPage = if (state.activePanel == ShadePanel.QUICK_SETTINGS) 1 else 0,
@@ -522,7 +524,9 @@ fun ShadeRoot(
                     Box(
                         modifier = Modifier
                             .fillMaxHeight()
-                            .then(if (isWideScreen) Modifier.widthIn(max = if (twoPane) 1280.dp else 720.dp) else Modifier)
+                            .fillMaxWidth()
+                            .wrapContentWidth(Alignment.CenterHorizontally)
+                            .then(if (isWideScreen) Modifier.widthIn(max = if (twoPane) 1280.dp else 600.dp) else Modifier)
                             .fillMaxWidth()
                             .onSizeChanged { motion.travelPx = it.height.toFloat() }
                             .graphicsLayer {

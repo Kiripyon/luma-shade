@@ -1,5 +1,8 @@
 package com.supershade.ui.shade
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.animation.animateColorAsState
@@ -163,6 +166,9 @@ fun QuickTileDetailSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .navigationBarsPadding()
+                    // Network and device lists can be taller than the screen.
+                    .heightIn(max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.8f).dp)
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),
             ) {
@@ -645,6 +651,8 @@ private fun WifiDetailContent(
         }
     }
 
+    WifiNetworkPicker(currentSsid = ssid)
+
     FilledTonalButton(
         onClick = {
             haptics.lightTap()
@@ -738,63 +746,7 @@ private fun BluetoothDetailContent(
             if (bondedDevices.isNotEmpty()) {
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.20f))
 
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = "Paired Devices",
-                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    bondedDevices.take(4).forEach { device ->
-                        val dName = try { device.name ?: "Bluetooth Device" } catch (_: SecurityException) { "Bluetooth Device" }
-                        val isCurrent = dName.equals(deviceName, ignoreCase = true)
-                        Surface(
-                            onClick = {
-                                haptics.lightTap()
-                                try {
-                                    val action = settingsAction ?: Settings.ACTION_BLUETOOTH_SETTINGS
-                                    context.startActivity(Intent(action).apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK })
-                                } catch (_: Exception) {}
-                            },
-                            shape = RoundedCornerShape(12.dp),
-                            color = if (isCurrent) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f) else MaterialTheme.colorScheme.surfaceContainerHigh,
-                            border = if (isCurrent) getCardBorder(alpha = 0.40f) else null,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            ) {
-                                Icon(
-                                    imageVector = if (isAudioConnected && isCurrent) Icons.Default.Headphones else Icons.Default.Bluetooth,
-                                    contentDescription = null,
-                                    tint = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp),
-                                )
-                                Text(
-                                    text = dName,
-                                    style = MaterialTheme.typography.bodyMedium.copy(
-                                        fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
-                                        fontSize = 13.5.sp,
-                                    ),
-                                    color = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.weight(1f),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                                if (isCurrent) {
-                                    Text(
-                                        text = "Connected",
-                                        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                        color = MaterialTheme.colorScheme.primary,
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
+                BluetoothDevicePicker()
             }
         }
     }

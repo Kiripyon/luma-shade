@@ -940,7 +940,10 @@ private fun ConnectivityWideCard(
                             },
                             onLongClick = {
                                 haptics.sheetDetent()
-                                tile.settingsAction?.let { action ->
+                                // Wi-Fi and Bluetooth open Luma's own picker.
+                                val picker = tile.id.contains("wifi") || tile.id == "bt"
+                                if (picker && onLongClick != null) onLongClick()
+                                else tile.settingsAction?.let { action ->
                                     try {
                                         context.startActivity(
                                             Intent(action).apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK }
@@ -993,7 +996,8 @@ private fun ConnectivityWideCard(
                             },
                             onLongClick = {
                                 haptics.sheetDetent()
-                                if (tile.settingsAction != null) {
+                                val picker = tile.id.contains("wifi") || tile.id == "bt"
+                                if (tile.settingsAction != null && !(picker && onLongClick != null)) {
                                     try {
                                         context.startActivity(
                                             Intent(tile.settingsAction).apply { flags = Intent.FLAG_ACTIVITY_NEW_TASK }

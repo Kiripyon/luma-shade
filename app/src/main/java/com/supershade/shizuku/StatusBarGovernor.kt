@@ -139,6 +139,14 @@ class StatusBarGovernor(
         } catch (e: Exception) { "" }
     }
 
+    suspend fun connectSavedWifi(networkId: Int): Boolean = withContext(Dispatchers.IO) {
+        runCatching { commander?.connectSavedWifi(networkId) == true }.getOrDefault(false)
+    }
+
+    suspend fun setBluetoothDevice(address: String, connect: Boolean): Boolean = withContext(Dispatchers.IO) {
+        runCatching { commander?.setBluetoothDevice(address, connect) == true }.getOrDefault(false)
+    }
+
     /** Package of the app on screen, or null if it can't be read. */
     suspend fun resumedPackage(): String? {
         val line = runShellOutput("sh", "-c", "dumpsys activity activities | grep -m1 topResumedActivity")

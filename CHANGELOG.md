@@ -5,6 +5,12 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.8-beta.5] — 2027-01-02
+
+### Added
+- Long-press Wi-Fi to pick a network, including entering a password, without leaving the shade (needs Shizuku).
+- Long-press Bluetooth to connect or disconnect paired devices (needs Shizuku).
+
 ## [1.3.8-beta.4] — 2027-01-02
 
 ### Fixed

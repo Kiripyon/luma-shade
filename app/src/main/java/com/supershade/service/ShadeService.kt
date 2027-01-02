@@ -98,12 +98,10 @@ class ShadeService : Service() {
     private var frontApp: String? = null
 
     /** Android gives apps no "Home pressed" event, so ask which app is in front while on a call. */
-    private suspend fun readFrontApp(): String {
-        val line = governor.runShellOutput("sh", "-c", "dumpsys activity activities | grep -m1 topResumedActivity")
-        return Regex("\\su\\d+\\s([\\w.]+)/").find(line)?.groupValues?.get(1)
+    private suspend fun readFrontApp(): String =
+        governor.resumedPackage()
             ?: SuperShadeAccessibilityService.instance?.frontAppPackage
             ?: "" // can't tell: show the pill rather than hide it for the whole call
-    }
 
     private fun refreshNowPill() {
         val st = shadeViewModel.state.value
@@ -155,6 +153,9 @@ class ShadeService : Service() {
             },
         )
         gestureOverlay?.attach()
+        SuperShadeAccessibilityService.gameInFront
+            .onEach { gestureOverlay?.setThin(it) }
+            .launchIn(scope)
         // Build the shade window and composition now so the first swipe is warm.
         windowManager.preload()
         androidx.compose.runtime.snapshotFlow {

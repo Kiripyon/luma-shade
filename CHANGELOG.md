@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.8-beta.3] — 2027-01-02
+
+### Fixed
+- Games: the top of the screen can be tapped again (needs the accessibility service). Swipe from the very top edge to open the shade while in a game.
+
 ## [1.3.8-beta.2] — 2027-01-01
 
 ### Fixed

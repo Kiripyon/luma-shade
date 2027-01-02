@@ -27,6 +27,7 @@ class GestureOverlay(
 
     private val windowManager = context.getSystemService(WindowManager::class.java)
     private var overlayView: View? = null
+    private var thin = false
     private val tracker = ShadeDragTracker(context, motion, splitGestureMode, onBrightnessSwipe)
 
     private fun captureHeight(): Int {
@@ -45,7 +46,8 @@ class GestureOverlay(
 
     private fun buildParams() = WindowManager.LayoutParams(
         WindowManager.LayoutParams.MATCH_PARENT,
-        captureHeight(),
+        if (thin) (com.supershade.service.SuperShadeAccessibilityService.GAME_STRIP_DP *
+            context.resources.displayMetrics.density).toInt() else captureHeight(),
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
             WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
@@ -74,6 +76,13 @@ class GestureOverlay(
     /** Hidden while the shade is settled open so it can never sit on top of the panel. */
     fun setVisible(visible: Boolean) {
         overlayView?.visibility = if (visible) View.VISIBLE else View.INVISIBLE
+    }
+
+    /** Shrinks to the screen's edge while a game is up. */
+    fun setThin(value: Boolean) {
+        if (thin == value) return
+        thin = value
+        onConfigurationChanged()
     }
 
     /** Fold/unfold or rotation: the status bar height may have changed. */

@@ -20,6 +20,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -48,6 +49,12 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             private set
 
         fun isRunning(): Boolean = instance != null
+
+        /** A game is on screen, so the swipe strips shrink to leave its top buttons tappable. */
+        val gameInFront = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+        /** Height of the strips over a game: just the screen's edge. */
+        const val GAME_STRIP_DP = 6
     }
 
     private val governor: StatusBarGovernor by inject()
@@ -75,11 +82,15 @@ class SuperShadeAccessibilityService : AccessibilityService() {
      * just below it and stays tappable, and a swipe from the status bar still opens the shade.
      * (Switching the strip off instead blocked the shade for as long as an alarm pop-up stayed.)
      */
-    private fun setStripPassThrough(popupShowing: Boolean) {
+    private fun updateStripHeight() {
         val v = touchCaptureView ?: return
         val p = touchCaptureParams ?: return
         if (stripFullHeightPx <= 0 || stripBarOnlyHeightPx <= 0) return
-        val h = if (popupShowing) stripBarOnlyHeightPx else stripFullHeightPx
+        val h = when {
+            gameInFront.value -> (GAME_STRIP_DP * resources.displayMetrics.density).toInt()
+            PopupVisibility.showing.value -> stripBarOnlyHeightPx
+            else -> stripFullHeightPx
+        }
         if (p.height == h) return
         p.height = h
         runCatching { (getSystemService(WINDOW_SERVICE) as WindowManager).updateViewLayout(v, p) }
@@ -91,7 +102,8 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     @Volatile private var lastShadeOpenTimeMs = 0L
 
     override fun onServiceConnected() {
-        PopupVisibility.showing.onEach { setStripPassThrough(it) }.launchIn(scope)
+        PopupVisibility.showing.onEach { updateStripHeight() }.launchIn(scope)
+        scope.launch { watchForGames() }
         super.onServiceConnected()
         instance = this
         android.util.Log.i("SuperShadeA11y", "onServiceConnected: initializing settings observer")
@@ -236,6 +248,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
             android.util.Log.i("SuperShadeA11y", "TYPE_ACCESSIBILITY_OVERLAY touch window added successfully at height $statusBarHeightPx px")
             com.supershade.diagnostics.ShadeDiagnostics.event("a11y_strip", "attached height=$statusBarHeightPx")
             com.supershade.diagnostics.ShadeDiagnostics.setStatus("a11y_service", "connected")
+            updateStripHeight() // re-attached on rotation, possibly with a game on screen
             view.post {
                 val loc = IntArray(2); view.getLocationOnScreen(loc)
                 com.supershade.diagnostics.ShadeDiagnostics.setStatus(
@@ -488,9 +501,33 @@ class SuperShadeAccessibilityService : AccessibilityService() {
 
     @Volatile private var foregroundPkgAtOpen: String? = null
 
+    private val frontApp = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+
     /** The app last seen coming to the front, from event names alone (no window content is read). */
-    @Volatile var frontAppPackage: String? = null
-        private set
+    var frontAppPackage: String?
+        get() = frontApp.value
+        private set(value) { frontApp.value = value }
+
+    private suspend fun watchForGames() {
+        frontApp.map { isGame(it) }.distinctUntilChanged().collectLatest { game ->
+            gameInFront.value = game
+            com.supershade.diagnostics.ShadeDiagnostics.setStatus("game_in_front", game.toString())
+            updateStripHeight()
+            // Leaving a game doesn't always send an event, so keep checking while one is up.
+            while (game) {
+                kotlinx.coroutines.delay(2_000L)
+                governor.resumedPackage()?.let { frontAppPackage = it }
+            }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun isGame(pkg: String?): Boolean {
+        if (pkg == null) return false
+        val info = runCatching { packageManager.getApplicationInfo(pkg, 0) }.getOrNull() ?: return false
+        return info.category == android.content.pm.ApplicationInfo.CATEGORY_GAME ||
+            info.flags and android.content.pm.ApplicationInfo.FLAG_IS_GAME != 0
+    }
 
     /** Home or Recents: whatever was in front no longer is, even if no event says so. */
     fun forgetFrontApp() {
@@ -623,6 +660,7 @@ class SuperShadeAccessibilityService : AccessibilityService() {
     override fun onDestroy() {
         super.onDestroy()
         detachAccessibilityTouchCapture()
+        gameInFront.value = false
         shadeWindowManager.hide()
         governor.restoreSystemStatusBarBlocking()
         scope.cancel()

@@ -139,6 +139,12 @@ class StatusBarGovernor(
         } catch (e: Exception) { "" }
     }
 
+    /** Package of the app on screen, or null if it can't be read. */
+    suspend fun resumedPackage(): String? {
+        val line = runShellOutput("sh", "-c", "dumpsys activity activities | grep -m1 topResumedActivity")
+        return Regex("\\su\\d+\\s([\\w.]+)/").find(line)?.groupValues?.get(1)
+    }
+
     fun runShellBlocking(vararg args: String): Boolean {
         return try {
             if (!connector.hasPermission()) return false

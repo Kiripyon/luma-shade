@@ -248,7 +248,7 @@ class ShadeSettings(private val context: Context) {
         private val TILE_COLUMNS_KEY = stringPreferencesKey("tile_columns")
         private val SHOW_WIDE_CARDS_KEY = booleanPreferencesKey("show_wide_cards")
         private val SPLIT_GESTURE_MODE_KEY = stringPreferencesKey("split_gesture_mode")
-        private val TORCH_STRENGTH_LEVEL_KEY = intPreferencesKey("torch_strength_level")
+        private val TORCH_STRENGTH_LEVEL_KEY = intPreferencesKey("torch_strength_level_v2")
         private val CARD_BORDER_WIDTH_KEY = stringPreferencesKey("card_border_width")
         private val SHOW_PANEL_SWITCHER_PILL_KEY = booleanPreferencesKey("show_panel_switcher_pill")
         private val NOTIFICATION_DENSITY_KEY = stringPreferencesKey("notification_density")
@@ -474,7 +474,7 @@ class ShadeSettings(private val context: Context) {
     }
 
     val torchStrengthLevel: Flow<Int> = context.dataStore.data.map { prefs ->
-        prefs[TORCH_STRENGTH_LEVEL_KEY] ?: 3
+        prefs[TORCH_STRENGTH_LEVEL_KEY] ?: 0 // 0 = not chosen: full brightness
     }
 
     val tileColumns: Flow<TileGridColumns> = context.dataStore.data.map { prefs ->

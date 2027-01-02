@@ -516,9 +516,9 @@ class ShadeViewModel(
             id.contains("flashlight") -> {
                 val max = tileToggler.getTorchMaxStrength()
                 val current = if (_state.value.activeTileDetail?.type == TileDetailType.FLASHLIGHT) {
-                    _state.value.activeTileDetail?.torchLevel ?: (if (tile.isActive) max else 1)
+                    _state.value.activeTileDetail?.torchLevel ?: tileToggler.torchLevel(max)
                 } else {
-                    if (tile.isActive) max else 1
+                    tileToggler.torchLevel(max)
                 }
                 _state.update {
                     it.copy(

@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.8-beta.4] — 2027-01-02
+
+### Fixed
+- The torch now turns on at full brightness unless you pick a lower level on its slider.
+
 ## [1.3.8-beta.3] — 2027-01-02
 
 ### Fixed

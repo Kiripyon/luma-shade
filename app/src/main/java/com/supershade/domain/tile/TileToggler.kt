@@ -23,7 +23,7 @@ class TileToggler(
     private val audioRepo: com.supershade.domain.audio.AudioRepository? = null,
 ) {
     private val coroutineScope = CoroutineScope(Dispatchers.IO)
-    @Volatile private var preferredTorchLevel: Int = 3
+    @Volatile private var preferredTorchLevel: Int = 0
 
     init {
         settings?.let { s ->
@@ -361,7 +361,7 @@ class TileToggler(
                 val maxStrength = chars.get(CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL) ?: 1
                 if (maxStrength > 1) {
                     if (on) {
-                        val level = preferredTorchLevel.coerceIn(1, maxStrength)
+                        val level = torchLevel(maxStrength)
                         cm.turnOnTorchWithStrengthLevel(cameraId, level)
                     } else {
                         cm.setTorchMode(cameraId, false)
@@ -380,6 +380,9 @@ class TileToggler(
             governor.putSetting("secure", "reduce_bright_colors_level", level.coerceIn(0, 100).toString())
         }
     }
+
+    /** The level the torch turns on at: the one picked on the slider, else full. */
+    fun torchLevel(max: Int): Int = if (preferredTorchLevel <= 0) max else preferredTorchLevel.coerceAtMost(max)
 
     fun setTorchStrength(level: Int) {
         preferredTorchLevel = level

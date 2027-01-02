@@ -5,6 +5,11 @@ Releases follow [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.8-beta.6] — 2027-01-02
+
+### Fixed
+- A phone held sideways now shows one centred column, not notifications on the left half.
+
 ## [1.3.8-beta.5] — 2027-01-02
 
 ### Added
